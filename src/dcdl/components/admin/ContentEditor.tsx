@@ -187,6 +187,7 @@ export function GuidesTab({ setStatus, game }: { setStatus: (s: string) => void;
           <div style={{ flex: '1 1 160px' }}>
             <label style={label}>Publish date</label>
             <input style={input} type="date" value={editing.pub_date ?? ''} onChange={(e) => set({ pub_date: e.target.value })} />
+            <div style={{ ...hint, marginTop: '0.3rem' }}>Drafts keep the day they were written. Approving doesn&apos;t change it.</div>
           </div>
         </div>
 

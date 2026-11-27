@@ -7,7 +7,7 @@ description: Turn a game update into draft content for Quantum to review, across
 
 Claude is the junior editor here: it drafts, Quantum approves. Everything this skill writes is a **pending draft**. It never publishes, commits or pushes.
 
-**Before anything else, read `CLAUDE.md` and `docs/EDITORIAL.md`.** The playbook has the voice, the fact-check order, the NDA gate and the take-slot format this skill relies on. Read one style reference too (`select body from guides where id = 'grimnall-best-epic-partners'`, or one of the `top-5-*` drafts).
+**Before anything else, read `CLAUDE.md` and `docs/EDITORIAL.md`.** The playbook has the voice, the fact-check order, the NDA gate and the no-placeholder rule this skill relies on. Read one style reference too (`select body from guides where id = 'grimnall-best-epic-partners'`, or one of the `top-5-*` drafts).
 
 **Dry run** (the user said "dry run", "preview", or "what would you draft"): do every step, but only the read-only commands. No `--write`, no `mark`, no `upload`, no inserts. Write the proposed drafts file anyway and validate it with `draft` (no `--write`), then report.
 
@@ -78,7 +78,7 @@ Each guide in `drafts.json`:
   "blocks": [ { "type": "paragraph", "rich": true, "text": "…" }, … ] }
 ```
 
-- Blocks, voice, images and the `[QUANTUM'S TAKE]` slot: follow `docs/EDITORIAL.md` §4–6. Every post needs at least one take slot with a specific prompt question.
+- Blocks, voice and images: follow `docs/EDITORIAL.md` §4–6. **No `My Take` section and no placeholder text of any kind**: the whole guide is Quantum's take, and every draft must be publishable exactly as written.
 - Images: `game_posts.images` URLs first; then site art; DCDL event art from `E:\GameAssets\Exports\dcdl\library\Events\` (or the update folder's `new-art\`) only once the event is confirmed live. Upload anything that isn't already a content-images URL or a small site asset (not in a dry run):
   ```bash
   node scripts/patch-day.mjs upload <file> guides/<game>/<guide-id>/<name>.webp
@@ -105,7 +105,6 @@ Each guide in `drafts.json`:
 Keep it short:
 
 - **Drafted**: each guide (title, game) and the History entries (count, which champions/pieces). Review links: `/admin#<game>/guides` (dcdl, godforge, invokers, voidhunters), `/admin#dcdl/history`, or Studio → Review Queue.
-- **Needs your take**: each take slot's prompt question.
 - **Needs you**: Game Data buttons to run, missing text to paste (fill-in path), codes for Game Info, anything flagged as unconfirmed (e.g. a champion on the site roster whose release post isn't in the archive).
 - **Skipped**: one line with counts by reason.
 

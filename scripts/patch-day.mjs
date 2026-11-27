@@ -304,7 +304,13 @@ async function draft(file, write) {
       }
     })
     ndaHit(`${L} title/description`, `${g.title} ${g.description} ${(g.tags ?? []).join(' ')}`)
-    if (!blocks.some((b) => (b.text ?? '').includes("[QUANTUM'S TAKE]"))) errors.push(`${L}: needs a "[QUANTUM'S TAKE]" placeholder paragraph for Quantum`)
+    // No placeholders: Quantum approves drafts as they are, so a "fill this in" slot ends up live.
+    // The whole guide is his voice; there is no separate "My Take" section.
+    blocks.forEach((b, i) => {
+      const all = [b.text, b.caption, ...(b.items ?? [])].filter(Boolean).join(' ')
+      if (/\[QUANTUM'S TAKE\]|replace (this|the) paragraph|\b(TODO|TBD)\b|\[(fill|insert|add)[^\]]*\]/i.test(all)) errors.push(`${L} block ${i + 1}: placeholder text. Drafts must be complete; leave out anything you can't write from the facts`)
+      if ((b.type === 'heading' || b.type === 'subheading') && /^\s*(my|quantum'?s) take\s*$/i.test(b.text ?? '')) errors.push(`${L} block ${i + 1}: no "My Take" section; the whole guide is Quantum's take`)
+    })
     return {
       id: g.id, game: g.game, title: g.title, description: g.description, tags: g.tags ?? [], cover_image: g.cover_image ?? null,
       body: JSON.stringify({ format: 'qgg-blocks', version: 1, blocks }),

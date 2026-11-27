@@ -44,18 +44,15 @@ Write the way Quantum writes. The style references are the 2026-10-17 DCDL draft
 - Name things exactly as the game does, in the game's capitalisation.
 - Link to the site's own pages: champion pages (`/games/dc-dark-legion/heros/<id>`), tier lists, Best Teams, Invokers unit pages (`/games/invokers/heroes/<slug>`), and so on.
 - End with a short **Final Thoughts** section that points readers to the relevant tier list or page.
-- Opinions are Quantum's. Claude never invents a take, a ranking or a "this is the best" call. It lays out the facts and leaves a take slot.
+- Opinions are Quantum's. Claude never invents a take, a ranking or a "this is the best" call. It lays out the facts, and Quantum adds any opinion when he edits.
 
-## 5. Take slots
+## 5. No take slots, no placeholders
 
-Every reaction post has at least one placeholder paragraph for Quantum's opinion, in exactly this form so the `draft` validator and Quantum can find it:
+The whole guide is Quantum's take, written in his voice, so there is **no `My Take` section** and no `[QUANTUM'S TAKE]` placeholder paragraph (dropped 2026-11-27: Quantum approves drafts as they are, and the placeholders went live). Every draft must be complete and publishable as written: no "replace this", TODO, TBD or `[fill in]` text anywhere. If something can't be written from the facts, leave it out and mention it in the report to Quantum instead. The `draft` validator rejects placeholders and a "My Take" heading.
 
-```json
-{ "type": "paragraph", "rich": true,
-  "text": "<strong>[QUANTUM'S TAKE]</strong> Replace this paragraph. Prompt: is Ascension worth the investment for Batman, or should players wait for Harley Quinn and The Flash?" }
-```
+History entries leave `take` empty unless Quantum's own existing text says it (e.g. his champion `quantumsTake`); then set `take_source` to where it came from.
 
-Put it under a `My Take` heading after the facts, with a specific prompt question. History entries leave `take` empty unless Quantum's own existing text says it (e.g. his champion `quantumsTake`); then set `take_source` to where it came from.
+**Dates:** a draft's `pub_date` is the day Claude wrote it, and approving it keeps that date, so older drafts approved later don't all show the approval day.
 
 ## 6. Guide format
 

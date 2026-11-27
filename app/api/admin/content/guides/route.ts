@@ -54,7 +54,7 @@ export async function POST(req: NextRequest) {
   // re-publish one that has already been approved.
   const { data: existing } = await supabaseAdmin
     .from('guides')
-    .select('author_user_id, status, game')
+    .select('author_user_id, status, game, pub_date, created_at')
     .eq('id', id)
     .maybeSingle()
   if (existing && !isAdmin && existing.author_user_id !== viewer.userId) {
@@ -70,7 +70,12 @@ export async function POST(req: NextRequest) {
     // Re-sanitize rich paragraph HTML server-side before it is persisted.
     body: sanitizeGuideBody(String(b.body ?? '')),
     author: b.author ? String(b.author) : (isAdmin ? null : viewer.creatorName),
-    pub_date: b.pubDate ? String(b.pubDate).slice(0, 10) : null,
+    // The date shown on the site is when the guide was written, not when it was
+    // approved. A blank date field never wipes it: fall back to the stored date,
+    // then the day the row (draft) was created, then today for a brand-new guide.
+    pub_date: b.pubDate
+      ? String(b.pubDate).slice(0, 10)
+      : existing?.pub_date ?? (existing?.created_at ? String(existing.created_at).slice(0, 10) : new Date().toISOString().slice(0, 10)),
     cover_image: b.coverImage ? String(b.coverImage) : null,
     tags: Array.isArray(b.tags) ? b.tags.map(String) : [],
     event_type: b.eventType ? String(b.eventType) : null,

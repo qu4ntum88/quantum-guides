@@ -34,7 +34,7 @@ There are no tests. Deploy via `git push origin main` — Vercel auto-deploys fr
 
 **Fact-check release status against the official posts before writing it.** When a guide draft, page or answer depends on whether something is out yet (a champion, skin, legacy piece, event, mode — the creator-program NDA limits the site to released content), query Supabase: `patch_notes` (per `game`) for what shipped, and the `game_posts` archive (every official Discord announcement since 2024-06, filter by `game` / `kind` / `posted_at`, search `body` with `ilike`) for reveals, events and codes. Run `node scripts/sync-discord-patch-notes.mjs --write` first if the latest post looks stale. A teaser or "coming soon" post is not a release.
 
-**Patch day / drafting content:** after a game update, run the `patch-day` skill (`.claude/skills/patch-day/SKILL.md`): it turns new official posts into pending History entries and reaction-guide drafts for all four games, tracked in `patch_day_log` via `scripts/patch-day.mjs`. Any drafting follows `docs/EDITORIAL.md` (voice, fact-check order, NDA gate, drafts only, take slots).
+**Patch day / drafting content:** after a game update, run the `patch-day` skill (`.claude/skills/patch-day/SKILL.md`): it turns new official posts into pending History entries and reaction-guide drafts for all four games, tracked in `patch_day_log` via `scripts/patch-day.mjs`. Any drafting follows `docs/EDITORIAL.md` (voice, fact-check order, NDA gate, drafts only, no "My Take" section or placeholder text: Quantum approves drafts as written, and a draft keeps the date it was written when approved).
 
 ## Future work
 

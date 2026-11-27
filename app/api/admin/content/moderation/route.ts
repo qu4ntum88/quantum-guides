@@ -55,9 +55,19 @@ export async function PATCH(req: NextRequest) {
 
   // Rejecting keeps the row so the author can revise and resubmit rather than
   // losing their work.
+  const update: Record<string, string> = { status: action === 'approve' ? 'approved' : 'rejected' }
+
+  // Approving never re-dates a guide: it keeps the date it was drafted, so a
+  // batch of older drafts approved together doesn't all show today's date.
+  // A draft with no date gets the day it was written.
+  if (table === 'guides' && action === 'approve') {
+    const { data: row } = await supabaseAdmin.from('guides').select('pub_date, created_at').eq('id', id).maybeSingle()
+    if (row && !row.pub_date && row.created_at) update.pub_date = String(row.created_at).slice(0, 10)
+  }
+
   const { error } = await supabaseAdmin
     .from(table)
-    .update({ status: action === 'approve' ? 'approved' : 'rejected' })
+    .update(update)
     .eq('id', id)
   if (error) return NextResponse.json({ error: error.message }, { status: 500 })
 
