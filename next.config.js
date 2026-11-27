@@ -8,6 +8,16 @@ const nextConfig = {
   // search rankings carry over; query strings like ?view=grid pass through.
   async redirects() {
     return [
+      // Production's vercel.app names forward to the real domain: sign-in (Clerk production)
+      // only works on quantumgameguides.com, and Google shouldn't see the site twice. In Nov
+      // 2026 ~1,000 page visits a cycle came in on quantum-guides.vercel.app. Per-deployment
+      // URLs (quantum-guides-<hash>-…) are left alone so a specific build can still be opened.
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'quantum-guides(-qu4ntum88s-projects|-git-main-qu4ntum88s-projects)?\\.vercel\\.app' }],
+        destination: 'https://www.quantumgameguides.com/:path*',
+        permanent: true,
+      },
       { source: '/games/dc-dark-legion', destination: '/games/dc-dark-legion/champion-tier-list', permanent: true },
       { source: '/games/dc-dark-legion/tier-list', destination: '/games/dc-dark-legion/champion-tier-list', permanent: true },
       { source: '/games/dc-dark-legion/legacy', destination: '/games/dc-dark-legion/legacy-tier-list', permanent: true },
@@ -27,6 +37,25 @@ const nextConfig = {
         permanent: true,
       })),
     ]
+  },
+
+  // Let browsers keep site art for a week. Files in public/ are otherwise sent with
+  // max-age=0, so a returning visitor re-asks for every portrait on every page view; each
+  // of those "not modified" checks counts as a CDN request, and they were 30% of all
+  // requests in Nov 2026. Trade-off: if art is replaced under the SAME file name, returning
+  // visitors can see the old image for up to 7 days, so give replaced art a new name.
+  // (/_next/static already gets a one-year immutable header from Next.)
+  async headers() {
+    const week = 'public, max-age=604800, stale-while-revalidate=86400'
+    return ['dcdl', 'godforge', 'invokers', 'vh', 'images'].map((dir) => ({
+      source: `/${dir}/:path*`,
+      headers: [{ key: 'Cache-Control', value: week }],
+    })).concat(
+      ['/apple-touch-icon.png', '/apple-touch-icon-precomposed.png'].map((source) => ({
+        source,
+        headers: [{ key: 'Cache-Control', value: week }],
+      })),
+    )
   },
 
   // Guide share cards render on request (guides can be published after a deploy), so their

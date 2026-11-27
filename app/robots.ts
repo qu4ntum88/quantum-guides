@@ -11,12 +11,27 @@ export default function robots(): MetadataRoute.Robots {
   if (!PUBLIC_SECTIONS.voidHunters) disallow.push('/games/void-hunters')
   if (!PUBLIC_SECTIONS.invokers) disallow.push('/games/invokers')
 
+  // Site art lives in these public/ folders (no pages do).
+  const artFolders = ['/dcdl/', '/godforge/', '/invokers/', '/vh/', '/images/']
+
   return {
     rules: [
       {
         userAgent: '*',
         allow: '/',
         disallow,
+      },
+      // Search indexers that send few or no visitors: pages yes, art no. In Nov 2026 images
+      // were 87% of OAI-SearchBot's requests, 75% of meta-webindexer's and 71% of
+      // Amzn-SearchBot's (~125K CDN requests a month together), while ChatGPT sent 2 page
+      // visits and Google ~2,000. PetalBot (Huawei's Petal Search) is mostly pages, so this
+      // saves little there, but it keeps the site findable on Petal Search. They can still
+      // read, index and cite every page. A crawler with its own group ignores the '*' group,
+      // so the shared disallows are repeated here.
+      {
+        userAgent: ['OAI-SearchBot', 'meta-webindexer', 'Amzn-SearchBot', 'PetalBot'],
+        allow: '/',
+        disallow: [...disallow, ...artFolders],
       },
       // Bulk AI-training crawlers: they fetch every page and image on repeat and send
       // no visitors back, and each fetch counts against the Vercel plan's requests and

@@ -151,6 +151,7 @@ export default function GfHeroBox({ hero }: { hero: GfHero }) {
           <img
             src={imgSrc}
             alt={hero.name}
+            loading="lazy"
             style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
           />
         )}
