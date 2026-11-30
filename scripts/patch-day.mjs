@@ -309,7 +309,8 @@ async function draft(file, write) {
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(g.id ?? '')) errors.push(`${L}: id must be a lowercase-hyphen slug`)
     if (!GAME_LABEL[g.game]) errors.push(`${L}: game must be one of ${Object.keys(GAME_LABEL).join(', ')}`)
     if (!g.title || !g.description) errors.push(`${L}: needs a title and a description`)
-    if (!(g.posts ?? []).length) errors.push(`${L}: list the game_posts ids it was drafted from in "posts"`)
+    // Sources: the official posts it was drafted from, or (champion reviews) the video transcript.
+    if (!(g.posts ?? []).length && !g.transcript) errors.push(`${L}: list the game_posts ids it was drafted from in "posts" (or "transcript" for a video-based review)`)
     for (const p of g.posts ?? []) if (!byId.has(p)) errors.push(`${L}: post ${p} is not in game_posts`)
     const blocks = g.blocks ?? []
     if (!blocks.length) errors.push(`${L}: no blocks`)

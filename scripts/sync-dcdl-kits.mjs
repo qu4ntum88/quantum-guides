@@ -65,12 +65,13 @@ function findChampion(site) {
 
 // Recommendations for champions Quantum is holding back from the site. The game names the
 // ascended and regular versions the same, so these match on the text. Clear an entry when he adds the champion.
-const HELD_GUIDE_TEXT = new Set([
-  // Ascended Black Canary (#328)
-  'Boosts Attack and Effect Accuracy.',
-  'Boosts Attack and Energy gain.',
-  "Boosts the whole squad's offense and defense when casting the Ultimate.",
-])
+const HELD_GUIDE_TEXT = new Set([])
+
+// Champions on the site whose kit is public but whose numbers aren't yet: their stat
+// curves, star stat steps and Force talents stay out of the game file (the page then
+// shows the kit without the Stat Calculator). Remove an id once Quantum says the
+// numbers can go up (for ascended Black Canary: when her Bleed is available).
+const STATS_HELD = new Set(['black_canary_mythic_plus'])
 
 let kitChanges = 0
 const unmatched = []
@@ -113,7 +114,7 @@ for (const s of heros) {
     forceJobs.push({ src, dest: path.join(ROOT, 'public/dcdl/heros/upgrade_images', tal.forceIcon) })
     return `./upgrade_images/${tal.forceIcon}`
   }
-  if (!s.upgrades?.length && enhanced.length) {
+  if (!STATS_HELD.has(s.id) && !s.upgrades?.length && enhanced.length) {
     s.upgrades = enhanced.map((tal) => ({ name: tal.name, description: oneLine(tal.text), image: forceImage(tal) }))
     kitChanges++
     log.push(`${s.name} — added ${enhanced.length} Multiversal Force Enhancements`)
@@ -222,20 +223,21 @@ function enhancedStats(effect, names) {
 }
 const championData = {}
 for (const [id, g] of championMatches) {
+  const held = STATS_HELD.has(id)
   championData[id] = {
     gameId: g.gameId,
     maxLevel: g.stats?.maxLevel ?? null,
     skillUnlocks: Object.fromEntries(g.skills.filter((s) => s.name).map((s) => [s.slot, s.levels.map((l) => l.unlockStar)])),
     // Full stat curve, level firstLevel..maxLevel, one array per stat (drives the 1–700 slider).
-    curves: g.stats?.curves ? Object.fromEntries(Object.entries(g.stats.curves).map(([k, v]) => [STAT_LABEL[k] || k, v])) : null,
+    curves: !held && g.stats?.curves ? Object.fromEntries(Object.entries(g.stats.curves).map(([k, v]) => [STAT_LABEL[k] || k, v])) : null,
     firstLevel: g.stats?.firstLevel ?? 1,
     // What each star adds (reaching star s grants step s); Mythic+ use the game's stronger table.
-    stars: g.starBonus ? {
+    stars: !held && g.starBonus ? {
       mythicPlus: g.starBonus.table === 'LimitRedAttr',
       steps: g.starBonus.perStar.map((p) => ({ star: p.star, stats: siteStats(p.stats).map(({ stat, value }) => ({ stat, value })) })),
     } : null,
     // Force talents with per-level effects, costs (AC/DC Shards + Dollars) and stats.
-    talents: (g.talents || []).filter((t) => t.name && !/_/.test(t.name)).map((t) => ({
+    talents: held ? [] : (g.talents || []).filter((t) => t.name && !/_/.test(t.name)).map((t) => ({
       name: t.name,
       enhanced: t.enhanced,
       text: t.text ? oneLine(t.text) : null,

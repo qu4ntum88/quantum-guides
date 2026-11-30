@@ -207,6 +207,8 @@ async function handleSave(req: NextRequest, isEdit: boolean) {
     ...(transmute && { transmutePriorities: transmute.split('\n').map((s) => s.trim()).filter(Boolean) }),
     ...(legacyPieces.length > 0 && { recommendedLegacyPieces: legacyPieces }),
     ...(quantumsTake && { quantumsTake }),
+    // set by the review pipeline, not the form: keep it on every save
+    ...(isEdit && existing.reviewGuide ? { reviewGuide: existing.reviewGuide } : {}),
     ...(guideNotes && { guideNotes }),
     ...(imageHeadshot && { imageHeadshot }),
     ...(imageFull && { imageFull }),

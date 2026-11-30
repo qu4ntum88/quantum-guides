@@ -17,6 +17,7 @@ import StrategyGuide, { type InGameGuide } from '@/src/dcdl/components/champion/
 import EntityHistory from '@/src/dcdl/components/history/EntityHistory'
 import ChampionEventStrip from '@/src/dcdl/components/history/ChampionEventStrip'
 import { getEntityHistory } from '@/src/dcdl/lib/history-db'
+import { getGuide } from '@/src/dcdl/lib/content-db'
 import JsonLd from '@/app/components/JsonLd'
 import { breadcrumbLd, DCDL_CRUMB } from '@/src/lib/seo'
 import fs from 'fs'
@@ -106,6 +107,8 @@ export default async function HeroPage({ params }: { params: Promise<{ id: strin
   // Absent for a champion the export couldn't match; those sections then don't render.
   const gameData = readGameData(hero.id)
   const history = await getEntityHistory('dcdl', 'champion', hero.id)
+  // The full review guide, linked only once it is approved (getGuide returns approved guides only).
+  const review = hero.reviewGuide ? await getGuide(hero.reviewGuide).catch(() => null) : null
 
   const linkedAscended = hero.ascendsTo ? (allHeros.find((h) => h.id === hero.ascendsTo) ?? null) : null
   const linkedBase = hero.ascendedFrom ? (allHeros.find((h) => h.id === hero.ascendedFrom) ?? null) : null
@@ -234,6 +237,11 @@ export default async function HeroPage({ params }: { params: Promise<{ id: strin
               : <Null />}.
           </p>
           {hero.quantumsTake && <ExpandableTake><TakeBody text={hero.quantumsTake} /></ExpandableTake>}
+          {review && (
+            <a href={`/games/dc-dark-legion/guides/${review.id}`} className="take-review-link">
+              Read my full {firstName} review →
+            </a>
+          )}
           {(hero.starBreakpoint || (hero.acDcPriority && hero.acDcPriority.length > 0)) && (
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', marginTop: '0.75rem', paddingTop: '0.75rem', borderTop: '1px solid rgba(255,255,255,0.08)' }}>
               {hero.starBreakpoint && (

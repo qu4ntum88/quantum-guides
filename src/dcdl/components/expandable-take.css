@@ -14,3 +14,19 @@
 .xt-chev { transition: transform 0.2s ease; }
 .xt-chev.is-open { transform: rotate(180deg); }
 @media (prefers-reduced-motion: reduce) { .xt-chev { transition: none; } }
+
+/* "Read my full review" link under a champion's short take (heros/[id]/page.tsx). */
+.take-review-link {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 0.9rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid rgba(204, 164, 83, 0.55);
+  border-radius: 6px;
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.take-review-link:hover { background: var(--gold); color: #1a1030; text-decoration: none; }

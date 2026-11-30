@@ -76,6 +76,8 @@ export type Hero = {
   gameModes?: string[]
   transmutePriorities?: string[]
   quantumsTake?: string
+  /** Id of the full review guide (a DCDL guide) that the short take links to once it's approved. */
+  reviewGuide?: string
   // Quantum's notes on the in-game Strategy Guide, shown inside that section.
   guideNotes?: string
   tagSynergies: string[]
