@@ -355,7 +355,7 @@ export default function LegacyGrid({ legacyPieces, dateLine }: {
               watermark={{ src: "/dcdl/combat-cycle/LaughBatman.png", side: "left" }}
               items={legacyPieces.map((l) => ({
                 id: l.id, name: l.name, img: l.image ?? null, tier: legacyRow(l),
-                group: l.role ?? "", isNew: l.isNew, isP2W: l.isP2W, previousTier: l.previousTier,
+                group: l.role ?? "", isNew: l.isNew, isP2W: l.isP2W, isWatching: l.isWatching, previousTier: l.previousTier,
                 dimmed: !matches(l),
               }))}
             />

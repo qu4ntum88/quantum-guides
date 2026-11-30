@@ -208,6 +208,33 @@ if (fs.existsSync(DCDL_LANG) && fs.existsSync(DCDL_STATE)) {
     : `\nDCDL client last patched ${d(patched)}; extraction is newer (${d(extracted)}).`)
 }
 
+// DCDL event + Bleed history (src/dcdl/data/event-history.json, the /event-history page,
+// champion pages' event strip and the homepage's "Latest champions"): any official post
+// that starts an event, releases or reveals a champion, or opens an ascension must be
+// cited there. Flag the ones that aren't, whether or not patch day logged the post,
+// so the history can't quietly fall behind.
+{
+  const EH = path.join(root, 'src/dcdl/data/event-history.json')
+  if (fs.existsSync(EH)) {
+    const eh = JSON.parse(fs.readFileSync(EH, 'utf8'))
+    const cited = new Set(JSON.stringify(eh).match(/"post":\s*"(\d+)"/g)?.map((m) => m.match(/(\d+)/)[1]) ?? [])
+    const dates = [...eh.events.map((e) => e.start), ...eh.champions.flatMap((c) => c.facts.map((f) => f.date))].filter(Boolean).sort()
+    const since = new Date(Date.parse(dates.at(-1) ?? '2026-01-01') - 60 * 864e5).toISOString()
+    const EVENT_LINE = /^.*(New Themed Event|New Event:|New Champion:|available for ascension|is coming to DC: Dark Legion|enters the Bleed|has started!).*$/im
+    const gaps = posts
+      .filter((p) => p.game === 'dcdl' && p.posted_at >= since && !cited.has(p.id) && ['patch_notes', 'announcement'].includes(p.kind))
+      .map((p) => ({ p, line: p.body.match(EVENT_LINE)?.[0]?.trim() }))
+      .filter((x) => x.line)
+    if (gaps.length) {
+      console.log(`\n! Event history: ${gaps.length} official DCDL post(s) not cited in src/dcdl/data/event-history.json yet.`)
+      console.log('  Add the event / champion fact with a verbatim quote, then run node scripts/check-dcdl-event-history.mjs --write:')
+      for (const { p, line } of gaps) console.log(`    ${p.posted_at.slice(0, 10)} id ${p.id} · ${line.slice(0, 110)}`)
+    } else {
+      console.log('\nEvent history: every recent event and champion post is cited.')
+    }
+  }
+}
+
 if (!pending.length) {
   console.log('\nNothing new since the last patch-day run.')
   process.exit(0)
@@ -311,10 +338,18 @@ async function draft(file, write) {
       if (/\[QUANTUM'S TAKE\]|replace (this|the) paragraph|\b(TODO|TBD)\b|\[(fill|insert|add)[^\]]*\]/i.test(all)) errors.push(`${L} block ${i + 1}: placeholder text. Drafts must be complete; leave out anything you can't write from the facts`)
       if ((b.type === 'heading' || b.type === 'subheading') && /^\s*(my|quantum'?s) take\s*$/i.test(b.text ?? '')) errors.push(`${L} block ${i + 1}: no "My Take" section; the whole guide is Quantum's take`)
     })
+    // pub_date (docs/EDITORIAL.md §5): news and event posts carry the date of the post or
+    // event start they cover; evergreen pieces are spread out on Mondays. Never in the future.
+    let pub = today
+    if (g.pub_date != null) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(g.pub_date)) errors.push(`${L}: pub_date must be YYYY-MM-DD`)
+      else if (g.pub_date > today) errors.push(`${L}: pub_date ${g.pub_date} is in the future`)
+      else pub = g.pub_date
+    } else warn.push(`${L}: no pub_date, so it gets today's date. News should carry its post/event date; evergreen pieces a Monday`)
     return {
       id: g.id, game: g.game, title: g.title, description: g.description, tags: g.tags ?? [], cover_image: g.cover_image ?? null,
       body: JSON.stringify({ format: 'qgg-blocks', version: 1, blocks }),
-      author: 'Quantum', status: 'pending', pub_date: today, sort: 0,
+      author: 'Quantum', status: 'pending', pub_date: pub, sort: 0,
     }
   })
 

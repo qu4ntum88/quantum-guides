@@ -5,11 +5,12 @@ import { getResolvedHeros, getLegacy, getDataUpdatedISO } from '@/src/dcdl/lib/d
 import { getGuidesList, getPatchNotes } from '@/src/dcdl/lib/content-db'
 import { getOfficialTiersUpdatedAt } from '@/src/dcdl/lib/tier-db'
 import { PUBLIC_SECTIONS } from '@/src/lib/siteConfig'
-import { getRoster, getTierLists } from '@/src/inv/lib/data'
+import { getRoster } from '@/src/inv/lib/data'
 import { tierListPath, unitPath } from '@/src/inv/lib/constants'
 import { getGfHeroSlugs } from '@/src/gf/lib/heroes'
 import { SITE_URL } from '@/src/lib/seo'
 import { guidePath } from '@/src/lib/guide-games'
+import { isUnitIndexable } from '@/src/qgg/notes'
 
 // Guides and patch notes come from the CMS, so rebuild the sitemap hourly
 // instead of freezing it at deploy time.
@@ -67,7 +68,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       const hunters = JSON.parse(
         fs.readFileSync(path.join(process.cwd(), 'src/vh/data/hunters.json'), 'utf8')
       ) as { id: string }[]
-      entries.push(...hunters.map((h): Entry => [`/games/void-hunters/hunters/${h.id}`]))
+      // unit pages are listed only once Quantum has written a take (see isUnitIndexable)
+      entries.push(...hunters.filter((h) => isUnitIndexable('voidhunters', h.id)).map((h): Entry => [`/games/void-hunters/hunters/${h.id}`]))
     } catch {}
   }
 
@@ -76,7 +78,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const G = '/games/godforge'
     entries.push([G, gfGuides[0]?.pubDate], [`${G}/hero-tier-list`], [`${G}/status-effects`], [`${G}/dungeons`])
     entries.push(...gfGuides.map((g): Entry => [guidePath(g.game, g.id), g.pubDate]))
-    entries.push(...getGfHeroSlugs().map((s): Entry => [`${G}/heroes/${s}`]))
+    entries.push(...getGfHeroSlugs().filter((s) => isUnitIndexable('godforge', s)).map((s): Entry => [`${G}/heroes/${s}`]))
     try {
       const dungeons = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'src/gf/data/dungeons.json'), 'utf8')) as { slug: string }[]
       entries.push(...dungeons.map((d): Entry => [`${G}/dungeons/${d.slug}`]))
@@ -89,9 +91,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entries.push(['/games/invokers/guides', latest(inv, invGuides[0]?.pubDate)], ['/games/invokers/status-effects', inv])
     entries.push(...invGuides.map((g): Entry => [guidePath(g.game, g.id), g.pubDate]))
     for (const kind of ['Invoker', 'Titan'] as const) {
-      entries.push([tierListPath(kind), inv], ...getTierLists(kind).map((l): Entry => [tierListPath(kind, l.id), inv]))
+      // the per-boss lists are the game's official rankings shown as-is, so they stay out (noindex)
+      entries.push([tierListPath(kind), inv])
     }
-    entries.push(...getRoster().map((u): Entry => [unitPath(u.kind, u.slug), inv]))
+    entries.push(...getRoster().filter((u) => isUnitIndexable('invokers', u.slug)).map((u): Entry => [unitPath(u.kind, u.slug), inv]))
   }
 
   return entries.map(([p, lastModified]) => ({

@@ -52,7 +52,10 @@ The whole guide is Quantum's take, written in his voice, so there is **no `My Ta
 
 History entries leave `take` empty unless Quantum's own existing text says it (e.g. his champion `quantumsTake`); then set `take_source` to where it came from.
 
-**Dates:** a draft's `pub_date` is the day Claude wrote it, and approving it keeps that date, so older drafts approved later don't all show the approval day.
+**Dates (Quantum, 2026-11-30): the site must never look like everything was published on one day.** Approving keeps a draft's `pub_date`, so set it right when drafting (`"pub_date"` in drafts.json; the `draft` command refuses future dates and warns when it's missing):
+
+- **News, patch and event posts** carry the date of the official post or event start they cover (a back-catalogue event guide = the event's start date; a patch write-up = the patch date; a feedback report = its post date).
+- **Evergreen pieces** (top 5s, faction and mechanic deep-dives, how-tos) go out one per **Monday**. Back-catalogue ones take consecutive past Mondays, never two on the same Monday, and never a Monday before the release of any champion, legacy piece or system the piece names (check `event-history.json` / `patch_notes`).
 
 ## 6. Guide format
 

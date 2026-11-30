@@ -392,6 +392,8 @@
 .qt:hover { transform: translateY(-2px); color: #fff; }
 .qt.is-dim { opacity: 0.15; }
 .qt-frame {
+  /* A size container so the corner badges can match the 26%-wide corner icons (cqw). */
+  container-type: inline-size;
   position: relative; display: block; width: 100%; aspect-ratio: 1; overflow: hidden;
   border: 2px solid var(--rarity);
   background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--rarity) 38%, #15171d), #0b0c10 78%);
@@ -430,7 +432,8 @@
 .qt--card .qt-ico { top: 6%; }
 .qt--card .qt-ico--tl { left: 6%; }
 .qt--card .qt-ico--tr { right: 6%; }
-.qt--card .qt-flags { left: 8%; bottom: 6%; }
+.qt--card .qt-flags { right: 6%; top: calc(32% + 2px); }
+.qt--card .qt-flags--left { left: 6%; right: auto; }
 .qt--card .qt-tier { right: 7%; bottom: 6%; }
 
 /* ─── Cards and prose inside a world ──────────────────────────────────────── */
@@ -475,13 +478,30 @@
 }
 .w-flag--new { background: #ef4444; color: #fff; }
 .w-flag--p2w { background: #16a34a; color: #fff; }
-.qt-flags { position: absolute; left: 3px; bottom: 3px; display: flex; gap: 2px; pointer-events: none; }
+/* Rule: no badge on a portrait looks bigger than the corner icons (26% boxes,
+   art fills less). Solid badges read heavier than line icons, so circles are
+   17% of the tile width and NEW about as wide as an icon. NEW / $ stack under
+   the top-right icon, the eye under the top-left. */
+.qt-flags {
+  position: absolute; right: 0.18rem; top: calc(0.18rem + 26% + 2px);
+  display: flex; flex-direction: column; align-items: flex-end; gap: 2px; pointer-events: none; z-index: 1;
+}
+.qt-flags--left { left: calc(0.18rem + 4.5cqw); right: auto; align-items: flex-start; } /* centred under the 26% icon */
 .qt-flag {
-  font-family: Unbounded, sans-serif; font-size: 0.5rem; font-weight: 700; line-height: 1; padding: 2px 3px;
-  border-radius: 2px; color: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6);
+  box-sizing: border-box; height: 14cqw; padding: 0 2.5cqw;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: Unbounded, sans-serif; font-size: 7cqw; font-weight: 800; line-height: 1;
+  border-radius: 3px; color: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6);
 }
 .qt-flag--new { background: #ef4444; }
+.qt-flag--p2w, .qt-flag--watch {
+  width: 17cqw; height: 17cqw; padding: 0; border-radius: 50%; border: 1px solid #fff; font-size: 10cqw;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
 .qt-flag--p2w { background: #16a34a; }
+.qt-flag--watch { background: #000; }
+.qt-flag--watch svg { width: 68%; height: 68%; display: block; }
+.w-flag--watch { background: #000; color: #fff; box-shadow: 0 0 0 1px #fff; }
 
 .w-footer { text-align: center; padding: 1.5rem 1rem; font-size: 0.75rem; color: var(--w-muted); border-top: 1px solid var(--w-line); margin-top: 2rem; }
 

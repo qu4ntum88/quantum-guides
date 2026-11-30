@@ -118,7 +118,7 @@ export default function UnitPage({ unit: u }: { unit: Unit }) {
       ]
 
   const note = getUnitNote('invokers', u.slug)
-  const hasTake = !!(note.take || note.p2w || note.isNew)
+  const hasTake = !!(note.take || note.p2w || note.isNew || note.watching)
 
   return (
     <main className="inv-root">

@@ -154,7 +154,7 @@ export default async function HeroPage({ params }: { params: Promise<{ id: strin
             </div>
           )}
           <PageTierBadges quantumTier={hero.tier} entityType="champion" entityId={id} />
-          <PageEntryBadges isNew={hero.isNew} isP2W={hero.isP2W} previousTier={hero.previousTier} currentTier={hero.tier} />
+          <PageEntryBadges isNew={hero.isNew} isP2W={hero.isP2W} isWatching={hero.isWatching} previousTier={hero.previousTier} currentTier={hero.tier} />
           {hero.starBreakpoint && (
             <div style={{ display: 'flex', gap: '2px', fontSize: '1.6rem', lineHeight: 1 }}>
               {Array.from({ length: 5 }, (_, i) => (

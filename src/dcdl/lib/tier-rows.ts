@@ -54,7 +54,9 @@ export function inColumn(col: TierColumn, group: string): boolean {
 // ── Champions ────────────────────────────────────────────────────────────────
 
 export const CHAMPION_ROWS: TierRow[] = [
-  ...rankedRows(TIER_LABELS),
+  // No captions under the champion tier letters (Quantum's call, 2026-11-29);
+  // the legacy list keeps them.
+  ...rankedRows({}),
   // Champions Quantum no longer ranks, kept on the board so the page still
   // lists every champion.
   { key: 'HR', badge: 'HR', label: 'Historical Reference', color: '#64748b' },

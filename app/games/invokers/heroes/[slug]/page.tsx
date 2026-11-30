@@ -3,6 +3,7 @@ import UnitPage, { unitSummary } from '@/src/inv/components/UnitPage'
 import { getRoster, getUnit } from '@/src/inv/lib/data'
 import { unitPath } from '@/src/inv/lib/constants'
 import { pageMeta } from '@/src/lib/seo'
+import { isUnitIndexable } from '@/src/qgg/notes'
 
 export const dynamicParams = false
 
@@ -22,6 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     path: unitPath('Invoker', slug),
     image: u.fullArt,
     type: 'article',
+    noindex: !isUnitIndexable('invokers', slug),
   })
 }
 

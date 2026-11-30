@@ -31,6 +31,7 @@ export type ExportItem = {
   /** Corner badges, drawn in the 'columns' layout — see <EntryBadgeGroup>. */
   isNew?: boolean
   isP2W?: boolean
+  isWatching?: boolean
   previousTier?: string
   /** Drawn faded and greyed — a filtered-out entry on a highlighted export. */
   dimmed?: boolean
@@ -239,34 +240,42 @@ const TIER_RANK: Record<string, number> = { 'S+': 0, S: 1, 'A+': 2, A: 3, B: 4, 
 
 /**
  * The corner badges the page draws over each portrait — NEW, the green "$"
- * pay-to-win marker, and the ▲/▼ tier movement arrow. Mirrors <EntryBadgeGroup>
- * at size="sm", which is what an 84px portrait gets on the site.
+ * pay-to-win marker, the black "watching" eye, and the ▲/▼ tier movement arrow. Mirrors <EntryBadgeGroup>
+ * at size="sm", which is what an 84px portrait gets on the site: circles are
+ * BADGE px across, NEW is about as wide as a class icon, NEW / $ top-right, the
+ * eye top-left.
  */
+const BADGE = 15
+const NEW_FONT = 13
+const ARROW_FONT = 20
+
 function drawEntryBadges(ctx: CanvasRenderingContext2D, item: ExportItem, x: number, y: number, size: number) {
   const prev = item.previousTier
   const showMove =
     !!prev && prev !== item.tier &&
     TIER_RANK[prev] !== undefined && TIER_RANK[item.tier] !== undefined
 
-  if (!item.isNew && !item.isP2W && !showMove) return
+  if (!item.isNew && !item.isP2W && !item.isWatching && !showMove) return
 
   ctx.save()
   ctx.textAlign = 'right'
 
-  let by = y + 16
+  let by = y + 3
   if (item.isNew) {
-    ctx.font = '400 15px Bangers, Montserrat, cursive'
-    ctx.lineWidth = 3
+    ctx.font = `400 ${NEW_FONT}px Bangers, Montserrat, cursive`
+    ctx.lineWidth = 2.5
     ctx.strokeStyle = '#fff'
-    ctx.strokeText('NEW', x + size - 4, by)
+    ctx.textBaseline = 'top'
+    ctx.strokeText('NEW', x + size - 3, by)
     ctx.fillStyle = '#ef4444'
-    ctx.fillText('NEW', x + size - 4, by)
-    by += 4
+    ctx.fillText('NEW', x + size - 3, by)
+    ctx.textBaseline = 'alphabetic'
+    by += NEW_FONT + 2
   }
 
   if (item.isP2W) {
-    const r = 11
-    const ccx = x + size - 4 - r
+    const r = BADGE / 2
+    const ccx = x + size - 3 - r
     const ccy = by + r
     ctx.beginPath()
     ctx.arc(ccx, ccy, r, 0, Math.PI * 2)
@@ -276,23 +285,53 @@ function drawEntryBadges(ctx: CanvasRenderingContext2D, item: ExportItem, x: num
     ctx.strokeStyle = '#fff'
     ctx.stroke()
     ctx.fillStyle = '#fff'
-    ctx.font = '900 15px Montserrat, sans-serif'
+    ctx.font = '900 10px Montserrat, sans-serif'
     ctx.textAlign = 'center'
     ctx.textBaseline = 'middle'
     ctx.fillText('$', ccx, ccy + 1)
     ctx.textBaseline = 'alphabetic'
   }
 
+  if (item.isWatching) {
+    const r = BADGE / 2
+    const ccx = x + 3 + r
+    const ccy = y + 3 + r
+    ctx.beginPath()
+    ctx.arc(ccx, ccy, r, 0, Math.PI * 2)
+    ctx.fillStyle = '#000'
+    ctx.fill()
+    ctx.lineWidth = 1.5
+    ctx.strokeStyle = '#fff'
+    ctx.stroke()
+    // Almond eye: two curves meeting at the corners, then iris + pupil.
+    const ew = 5.2, eh = 3.2
+    ctx.beginPath()
+    ctx.moveTo(ccx - ew, ccy)
+    ctx.quadraticCurveTo(ccx, ccy - eh * 2, ccx + ew, ccy)
+    ctx.quadraticCurveTo(ccx, ccy + eh * 2, ccx - ew, ccy)
+    ctx.closePath()
+    ctx.fillStyle = '#fff'
+    ctx.fill()
+    ctx.beginPath()
+    ctx.arc(ccx, ccy, 2.1, 0, Math.PI * 2)
+    ctx.fillStyle = '#000'
+    ctx.fill()
+    ctx.beginPath()
+    ctx.arc(ccx, ccy, 0.9, 0, Math.PI * 2)
+    ctx.fillStyle = '#fff'
+    ctx.fill()
+  }
+
   if (showMove) {
     const up = (TIER_RANK[prev] ?? 99) > (TIER_RANK[item.tier] ?? 99)
-    ctx.font = '400 26px Montserrat, sans-serif'
+    ctx.font = `400 ${ARROW_FONT}px Montserrat, sans-serif`
     ctx.textAlign = 'center'
-    ctx.lineWidth = 4
+    ctx.lineWidth = 3
     ctx.strokeStyle = '#000'
     ctx.fillStyle = '#fff'
     // Sits over the lower-right of the portrait, as `tierBottom="0"` does.
-    const ax = x + size - 9
-    const ay = y + size - 4
+    const ax = x + size - 8
+    const ay = y + size - 5
     ctx.strokeText(up ? '▲' : '▼', ax, ay)
     ctx.fillText(up ? '▲' : '▼', ax, ay)
   }

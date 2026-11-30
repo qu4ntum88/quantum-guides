@@ -1,6 +1,20 @@
 import fs from 'fs'
 import path from 'path'
 import { NextRequest, NextResponse } from 'next/server'
+import { supabaseAdmin } from '@/src/lib/supabase'
+import { revalidateSite } from '@/src/lib/revalidate-site'
+
+/**
+ * The live tier list reads `official_tiers` (Supabase) before this file, and the
+ * commit hook copies its previous_tier back here, so clearing a movement arrow
+ * in the JSON alone never sticks. Clear it at the source too.
+ */
+async function clearOfficialArrow(entityType: 'champion' | 'legacy', id: string): Promise<string | null> {
+  const { error } = await supabaseAdmin.from('official_tiers').update({ previous_tier: null }).eq('entity_type', entityType).eq('entity_id', id)
+  if (error) return error.message
+  revalidateSite()
+  return null
+}
 
 const legacyPath = path.join(process.cwd(), 'src/dcdl/data/legacy.json')
 const imgDir = path.join(process.cwd(), 'public/dcdl/legacy/legacy_images')
@@ -49,6 +63,7 @@ async function handleSave(req: NextRequest, isEdit: boolean) {
   const gearEffects = fd.get('gearEffects') as string
   const isNew = fd.get('isNew') === 'true'
   const isP2W = fd.get('isP2W') === 'true'
+  const isWatching = fd.get('isWatching') === 'true'
   const clearPreviousTier = fd.get('clearPreviousTier') === 'true'
   const skillCount = parseInt(fd.get('skillCount') as string ?? '0')
 
@@ -95,6 +110,7 @@ async function handleSave(req: NextRequest, isEdit: boolean) {
     ...(role && { role }),
     ...(isNew && { isNew: true }),
     ...(isP2W && { isP2W: true }),
+    ...(isWatching && { isWatching: true }),
     ...(previousTier ? { previousTier } : {}),
     ...(gearEffects && { gearEffects: gearEffects.split('\n').map((s) => s.trim()).filter(Boolean) }),
     ...(legacySkills.length > 0 && { legacySkills }),
@@ -102,5 +118,9 @@ async function handleSave(req: NextRequest, isEdit: boolean) {
 
   if (isEdit) items[idx] = item; else items.push(item)
   fs.writeFileSync(legacyPath, JSON.stringify(items, null, 2))
+  if (clearPreviousTier) {
+    const err = await clearOfficialArrow('legacy', id)
+    if (err) return NextResponse.json({ success: true, item, warning: `Saved, but the live movement arrow could not be cleared: ${err}` })
+  }
   return NextResponse.json({ success: true, item })
 }

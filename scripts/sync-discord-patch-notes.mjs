@@ -536,6 +536,41 @@ for (const w of gapWarnings) console.log(`  ! POSSIBLY MISSING TEXT: ${w}`)
 for (const a of adopted) console.log(`  adopt ${a.hand.game} ${a.hand.published_at} "${a.hand.title}" → "${a.row.title}" (body ${a.hand.body.length} → ${a.row.body.length} chars)`)
 if (handNotes.length) console.log(`  hand-pasted rows with no Discord match (left as they are): ${handNotes.map((n) => `${n.game} ${n.published_at}`).join(', ')}`)
 
+// ── Gift codes → game_info ───────────────────────────────────────────────────
+// Every official "Gift Code: X … Valid until: <date> UTC" post keeps each game's
+// active codes (Site Admin → Game Info) current: unexpired codes from posts go to
+// the front, codes whose post says they have expired come off, and codes added by
+// hand that no post mentions are left alone. Puzzle posts (code hidden in an image)
+// carry no code text and are skipped.
+const CODE_RE = /gift code:\s*\**\s*([A-Z0-9]{4,24})\b/gi
+const UNTIL_RE = /valid until:\s*\**\s*([A-Z][a-z]+ \d{1,2},? \d{4})(?:,?\s*(\d{1,2}:\d{2}))?/i
+const codeFacts = new Map() // game → Map(code → {until: ms|null, posted: iso})
+for (const p of [...(existingPosts ?? []), ...postWrites.map((w) => w.p)]) {
+  if (p.kind !== 'codes' && !/gift code:/i.test(p.body ?? '')) continue
+  const until = (p.body ?? '').match(UNTIL_RE)
+  const untilMs = until ? Date.parse(`${until[1].replace(',', '')} ${until[2] ?? '23:59'} UTC`) : NaN
+  for (const m of (p.body ?? '').matchAll(CODE_RE)) {
+    const code = m[1].toUpperCase()
+    const map = codeFacts.get(p.game) ?? new Map()
+    const prev = map.get(code)
+    if (!prev || p.posted_at > prev.posted) map.set(code, { until: Number.isFinite(untilMs) ? untilMs : null, posted: p.posted_at })
+    codeFacts.set(p.game, map)
+  }
+}
+const { data: infoRows } = await supabase.from('game_info').select('id, game, game_codes')
+const codeUpdates = []
+const nowMs = Date.now()
+for (const row of infoRows ?? []) {
+  const facts = codeFacts.get(row.game)
+  if (!facts) continue
+  const active = [...facts.entries()].filter(([, f]) => f.until && f.until > nowMs).sort((a, b) => b[1].posted.localeCompare(a[1].posted)).map(([c]) => c)
+  const expired = new Set([...facts.entries()].filter(([, f]) => f.until && f.until <= nowMs).map(([c]) => c))
+  const current = (row.game_codes ?? []).map((c) => String(c).trim()).filter(Boolean)
+  const next = [...active, ...current.filter((c) => !expired.has(c.toUpperCase()) && !active.includes(c.toUpperCase()))]
+  if (next.join('|') !== current.join('|')) codeUpdates.push({ id: row.id, game: row.game, from: current, to: next })
+}
+for (const u of codeUpdates) console.log(`codes ${GAME_LABEL[u.game] ?? u.game}: ${u.from.join(', ') || '(none)'} -> ${u.to.join(', ') || '(none)'}`)
+
 if (!WRITE) {
   console.log('\nPreview only. Run with --write to apply.')
   process.exit(0)
@@ -565,4 +600,8 @@ if (stale.length) {
   const b = await supabase.from('game_posts').delete().in('id', stale)
   if (a.error || b.error) { console.error(`cleanup failed: ${(a.error ?? b.error).message}`); process.exit(1) }
 }
-console.log('\nApplied. The site picks the new patch notes up within ~1 minute.')
+for (const u of codeUpdates) {
+  const { error } = await supabase.from('game_info').update({ game_codes: u.to }).eq('id', u.id)
+  if (error) { console.error(`game_info codes update failed (${u.game}): ${error.message}`); process.exit(1) }
+}
+console.log('\nApplied. New patch notes and codes show on the site within a day, or at once after the next deploy.')

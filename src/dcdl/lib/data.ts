@@ -89,6 +89,8 @@ export type Hero = {
   upgrades?: { name: string; description: string; image?: string }[]
   isNew?: boolean
   isP2W?: boolean
+  /** Quantum is watching this ranking as the game updates (eye badge). */
+  isWatching?: boolean
   previousTier?: string
   ascendsTo?: string
   ascendedFrom?: string
@@ -115,6 +117,8 @@ export type Legacy = {
   legacySkills?: { name: string; description: string; image?: string }[]
   isNew?: boolean
   isP2W?: boolean
+  /** Quantum is watching this ranking as the game updates (eye badge). */
+  isWatching?: boolean
   previousTier?: string
 }
 

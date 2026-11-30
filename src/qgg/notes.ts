@@ -18,7 +18,8 @@ import vhNotes from '@/src/vh/data/notes.json'
  */
 
 export type NotesGame = 'godforge' | 'invokers' | 'voidhunters'
-export type UnitNote = { take?: string; p2w?: boolean; isNew?: boolean }
+/** `watching`: Quantum is watching this ranking as the game updates (eye badge). */
+export type UnitNote = { take?: string; p2w?: boolean; isNew?: boolean; watching?: boolean }
 
 const NOTES: Record<NotesGame, Record<string, UnitNote>> = {
   godforge: gfNotes,
@@ -34,5 +35,15 @@ export const getUnitNote = (game: NotesGame, id: string): UnitNote => NOTES[game
 /** Tile badges for a unit (QTile `flags`). */
 export function noteFlags(game: NotesGame, id: string) {
   const n = getUnitNote(game, id)
-  return n.p2w || n.isNew ? { p2w: !!n.p2w, isNew: !!n.isNew } : undefined
+  return n.p2w || n.isNew || n.watching ? { p2w: !!n.p2w, isNew: !!n.isNew, watching: !!n.watching } : undefined
 }
+
+/**
+ * Whether a unit page may be indexed by search engines. Pages built only from
+ * game data (kit text, stats) say the same thing as the game and other sites, and
+ * hundreds of them read to Google and AdSense as "low value content". So a unit
+ * page is `noindex` (still public, still linked) until Quantum writes a take for
+ * it in the Site Admin; saving one makes the page indexable and puts it back in
+ * the sitemap on the next deploy.
+ */
+export const isUnitIndexable = (game: NotesGame, id: string): boolean => !!getUnitNote(game, id).take?.trim()

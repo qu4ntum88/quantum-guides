@@ -1,6 +1,20 @@
 import fs from 'fs'
 import path from 'path'
 import { NextRequest, NextResponse } from 'next/server'
+import { supabaseAdmin } from '@/src/lib/supabase'
+import { revalidateSite } from '@/src/lib/revalidate-site'
+
+/**
+ * The live tier list reads `official_tiers` (Supabase) before this file, and the
+ * commit hook copies its previous_tier back here, so clearing a movement arrow
+ * in the JSON alone never sticks. Clear it at the source too.
+ */
+async function clearOfficialArrow(entityType: 'champion' | 'legacy', id: string): Promise<string | null> {
+  const { error } = await supabaseAdmin.from('official_tiers').update({ previous_tier: null }).eq('entity_type', entityType).eq('entity_id', id)
+  if (error) return error.message
+  revalidateSite()
+  return null
+}
 
 const herosPath = path.join(process.cwd(), 'src/dcdl/data/heros.json')
 
@@ -79,6 +93,7 @@ async function handleSave(req: NextRequest, isEdit: boolean) {
   const damageType = formData.get('damageType') as string
   const isNew = formData.get('isNew') === 'true'
   const isP2W = formData.get('isP2W') === 'true'
+  const isWatching = formData.get('isWatching') === 'true'
   const clearPreviousTier = formData.get('clearPreviousTier') === 'true'
   const quantumsTake = formData.get('quantumsTake') as string
   const guideNotes = formData.get('guideNotes') as string
@@ -183,6 +198,7 @@ async function handleSave(req: NextRequest, isEdit: boolean) {
     tier,
     ...(isNew && { isNew: true }),
     ...(isP2W && { isP2W: true }),
+    ...(isWatching && { isWatching: true }),
     ...(previousTier ? { previousTier } : {}),
     ...(damageType && { damageType }),
     ...(tagSynergies.length > 0 && { tagSynergies }),
@@ -213,5 +229,9 @@ async function handleSave(req: NextRequest, isEdit: boolean) {
   }
 
   fs.writeFileSync(herosPath, JSON.stringify(heros, null, 2))
+  if (clearPreviousTier) {
+    const err = await clearOfficialArrow('champion', id)
+    if (err) return NextResponse.json({ success: true, hero, warning: `Saved, but the live movement arrow could not be cleared: ${err}` })
+  }
   return NextResponse.json({ success: true, hero })
 }

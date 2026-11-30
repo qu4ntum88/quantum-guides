@@ -1,10 +1,11 @@
+import Link from 'next/link'
 import './about.css'
 import { pageMeta } from '@/src/lib/seo'
 
 export const metadata = pageMeta({
   title: 'About Quantum',
   description:
-    'Quantum is a gacha and strategy game content creator behind Quantum Game Guides: DC: Dark Legion tier lists, team building, guides and YouTube videos.',
+    'Quantum is a gacha and strategy game content creator behind Quantum Game Guides: DC: Dark Legion tier lists, team building, guides and YouTube videos, plus Void Hunters, Invokers and Godforge.',
   path: '/about',
 })
 
@@ -40,7 +41,7 @@ export default async function About() {
             <div className="bio-section">
               <h2>Who I Am</h2>
               <p>
-                Quantum is a gaming content creator focused primarily on mobile hero collector RPGs. He covers DC: Dark Legion and Void Hunters — games where team-building, progression knowledge, and up-to-date tier information actually matter. When he&apos;s not grinding out guides or making videos, you can find him enjoying an ice cold Mountain Dew Baja Blast Zero and wishing he had more time for a proper MMO.
+                Quantum is a gaming content creator focused primarily on mobile hero collector RPGs. He covers DC: Dark Legion first and foremost, plus Void Hunters, Invokers: Titan Legacy and Godforge — games where team-building, progression knowledge, and up-to-date tier information actually matter. When he&apos;s not grinding out guides or making videos, you can find him enjoying an ice cold Mountain Dew Baja Blast Zero and playing World of Warcraft: Forever.
               </p>
               <p>
                 This site exists because good game information is scattered, outdated, or locked behind Discord walls. The goal is to keep it organized, honest, and community-driven — with live tier voting so the wisdom-of-the-crowd stays current as metas shift.
@@ -101,22 +102,36 @@ export default async function About() {
         <div className="container">
           <h2 className="site-section-heading">What You&apos;ll Find Here</h2>
           <p className="site-section-intro">
-            Quantum Game Guides covers two games in depth — character databases, community tier voting, status effect references, interactive planning tools, and written guides where the meta is settled enough to be useful.
+            Quantum Game Guides covers DC: Dark Legion in depth, with lighter coverage of three newer games: character databases, tier lists, community voting, status effect references, interactive planning tools, and written guides. Only content that is already live in each game goes on the site.
           </p>
           <div className="games-overview">
             <div className="game-overview-card">
               <h3>DC: Dark Legion</h3>
               <p>
-                Browse the full champion roster with synergies, faction tags, and community tier ratings built from real player votes. Explore legacy pieces, use the interactive Gotham battle map for ship combat planning, and check the live community tier list.
+                Quantum&apos;s champion and legacy tier lists with a written take on every champion, best teams, Combat Cycle boss guides, Supreme Commander tables, event and Bleed history, a stat calculator on every champion page, and the Battle for Gotham planner.
               </p>
-              <a href="/games/dc-dark-legion/guides" className="overview-link">Explore DCDL →</a>
+              <Link href="/games/dc-dark-legion/guides" className="overview-link" prefetch={false}>Explore DCDL →</Link>
             </div>
             <div className="game-overview-card">
               <h3>Void Hunters</h3>
               <p>
-                Browse the full hunter roster and the complete status effects database. Community features and written guides are in development as the game&apos;s meta matures.
+                A hunter tier list for the Hunting Grounds playtest, every hunter&apos;s kit with its real numbers, a record of how each kit changed between builds, and the status effects reference.
               </p>
-              <a href="/games/void-hunters/guides" className="overview-link">Explore Void Hunters →</a>
+              <Link href="/games/void-hunters/guides" className="overview-link" prefetch={false}>Explore Void Hunters →</Link>
+            </div>
+            <div className="game-overview-card">
+              <h3>Invokers: Titan Legacy</h3>
+              <p>
+                Every Invoker and Titan with full kits at all eleven levels, stats and tolerances, the rankings for each boss, and patch coverage.
+              </p>
+              <Link href="/games/invokers/guides" className="overview-link" prefetch={false}>Explore Invokers →</Link>
+            </div>
+            <div className="game-overview-card">
+              <h3>Godforge</h3>
+              <p>
+                A pre-launch hero database with kits, stats by rank, ascension and awakening bonuses, dungeon pages and a hero tier list.
+              </p>
+              <Link href="/games/godforge" className="overview-link" prefetch={false}>Explore Godforge →</Link>
             </div>
           </div>
         </div>

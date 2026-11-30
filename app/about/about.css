@@ -11,8 +11,11 @@
 }
 
 .about-logotype {
-  height: 10rem;
-  width: auto;
+  /* The logotype is ~10:1, so size it by width: a fixed height made it ~1,600px
+     wide and cut the name off on anything narrower. */
+  width: min(90%, 760px);
+  height: auto;
+  display: block;
 }
 
 .social-icon {

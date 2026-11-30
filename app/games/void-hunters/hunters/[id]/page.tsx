@@ -5,6 +5,7 @@ import type { StatusEffect } from '@/src/vh/components/StatusEffectBox'
 import RichText from '@/src/vh/components/RichText'
 import { getStatusEffects } from '@/src/vh/lib/status-effects'
 import QuantumTake from '@/src/qgg/components/QuantumTake'
+import { isUnitIndexable } from '@/src/qgg/notes'
 import KitHistory, { getKitHistory } from '@/src/vh/components/KitHistory'
 import '../../void-hunters.css'
 
@@ -58,6 +59,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
       type: 'article',
       ...(ogImage ? { images: [{ url: ogImage, alt: hunter.name }] } : {}),
     },
+    ...(isUnitIndexable('voidhunters', hunter.id) ? {} : { robots: { index: false, follow: true } }),
   }
 }
 

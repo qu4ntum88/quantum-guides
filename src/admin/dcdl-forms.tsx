@@ -276,6 +276,7 @@ export function ChampionForm({ legacyOptions, onRefreshHeroes }: { legacyOptions
   const [skills, setSkills] = useState<SkillRow[]>([]); const [upgrades, setUpgrades] = useState<SkillRow[]>([])
   const [existingImages, setExistingImages] = useState<Record<string, string>>({})
   const [isNew, setIsNew] = useState(false); const [isP2W, setIsP2W] = useState(false)
+  const [isWatching, setIsWatching] = useState(false)
   const [clearPrevTier, setClearPrevTier] = useState(false); const [existingPreviousTier, setExistingPreviousTier] = useState('')
   const [ascendsTo, setAscendsTo] = useState(''); const [ascendedFrom, setAscendedFrom] = useState('')
   const [starBreakpoint, setStarBreakpoint] = useState(''); const [acDcPriority, setAcDcPriority] = useState<string[]>([])
@@ -319,7 +320,7 @@ export function ChampionForm({ legacyOptions, onRefreshHeroes }: { legacyOptions
       ...(h.skills ?? []).reduce((a: Record<string, string>, s: { image?: string }, i: number) => { if (s.image) a[`skill_${i}`] = s.image; return a }, {}),
       ...(h.upgrades ?? []).reduce((a: Record<string, string>, u: { image?: string }, i: number) => { if (u.image) a[`upgrade_${i}`] = u.image; return a }, {}),
     })
-    setIsNew(h.isNew ?? false); setIsP2W(h.isP2W ?? false)
+    setIsNew(h.isNew ?? false); setIsP2W(h.isP2W ?? false); setIsWatching(h.isWatching ?? false)
     setExistingPreviousTier(h.previousTier ?? ''); setClearPrevTier(false)
     setAscendsTo(h.ascendsTo ?? ''); setAscendedFrom(h.ascendedFrom ?? '')
     setStarBreakpoint(h.starBreakpoint ? String(h.starBreakpoint) : '')
@@ -337,7 +338,7 @@ export function ChampionForm({ legacyOptions, onRefreshHeroes }: { legacyOptions
     const fd = new FormData()
     fd.append('name', name); fd.append('id', id); fd.append('class', heroClass)
     fd.append('rarity', rarity); fd.append('tier', tier)
-    fd.append('isNew', String(isNew)); fd.append('isP2W', String(isP2W))
+    fd.append('isNew', String(isNew)); fd.append('isP2W', String(isP2W)); fd.append('isWatching', String(isWatching))
     if (clearPrevTier) fd.append('clearPreviousTier', 'true')
     if (damageType) fd.append('damageType', damageType)
     if (quantumsTake) fd.append('quantumsTake', quantumsTake)
@@ -440,6 +441,11 @@ export function ChampionForm({ legacyOptions, onRefreshHeroes }: { legacyOptions
               <input type="checkbox" checked={isP2W} onChange={(e) => setIsP2W(e.target.checked)} style={{ accentColor: 'var(--gold)', width: '1rem', height: '1rem' }} />
               <span style={{ color: '#22c55e', fontWeight: 600, fontSize: '0.82rem' }}>Pay to Win</span>
               <span style={{ color: '#888', fontSize: '0.78rem' }}>(shows $ badge)</span>
+            </label>
+            <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>
+              <input type="checkbox" checked={isWatching} onChange={(e) => setIsWatching(e.target.checked)} style={{ accentColor: 'var(--gold)', width: '1rem', height: '1rem' }} />
+              <span style={{ color: '#e5e7eb', fontWeight: 600, fontSize: '0.82rem' }}>Watching</span>
+              <span style={{ color: '#888', fontSize: '0.78rem' }}>(shows eye badge: ranking may move with game updates)</span>
             </label>
             {mode === 'edit' && existingPreviousTier && (
               <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>
@@ -651,6 +657,7 @@ export function LegacyForm() {
   const [imgFile, setImgFile] = useState<File | null>(null); const [existingImg, setExistingImg] = useState('')
   const [skills, setSkills] = useState<SkillRow[]>([]); const [existingSkillImgs, setExistingSkillImgs] = useState<Record<string, string>>({})
   const [legIsNew, setLegIsNew] = useState(false); const [legIsP2W, setLegIsP2W] = useState(false)
+  const [legIsWatching, setLegIsWatching] = useState(false)
   const [legClearPrevTier, setLegClearPrevTier] = useState(false); const [legExistingPrevTier, setLegExistingPrevTier] = useState('')
 
   useEffect(() => {
@@ -676,7 +683,7 @@ export function LegacyForm() {
     setExistingSkillImgs(
       (l.legacySkills ?? []).reduce((a: Record<string, string>, s: { image?: string }, i: number) => { if (s.image) a[`${i}`] = s.image; return a }, {})
     )
-    setLegIsNew(l.isNew ?? false); setLegIsP2W(l.isP2W ?? false)
+    setLegIsNew(l.isNew ?? false); setLegIsP2W(l.isP2W ?? false); setLegIsWatching(l.isWatching ?? false)
     setLegExistingPrevTier(l.previousTier ?? ''); setLegClearPrevTier(false)
   }
 
@@ -685,7 +692,7 @@ export function LegacyForm() {
     const fd = new FormData()
     fd.append('id', id); fd.append('name', name); fd.append('rank', rank)
     fd.append('tier', tier); fd.append('role', role); fd.append('unique', String(unique))
-    fd.append('isNew', String(legIsNew)); fd.append('isP2W', String(legIsP2W))
+    fd.append('isNew', String(legIsNew)); fd.append('isP2W', String(legIsP2W)); fd.append('isWatching', String(legIsWatching))
     if (legClearPrevTier) fd.append('clearPreviousTier', 'true')
     if (gearEffects) fd.append('gearEffects', gearEffects)
     if (imgFile) fd.append('image', imgFile)
@@ -767,6 +774,11 @@ export function LegacyForm() {
               <input type="checkbox" checked={legIsP2W} onChange={(e) => setLegIsP2W(e.target.checked)} style={{ accentColor: 'var(--gold)', width: '1rem', height: '1rem' }} />
               <span style={{ color: '#22c55e', fontWeight: 600, fontSize: '0.82rem' }}>Pay to Win</span>
               <span style={{ color: '#888', fontSize: '0.78rem' }}>(shows $ badge)</span>
+            </label>
+            <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>
+              <input type="checkbox" checked={legIsWatching} onChange={(e) => setLegIsWatching(e.target.checked)} style={{ accentColor: 'var(--gold)', width: '1rem', height: '1rem' }} />
+              <span style={{ color: '#e5e7eb', fontWeight: 600, fontSize: '0.82rem' }}>Watching</span>
+              <span style={{ color: '#888', fontSize: '0.78rem' }}>(shows eye badge: ranking may move with game updates)</span>
             </label>
             {mode === 'edit' && legExistingPrevTier && (
               <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>

@@ -440,7 +440,7 @@ export default function HeroGrid({ heros, synergyDescImages = {}, dateLine }: {
               watermark={{ src: "/dcdl/combat-cycle/LaughBatman.png", side: "right" }}
               items={heros.map((h) => ({
                 id: h.id, name: h.name, img: h.imageHeadshot ?? null, tier: championRow(h),
-                group: h.class ?? "", isNew: h.isNew, isP2W: h.isP2W, previousTier: h.previousTier,
+                group: h.class ?? "", isNew: h.isNew, isP2W: h.isP2W, isWatching: h.isWatching, previousTier: h.previousTier,
                 dimmed: !matches(h),
               }))}
             />

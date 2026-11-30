@@ -15,7 +15,7 @@ import { unitPath } from '@/src/inv/lib/constants'
 
 type Game = 'godforge' | 'invokers' | 'voidhunters'
 type Unit = { id: string; name: string; img: string | null; group: string; rarity: string | null }
-type Note = { take?: string; p2w?: boolean; isNew?: boolean }
+type Note = { take?: string; p2w?: boolean; isNew?: boolean; watching?: boolean }
 
 const PAGE: Record<Game, (u: Unit) => string> = {
   godforge: (u) => `/games/godforge/heroes/${u.id}`,
@@ -23,7 +23,7 @@ const PAGE: Record<Game, (u: Unit) => string> = {
   invokers: (u) => unitPath(u.group, u.id),
 }
 
-const hasNote = (n?: Note) => !!(n && (n.take || n.p2w || n.isNew))
+const hasNote = (n?: Note) => !!(n && (n.take || n.p2w || n.isNew || n.watching))
 
 export default function UnitNotesPanel({ game, noun }: { game: Game; noun: string }) {
   const [units, setUnits] = useState<Unit[]>([])
@@ -57,7 +57,7 @@ export default function UnitNotesPanel({ game, noun }: { game: Game; noun: strin
   )
   const unit = units.find((u) => u.id === selected) ?? null
   const saved = selected ? notes[selected] ?? {} : {}
-  const dirty = (draft.take ?? '') !== (saved.take ?? '') || !!draft.p2w !== !!saved.p2w || !!draft.isNew !== !!saved.isNew
+  const dirty = (draft.take ?? '') !== (saved.take ?? '') || !!draft.p2w !== !!saved.p2w || !!draft.isNew !== !!saved.isNew || !!draft.watching !== !!saved.watching
   const notedCount = units.filter((u) => hasNote(notes[u.id])).length
 
   function pick(id: string) {
@@ -133,6 +133,7 @@ export default function UnitNotesPanel({ game, noun }: { game: Game; noun: strin
                     <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontSize: '0.85rem' }}>{u.name}</span>
                     {n?.isNew && <span style={{ fontSize: '0.55rem', color: '#f87171', fontWeight: 700 }}>NEW</span>}
                     {n?.p2w && <span style={{ fontSize: '0.6rem', color: '#4ade80', fontWeight: 700 }}>$</span>}
+                    {n?.watching && <span title="Watching" style={{ fontSize: '0.6rem', color: '#fff', fontWeight: 700 }}>👁</span>}
                     {n?.take && <span title="Has a take" style={{ width: 6, height: 6, borderRadius: '50%', background: gold }} />}
                   </button>
                 </li>
@@ -167,6 +168,10 @@ export default function UnitNotesPanel({ game, noun }: { game: Game; noun: strin
                 <label style={{ display: 'flex', gap: '0.4rem', alignItems: 'center', cursor: 'pointer', color: '#ddd' }}>
                   <input type="checkbox" checked={!!draft.isNew} onChange={(e) => setDraft((d) => ({ ...d, isNew: e.target.checked }))} style={{ accentColor: gold, width: '1rem', height: '1rem' }} />
                   New
+                </label>
+                <label style={{ display: 'flex', gap: '0.4rem', alignItems: 'center', cursor: 'pointer', color: '#ddd' }}>
+                  <input type="checkbox" checked={!!draft.watching} onChange={(e) => setDraft((d) => ({ ...d, watching: e.target.checked }))} style={{ accentColor: gold, width: '1rem', height: '1rem' }} />
+                  Watching <span style={{ color: '#888', fontSize: '0.78rem' }}>(eye badge: ranking may move with game updates)</span>
                 </label>
               </div>
 

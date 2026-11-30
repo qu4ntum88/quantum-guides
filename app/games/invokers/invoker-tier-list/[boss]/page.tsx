@@ -15,6 +15,8 @@ export async function generateMetadata({ params }: { params: Promise<{ boss: str
     title: tierListTitle('Invoker', boss),
     description: tierListDescription('Invoker', boss),
     path: tierListPath('Invoker', boss),
+    // the game's official per-boss rankings shown as-is: not our content, so kept out of search
+    noindex: true,
   })
 }
 

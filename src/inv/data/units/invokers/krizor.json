@@ -1,0 +1,595 @@
+{
+ "slug": "krizor",
+ "kind": "Invoker",
+ "name": "Krizor",
+ "faction": "Ironbands",
+ "rarity": "Legendary",
+ "class": "Melee Attacker",
+ "element": "Water",
+ "soulSign": "Sign of Vess",
+ "gender": "Male",
+ "role": "Melee Attacker",
+ "portrait": "/invokers/units/invokers/krizor/portrait.webp",
+ "fullArt": "/invokers/units/invokers/krizor/full.webp",
+ "stats": {
+  "base": {
+   "Health": "816",
+   "Attack": "91",
+   "Defense": "79",
+   "Critical rate": "5%",
+   "Critical damage": "50%",
+   "Accuracy": "0",
+   "Resistance": "10",
+   "Combo speed": "8",
+   "Skill speed": "0",
+   "Skill recovery": "7",
+   "Mana generation": "0",
+   "Instinct": "5",
+   "Run speed": "103"
+  },
+  "max": {
+   "Health": "8,813",
+   "Attack": "1,099",
+   "Defense": "835",
+   "Critical rate": "15%",
+   "Critical damage": "50%",
+   "Accuracy": "60",
+   "Resistance": "10",
+   "Combo speed": "60",
+   "Skill speed": "0",
+   "Skill recovery": "7",
+   "Mana generation": "0",
+   "Instinct": "41",
+   "Run speed": "103"
+  }
+ },
+ "skills": [
+  {
+   "name": "Combo Attack",
+   "type": "Combo",
+   "label": "Combo Attack",
+   "aoe": false,
+   "icon": "/invokers/units/invokers/krizor/skills/0.webp",
+   "effects": [],
+   "manaGen": {
+    "ult": "+70",
+    "titan": "+38"
+   },
+   "levels": [
+    {
+     "level": 1,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy, dealing 23 damage.\nDamage: 25.5% ATK\n#2 Attacks 1 enemy, dealing 35 damage.\nDamage: 38.5% ATK\n#3 Attacks 1 enemy, dealing 47 damage.\nDamage: 51.5% ATK\n#4 Attacks 1 enemy, dealing 57 damage.\nDamage: 62.5% ATK\n#5 Attacks 1 enemy, dealing 70 damage. Reduces the cooldown of Active Skill 3 on Krizor by 0.5s. \nReduces the cooldown of all Active Skills on Krizor by 0.5s if the target has 1 [Freeze] debuff instead.\n#1 Damage: 77% ATK"
+    },
+    {
+     "level": 2,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy, dealing 25 damage.\nDamage: 27% ATK\n#2 Attacks 1 enemy, dealing 37 damage.\nDamage: 40.8% ATK\n#3 Attacks 1 enemy, dealing 50 damage.\nDamage: 54.6% ATK\n#4 Attacks 1 enemy, dealing 60 damage.\nDamage: 66.2% ATK\n#5 Attacks 1 enemy, dealing 74 damage. Reduces the cooldown of Active Skill 3 on Krizor by 0.6s. \nReduces the cooldown of all Active Skills on Krizor by 0.6s if the target has 1 [Freeze] debuff instead.\n#1 Damage: 81.6% ATK"
+    },
+    {
+     "level": 3,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy, dealing 26 damage.\nDamage: 28.6% ATK\n#2 Attacks 1 enemy, dealing 39 damage.\nDamage: 43.1% ATK\n#3 Attacks 1 enemy, dealing 52 damage.\nDamage: 57.7% ATK\n#4 Attacks 1 enemy, dealing 64 damage.\nDamage: 70% ATK\n#5 Attacks 1 enemy, dealing 78 damage. Reduces the cooldown of Active Skill 3 on Krizor by 0.7s. \nReduces the cooldown of all Active Skills on Krizor by 0.7s if the target has 1 [Freeze] debuff instead.\n#1 Damage: 86.2% ATK"
+    },
+    {
+     "level": 4,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy, dealing 28 damage.\nDamage: 31.1% ATK\n#2 Attacks 1 enemy, dealing 43 damage.\nDamage: 47% ATK\n#3 Attacks 1 enemy, dealing 57 damage.\nDamage: 62.8% ATK\n#4 Attacks 1 enemy, dealing 69 damage.\nDamage: 76.2% ATK\n#5 Attacks 1 enemy, dealing 85 damage. Reduces the cooldown of Active Skill 3 on Krizor by 0.8s. \nReduces the cooldown of all Active Skills on Krizor by 0.8s if the target has 1 [Freeze] debuff instead.\n#1 Damage: 93.9% ATK"
+    },
+    {
+     "level": 5,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy, dealing 31 damage.\nDamage: 34.2% ATK\n#2 Attacks 1 enemy, dealing 47 damage.\nDamage: 51.6% ATK\n#3 Attacks 1 enemy, dealing 63 damage.\nDamage: 69% ATK\n#4 Attacks 1 enemy, dealing 76 damage.\nDamage: 83.8% ATK\n#5 Attacks 1 enemy, dealing 94 damage. Reduces the cooldown of Active Skill 3 on Krizor by 0.9s. \nReduces the cooldown of all Active Skills on Krizor by 0.9s if the target has 1 [Freeze] debuff instead.\n#1 Damage: 103.2% ATK"
+    },
+    {
+     "level": 6,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy, dealing 33 damage.\nDamage: 36.7% ATK\n#2 Attacks 1 enemy, dealing 50 damage.\nDamage: 55.4% ATK\n#3 Attacks 1 enemy, dealing 67 damage.\nDamage: 74.2% ATK\n#4 Attacks 1 enemy, dealing 82 damage.\nDamage: 90% ATK\n#5 Attacks 1 enemy, dealing 101 damage. Reduces the cooldown of Active Skill 3 on Krizor by 1s. \nReduces the cooldown of all Active Skills on Krizor by 1s if the target has 1 [Freeze] debuff instead.\n#1 Damage: 110.9% ATK"
+    },
+    {
+     "level": 7,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy, dealing 36 damage.\nDamage: 39.8% ATK\n#2 Attacks 1 enemy, dealing 55 damage.\nDamage: 60.1% ATK\n#3 Attacks 1 enemy, dealing 73 damage.\nDamage: 80.3% ATK\n#4 Attacks 1 enemy, dealing 89 damage.\nDamage: 97.5% ATK\n#5 Attacks 1 enemy, dealing 109 damage. Reduces the cooldown of Active Skill 3 on Krizor by 1.1s. \nReduces the cooldown of all Active Skills on Krizor by 1.1s if the target has 1 [Freeze] debuff instead.\n#1 Damage: 120.1% ATK"
+    },
+    {
+     "level": 8,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy, dealing 39 damage.\nDamage: 42.3% ATK\n#2 Attacks 1 enemy, dealing 58 damage.\nDamage: 63.9% ATK\n#3 Attacks 1 enemy, dealing 78 damage.\nDamage: 85.5% ATK\n#4 Attacks 1 enemy, dealing 94 damage.\nDamage: 103.8% ATK\n#5 Attacks 1 enemy, dealing 116 damage. Reduces the cooldown of Active Skill 3 on Krizor by 1.2s. \nReduces the cooldown of all Active Skills on Krizor by 1.2s if the target has 1 [Freeze] debuff instead.\n#1 Damage: 127.8% ATK"
+    },
+    {
+     "level": 9,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy, dealing 41 damage.\nDamage: 45.4% ATK\n#2 Attacks 1 enemy, dealing 62 damage.\nDamage: 68.5% ATK\n#3 Attacks 1 enemy, dealing 83 damage.\nDamage: 91.7% ATK\n#4 Attacks 1 enemy, dealing 101 damage.\nDamage: 111.2% ATK\n#5 Attacks 1 enemy, dealing 125 damage. Reduces the cooldown of Active Skill 3 on Krizor by 1.3s. \nReduces the cooldown of all Active Skills on Krizor by 1.3s if the target has 1 [Freeze] debuff instead.\n#1 Damage: 137.1% ATK"
+    },
+    {
+     "level": 10,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy, dealing 44 damage.\nDamage: 47.9% ATK\n#2 Attacks 1 enemy, dealing 66 damage.\nDamage: 72.4% ATK\n#3 Attacks 1 enemy, dealing 88 damage.\nDamage: 96.8% ATK\n#4 Attacks 1 enemy, dealing 107 damage.\nDamage: 117.5% ATK\n#5 Attacks 1 enemy, dealing 132 damage. Reduces the cooldown of Active Skill 3 on Krizor by 1.4s. \nReduces the cooldown of all Active Skills on Krizor by 1.4s if the target has 1 [Freeze] debuff instead.\n#1 Damage: 144.8% ATK"
+    },
+    {
+     "level": 11,
+     "crown": true,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy, dealing 46 damage.\nDamage: 51% ATK\n#2 Attacks 1 enemy, dealing 70 damage.\nDamage: 77% ATK\n#3 Attacks 1 enemy, dealing 94 damage.\nDamage: 103% ATK\n#4 Attacks 1 enemy, dealing 114 damage.\nDamage: 125% ATK\n#5 Attacks 1 enemy, dealing 140 damage. Reduces the cooldown of Active Skill 3 on Krizor by 1.5s. \nReduces the cooldown of all Active Skills on Krizor by 1.5s if the target has 1 [Freeze] debuff instead.\n#1 Damage: 154% ATK"
+    }
+   ]
+  },
+  {
+   "name": "Frost Claw",
+   "type": "Active Skill1",
+   "label": "Skill 1",
+   "aoe": false,
+   "icon": "/invokers/units/invokers/krizor/skills/1.webp",
+   "effects": [
+    {
+     "label": "Combo SPD Down",
+     "group": "Debuffs",
+     "description": "Decreases the recipient's Combo Speed stat by the indicated percentage."
+    }
+   ],
+   "manaGen": {
+    "ult": "+24",
+    "titan": "+13"
+   },
+   "levels": [
+    {
+     "level": 1,
+     "crown": false,
+     "cooldown": "10s",
+     "cost": "0",
+     "text": "Attacks 1 enemy, dealing 142 damage. Casts a [8% Combo SPD Down] debuff on the target, lasting 4s.\nAccuracy required for: Combo SPD Down\n#1 Damage: 156% ATK"
+    },
+    {
+     "level": 2,
+     "crown": false,
+     "cooldown": "10s",
+     "cost": "0",
+     "text": "Attacks 1 enemy, dealing 150 damage. Casts a [9% Combo SPD Down] debuff on the target, lasting 4s.\nAccuracy required for: Combo SPD Down\n#1 Damage: 165.4% ATK"
+    },
+    {
+     "level": 3,
+     "crown": false,
+     "cooldown": "10s",
+     "cost": "0",
+     "text": "Attacks 1 enemy, dealing 159 damage. Casts a [9% Combo SPD Down] debuff on the target, lasting 4.5s.\nAccuracy required for: Combo SPD Down\n#1 Damage: 174.7% ATK"
+    },
+    {
+     "level": 4,
+     "crown": false,
+     "cooldown": "10s",
+     "cost": "0",
+     "text": "Attacks 1 enemy, dealing 173 damage. Casts a [11% Combo SPD Down] debuff on the target, lasting 4.5s.\nAccuracy required for: Combo SPD Down\n#1 Damage: 190.3% ATK"
+    },
+    {
+     "level": 5,
+     "crown": false,
+     "cooldown": "10s",
+     "cost": "0",
+     "text": "Attacks 1 enemy, dealing 190 damage. Casts a [11% Combo SPD Down] debuff on the target, lasting 5s.\nAccuracy required for: Combo SPD Down\n#1 Damage: 209% ATK"
+    },
+    {
+     "level": 6,
+     "crown": false,
+     "cooldown": "10s",
+     "cost": "0",
+     "text": "Attacks 1 enemy, dealing 204 damage. Casts a [11% Combo SPD Down] debuff on the target, lasting 5.5s.\nAccuracy required for: Combo SPD Down\n#1 Damage: 224.6% ATK"
+    },
+    {
+     "level": 7,
+     "crown": false,
+     "cooldown": "10s",
+     "cost": "0",
+     "text": "Attacks 1 enemy, dealing 221 damage. Casts a [13% Combo SPD Down] debuff on the target, lasting 5.5s.\nAccuracy required for: Combo SPD Down\n#1 Damage: 243.4% ATK"
+    },
+    {
+     "level": 8,
+     "crown": false,
+     "cooldown": "10s",
+     "cost": "0",
+     "text": "Attacks 1 enemy, dealing 236 damage. Casts a [13% Combo SPD Down] debuff on the target, lasting 6s.\nAccuracy required for: Combo SPD Down\n#1 Damage: 259% ATK"
+    },
+    {
+     "level": 9,
+     "crown": false,
+     "cooldown": "10s",
+     "cost": "0",
+     "text": "Attacks 1 enemy, dealing 253 damage. Casts a [13% Combo SPD Down] debuff on the target, lasting 6.5s.\nAccuracy required for: Combo SPD Down\n#1 Damage: 277.7% ATK"
+    },
+    {
+     "level": 10,
+     "crown": false,
+     "cooldown": "10s",
+     "cost": "0",
+     "text": "Attacks 1 enemy, dealing 267 damage. Casts a [15% Combo SPD Down] debuff on the target, lasting 6.5s.\nAccuracy required for: Combo SPD Down\n#1 Damage: 293.3% ATK"
+    },
+    {
+     "level": 11,
+     "crown": true,
+     "cooldown": "10s",
+     "cost": "0",
+     "text": "Attacks 1 enemy, dealing 284 damage. Casts a [15% Combo SPD Down] debuff on the target, lasting 7s.\nAccuracy required for: Combo SPD Down\n#1 Damage: 312% ATK"
+    }
+   ]
+  },
+  {
+   "name": "Freezer Gyro",
+   "type": "Active Skill2",
+   "label": "Skill 2",
+   "aoe": true,
+   "icon": "/invokers/units/invokers/krizor/skills/2.webp",
+   "effects": [
+    {
+     "label": "Freeze",
+     "group": "Debuffs",
+     "description": "The recipient cannot move or attack, and Passive Skills are disabled.Active Skill cooldowns are paused.The recipient will take 75% damage from incoming attacks."
+    },
+    {
+     "label": "Skill Recovery Down",
+     "group": "Debuffs",
+     "description": "Decreases the recipient's Skill Recovery stat by the indicated percentage."
+    }
+   ],
+   "manaGen": {
+    "ult": "+33",
+    "titan": "+18"
+   },
+   "levels": [
+    {
+     "level": 1,
+     "crown": false,
+     "cooldown": "27s",
+     "cost": "0",
+     "text": "Attacks the 10 enemies with the lowest HP% in a 8m radius around the closest enemy, dealing 148 damage. Casts a [Freeze] debuff on the targets, lasting 3s. Frozen targets cannot move or use Skills, take reduced damage from attacks (75%), and their Skill Cooldowns will be stopped. Then, casts a [15% Skill Recovery Down] debuff on the targets, lasting 12s.\nAccuracy required for: Freeze, Skill Recovery Down\n#1 Damage: 162.5% ATK"
+    },
+    {
+     "level": 2,
+     "crown": false,
+     "cooldown": "27s",
+     "cost": "0",
+     "text": "Attacks the 10 enemies with the lowest HP% in a 8m radius around the closest enemy, dealing 157 damage. Casts a [Freeze] debuff on the targets, lasting 3s. Frozen targets cannot move or use Skills, take reduced damage from attacks (75%), and their Skill Cooldowns will be stopped. Then, casts a [17% Skill Recovery Down] debuff on the targets, lasting 12s.\nAccuracy required for: Freeze, Skill Recovery Down\n#1 Damage: 172.2% ATK"
+    },
+    {
+     "level": 3,
+     "crown": false,
+     "cooldown": "26s",
+     "cost": "0",
+     "text": "Attacks the 10 enemies with the lowest HP% in a 8m radius around the closest enemy, dealing 166 damage. Casts a [Freeze] debuff on the targets, lasting 4s. Frozen targets cannot move or use Skills, take reduced damage from attacks (75%), and their Skill Cooldowns will be stopped. Then, casts a [17% Skill Recovery Down] debuff on the targets, lasting 12s.\nAccuracy required for: Freeze, Skill Recovery Down\n#1 Damage: 182% ATK"
+    },
+    {
+     "level": 4,
+     "crown": false,
+     "cooldown": "26s",
+     "cost": "0",
+     "text": "Attacks the 10 enemies with the lowest HP% in a 8m radius around the closest enemy, dealing 180 damage. Casts a [Freeze] debuff on the targets, lasting 4s. Frozen targets cannot move or use Skills, take reduced damage from attacks (75%), and their Skill Cooldowns will be stopped. Then, casts a [19% Skill Recovery Down] debuff on the targets, lasting 12s.\nAccuracy required for: Freeze, Skill Recovery Down\n#1 Damage: 198.2% ATK"
+    },
+    {
+     "level": 5,
+     "crown": false,
+     "cooldown": "25s",
+     "cost": "0",
+     "text": "Attacks the 10 enemies with the lowest HP% in a 8m radius around the closest enemy, dealing 198 damage. Casts a [Freeze] debuff on the targets, lasting 4s. Frozen targets cannot move or use Skills, take reduced damage from attacks (75%), and their Skill Cooldowns will be stopped. Then, casts a [19% Skill Recovery Down] debuff on the targets, lasting 13s.\nAccuracy required for: Freeze, Skill Recovery Down\n#1 Damage: 217.8% ATK"
+    },
+    {
+     "level": 6,
+     "crown": false,
+     "cooldown": "25s",
+     "cost": "0",
+     "text": "Attacks the 10 enemies with the lowest HP% in a 8m radius around the closest enemy, dealing 213 damage. Casts a [Freeze] debuff on the targets, lasting 4s. Frozen targets cannot move or use Skills, take reduced damage from attacks (75%), and their Skill Cooldowns will be stopped. Then, casts a [21% Skill Recovery Down] debuff on the targets, lasting 13s.\nAccuracy required for: Freeze, Skill Recovery Down\n#1 Damage: 234% ATK"
+    },
+    {
+     "level": 7,
+     "crown": false,
+     "cooldown": "24s",
+     "cost": "0",
+     "text": "Attacks the 10 enemies with the lowest HP% in a 8m radius around the closest enemy, dealing 231 damage. Casts a [Freeze] debuff on the targets, lasting 5s. Frozen targets cannot move or use Skills, take reduced damage from attacks (75%), and their Skill Cooldowns will be stopped. Then, casts a [21% Skill Recovery Down] debuff on the targets, lasting 13s.\nAccuracy required for: Freeze, Skill Recovery Down\n#1 Damage: 253.5% ATK"
+    },
+    {
+     "level": 8,
+     "crown": false,
+     "cooldown": "24s",
+     "cost": "0",
+     "text": "Attacks the 10 enemies with the lowest HP% in a 8m radius around the closest enemy, dealing 245 damage. Casts a [Freeze] debuff on the targets, lasting 5s. Frozen targets cannot move or use Skills, take reduced damage from attacks (75%), and their Skill Cooldowns will be stopped. Then, casts a [25% Skill Recovery Down] debuff on the targets, lasting 13s.\nAccuracy required for: Freeze, Skill Recovery Down\n#1 Damage: 269.8% ATK"
+    },
+    {
+     "level": 9,
+     "crown": false,
+     "cooldown": "23s",
+     "cost": "0",
+     "text": "Attacks the 10 enemies with the lowest HP% in a 8m radius around the closest enemy, dealing 263 damage. Casts a [Freeze] debuff on the targets, lasting 5s. Frozen targets cannot move or use Skills, take reduced damage from attacks (75%), and their Skill Cooldowns will be stopped. Then, casts a [25% Skill Recovery Down] debuff on the targets, lasting 15s.\nAccuracy required for: Freeze, Skill Recovery Down\n#1 Damage: 289.2% ATK"
+    },
+    {
+     "level": 10,
+     "crown": false,
+     "cooldown": "23s",
+     "cost": "0",
+     "text": "Attacks the 10 enemies with the lowest HP% in a 8m radius around the closest enemy, dealing 278 damage. Casts a [Freeze] debuff on the targets, lasting 6s. Frozen targets cannot move or use Skills, take reduced damage from attacks (75%), and their Skill Cooldowns will be stopped. Then, casts a [30% Skill Recovery Down] debuff on the targets, lasting 15s.\nAccuracy required for: Freeze, Skill Recovery Down\n#1 Damage: 305.5% ATK"
+    },
+    {
+     "level": 11,
+     "crown": true,
+     "cooldown": "22s",
+     "cost": "0",
+     "text": "Attacks the 10 enemies with the lowest HP% in a 8m radius around the closest enemy, dealing 296 damage. Casts a [Freeze] debuff on the targets, lasting 6s. Frozen targets cannot move or use Skills, take reduced damage from attacks (75%), and their Skill Cooldowns will be stopped. Then, casts a [30% Skill Recovery Down] debuff on the targets, lasting 17s.\nAccuracy required for: Freeze, Skill Recovery Down\n#1 Damage: 325% ATK"
+    }
+   ]
+  },
+  {
+   "name": "Avalanche Spinner",
+   "type": "Active Skill3",
+   "label": "Skill 3",
+   "aoe": false,
+   "icon": "/invokers/units/invokers/krizor/skills/3.webp",
+   "effects": [
+    {
+     "label": "Shield",
+     "group": "Buffs",
+     "description": "Gives the recipient a HP Shield. All damage the recipient takes will be subtracted from the Shield first, before their HP.Each Skill can only cast one Shield at a time on each recipient."
+    }
+   ],
+   "manaGen": {
+    "ult": "+49",
+    "titan": "+27"
+   },
+   "levels": [
+    {
+     "level": 1,
+     "crown": false,
+     "cooldown": "28s",
+     "cost": "0",
+     "text": "Attacks 1 enemy 2 times, dealing 150 damage per hit. Heals Krizor, restoring (25% * Damage Dealt) HP. Casts a [Shield] buff on Krizor, lasting 12s, on the second hit. The [Shield] is equal to (25% * Damage Dealt).\n#1 Damage: 165% ATK\n#2 Heal: 25% * Damage Dealt\n#3 Damage: 165% ATK\n#4 Shield: 25% * Damage Dealt"
+    },
+    {
+     "level": 2,
+     "crown": false,
+     "cooldown": "28s",
+     "cost": "0",
+     "text": "Attacks 1 enemy 2 times, dealing 159 damage per hit. Heals Krizor, restoring (30% * Damage Dealt) HP. Casts a [Shield] buff on Krizor, lasting 12s, on the second hit. The [Shield] is equal to (25% * Damage Dealt).\n#1 Damage: 174.9% ATK\n#2 Heal: 30% * Damage Dealt\n#3 Damage: 174.9% ATK\n#4 Shield: 25% * Damage Dealt"
+    },
+    {
+     "level": 3,
+     "crown": false,
+     "cooldown": "27s",
+     "cost": "0",
+     "text": "Attacks 1 enemy 2 times, dealing 168 damage per hit. Heals Krizor, restoring (30% * Damage Dealt) HP. Casts a [Shield] buff on Krizor, lasting 12s, on the second hit. The [Shield] is equal to (30% * Damage Dealt).\n#1 Damage: 184.8% ATK\n#2 Heal: 30% * Damage Dealt\n#3 Damage: 184.8% ATK\n#4 Shield: 30% * Damage Dealt"
+    },
+    {
+     "level": 4,
+     "crown": false,
+     "cooldown": "27s",
+     "cost": "0",
+     "text": "Attacks 1 enemy 2 times, dealing 183 damage per hit. Heals Krizor, restoring (35% * Damage Dealt) HP. Casts a [Shield] buff on Krizor, lasting 13s, on the second hit. The [Shield] is equal to (30% * Damage Dealt).\n#1 Damage: 201.3% ATK\n#2 Heal: 35% * Damage Dealt\n#3 Damage: 201.3% ATK\n#4 Shield: 30% * Damage Dealt"
+    },
+    {
+     "level": 5,
+     "crown": false,
+     "cooldown": "26s",
+     "cost": "0",
+     "text": "Attacks 1 enemy 2 times, dealing 201 damage per hit. Heals Krizor, restoring (35% * Damage Dealt) HP. Casts a [Shield] buff on Krizor, lasting 13s, on the second hit. The [Shield] is equal to (35% * Damage Dealt).\n#1 Damage: 221.1% ATK\n#2 Heal: 35% * Damage Dealt\n#3 Damage: 221.1% ATK\n#4 Shield: 35% * Damage Dealt"
+    },
+    {
+     "level": 6,
+     "crown": false,
+     "cooldown": "26s",
+     "cost": "0",
+     "text": "Attacks 1 enemy 2 times, dealing 216 damage per hit. Heals Krizor, restoring (40% * Damage Dealt) HP. Casts a [Shield] buff on Krizor, lasting 14s, on the second hit. The [Shield] is equal to (35% * Damage Dealt).\n#1 Damage: 237.6% ATK\n#2 Heal: 40% * Damage Dealt\n#3 Damage: 237.6% ATK\n#4 Shield: 35% * Damage Dealt"
+    },
+    {
+     "level": 7,
+     "crown": false,
+     "cooldown": "25s",
+     "cost": "0",
+     "text": "Attacks 1 enemy 2 times, dealing 234 damage per hit. Heals Krizor, restoring (40% * Damage Dealt) HP. Casts a [Shield] buff on Krizor, lasting 14s, on the second hit. The [Shield] is equal to (40% * Damage Dealt).\n#1 Damage: 257.4% ATK\n#2 Heal: 40% * Damage Dealt\n#3 Damage: 257.4% ATK\n#4 Shield: 40% * Damage Dealt"
+    },
+    {
+     "level": 8,
+     "crown": false,
+     "cooldown": "25s",
+     "cost": "0",
+     "text": "Attacks 1 enemy 2 times, dealing 249 damage per hit. Heals Krizor, restoring (45% * Damage Dealt) HP. Casts a [Shield] buff on Krizor, lasting 15s, on the second hit. The [Shield] is equal to (40% * Damage Dealt).\n#1 Damage: 273.9% ATK\n#2 Heal: 45% * Damage Dealt\n#3 Damage: 273.9% ATK\n#4 Shield: 40% * Damage Dealt"
+    },
+    {
+     "level": 9,
+     "crown": false,
+     "cooldown": "24s",
+     "cost": "0",
+     "text": "Attacks 1 enemy 2 times, dealing 267 damage per hit. Heals Krizor, restoring (45% * Damage Dealt) HP. Casts a [Shield] buff on Krizor, lasting 15s, on the second hit. The [Shield] is equal to (45% * Damage Dealt).\n#1 Damage: 293.7% ATK\n#2 Heal: 45% * Damage Dealt\n#3 Damage: 293.7% ATK\n#4 Shield: 45% * Damage Dealt"
+    },
+    {
+     "level": 10,
+     "crown": false,
+     "cooldown": "24s",
+     "cost": "0",
+     "text": "Attacks 1 enemy 2 times, dealing 282 damage per hit. Heals Krizor, restoring (50% * Damage Dealt) HP. Casts a [Shield] buff on Krizor, lasting 16s, on the second hit. The [Shield] is equal to (45% * Damage Dealt).\n#1 Damage: 310.2% ATK\n#2 Heal: 50% * Damage Dealt\n#3 Damage: 310.2% ATK\n#4 Shield: 45% * Damage Dealt"
+    },
+    {
+     "level": 11,
+     "crown": true,
+     "cooldown": "23s",
+     "cost": "0",
+     "text": "Attacks 1 enemy 2 times, dealing 300 damage per hit. Heals Krizor, restoring (50% * Damage Dealt) HP. Casts a [Shield] buff on Krizor, lasting 16s, on the second hit. The [Shield] is equal to (50% * Damage Dealt).\n#1 Damage: 330% ATK\n#2 Heal: 50% * Damage Dealt\n#3 Damage: 330% ATK\n#4 Shield: 50% * Damage Dealt"
+    }
+   ]
+  },
+  {
+   "name": "Blizzard Flash",
+   "type": "Ultimate",
+   "label": "Ultimate",
+   "aoe": false,
+   "icon": "/invokers/units/invokers/krizor/skills/4.webp",
+   "effects": [
+    {
+     "label": "Freeze",
+     "group": "Debuffs",
+     "description": "The recipient cannot move or attack, and Passive Skills are disabled.Active Skill cooldowns are paused.The recipient will take 75% damage from incoming attacks."
+    },
+    {
+     "label": "Weaken",
+     "group": "Debuffs",
+     "description": "Increase the damage the recipient takes from all attacks by the indicated percentage."
+    }
+   ],
+   "manaGen": null,
+   "levels": [
+    {
+     "level": 1,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "900 ult mana",
+     "text": "Each hit teleports to 1 random enemy in a 10m radius. Each hit casts a [Freeze] debuff on the target, lasting 4s. Frozen targets cannot move or use Skills, take reduced damage from attacks (75%), and their Skill Cooldowns will be stopped. Each hit casts a [10% Weaken] debuff on the target, lasting 12s, increasing all damage taken by 10%. Attacks the target 3 times, dealing 158 damage per hit.\nAccuracy required for: Freeze, Weaken\n#1 Damage: 174% ATK"
+    },
+    {
+     "level": 2,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "900 ult mana",
+     "text": "Each hit teleports to 1 random enemy in a 10m radius. Each hit casts a [Freeze] debuff on the target, lasting 4.5s. Frozen targets cannot move or use Skills, take reduced damage from attacks (75%), and their Skill Cooldowns will be stopped. Each hit casts a [10% Weaken] debuff on the target, lasting 12s, increasing all damage taken by 10%. Attacks the target 3 times, dealing 168 damage per hit.\nAccuracy required for: Freeze, Weaken\n#1 Damage: 184.4% ATK"
+    },
+    {
+     "level": 3,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "900 ult mana",
+     "text": "Each hit teleports to 1 random enemy in a 10m radius. Each hit casts a [Freeze] debuff on the target, lasting 4.5s. Frozen targets cannot move or use Skills, take reduced damage from attacks (75%), and their Skill Cooldowns will be stopped. Each hit casts a [15% Weaken] debuff on the target, lasting 12s, increasing all damage taken by 15%. Attacks the target 3 times, dealing 177 damage per hit.\nAccuracy required for: Freeze, Weaken\n#1 Damage: 194.9% ATK"
+    },
+    {
+     "level": 4,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "900 ult mana",
+     "text": "Each hit teleports to 1 random enemy in a 10m radius. Each hit casts a [Freeze] debuff on the target, lasting 4.5s. Frozen targets cannot move or use Skills, take reduced damage from attacks (75%), and their Skill Cooldowns will be stopped. Each hit casts a [15% Weaken] debuff on the target, lasting 13s, increasing all damage taken by 15%. Attacks the target 3 times, dealing 193 damage per hit.\nAccuracy required for: Freeze, Weaken\n#1 Damage: 212.3% ATK"
+    },
+    {
+     "level": 5,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "875 ult mana",
+     "text": "Each hit teleports to 1 random enemy in a 10m radius. Each hit casts a [Freeze] debuff on the target, lasting 5s. Frozen targets cannot move or use Skills, take reduced damage from attacks (75%), and their Skill Cooldowns will be stopped. Each hit casts a [15% Weaken] debuff on the target, lasting 13s, increasing all damage taken by 15%. Attacks the target 3 times, dealing 212 damage per hit.\nAccuracy required for: Freeze, Weaken\n#1 Damage: 233.2% ATK"
+    },
+    {
+     "level": 6,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "875 ult mana",
+     "text": "Each hit teleports to 1 random enemy in a 10m radius. Each hit casts a [Freeze] debuff on the target, lasting 5s. Frozen targets cannot move or use Skills, take reduced damage from attacks (75%), and their Skill Cooldowns will be stopped. Each hit casts a [20% Weaken] debuff on the target, lasting 13s, increasing all damage taken by 20%. Attacks the target 3 times, dealing 228 damage per hit.\nAccuracy required for: Freeze, Weaken\n#1 Damage: 250.6% ATK"
+    },
+    {
+     "level": 7,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "875 ult mana",
+     "text": "Each hit teleports to 1 random enemy in a 10m radius. Each hit casts a [Freeze] debuff on the target, lasting 5s. Frozen targets cannot move or use Skills, take reduced damage from attacks (75%), and their Skill Cooldowns will be stopped. Each hit casts a [20% Weaken] debuff on the target, lasting 15s, increasing all damage taken by 20%. Attacks the target 3 times, dealing 247 damage per hit.\nAccuracy required for: Freeze, Weaken\n#1 Damage: 271.4% ATK"
+    },
+    {
+     "level": 8,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "850 ult mana",
+     "text": "Each hit teleports to 1 random enemy in a 10m radius. Each hit casts a [Freeze] debuff on the target, lasting 5.5s. Frozen targets cannot move or use Skills, take reduced damage from attacks (75%), and their Skill Cooldowns will be stopped. Each hit casts a [20% Weaken] debuff on the target, lasting 15s, increasing all damage taken by 20%. Attacks the target 3 times, dealing 263 damage per hit.\nAccuracy required for: Freeze, Weaken\n#1 Damage: 288.8% ATK"
+    },
+    {
+     "level": 9,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "850 ult mana",
+     "text": "Each hit teleports to 1 random enemy in a 10m radius. Each hit casts a [Freeze] debuff on the target, lasting 5.5s. Frozen targets cannot move or use Skills, take reduced damage from attacks (75%), and their Skill Cooldowns will be stopped. Each hit casts a [20% Weaken] debuff on the target, lasting 17s, increasing all damage taken by 20%. Attacks the target 3 times, dealing 282 damage per hit.\nAccuracy required for: Freeze, Weaken\n#1 Damage: 309.7% ATK"
+    },
+    {
+     "level": 10,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "850 ult mana",
+     "text": "Each hit teleports to 1 random enemy in a 10m radius. Each hit casts a [Freeze] debuff on the target, lasting 5.5s. Frozen targets cannot move or use Skills, take reduced damage from attacks (75%), and their Skill Cooldowns will be stopped. Each hit casts a [25% Weaken] debuff on the target, lasting 17s, increasing all damage taken by 25%. Attacks the target 3 times, dealing 298 damage per hit.\nAccuracy required for: Freeze, Weaken\n#1 Damage: 327.1% ATK"
+    },
+    {
+     "level": 11,
+     "crown": true,
+     "cooldown": "15s",
+     "cost": "800 ult mana",
+     "text": "Each hit teleports to 1 random enemy in a 10m radius. Each hit casts a [Freeze] debuff on the target, lasting 6s. Frozen targets cannot move or use Skills, take reduced damage from attacks (75%), and their Skill Cooldowns will be stopped. Each hit casts a [25% Weaken] debuff on the target, lasting 17s, increasing all damage taken by 25%. Attacks the target 3 times, dealing 317 damage per hit.\nAccuracy required for: Freeze, Weaken\n#1 Damage: 348% ATK"
+    }
+   ]
+  }
+ ],
+ "tolerances": [
+  {
+   "label": "Manaburn",
+   "byLevel": [
+    "100%",
+    "110%",
+    "120%",
+    "130%",
+    "140%",
+    "150%",
+    "160%",
+    "170%",
+    "180%",
+    "190%",
+    "200%"
+   ]
+  },
+  {
+   "label": "Mana Shock",
+   "byLevel": [
+    "100%",
+    "110%",
+    "120%",
+    "130%",
+    "140%",
+    "150%",
+    "160%",
+    "170%",
+    "180%",
+    "190%",
+    "200%"
+   ]
+  }
+ ],
+ "corruptions": [],
+ "bio": "When he's not shredding down the black diamond slopes of the North Thursians, Krizor acts as the Winterguard's head of search and rescue, climbing to the highest peaks solo to save those stranded by avalanches and blizzards. Did we mention his super sick Freezer Gyro that can carve through ice like butter? Man, Krizor's cool.",
+ "ratings": {
+  "althar": "S",
+  "battle stats": "A",
+  "galvos": "A+",
+  "hyxxis": "E",
+  "koltmos": "E",
+  "omnissi-astral": "E",
+  "omnissi-dark": "E",
+  "omnissi-earth": "A+",
+  "omnissi-fire": "E",
+  "omnissi-light": "E",
+  "omnissi-water": "S+",
+  "omnissi-wind": "A+",
+  "pentiax": "S+",
+  "sakiel": "E",
+  "sedula": "S+",
+  "sorgott": "S+",
+  "ulgorim": "S",
+  "yskara": "S+"
+ },
+ "overall": {
+  "tier": "A",
+  "score": 52.4,
+  "lists": 18
+ }
+}

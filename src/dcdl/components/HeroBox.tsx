@@ -31,10 +31,12 @@ export default function HeroBox({ hero, communityTier, compact = false }: { hero
             <EntryBadgeGroup
               isNew={hero.isNew}
               isP2W={hero.isP2W}
+              isWatching={hero.isWatching}
               previousTier={hero.previousTier}
               currentTier={hero.tier}
               size={compact ? "sm" : "md"}
               tierBottom={compact ? "1.5rem" : "2.5rem"}
+              belowClassIcon
             />
             {hero.rarity && RARITY_STYLE[hero.rarity] && (
               <span

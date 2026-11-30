@@ -28,6 +28,7 @@ export default function LegacyPieceBox({ piece, communityTier, compact = false }
             <EntryBadgeGroup
               isNew={piece.isNew}
               isP2W={piece.isP2W}
+              isWatching={piece.isWatching}
               previousTier={piece.previousTier}
               currentTier={piece.tier}
               size={compact ? "sm" : "md"}

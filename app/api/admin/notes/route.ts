@@ -72,6 +72,7 @@ export async function PATCH(req: NextRequest) {
     ...(take && { take }),
     ...(b.note?.p2w && { p2w: true }),
     ...(b.note?.isNew && { isNew: true }),
+    ...(b.note?.watching && { watching: true }),
   }
 
   const notes = readUnitNotes(game)

@@ -7,6 +7,7 @@ import QTile from '@/src/qgg/components/QTile'
 import QuantumTake from '@/src/qgg/components/QuantumTake'
 import { breadcrumbLd, faqLd, GF_CRUMB, pageMeta } from '@/src/lib/seo'
 import { RARITY_COLORS, TIER_COLORS } from '@/src/qgg/tiers'
+import { isUnitIndexable } from '@/src/qgg/notes'
 import { gfEntities, getGfHero, getGfHeroSlugs, getGfTieredRoster, titleCase } from '@/src/gf/lib/heroes'
 import '../../godforge.css'
 
@@ -36,6 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     // the opaque portrait card previews better in link embeds than the transparent full art
     image: hero.card_url || hero.image_url,
     type: 'article',
+    noindex: !isUnitIndexable('godforge', slug),
   })
 }
 
