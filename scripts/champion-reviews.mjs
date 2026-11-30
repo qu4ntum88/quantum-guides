@@ -191,7 +191,9 @@ for (const specPath of specs) {
   const keyBase = `guides/dcdl/${id}`
 
   // cover: the champion's full art
-  const full = heroImg(hero.imageFull, 'full_images')
+  // Title card art: the full art, or the headshot when a champion has no full art file.
+  const fullPath = heroImg(hero.imageFull, 'full_images')
+  const full = fullPath && fs.existsSync(fullPath) ? fullPath : heroImg(hero.imageHeadshot, 'headshot_images')
   const cardMeta = [hero.class, hero.damageType ? `${hero.damageType} DMG` : null, hero.tier ? `${hero.tier} tier` : null].filter(Boolean).join('  ·  ')
   if (full && fs.existsSync(full)) {
     const card = path.join(imgDir, 'cover.png')
