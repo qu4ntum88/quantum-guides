@@ -42,6 +42,16 @@ const ALLY_TARGETS: Record<string, KitScope> = {
 
 const AMBIGUOUS = new Set(['Single', 'SelectedTarget', 'SingleExceptSelf'])
 
+// The export's structured list spells a few effects differently from the status effect list.
+const ALIAS: Record<string, string> = { 'Block Debuff': 'Block Debuffs' }
+
+// Effects the text places that the structured list leaves out ([Shield], [Barrier], most
+// [Bleed]…): the last verb before the name says whether it's put on someone or only mentioned
+// ("enemies under [Acid]", "if the target has [Bleed]").
+const VERB_RE = /\b(plac\w*|inflict\w*|appl(?:y|ies|ying)|grant\w*|gain\w*|giv\w*|under|with|has|have|if|remov\w*|steal\w*|consum\w*|against|while|without|per|each|by|is|are|immune)\b/gi
+const PLACE_VERB = /^(plac|inflict|appl)/i
+const SELF_VERB = /^(gain|grant|giv)/i
+
 // Skill text sentences, split so "Attack 1 enemy …, then heal all allies" reads as two parts.
 const parts = (t: string) => t.split(/(?<=[.!?])\s+|\n+|,\s*then\s+|\bthen\b/i).map((s) => s.trim()).filter(Boolean)
 
@@ -67,12 +77,14 @@ function tagHero(skills: Skill[]): KitTags {
   const t = new KitTagger()
   for (const s of skills) {
     if (s.type === 'Imprint' || s.type === 'Leader Bonus') continue
-    const text = (s.description ?? '').replace(/\[|\]/g, '')
+    const raw = s.description ?? ''
+    const text = raw.replace(/\[|\]/g, '')
 
     // Status effects, from the structured list. An effect is filed by who it lands on, so a
     // "buff" category effect placed on enemies (rare) still reads as something done to them.
+    const listed = new Set((s.effects ?? []).map((e) => ALIAS[e.effect_name] ?? e.effect_name))
     for (const e of s.effects ?? []) {
-      const name = e.effect_name
+      const name = ALIAS[e.effect_name] ?? e.effect_name
       if (!name || name === 'Unknown' || !CATEGORY.has(name)) continue
       const cat = CATEGORY.get(name)!
       // "Single" / "SelectedTarget" is whoever the skill targets, which is an ally for a
@@ -84,6 +96,25 @@ function tagHero(skills: Skill[]): KitTags {
       else if (ally) {
         t.effect('buff', name, ally)
         if (baseEffectName(name) === 'Mend') t.add('heal', ally === 'self' ? HEAL.self : ally === 'ally' ? HEAL.ally : HEAL.allies)
+      }
+    }
+
+    for (const p of parts(raw)) {
+      for (const m of p.matchAll(/\[([^\]]+)\]/g)) {
+        const name = m[1].trim()
+        const cat = CATEGORY.get(name)
+        if (!cat || listed.has(name)) continue
+        const verb = [...p.slice(0, m.index).matchAll(VERB_RE)].at(-1)?.[1] ?? ''
+        if (!PLACE_VERB.test(verb) && !SELF_VERB.test(verb)) continue
+        if (cat === 'buff') {
+          const scope: KitScope = /\b(all allies|each ally|every ally)\b/i.test(p)
+            ? 'allies'
+            : SELF_VERB.test(verb) || /\bthis hero\b/i.test(p) ? 'self' : 'ally'
+          t.effect('buff', name, scope)
+          if (baseEffectName(name) === 'Mend') t.add('heal', scope === 'self' ? HEAL.self : scope === 'ally' ? HEAL.ally : HEAL.allies)
+        } else if (PLACE_VERB.test(verb)) {
+          t.effect(cat === 'disable' ? 'control' : 'debuff', name, /\b(all enemies|each enemy|every enemy|each target|all targets)\b/i.test(p) ? 'aoe' : 'single')
+        }
       }
     }
 

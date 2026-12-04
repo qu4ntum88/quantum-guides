@@ -6,7 +6,7 @@ import { SignInButton } from '@clerk/nextjs'
 import { gold, hint } from '@/src/dcdl/components/admin/editor-ui'
 import { GuidesTab, InfographicsTab, PatchTab } from '@/src/dcdl/components/admin/ContentEditor'
 import GameDataPanel from '@/src/dcdl/components/admin/GameDataPanel'
-import OfficialTiersTab from '@/src/dcdl/components/studio/OfficialTiersTab'
+import OfficialTiersTab, { GF_BOARD_TYPES } from '@/src/dcdl/components/studio/OfficialTiersTab'
 import ReviewQueueTab from '@/src/dcdl/components/studio/ReviewQueueTab'
 import ApplicationsTab from '@/src/dcdl/components/studio/ApplicationsTab'
 import UnitNotesPanel from './UnitNotesPanel'
@@ -73,7 +73,7 @@ const SECTIONS: Section[] = [
     label: 'Godforge',
     tabs: [
       { id: 'heroes', label: 'Heroes', kind: 'local', render: () => <UnitNotesPanel game="godforge" noun="Heroes" /> },
-      { id: 'tiers', label: 'Tier Lists', kind: 'live', render: (s) => <OfficialTiersTab setStatus={s} types={['gf_hero']} /> },
+      { id: 'tiers', label: 'Tier Lists', kind: 'live', render: (s) => <OfficialTiersTab setStatus={s} types={GF_BOARD_TYPES} /> },
       { id: 'info', label: 'Game Info', kind: 'live', render: (s) => <PatchTab setStatus={s} game="godforge" /> },
       { id: 'guides', label: 'Guides', kind: 'live', render: (s) => <GuidesTab setStatus={s} game="godforge" /> },
       { id: 'dungeons', label: 'Dungeon Recs', kind: 'local', render: () => <GfDungeonRecsForm /> },

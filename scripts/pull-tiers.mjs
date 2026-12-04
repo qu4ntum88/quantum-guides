@@ -111,4 +111,31 @@ for (const target of TARGETS) {
   console.log(`${target.label}: pulled ${data.length} rankings (${changed} changed) → ${target.file}`)
 }
 
+// Godforge per-use boards (PvP, each dungeon: entity_type gf_hero_<id>), all into one file keyed
+// by type, in rank order (src/gf/lib/rankings.ts reads it when Supabase can't be reached).
+{
+  const file = 'src/gf/data/rankings.json'
+  const { data, error } = await supabase
+    .from('official_tiers')
+    .select('entity_type, entity_id, tier, position')
+    .like('entity_type', 'gf_hero_%')
+    .order('position', { ascending: true })
+  if (error) {
+    console.error(`Godforge boards: ${error.message}`)
+    process.exit(1)
+  }
+  if (!data || data.length === 0) console.log('Godforge boards: nothing saved on the site yet — file left untouched.')
+  else {
+    const filePath = path.join(root, file)
+    const before = fs.existsSync(filePath) ? fs.readFileSync(filePath, 'utf8') : ''
+    const doc = {}
+    for (const r of data) (doc[r.entity_type] ??= []).push({ id: r.entity_id, tier: r.tier || '' })
+    const sorted = Object.fromEntries(Object.keys(doc).sort().map((k) => [k, doc[k]]))
+    const next = `${JSON.stringify(sorted, null, 2)}
+`
+    fs.writeFileSync(filePath, next)
+    console.log(`Godforge boards: pulled ${Object.keys(doc).length} boards${before === next ? ' (unchanged)' : ''} → ${file}`)
+  }
+}
+
 console.log('Done. Review the diff, then commit.')

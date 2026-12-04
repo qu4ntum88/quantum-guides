@@ -101,3 +101,17 @@
   .gf-resource .btn { flex-basis: auto; }
 }
 .main-content .w-card, .sidebar .w-card { margin-bottom: 0; }
+
+/* Where a hero ranks: one chip per list (PvP, each dungeon). */
+.gfh-ranks { display: grid; grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr)); gap: 0.5rem; }
+.gfh-rank {
+  display: flex; align-items: center; gap: 0.65rem; padding: 0.5rem 0.7rem; border-radius: 0.6rem;
+  border: 1px solid var(--w-line, rgba(255, 255, 255, 0.12)); background: rgba(255, 255, 255, 0.03);
+  color: var(--w-text, #eee); text-decoration: none; font-size: 0.9rem; line-height: 1.25;
+}
+.gfh-rank:hover { border-color: var(--w-accent, #d4af37); }
+.gfh-rank small { display: block; font-size: 0.74rem; color: var(--w-muted, #999); }
+.gfh-rank-tier {
+  flex: none; display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border-radius: 0.45rem;
+  font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 0.9rem; color: #111;
+}

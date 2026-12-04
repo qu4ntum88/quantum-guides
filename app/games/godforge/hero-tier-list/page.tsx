@@ -5,6 +5,7 @@ import TierBrowser from '@/src/qgg/components/TierBrowser'
 import WorldHero from '@/src/qgg/components/WorldHero'
 import { QUANTUM_TIERS, rowsFromTiers } from '@/src/qgg/tiers'
 import { ARCHETYPES, gfEntities, gfFilters, gfHeroPath, gfIcon, gfIcons, getGfTieredRoster } from '@/src/gf/lib/heroes'
+import { gfComingSoon, getGfBoards } from '@/src/gf/lib/rankings'
 
 // Tiers can be saved from the Studio editor (Supabase), so re-read them every minute.
 export const revalidate = 86400 // admin saves revalidate on demand (src/lib/revalidate-site.ts)
@@ -19,13 +20,47 @@ export const metadata = pageMeta({
 })
 
 export default async function GodforgeHeroTierListPage() {
-  const heroes = await getGfTieredRoster()
-  const entities = gfEntities(heroes)
+  const [heroes, boards] = await Promise.all([getGfTieredRoster(), getGfBoards()])
   const rows = rowsFromTiers(
     heroes.map((h) => ({ id: h.id, group: h.archetype, tier: h.tier })),
     QUANTUM_TIERS,
     ARCHETYPES,
   )
+
+  // One board per use (overall, PvP, each dungeon); only saved ones reach the live site.
+  const tierMaps = boards.map((b) => ({ b, tiers: new Map(b.entries.map((e) => [e.id, e.tier])) }))
+  const lists = tierMaps.map(({ b, tiers }) => ({
+    id: b.cat.id,
+    label: b.cat.label,
+    group: b.cat.group,
+    title: b.cat.id === 'overall' ? "Quantum's Godforge Tier List" : `Quantum's Godforge Tier List: ${b.cat.label}`,
+    blurb:
+      b.cat.id === 'overall'
+        ? b.status === 'draft' ? 'Each hero’s average tier across the PvP and dungeon lists.' : undefined
+        : `${b.cat.boss ? `${b.cat.boss}: ` : ''}${b.cat.blurb}`,
+    draft: b.status === 'draft',
+    rows: rowsFromTiers(heroes.map((h) => ({ id: h.id, group: h.archetype, tier: tiers.get(h.id) || null })), QUANTUM_TIERS, ARCHETYPES),
+  }))
+  const useLists = tierMaps.filter(({ b }) => b.cat.id !== 'overall')
+  // "Strong in": the lists a hero is S or A+ on.
+  const entities = gfEntities(heroes).map((e) => ({
+    ...e,
+    facets: { ...e.facets, best: useLists.filter(({ tiers }) => ['S', 'A+'].includes(tiers.get(e.id) ?? '')).map(({ b }) => b.cat.label) },
+  }))
+  const filters = [
+    ...(useLists.length
+      ? [{
+          key: 'best',
+          label: 'Strong in',
+          param: 'best',
+          kit: true,
+          note: 'Heroes ranked S or A+ on that list. Pick several to find heroes strong in all of them.',
+          options: useLists.map(({ b }) => b.cat.label),
+        }]
+      : []),
+    ...gfFilters(heroes),
+  ]
+  const soon = gfComingSoon(boards).map((c) => ({ label: c.label, group: c.group }))
   const columns = ARCHETYPES.map((a) => ({ key: a, label: a, icon: gfIcon.archetype(a) }))
   const ranked = QUANTUM_TIERS.flatMap((t) => heroes.filter((h) => h.tier === t))
 
@@ -49,7 +84,9 @@ export default async function GodforgeHeroTierListPage() {
           rows={rows}
           tierOrder={QUANTUM_TIERS}
           columns={columns}
-          filters={gfFilters(heroes)}
+          filters={filters}
+          lists={lists.length > 1 ? lists : undefined}
+          soonLists={lists.length > 1 ? soon : undefined}
           icons={gfIcons(heroes)}
           storageKey="qgg:gf-heroes-view"
           boardTitle="Quantum's Godforge Tier List"
@@ -64,6 +101,14 @@ export default async function GodforgeHeroTierListPage() {
           their rarity suggests, and the rankings are being reworked hero by hero. Filters dim heroes that don&apos;t match
           on the board, and remove them in the Grid view.
         </p>
+        {useLists.length > 0 && (
+          <p>
+            Heroes are also ranked for each use: PvP against another player&apos;s team, and every ascension and equipment
+            dungeon boss, where the right answer to a mechanic (a cleanse against a debuff-heavy boss, buff theft against a
+            boss that feeds on buffs) can lift a hero far above their rarity. Pick a list above the board, or use Strong in
+            to find heroes ranked S or A+ for several fights at once.
+          </p>
+        )}
         <p>
           The kit filters (Damage, Healing, Debuffs, Control, Buffs and Utility) search every hero&apos;s skills, so you can
           build for a boss: who brings AoE DEF Down, who heals the whole team, who destroys Max HP. Debuffs, Control and Buffs

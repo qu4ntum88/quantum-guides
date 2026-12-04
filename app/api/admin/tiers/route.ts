@@ -5,6 +5,8 @@ import { requireRole } from '@/src/lib/roles-server'
 import { getCatalog, TIERS, type OfficialType } from '@/src/dcdl/lib/tier-db'
 import { QUANTUM_TIERS } from '@/src/qgg/tiers'
 import { getGfTieredRoster } from '@/src/gf/lib/heroes'
+import { isGfRankType, gfRankByType } from '@/src/gf/lib/ranking-categories'
+import { gfAverageBoard, gfDraftBoard, gfOverallSaved, gfSavedBoards } from '@/src/gf/lib/rankings'
 import { getVhTieredRoster } from '@/src/vh/lib/hunters'
 import { invTierCatalog } from '@/src/inv/lib/quantum-tiers'
 import { TIERS as INV_TIERS } from '@/src/inv/lib/constants'
@@ -30,22 +32,53 @@ async function guard() {
 const TYPES: OfficialType[] = ['champion', 'legacy', 'gf_hero', 'vh_hunter', 'inv_invoker', 'inv_titan']
 
 function parseType(v: string | null): OfficialType {
-  return TYPES.includes(v as OfficialType) ? (v as OfficialType) : 'champion'
+  return TYPES.includes(v as OfficialType) || (v && isGfRankType(v)) ? (v as OfficialType) : 'champion'
 }
 
 const tiersFor = (type: OfficialType): readonly string[] =>
-  type === 'gf_hero' || type === 'vh_hunter' ? QUANTUM_TIERS : type === 'inv_invoker' || type === 'inv_titan' ? INV_TIERS : TIERS
+  type.startsWith('gf_hero') || type === 'vh_hunter' ? QUANTUM_TIERS : type === 'inv_invoker' || type === 'inv_titan' ? INV_TIERS : TIERS
+
+type CatalogRow = { id: string; name: string; img: string | null; group: string; tier: string }
+
+/**
+ * Godforge boards: the overall list, or one per use (PvP, each dungeon). `forEditor` opens an
+ * unsaved board on its draft (src/gf/data/rankings-draft.json; for the overall list, the average
+ * of the other boards, which `average` also forces for a saved one); otherwise an unsaved per-use
+ * board counts as empty and the overall list as what the site shows (the rarity seed), so the
+ * first save records no movement arrows against a draft nobody published.
+ */
+async function gfCatalog(type: OfficialType, forEditor: boolean, average = false): Promise<{ items: CatalogRow[]; status: 'saved' | 'draft' }> {
+  const roster = await getGfTieredRoster()
+  const row = (h: (typeof roster)[number], tier: string): CatalogRow => ({ id: h.id, name: h.name, img: h.portrait || h.fullArt, group: h.archetype ?? '', tier })
+  const cat = gfRankByType(type)!
+  let board: { id: string; tier: string }[] | null = null
+  let status: 'saved' | 'draft' = 'saved'
+  if (type === 'gf_hero') {
+    const saved = await gfOverallSaved()
+    if (!forEditor || (saved && !average)) return { items: roster.map((h) => row(h, h.tier ?? '')), status }
+    board = await gfAverageBoard()
+    if (!saved) status = 'draft'
+  } else board = (await gfSavedBoards()).get(cat.id) ?? null
+  if (!board) {
+    status = 'draft'
+    board = forEditor ? gfDraftBoard(cat.id) ?? [] : []
+  }
+  const pos = new Map(board.map((e, i) => [e.id, i]))
+  const tier = new Map(board.map((e) => [e.id, e.tier]))
+  const items = [...roster]
+    .sort((a, b) => (pos.get(a.id) ?? 1e9) - (pos.get(b.id) ?? 1e9))
+    .map((h) => row(h, tier.get(h.id) ?? ''))
+  return { items, status }
+}
 
 /** Every rankable item with its current tier, in rank order. */
-async function catalogFor(type: OfficialType): Promise<{ id: string; name: string; img: string | null; group: string; tier: string }[]> {
-  if (type === 'gf_hero') {
-    return (await getGfTieredRoster()).map((h) => ({ id: h.id, name: h.name, img: h.portrait || h.fullArt, group: h.archetype ?? '', tier: h.tier ?? '' }))
-  }
+async function catalogFor(type: OfficialType, forEditor = false): Promise<CatalogRow[]> {
+  if (isGfRankType(type)) return (await gfCatalog(type, forEditor)).items
   if (type === 'inv_invoker' || type === 'inv_titan') return invTierCatalog(type === 'inv_titan' ? 'Titan' : 'Invoker')
   if (type === 'vh_hunter') {
     return (await getVhTieredRoster()).map((h) => ({ id: h.id, name: h.name, img: h.portrait, group: h.class?.[0] ?? '', tier: h.tier ?? '' }))
   }
-  return getCatalog(type)
+  return type === 'champion' || type === 'legacy' ? getCatalog(type) : []
 }
 
 // The table's entity_type CHECK only allows champion/legacy until it is widened (docs/CREATOR-PROGRAM.md).
@@ -55,11 +88,15 @@ function saveError(message: string) {
     : message
 }
 
-// GET ?type=champion|legacy|gf_hero|vh_hunter|inv_invoker|inv_titan — the catalog with current tiers, for the editor.
+// GET ?type=champion|legacy|gf_hero|gf_hero_<board>|vh_hunter|inv_invoker|inv_titan — the catalog with current tiers, for the editor.
 export async function GET(req: NextRequest) {
   const denied = await guard()
   if (denied) return denied
   const type = parseType(req.nextUrl.searchParams.get('type'))
+  if (isGfRankType(type)) {
+    const { items, status } = await gfCatalog(type, true, req.nextUrl.searchParams.get('average') === '1')
+    return NextResponse.json({ items, tiers: tiersFor(type), status })
+  }
   return NextResponse.json({ items: await catalogFor(type), tiers: tiersFor(type) })
 }
 

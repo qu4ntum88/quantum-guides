@@ -24,6 +24,8 @@ const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
 export type EntityType = 'champion' | 'legacy'
 /** Official (Quantum) lists in `official_tiers`: DCDL's two plus the other games' (src/qgg/game-tiers.ts). */
 export type OfficialType = EntityType | 'gf_hero' | 'vh_hunter' | 'inv_invoker' | 'inv_titan'
+  /** Godforge per-use boards (src/gf/lib/ranking-categories.ts): gf_hero_pvp, gf_hero_annwn… */
+  | `gf_hero_${string}`
 
 export const TIERS = ['S+', 'S', 'A+', 'A', 'B', 'C', 'D'] as const
 
@@ -59,6 +61,21 @@ export async function getOfficialTiers(type: OfficialType): Promise<Map<string, 
       { tier: r.tier ?? '', previousTier: r.previous_tier ?? undefined, position: r.position ?? i },
     ])
   )
+}
+
+/** Every saved list whose type starts with `prefix` (one request), keyed by type. */
+export async function getOfficialTiersByPrefix(prefix: string): Promise<Map<string, Map<string, TierOverride>> | null> {
+  const rows = await rest<OfficialRow>(
+    `official_tiers?select=entity_type,entity_id,tier,previous_tier,position&entity_type=like.${encodeURIComponent(prefix)}*&order=position.asc`
+  )
+  if (!rows) return null
+  const out = new Map<string, Map<string, TierOverride>>()
+  for (const r of rows) {
+    const m = out.get(r.entity_type) ?? new Map<string, TierOverride>()
+    m.set(r.entity_id, { tier: r.tier ?? '', previousTier: r.previous_tier ?? undefined, position: r.position ?? m.size })
+    out.set(r.entity_type, m)
+  }
+  return out
 }
 
 /**

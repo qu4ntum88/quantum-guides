@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import FilterBar from '@/src/dcdl/components/FilterBar'
 import { useFacetFilters, type FacetFilter, type Facets } from '../useFacetFilters'
@@ -19,6 +19,20 @@ export interface BrowserEntity extends TileEntity {
 }
 
 export type BrowserFilter = FacetFilter
+
+/** One of several tier lists over the same units (Godforge: overall, PvP, each dungeon),
+ *  switched in place and mirrored to `?list=`. */
+export interface BrowserList {
+  id: string
+  label: string
+  /** Buttons are grouped by this (General, Ascension Dungeons…). */
+  group: string
+  title: string
+  blurb?: string
+  rows: BoardRow[]
+  /** Unsaved draft, only ever passed in development. */
+  draft?: boolean
+}
 
 type Sort = 'tier' | 'name' | 'rarity'
 
@@ -39,6 +53,8 @@ export default function TierBrowser({
   boardTitle,
   boardNote,
   listNav,
+  lists,
+  soonLists = [],
   unrankedLabel = 'Not ranked yet',
   searchPlaceholder = 'Search…',
 }: {
@@ -52,6 +68,9 @@ export default function TierBrowser({
   boardTitle: string
   boardNote?: string | null
   listNav?: { label: string; items: { href: string; label: string; active: boolean }[] }
+  lists?: BrowserList[]
+  /** Lists announced but not ranked yet: shown greyed out. */
+  soonLists?: { label: string; group: string }[]
   unrankedLabel?: string
   searchPlaceholder?: string
 }) {
@@ -60,12 +79,32 @@ export default function TierBrowser({
   const [sort, setSort] = useState<Sort>('tier')
   const { groups, pills, matches: facetMatch, active: facetActive } = useFacetFilters(filters, { icons })
 
+  // Which list is on the board: ?list=<id> preselects it, and switching keeps the URL in step.
+  const [listId, setListId] = useState(lists?.[0]?.id ?? '')
+  useEffect(() => {
+    const want = new URLSearchParams(window.location.search).get('list')
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time read of the URL after mount
+    if (want && lists?.some((l) => l.id === want)) setListId(want)
+  }, [lists])
+  const pickList = (id: string) => {
+    setListId(id)
+    const p = new URLSearchParams(window.location.search)
+    if (id === lists?.[0]?.id) p.delete('list')
+    else p.set('list', id)
+    const qs = p.toString()
+    window.history.replaceState(null, '', window.location.pathname + (qs ? `?${qs}` : '') + window.location.hash)
+  }
+  const list = lists?.find((l) => l.id === listId)
+  const boardRows = list?.rows ?? rows
+  const title = list?.title ?? boardTitle
+  const listGroups = lists ? [...new Set([...lists.map((l) => l.group), ...soonLists.map((l) => l.group)])] : []
+
   const byId = useMemo(() => new Map(entities.map((e) => [e.id, e])), [entities])
   const tierOf = useMemo(() => {
     const m = new Map<string, string>()
-    for (const r of rows) for (const g of r.groups) for (const id of g.members) m.set(id, r.tier)
+    for (const r of boardRows) for (const g of r.groups) for (const id of g.members) m.set(id, r.tier)
     return m
-  }, [rows])
+  }, [boardRows])
   const tierRank = (t: string | undefined) => {
     const i = t ? tierOrder.indexOf(t) : -1
     return i < 0 ? tierOrder.length : i
@@ -87,7 +126,7 @@ export default function TierBrowser({
           ? RARITY_ORDER.indexOf(a.rarity ?? '') - RARITY_ORDER.indexOf(b.rarity ?? '') || a.name.localeCompare(b.name)
           : tierRank(tierOf.get(a.id)) - tierRank(tierOf.get(b.id)) || a.name.localeCompare(b.name),
     )
-  const orderedRows = [...rows].sort((a, b) => tierRank(a.tier) - tierRank(b.tier))
+  const orderedRows = [...boardRows].sort((a, b) => tierRank(a.tier) - tierRank(b.tier))
 
   return (
     <div className="qtb">
@@ -100,6 +139,39 @@ export default function TierBrowser({
             </Link>
           ))}
         </nav>
+      )}
+
+      {lists && lists.length > 1 && (
+        <div className="qtb-listset">
+          {listGroups.map((g) => (
+            <nav key={g} className="qtb-lists" aria-label={g}>
+              <span className="qtb-lists-label">{g}</span>
+              {lists.filter((l) => l.group === g).map((l) => (
+                <button
+                  key={l.id}
+                  type="button"
+                  className={`qtb-list${l.id === listId ? ' is-on' : ''}`}
+                  aria-pressed={l.id === listId}
+                  onClick={() => pickList(l.id)}
+                >
+                  {l.label}
+                  {l.draft && <small className="qtb-list-draft">draft</small>}
+                </button>
+              ))}
+              {soonLists.filter((l) => l.group === g).map((l) => (
+                <span key={l.label} className="qtb-list is-soon" title="Coming soon">
+                  {l.label} <small>soon</small>
+                </span>
+              ))}
+            </nav>
+          ))}
+          {list?.blurb && (
+            <p className="qtb-list-blurb">
+              {list.draft && <strong>Draft, not public: </strong>}
+              {list.blurb}
+            </p>
+          )}
+        </div>
       )}
 
       <div className="qtb-controls">
@@ -130,14 +202,14 @@ export default function TierBrowser({
         />
       )}
 
-      <section className="qtb-frame" aria-label={boardTitle}>
+      <section className="qtb-frame" aria-label={title}>
         <span className="q-corner q-corner--tl" aria-hidden="true" />
         <span className="q-corner q-corner--tr" aria-hidden="true" />
         <span className="q-corner q-corner--bl" aria-hidden="true" />
         <span className="q-corner q-corner--br" aria-hidden="true" />
         <header className="qtb-head">
           <img src="/images/site/Q GOLD ICON.png" alt="" className="qtb-head-q" />
-          <span className="qtb-head-title">{boardTitle}</span>
+          <span className="qtb-head-title">{title}</span>
           {boardNote && <span className="qtb-head-note">{boardNote}</span>}
         </header>
         <div className="qtb-ornament" aria-hidden="true" />

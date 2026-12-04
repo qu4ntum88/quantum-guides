@@ -9,6 +9,8 @@ import { breadcrumbLd, faqLd, GF_CRUMB, pageMeta } from '@/src/lib/seo'
 import { RARITY_COLORS, TIER_COLORS } from '@/src/qgg/tiers'
 import { isUnitIndexable } from '@/src/qgg/notes'
 import { gfEntities, getGfHero, getGfHeroSlugs, getGfTieredRoster, titleCase } from '@/src/gf/lib/heroes'
+import { getGfBoards } from '@/src/gf/lib/rankings'
+import { gfRankPath } from '@/src/gf/lib/ranking-categories'
 import '../../godforge.css'
 
 // The hero's tier can be saved from the Studio editor (Supabase).
@@ -58,15 +60,22 @@ export default async function GfHeroPage({ params }: { params: Promise<{ slug: s
   const hero = getGfHero(slug)
   if (!hero) notFound()
 
-  const roster = await getGfTieredRoster()
-  const me = roster.find((h) => h.id === slug)
-  const tier = me?.tier ?? null
+  const [roster, boards] = await Promise.all([getGfTieredRoster(), getGfBoards()])
+  // This hero's tier on each per-use list (PvP, each dungeon); the overall tier is in the header.
+  const ranks = boards
+    .filter((b) => b.cat.id !== 'overall')
+    .map((b) => ({ b, tier: b.entries.find((e) => e.id === slug)?.tier ?? '' }))
+    .filter((r) => r.tier)
+  // The overall board (in dev, the averaged draft until it is saved; on the site, Quantum's list).
+  const overallTier = new Map((boards.find((b) => b.cat.id === 'overall')?.entries ?? []).map((e) => [e.id, e.tier]))
+  const tierOf = (id: string) => overallTier.get(id) || null
+  const tier = tierOf(slug)
   const rarityColor = RARITY_COLORS[hero.rarity ?? ''] ?? '#888'
   const leader = hero.skills.find((s) => s.type === 'Leader Bonus')
   const realm = titleCase(hero.faction)
   const path = `/games/godforge/heroes/${slug}`
   const similar = gfEntities(
-    roster.filter((h) => h.id !== slug && h.archetype === hero.archetype && h.tier === tier).slice(0, 10),
+    roster.filter((h) => h.id !== slug && h.archetype === hero.archetype && tierOf(h.id) === tier).slice(0, 10),
   )
 
   const faq = [
@@ -76,6 +85,12 @@ export default async function GfHeroPage({ params }: { params: Promise<{ slug: s
       a: `${hero.name} is ${article(hero.affinity ?? '')} ${hero.affinity} ${hero.archetype} of ${realm}, aligned with ${hero.allegiance}.`,
     },
     ...(tier ? [{ q: `Is ${hero.name} good?`, a: `${hero.name} is ${tier} tier on Quantum's Godforge tier list, ranked among ${hero.archetype}s.` }] : []),
+    ...(ranks.some((r) => r.b.status === 'saved' && ['S', 'A+'].includes(r.tier))
+      ? [{
+          q: `Where is ${hero.name} best in Godforge?`,
+          a: `${hero.name} ranks ${ranks.filter((r) => r.b.status === 'saved' && ['S', 'A+'].includes(r.tier)).map((r) => `${r.tier} for ${r.b.cat.label}`).join(', ')} on Quantum's lists.`,
+        }]
+      : []),
     ...(leader ? [{ q: `What is ${hero.name}'s leader bonus?`, a: `${leader.description}.` }] : []),
   ]
 
@@ -133,6 +148,26 @@ export default async function GfHeroPage({ params }: { params: Promise<{ slug: s
 
       <div className="container w-section">
         <QuantumTake game="godforge" id={slug} />
+
+        {ranks.length > 0 && (
+          <section className="w-card" id="rankings">
+            <h2>Where {hero.name} ranks</h2>
+            <p className="w-muted">
+              {hero.name}&apos;s tier on each of Quantum&apos;s lists: PvP and every dungeon boss. Each one opens that full list.
+            </p>
+            <div className="gfh-ranks">
+              {ranks.map(({ b, tier }) => (
+                <Link prefetch={false} key={b.cat.id} href={gfRankPath(b.cat.id)} className="gfh-rank">
+                  <span className="gfh-rank-tier" style={{ background: TIER_COLORS[tier] ?? '#555' }}>{tier}</span>
+                  <span>
+                    {b.cat.label}
+                    <small>{b.status === 'draft' ? 'Draft, not public' : b.cat.boss ?? b.cat.group}</small>
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
 
         {hero.lore && (
           <section className="w-card">
