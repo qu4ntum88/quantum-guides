@@ -3,6 +3,8 @@ import { getOfficialHeros, getOfficialTiersUpdatedAt, TIERS } from '@/src/dcdl/l
 import HeroGrid from '@/src/dcdl/components/HeroGrid'
 import JsonLd from '@/app/components/JsonLd'
 import { pageMeta, monthYear, breadcrumbLd, itemListLd, DCDL_CRUMB } from '@/src/lib/seo'
+import { dcdlKitTags } from '@/src/dcdl/lib/kit-tags'
+import { kitFilterDefs } from '@/src/qgg/kit-filters'
 import '../../godforge/game.css'
 
 // Official tiers are read from Supabase, so pick up Studio edits within a minute.
@@ -21,7 +23,7 @@ export async function generateMetadata() {
     description:
       `Every DC: Dark Legion champion ranked S+ to D by Quantum${month ? `, updated ${month}` : ''}.` +
       (top.length ? ` Top tier right now: ${top.slice(0, 4).join(', ')}.` : '') +
-      ' Filter by class and faction, then open any champion for skills, stats and recommended legacy pieces.',
+      ' Filter by class, faction or what their kits do, then open any champion for skills, stats and recommended legacy pieces.',
     path: PATH,
   })
 }
@@ -40,6 +42,9 @@ export default async function DCDarkLegionPage() {
   )
 
   const ranked = [...heros].sort((a, b) => rankOf(a.tier) - rankOf(b.tier))
+  // Kit filters (damage, heals, debuffs, control…) read from each champion's skill text.
+  const kits = dcdlKitTags(heros)
+  const kitFilters = kitFilterDefs(Object.values(kits)).map((d) => ({ ...d, kit: true }))
 
   return (
     <main style={{ '--game-accent': '#4f8ef7' } as React.CSSProperties}>
@@ -53,8 +58,8 @@ export default async function DCDarkLegionPage() {
         <div className="container">
           <h1 className="gh-hero-title" style={{ marginBottom: '0.85rem' }}>DC: Dark Legion Champion Tier List &amp; Database</h1>
           <p className="gh-hero-sub" style={{ maxWidth: '72ch' }}>
-            Every playable champion, ranked by Quantum. Filter to highlight, switch to Grid to sort, and click any
-            champion for their full breakdown.
+            Every playable champion, ranked by Quantum. Filter by class, faction or kit (AoE damage, heals, stuns,
+            debuffs…) to highlight, switch to Grid to sort, and click any champion for their full breakdown.
           </p>
           <div className="gh-hero-divider" />
           {lastUpdated && (
@@ -71,6 +76,8 @@ export default async function DCDarkLegionPage() {
             <HeroGrid
               heros={heros}
               synergyDescImages={synergyDescImages}
+              kits={kits}
+              kitFilters={kitFilters}
               dateLine={lastUpdated ? `Updated ${lastUpdated}` : undefined}
             />
           </div>

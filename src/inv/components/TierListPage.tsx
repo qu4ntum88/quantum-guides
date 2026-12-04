@@ -138,7 +138,9 @@ export default async function TierListPage({ kind, listId }: { kind: Kind; listI
             : quantum
               ? `The Overall list is Quantum's own ranking from playing the game, on the same S+ to E scale. The boss lists are the game's official ones, shown as published.`
               : `The Overall list scores each placement (S+ = 7 down to E = 0) and averages it across every boss list the ${kind === 'Titan' ? 'Titan' : 'Invoker'} appears on. Averaging pulls everyone toward the middle, so the overall tiers are then handed out in the same proportions the boss lists use: the top scorers get S+, and so on down.`}{' '}
-          Filters dim anything that doesn&apos;t match on the board, and remove it in the Grid view.
+          Filters dim anything that doesn&apos;t match on the board, and remove it in the Grid view. The kit filters
+          (Damage, Healing, Debuffs, Control, Buffs and Utility) search every skill, with a Target switch for single-target,
+          AoE, self or team-wide uses; picking several shows only units with all of them.
         </p>
         <p>
           {kind === 'Titan' ? (

@@ -1,0 +1,77 @@
+/* Kit filter panels (src/qgg/useFacetFilters.tsx): the note, Target switch and rank toggle
+   above the chips. Loaded by every game's tier list, DCDL included, so colours fall back
+   to the site's purple/gold when a world palette isn't set. */
+.qkf-head {
+  flex-basis: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: 0.25rem;
+}
+.qkf-note {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--w-muted, #a59bbd);
+}
+.qkf-switches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  align-items: center;
+}
+.qkf-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+}
+.qkf-seg-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--w-muted, #a59bbd);
+  margin-right: 0.2rem;
+}
+button.qkf-seg-btn {
+  font: inherit;
+  font-size: 0.75rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid #4a4060;
+  background: transparent;
+  color: #cfc8e0;
+  cursor: pointer;
+}
+button.qkf-seg-btn:hover { border-color: var(--w-accent, var(--gold, #d4a843)); color: #fff; }
+button.qkf-seg-btn.is-on {
+  border-color: var(--w-accent, var(--gold, #d4a843));
+  background: color-mix(in srgb, var(--w-accent, #d4a843) 22%, transparent);
+  color: #fff;
+}
+.qkf-exact {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  color: #cfc8e0;
+  cursor: pointer;
+}
+
+/* Chip style for pages outside the game worlds (DC: Dark Legion). */
+button.qkf-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: inherit;
+  font-size: 0.78rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 0.5rem;
+  border: 2px solid #444;
+  background: transparent;
+  color: #bbb;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+button.qkf-chip img { width: 1.1rem; height: 1.1rem; object-fit: contain; }
+button.qkf-chip:hover { border-color: var(--gold, #d4a843); color: #fff; }
+button.qkf-chip.is-on { border-color: var(--gold, #d4a843); background: rgba(124, 58, 237, 0.35); color: var(--gold, #d4a843); }

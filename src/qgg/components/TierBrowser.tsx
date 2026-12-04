@@ -1,8 +1,9 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import Link from 'next/link'
-import FilterBar, { type FilterGroup, type FilterPill } from '@/src/dcdl/components/FilterBar'
+import FilterBar from '@/src/dcdl/components/FilterBar'
+import { useFacetFilters, type FacetFilter, type Facets } from '../useFacetFilters'
 import ViewToggle, { useViewMode, CONTROL_INPUT } from '@/src/dcdl/components/tier/ViewToggle'
 import QTile, { type TileEntity } from './QTile'
 import { RARITY_ORDER, TIER_COLORS, type BoardRow } from '../tiers'
@@ -10,19 +11,14 @@ import { RARITY_ORDER, TIER_COLORS, type BoardRow } from '../tiers'
 export interface BrowserEntity extends TileEntity {
   /** The board column this entity sits in (class / archetype / role). */
   group: string | null
-  /** Filterable values by filter key, e.g. { element: 'Fire', faction: 'Magi' }. */
-  facets: Record<string, string | null>
+  /** Filterable values by filter key, e.g. { element: 'Fire', faction: 'Magi' }; kit filters
+   *  (src/qgg/kit-filters.ts) take a list. */
+  facets: Facets
   /** Extra words that count as a search match (effects, titles…). */
   search?: string
 }
 
-export interface BrowserFilter {
-  key: string
-  label: string
-  /** URL param that preselects it (?element=Fire). */
-  param: string
-  options: string[]
-}
+export type BrowserFilter = FacetFilter
 
 type Sort = 'tier' | 'name' | 'rarity'
 
@@ -62,18 +58,7 @@ export default function TierBrowser({
   const [view, setView] = useViewMode(storageKey)
   const [query, setQuery] = useState('')
   const [sort, setSort] = useState<Sort>('tier')
-  const [selected, setSelected] = useState<Record<string, string[]>>(() =>
-    Object.fromEntries(filters.map((f) => [f.key, []])),
-  )
-
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search)
-    const init = Object.fromEntries(
-      filters.map((f) => [f.key, params.getAll(f.param).flatMap((v) => v.split(',')).filter((v) => f.options.includes(v))]),
-    )
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time read of the URL after mount
-    if (Object.values(init).some((v) => v.length)) setSelected(init)
-  }, [filters])
+  const { groups, pills, matches: facetMatch, active: facetActive } = useFacetFilters(filters, { icons })
 
   const byId = useMemo(() => new Map(entities.map((e) => [e.id, e])), [entities])
   const tierOf = useMemo(() => {
@@ -87,34 +72,9 @@ export default function TierBrowser({
   }
 
   const q = query.trim().toLowerCase()
-  const active = filters.some((f) => selected[f.key]?.length) || q.length > 0
+  const active = facetActive || q.length > 0
   const matches = (e: BrowserEntity) =>
-    filters.every((f) => !selected[f.key]?.length || selected[f.key].includes(e.facets[f.key] ?? '')) &&
-    (!q || e.name.toLowerCase().includes(q) || (e.search ?? '').toLowerCase().includes(q))
-
-  const toggle = (key: string, v: string) =>
-    setSelected((s) => ({ ...s, [key]: s[key].includes(v) ? s[key].filter((x) => x !== v) : [...s[key], v] }))
-
-  const groups: FilterGroup[] = filters.map((f) => ({
-    id: f.key,
-    label: f.label,
-    count: selected[f.key]?.length ?? 0,
-    onClear: () => setSelected((s) => ({ ...s, [f.key]: [] })),
-    content: f.options.map((v) => (
-      <button
-        key={v}
-        type="button"
-        className={`qtb-chip${selected[f.key]?.includes(v) ? ' is-on' : ''}`}
-        onClick={() => toggle(f.key, v)}
-      >
-        {icons[v] && <img src={icons[v]} alt="" />}
-        {v}
-      </button>
-    )),
-  }))
-  const pills: FilterPill[] = filters.flatMap((f) =>
-    (selected[f.key] ?? []).map((v) => ({ key: `${f.key}:${v}`, label: v, icon: icons[v], onRemove: () => toggle(f.key, v) })),
-  )
+    facetMatch(e.facets) && (!q || e.name.toLowerCase().includes(q) || (e.search ?? '').toLowerCase().includes(q))
 
   const unranked = entities.filter((e) => !tierOf.has(e.id))
   const matchCount = entities.filter(matches).length

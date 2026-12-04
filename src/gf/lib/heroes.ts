@@ -5,6 +5,8 @@ import { resolveGameTiers } from '@/src/qgg/game-tiers'
 import { RARITY_COLORS, RARITY_ORDER } from '@/src/qgg/tiers'
 import { noteFlags } from '@/src/qgg/notes'
 import type { BrowserEntity, BrowserFilter } from '@/src/qgg/components/TierBrowser'
+import { kitFilterDefs } from '@/src/qgg/kit-filters'
+import { getGfKitTags, gfEffectIcons } from './kit-tags'
 
 // Godforge read layer. heroes.json is the roster (slug ids, local art, rarity, realm, Quantum's
 // tier); src/gf/data/game/heroes/<slug>.json is each hero's page data, built from the game
@@ -68,6 +70,7 @@ export const gfHeroPath = (slug: string) => `/games/godforge/heroes/${slug}`
 export const getGfTieredRoster = () => resolveGameTiers('gf_hero', getGfRoster())
 
 export function gfEntities(heroes: GfRosterHero[]): BrowserEntity[] {
+  const kits = getGfKitTags()
   return heroes.map((h) => {
     const realm = titleCase(h.faction)
     return {
@@ -83,12 +86,13 @@ export function gfEntities(heroes: GfRosterHero[]): BrowserEntity[] {
       caption: `${h.name} · ${[h.rarity, h.affinity, h.archetype, realm].filter(Boolean).join(' · ')}`,
       flags: noteFlags('godforge', h.id),
       group: h.archetype,
-      facets: { rarity: h.rarity, affinity: h.affinity, allegiance: h.allegiance, realm, archetype: h.archetype },
+      facets: { rarity: h.rarity, affinity: h.affinity, allegiance: h.allegiance, realm, archetype: h.archetype, ...kits.get(h.id) },
     }
   })
 }
 
 export function gfFilters(heroes: GfRosterHero[]): BrowserFilter[] {
+  const kits = getGfKitTags()
   const opts = (vals: (string | null)[]) => [...new Set(vals.filter((v): v is string => !!v))].sort()
   return [
     { key: 'rarity', label: 'Rarity', param: 'rarity', options: RARITY_ORDER.filter((r) => heroes.some((h) => h.rarity === r)) },
@@ -96,12 +100,16 @@ export function gfFilters(heroes: GfRosterHero[]): BrowserFilter[] {
     { key: 'allegiance', label: 'Allegiance', param: 'allegiance', options: opts(heroes.map((h) => h.allegiance)) },
     { key: 'realm', label: 'Realm', param: 'realm', options: opts(heroes.map((h) => titleCase(h.faction))) },
     { key: 'archetype', label: 'Archetype', param: 'archetype', options: [...ARCHETYPES] },
+    ...kitFilterDefs(
+      heroes.map((h) => kits.get(h.id) ?? {}),
+      { mergeRanks: true },
+    ).map((d) => ({ ...d, kit: true })),
   ]
 }
 
 /** label → icon, for filter chips. */
 export function gfIcons(heroes: GfRosterHero[]): Record<string, string> {
-  const out: Record<string, string> = {}
+  const out: Record<string, string> = gfEffectIcons()
   for (const h of heroes) {
     if (h.affinity) out[h.affinity] = gfIcon.affinity(h.affinity)!
     if (h.allegiance) out[h.allegiance] = gfIcon.allegiance(h.allegiance)!

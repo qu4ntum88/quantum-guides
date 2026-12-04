@@ -5,6 +5,8 @@ import type { BrowserEntity, BrowserFilter } from '@/src/qgg/components/TierBrow
 import type { TileEntity } from '@/src/qgg/components/QTile'
 import type { QuantumTier } from './quantum-tiers'
 import { noteFlags } from '@/src/qgg/notes'
+import { kitFilterDefs } from '@/src/qgg/kit-filters'
+import { getInvKitTags } from './kit-tags'
 
 /** label → icon for every element, class, role, faction and soul sign. */
 export function getIcons(): Record<string, string> {
@@ -40,12 +42,13 @@ export function toTile(u: TileSource, icons: Record<string, string>): TileEntity
 
 export function browserEntities(kind: Kind): BrowserEntity[] {
   const icons = getIcons()
+  const kits = getInvKitTags(kind)
   return getRoster()
     .filter((u) => u.kind === kind)
     .map((u) => ({
       ...toTile(u, icons),
       group: columnOf(u),
-      facets: { element: u.element, rarity: u.rarity, class: u.class, role: u.role, faction: u.faction, soulSign: u.soulSign },
+      facets: { element: u.element, rarity: u.rarity, class: u.class, role: u.role, faction: u.faction, soulSign: u.soulSign, ...kits.get(u.slug) },
       search: u.effects.join(' '),
     }))
 }
@@ -55,7 +58,9 @@ export function browserFilters(kind: Kind): BrowserFilter[] {
   const opts = (k: 'element' | 'class' | 'role' | 'faction' | 'soulSign') =>
     [...new Set(units.map((u) => u[k]).filter((v): v is string => !!v))].sort()
   const rarities = RARITY_ORDER.filter((r) => units.some((u) => u.rarity === r))
-  return kind === 'Titan'
+  const kits = getInvKitTags(kind)
+  const kit = kitFilterDefs(units.map((u) => kits.get(u.slug) ?? {})).map((d) => ({ ...d, kit: true }))
+  const base: BrowserFilter[] = kind === 'Titan'
     ? [
         { key: 'rarity', label: 'Rarity', param: 'rarity', options: rarities },
         { key: 'role', label: 'Role', param: 'role', options: opts('role') },
@@ -68,6 +73,7 @@ export function browserFilters(kind: Kind): BrowserFilter[] {
         { key: 'faction', label: 'Faction', param: 'faction', options: opts('faction') },
         { key: 'soulSign', label: 'Soul Sign', param: 'sign', options: opts('soulSign') },
       ]
+  return [...base, ...kit]
 }
 
 export function boardColumns(kind: Kind) {

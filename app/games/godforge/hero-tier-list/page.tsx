@@ -14,7 +14,7 @@ const PATH = '/games/godforge/hero-tier-list'
 export const metadata = pageMeta({
   title: 'Godforge Tier List: Every Hero Ranked by Archetype',
   description:
-    "Quantum's Godforge tier list and full hero database: every hero ranked S to F within their archetype, filterable by rarity, affinity, allegiance and realm.",
+    "Quantum's Godforge tier list and full hero database: every hero ranked S to F within their archetype, filterable by rarity, affinity, allegiance, realm and kit: AoE or single-target damage, heals, debuffs, control and buffs.",
   path: PATH,
 })
 
@@ -63,6 +63,12 @@ export default async function GodforgeHeroTierListPage() {
           competes for a team slot with others who do the same job. This is an early list: every hero starts at the tier
           their rarity suggests, and the rankings are being reworked hero by hero. Filters dim heroes that don&apos;t match
           on the board, and remove them in the Grid view.
+        </p>
+        <p>
+          The kit filters (Damage, Healing, Debuffs, Control, Buffs and Utility) search every hero&apos;s skills, so you can
+          build for a boss: who brings AoE DEF Down, who heals the whole team, who destroys Max HP. Debuffs, Control and Buffs
+          have a Target switch for single-target, AoE, self or team-wide uses, and picking several shows only heroes with all
+          of them. The filters are read from the skill text, so check the hero page before you build around one.
         </p>
         <p>
           Looking for a specific fight? See the <Link prefetch={false} href="/games/godforge/dungeons">dungeon guides</Link>, or the{' '}

@@ -12,6 +12,8 @@ import TierView from "./tier/TierView"
 import TierExportBar from "./tier/TierExportBar"
 import ViewToggle, { useViewMode, CONTROL_BUTTON, CONTROL_INPUT } from "./tier/ViewToggle"
 import { CHAMPION_ROWS, CHAMPION_TITLE, TIER_COLUMNS, championRow } from "../lib/tier-rows"
+import { useFacetFilters, type FacetFilter } from "@/src/qgg/useFacetFilters"
+import type { KitTags } from "@/src/qgg/kit-filters"
 
 const SORT_OPTIONS = [
   { value: "name",     label: "Alphabetical",  icon: undefined },
@@ -230,11 +232,16 @@ function toggle(arr: string[], val: string, set: (v: string[]) => void) {
   set(arr.includes(val) ? arr.filter((x) => x !== val) : [...arr, val])
 }
 
-export default function HeroGrid({ heros, synergyDescImages = {}, dateLine }: {
+const NO_FILTERS: FacetFilter[] = []
+
+export default function HeroGrid({ heros, synergyDescImages = {}, dateLine, kits = {}, kitFilters = NO_FILTERS }: {
   heros: HeroResolved[]
   synergyDescImages?: Record<string, string>
   /** "Updated ..." line for the tier list export. */
   dateLine?: string
+  /** Kit tags per champion id and their filters (src/dcdl/lib/kit-tags.ts). */
+  kits?: Record<string, KitTags>
+  kitFilters?: FacetFilter[]
 }) {
   const [view, setView] = useViewMode("qgg:dcdl-champions-view")
   const [communityTiers, setCommunityTiers] = useState<Record<string, string>>({})
@@ -246,6 +253,7 @@ export default function HeroGrid({ heros, synergyDescImages = {}, dateLine }: {
   const [selectedRarities, setSelectedRarities] = useState<string[]>([])
   const [selectedTiers, setSelectedTiers] = useState<string[]>([])
   const [selectedWhaleSkip, setSelectedWhaleSkip] = useState<string[]>([])
+  const kit = useFacetFilters(kitFilters, { chipClass: "qkf-chip" })
 
   useEffect(() => {
     fetch('/api/votes/tally?type=champion')
@@ -267,6 +275,7 @@ export default function HeroGrid({ heros, synergyDescImages = {}, dateLine }: {
     setSelectedRarities([])
     setSelectedTiers([])
     setSelectedWhaleSkip([])
+    kit.reset()
   }
 
   const isTier = view === "tier"
@@ -281,6 +290,7 @@ export default function HeroGrid({ heros, synergyDescImages = {}, dateLine }: {
     if (selectedRarities.length > 0 && !selectedRarities.includes(hero.rarity)) return false
     if (!isTier && selectedTiers.length > 0 && !selectedTiers.includes(hero.tier ?? "")) return false
     if (selectedWhaleSkip.length > 0 && !selectedWhaleSkip.includes(hero.whaleOrSkipValue ?? "")) return false
+    if (kit.active && !kit.matches(kits[hero.id] ?? {})) return false
     return true
   }
 
@@ -291,6 +301,7 @@ export default function HeroGrid({ heros, synergyDescImages = {}, dateLine }: {
     ...selectedFactions.map((id) => FACTIONS.find((f) => f.id === id)?.label ?? id),
     ...selectedRarities,
     ...selectedWhaleSkip,
+    ...kit.activeLabels,
   ].filter(Boolean) as string[]
   const highlight = highlightParts.length > 0 ? highlightParts.join(", ") : null
   const matchCount = heros.filter(matches).length
@@ -373,6 +384,7 @@ export default function HeroGrid({ heros, synergyDescImages = {}, dateLine }: {
         <SortButton key={v} label={v} selected={selectedWhaleSkip.includes(v)} onClick={() => toggle(selectedWhaleSkip, v, setSelectedWhaleSkip)} />
       )),
     },
+    ...kit.groups,
     // Tier filter: grid only, since on the tier list the rows already are the tiers.
     ...(!isTier ? [{
       id: "tier",
@@ -395,6 +407,7 @@ export default function HeroGrid({ heros, synergyDescImages = {}, dateLine }: {
     ...selectedRarities.map((r) => ({ key: `r-${r}`, label: r, onRemove: remove(selectedRarities, r, setSelectedRarities) })),
     ...selectedWhaleSkip.map((v) => ({ key: `w-${v}`, label: v, onRemove: remove(selectedWhaleSkip, v, setSelectedWhaleSkip) })),
     ...(!isTier ? selectedTiers.map((t) => ({ key: `t-${t}`, label: `Tier ${t}`, onRemove: remove(selectedTiers, t, setSelectedTiers) })) : []),
+    ...kit.pills,
   ]
 
   return (

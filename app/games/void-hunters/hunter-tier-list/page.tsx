@@ -4,7 +4,7 @@ import { breadcrumbLd, itemListLd, pageMeta, VH_CRUMB } from '@/src/lib/seo'
 import TierBrowser from '@/src/qgg/components/TierBrowser'
 import WorldHero from '@/src/qgg/components/WorldHero'
 import { QUANTUM_TIERS, rowsFromTiers } from '@/src/qgg/tiers'
-import { getVhTieredRoster, VH_CLASSES, vhEntities, vhFilters, vhHunterPath } from '@/src/vh/lib/hunters'
+import { getVhKitTags, getVhTieredRoster, VH_CLASSES, vhEntities, vhFilters, vhHunterPath } from '@/src/vh/lib/hunters'
 
 // Tiers can be saved from the Studio editor (Supabase), so re-read them every minute.
 export const revalidate = 86400 // admin saves revalidate on demand (src/lib/revalidate-site.ts)
@@ -14,12 +14,13 @@ const PATH = '/games/void-hunters/hunter-tier-list'
 export const metadata = pageMeta({
   title: 'Void Hunters Tier List: Every Hunter Ranked by Class',
   description:
-    "Quantum's Void Hunters tier list and hunter database: every hunter ranked S to F within their class, filterable by rarity, homeland and species, with a page for each hunter's skills and lore.",
+    "Quantum's Void Hunters tier list and hunter database: every hunter ranked S to F within their class, filterable by rarity, homeland, species and what their kits do, with a page for each hunter's skills and lore.",
   path: PATH,
 })
 
 export default async function VoidHuntersTierListPage() {
   const hunters = await getVhTieredRoster()
+  const { kits, icons } = await getVhKitTags(hunters)
   const rows = rowsFromTiers(
     hunters.map((h) => ({ id: h.id, group: h.class?.[0] ?? null, tier: h.tier })),
     QUANTUM_TIERS,
@@ -43,12 +44,12 @@ export default async function VoidHuntersTierListPage() {
       />
       <section className="container w-section w-wide">
         <TierBrowser
-          entities={vhEntities(hunters)}
+          entities={vhEntities(hunters, kits)}
           rows={rows}
           tierOrder={QUANTUM_TIERS}
           columns={VH_CLASSES.map((c) => ({ key: c, label: c }))}
-          filters={vhFilters(hunters)}
-          icons={{}}
+          filters={vhFilters(hunters, kits)}
+          icons={icons}
           storageKey="qgg:vh-hunters-view"
           boardTitle="Quantum's Void Hunters Tier List"
           searchPlaceholder="Search hunters or traits…"
@@ -61,6 +62,12 @@ export default async function VoidHuntersTierListPage() {
           different job in a squad. This is an early list: every hunter starts at the tier their rarity suggests, and the
           rankings are being reworked as the game takes shape. Filters dim hunters that don&apos;t match on the board, and
           remove them in the Grid view.
+        </p>
+        <p>
+          The kit filters (Damage, Healing, Debuffs, Control, Buffs and Utility) search every hunter&apos;s skills: AoE or
+          single-target damage, who heals the squad, who inflicts Stun or Fear, who dispels. Debuffs, Control and Buffs have a
+          Target switch for single-target, AoE, self or team-wide uses, and picking several shows only hunters with all of
+          them. The filters are read from the skill text, so check the hunter page before you build around one.
         </p>
         <p>
           New to the game? Start at the <Link prefetch={false} href="/games/void-hunters/guides">Void Hunters hub</Link>, or look up any
