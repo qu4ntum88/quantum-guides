@@ -1,10 +1,11 @@
 'use client'
 
-// The body of a legacy piece's page (/games/dc-dark-legion/legacy/<id>): Gear Effects per
-// star, skill upgrade paths, classes, art and the in-game guidance, all from
-// src/dcdl/data/game/legacy/<id>.json (written by scripts/sync-dcdl-kits.mjs). The page
-// reads that file at build time and passes it in, so everything is in the HTML; this is a
-// client component only for the star scrubber.
+// A legacy piece in full: Gear Effects per star, skill upgrade paths, classes, art and the
+// in-game guidance, all from src/dcdl/data/game/legacy/<id>.json (written by
+// scripts/sync-dcdl-kits.mjs). Shown in the Signature Legacy Piece section of the owning
+// champion's page and in the legacy tier list's pop-up (the per-piece pages were folded
+// into those on 2026-12-05). `level` is the heading level of the piece's name, so the
+// section and skill headings nest under whatever page it sits in.
 
 import { useMemo, useState } from 'react'
 import TierBadge from '../TierBadge'
@@ -26,7 +27,13 @@ export type LegacyDetails = {
 
 export const LEGACY_QUALITY: Record<string, string> = { Red: 'Mythic', Orange: 'Legendary', Purple: 'Epic' }
 
-export function LegacyDetailView({ piece, data, footer }: { piece: Legacy; data: LegacyDetails | null; footer?: React.ReactNode }) {
+type Level = 1 | 2 | 3
+const H = ({ level, className, id, children }: { level: number; className: string; id?: string; children: React.ReactNode }) => {
+  const Tag = `h${Math.min(level, 6)}` as 'h2'
+  return <Tag className={className} id={id}>{children}</Tag>
+}
+
+export function LegacyDetailView({ piece, data, footer, level = 1, titleId }: { piece: Legacy; data: LegacyDetails | null; footer?: React.ReactNode; level?: Level; titleId?: string }) {
   const rows = data?.gearEffects?.rows ?? []
   const [star, setStar] = useState(Math.max(rows.length - 1, 0))
   const [showAll, setShowAll] = useState(true)
@@ -46,7 +53,7 @@ export function LegacyDetailView({ piece, data, footer }: { piece: Legacy; data:
         <div className="ld-head__body">
           <div className="ld-title-row">
             {piece.image && <img className="ld-icon" src={piece.image} alt="" />}
-            <h1 className="ld-title">{piece.name}</h1>
+            <H level={level} className="ld-title" id={titleId}>{piece.name}</H>
           </div>
           <div className="ld-chips">
             {rank && <span className={`ld-chip ld-chip--rank ld-chip--${(data?.quality || 'Red').toLowerCase()}`}>{rank}</span>}
@@ -73,7 +80,7 @@ export function LegacyDetailView({ piece, data, footer }: { piece: Legacy; data:
       {data?.gearEffects && current && (
         <section className="ld-section">
           <div className="ld-section__head">
-            <h2 className="ld-h">Gear Effects</h2>
+            <H level={level + 1} className="ld-h">Gear Effects</H>
             <span className="ld-star-label" style={{ color: starLabelColor(current[0]) }}>{current[0]}</span>
           </div>
           <StarTrack count={rows.length} value={star} onChange={setStar} />
@@ -109,7 +116,7 @@ export function LegacyDetailView({ piece, data, footer }: { piece: Legacy; data:
       {/* Skills with their upgrade paths */}
       {data && data.skills.length > 0 && (
         <section className="ld-section">
-          <h2 className="ld-h">Skills</h2>
+          <H level={level + 1} className="ld-h">Skills</H>
           {data.skills.map((s) => {
             const icon = piece.legacySkills?.find((x) => x.name.toLowerCase() === (s.name || '').toLowerCase())?.image
               ?? piece.legacySkills?.find((x) => (s.kind === 'general') === /general/i.test(x.image || ''))?.image
@@ -119,7 +126,7 @@ export function LegacyDetailView({ piece, data, footer }: { piece: Legacy; data:
                   {icon && <img src={icon} alt="" />}
                   <div>
                     <span className="ld-skill__kind">{s.kind === 'exclusive' ? `Exclusive${data.uniqueTo ? ` · ${data.uniqueTo} only` : ''}` : 'General · any wearer'}</span>
-                    <h3 className="ld-skill__name">{s.name || 'Unnamed skill'}</h3>
+                    <H level={level + 2} className="ld-skill__name">{s.name || 'Unnamed skill'}</H>
                   </div>
                 </div>
                 <ol className="ld-steps">
@@ -138,7 +145,7 @@ export function LegacyDetailView({ piece, data, footer }: { piece: Legacy; data:
 
       {data && data.guide.length > 0 && (
         <section className="ld-section">
-          <h2 className="ld-h">In-game recommendations</h2>
+          <H level={level + 1} className="ld-h">In-game recommendations</H>
           <p className="ld-sub">Champions the game&apos;s own champion guide recommends this piece for, and why.</p>
           <ul className="ld-recs">
             {data.guide.map((g) => (

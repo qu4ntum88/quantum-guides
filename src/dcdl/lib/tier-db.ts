@@ -115,6 +115,27 @@ export async function getOfficialLegacyResolved(): Promise<LegacyResolved[]> {
   return merge(getResolvedLegacy(), await getOfficialTiers('legacy'))
 }
 
+/** One dated move on an official list, logged by a database trigger (`official_tier_history`). */
+export type TierChange = { from: string | null; to: string; date: string }
+
+/**
+ * Every logged tier move on one official list, newest first, keyed by entity id (one request
+ * for the whole list). The log starts 2026-12-05: a `previous_tier` saved before that has no
+ * date and is not in here.
+ */
+export async function getTierChanges(type: OfficialType): Promise<Map<string, TierChange[]>> {
+  const rows = await rest<{ entity_id: string; from_tier: string | null; to_tier: string; changed_at: string }>(
+    `official_tier_history?select=entity_id,from_tier,to_tier,changed_at&entity_type=eq.${type}&order=changed_at.desc`
+  )
+  const out = new Map<string, TierChange[]>()
+  for (const r of rows ?? []) {
+    const list = out.get(r.entity_id) ?? []
+    list.push({ from: r.from_tier, to: r.to_tier, date: r.changed_at.slice(0, 10) })
+    out.set(r.entity_id, list)
+  }
+  return out
+}
+
 /** Have tiers ever been saved from the site? Drives the "Updated" stamp. */
 export async function getOfficialTiersUpdatedAt(): Promise<string | null> {
   const rows = await rest<{ updated_at: string }>('official_tiers?select=updated_at&order=updated_at.desc&limit=1')

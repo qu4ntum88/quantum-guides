@@ -6,6 +6,7 @@ import GuideBody from '@/src/dcdl/components/guide/GuideBody'
 import PatchNotesCard from '@/src/dcdl/components/PatchNotesCard'
 import WorldHero, { type World } from '@/src/qgg/components/WorldHero'
 import JsonLd from '@/app/components/JsonLd'
+import { fmtDay, guideUpdated } from '@/src/lib/guide-dates'
 import { articleLd, breadcrumbLd, GF_CRUMB, INV_CRUMB, pageMeta, VH_CRUMB, type Crumb } from '@/src/lib/seo'
 import { guideGame, guidePath, type GuideGame } from '@/src/lib/guide-games'
 
@@ -50,7 +51,12 @@ export async function WorldGuideArticle({ game, id }: { game: WorldGame; id: str
   const { world, crumb, short, accent } = WORLD[game]
   const { html, headings } = await renderGuideBody(guide.body)
   const path = guidePath(game, guide.id)
-  const byline = [guide.pubDate, guide.author && `by ${guide.author}`].filter(Boolean).join(' · ')
+  const updated = guideUpdated(guide.pubDate, guide.editedOn)
+  const byline = [
+    guide.pubDate && `Published ${fmtDay(guide.pubDate)}`,
+    updated && `Updated ${fmtDay(updated)}`,
+    guide.author && `by ${guide.author}`,
+  ].filter(Boolean).join(' · ')
 
   return (
     // guide-prose and the editor's "Gold" text colour read --gold; use the world's accent.
@@ -65,6 +71,7 @@ export async function WorldGuideArticle({ game, id }: { game: WorldGame; id: str
             image: guide.coverImage,
             author: guide.author,
             published: guide.pubDate,
+            modified: updated,
           }),
         ]}
       />

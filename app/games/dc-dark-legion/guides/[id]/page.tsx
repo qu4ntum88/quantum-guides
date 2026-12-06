@@ -4,6 +4,7 @@ import { getGuide, getGuidesFull } from '@/src/dcdl/lib/content-db'
 import { renderGuideBody } from '@/src/dcdl/lib/guide-render'
 import GuideBody from '@/src/dcdl/components/guide/GuideBody'
 import JsonLd from '@/app/components/JsonLd'
+import { fmtDay, guideUpdated } from '@/src/lib/guide-dates'
 import { pageMeta, articleLd, breadcrumbLd, DCDL_CRUMB } from '@/src/lib/seo'
 import '../../../godforge/game.css'
 
@@ -40,6 +41,7 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ id
 
   const { html, headings } = await renderGuideBody(guide.body)
   const { coverImage, title, tags, pubDate, author } = guide
+  const updated = guideUpdated(guide.pubDate, guide.editedOn)
 
   return (
     <main style={{ '--game-accent': 'var(--gold)' } as React.CSSProperties}>
@@ -53,6 +55,7 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ id
             image: guide.coverImage,
             author: guide.author,
             published: guide.pubDate,
+            modified: guideUpdated(guide.pubDate, guide.editedOn),
           }),
         ]}
       />
@@ -83,12 +86,15 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ id
             <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', marginBottom: '0.85rem' }}>
               {pubDate && (
                 <span style={{ fontSize: '0.82rem', color: 'rgba(255,255,255,0.5)' }}>
-                  {pubDate}
+                  Published <time dateTime={pubDate}>{fmtDay(pubDate)}</time>
+                  {updated && (
+                    <> · Updated <time dateTime={updated}>{fmtDay(updated)}</time></>
+                  )}
                 </span>
               )}
               {author && (
                 <span style={{ fontSize: '0.82rem', color: 'rgba(255,255,255,0.5)' }}>
-                  by {author}
+                  by <Link href="/about" prefetch={false} style={{ color: 'inherit' }}>{author}</Link>
                 </span>
               )}
             </div>

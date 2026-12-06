@@ -1,15 +1,19 @@
 import '../legal.css'
 import ManageCookiesButton from '../components/consent/ManageCookiesButton'
+import { CONTACT_EMAIL } from '@/src/lib/contact'
+import { pageMeta } from '@/src/lib/seo'
 
-export const metadata = {
-  title: 'Cookie Policy — Quantum Game Guides',
+export const metadata = pageMeta({
+  title: 'Cookie Policy',
   description:
-    'How Quantum Game Guides uses cookies and similar technologies — the essential cookies that keep the site running, and the optional analytics, advertising, and error-tracking you can switch on or off.',
-}
+    'How Quantum Game Guides uses cookies and similar technologies: the essential cookies that keep the site running, and the optional analytics, advertising and error tracking you can switch on or off.',
+  path: '/cookies',
+})
 
 const cookies = [
   { name: '__session, __client_uat', provider: 'Clerk', category: 'Strictly necessary', duration: 'Session / 1 year', purpose: 'Keeps you signed in for community voting and the editor.' },
   { name: 'qgg:cookie-consent-v1', provider: 'Quantum Game Guides (first-party)', category: 'Strictly necessary', duration: 'Persistent (localStorage)', purpose: 'Stores your cookie choice so this banner does not reappear on every visit.' },
+  { name: 'FCCDCF, FCNEC', provider: 'Google (consent message)', category: 'Strictly necessary', duration: '~13 months', purpose: 'Visitors in the EEA, UK and Switzerland only: stores the choice made in Google’s consent message.' },
   { name: '_ga', provider: 'Google Analytics', category: 'Analytics', duration: '2 years', purpose: 'Distinguishes one anonymous visitor from another.' },
   { name: '_ga_*', provider: 'Google Analytics', category: 'Analytics', duration: '2 years', purpose: 'Persists session state for GA4.' },
   { name: '_clck', provider: 'Microsoft Clarity', category: 'Analytics', duration: '1 year', purpose: 'Persistent Clarity user identifier.' },
@@ -41,7 +45,7 @@ export default function CookiePolicy() {
       <section className="legal-body">
         <div className="container">
           <div className="legal-content">
-            <p className="legal-updated">Last updated: July 27, 2026</p>
+            <p className="legal-updated">Last updated: December 5, 2026</p>
 
             <p>
               This Cookie Policy explains how Quantum Game Guides (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;)
@@ -128,6 +132,12 @@ export default function CookiePolicy() {
               the matching category. Our database provider, <strong>Supabase</strong>, stores site data (such as tier
               votes and guide content) on its servers but does not set cookies in your browser.
             </p>
+            <p>
+              <strong>Visitors in the European Economic Area, the UK and Switzerland</strong> are asked for consent through
+              Google&apos;s consent message (a Google-certified consent platform) instead of our banner. Choices made there
+              control advertising and analytics in the same way, and the <strong>Cookie Preferences</strong> link in the
+              footer reopens it.
+            </p>
 
             <h2>How can I control cookies on my browser?</h2>
             <p>
@@ -174,8 +184,10 @@ export default function CookiePolicy() {
 
             <h2>Where can I get further information?</h2>
             <p>
-              If you have questions about our use of cookies or other technologies, reach us through our{' '}
-              <a href="https://discord.gg/BSPQuvGdSP" target="_blank" rel="noopener noreferrer">Discord community</a>.
+              If you have questions about our use of cookies or other technologies, email{' '}
+              <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or reach us through our{' '}
+              <a href="https://discord.gg/BSPQuvGdSP" target="_blank" rel="noopener noreferrer">Discord community</a>. Our{' '}
+              <a href="/privacy-policy">Privacy Policy</a> explains what data each service receives.
             </p>
 
             <h2>Change your preferences</h2>

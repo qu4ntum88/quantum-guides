@@ -1,11 +1,12 @@
 import Link from 'next/link'
 import './about.css'
 import { pageMeta } from '@/src/lib/seo'
+import { CONTACT_EMAIL, BUSINESS_EMAIL, DISCORD_HANDLE } from '@/src/lib/contact'
 
 export const metadata = pageMeta({
   title: 'About Quantum',
   description:
-    'Quantum is a gacha and strategy game content creator behind Quantum Game Guides: DC: Dark Legion tier lists, team building, guides and YouTube videos, plus Void Hunters, Invokers and Godforge.',
+    'Quantum is the content creator behind Quantum Game Guides and the Quantum | Game Guides YouTube channel: how the tier lists and Whale or Skip reviews are made, corrections, independence and how to get in touch.',
   path: '/about',
 })
 
@@ -39,12 +40,24 @@ export default async function About() {
         <div className="container">
           <div className="about-grid">
             <div className="bio-section">
-              <h2>Who I Am</h2>
+              <h2>Who Quantum Is</h2>
               <p>
-                Quantum is a gaming content creator focused primarily on mobile hero collector RPGs. He covers DC: Dark Legion first and foremost, plus Void Hunters, Invokers: Titan Legacy and Godforge — games where team-building, progression knowledge, and up-to-date tier information actually matter. When he&apos;s not grinding out guides or making videos, you can find him enjoying an ice cold Mountain Dew Baja Blast Zero and playing World of Warcraft: Forever.
+                Quantum is a gaming content creator focused on mobile hero collector RPGs, and the person behind both this site and the{' '}
+                <a href="https://www.youtube.com/@Quantumx86" target="_blank" rel="noopener noreferrer">Quantum | Game Guides</a> YouTube
+                channel. The channel started in August 2023 and, as of December 2026, has more than 6,500 subscribers, over 600 videos and
+                upwards of 1.6 million views, watched mostly in the United States, the UK, Canada and Germany.
               </p>
               <p>
-                This site exists because good game information is scattered, outdated, or locked behind Discord walls. The goal is to keep it organized, honest, and community-driven — with live tier voting so the wisdom-of-the-crowd stays current as metas shift.
+                DC: Dark Legion is his main game, and he has played it since its first test: the landscape beta in 2024, the portrait
+                beta in September 2024, soft launch in November 2024 and the global launch in March 2025. He plays on Server 200, the
+                game&apos;s oldest server. He has made Whale or Skip reviews of more than 40 champions since February 2025, covers
+                each update and event as it lands, and tests teams on his own account. He also covers Godforge, Invokers:
+                Titan Legacy and Void Hunters, including their public tests. When he&apos;s not grinding out guides or making videos, you
+                can find him enjoying an ice cold Mountain Dew Baja Blast Zero and playing World of Warcraft: Forever.
+              </p>
+              <p>
+                This site exists because good game information is scattered, outdated, or locked behind Discord walls. The goal is to
+                keep it organized, honest and current, and to show the working behind every recommendation.
               </p>
 
               <h3>Connect</h3>
@@ -94,6 +107,57 @@ export default async function About() {
                 </a>
               </p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="about-site">
+        <div className="container">
+          <h2 className="site-section-heading">How the Site Works</h2>
+          <div className="about-method">
+            <h3>Tier lists</h3>
+            <p>
+              The DC: Dark Legion champion tier list is Quantum&apos;s own ranking, not a vote, and the legacy piece list is ranked
+              jointly with Tyvokka. Champions are judged on what they do for a team in the modes that matter most (PvP, Combat Cycle
+              bosses and the main PvE content) and on what they cost to build. The lists change when a new champion, legacy piece or
+              balance update shifts the meta, and a champion who moved shows the tier it came from. Members can cast their own votes,
+              and the community result is always shown separately from Quantum&apos;s ranking.
+            </p>
+            <h3>Whale or Skip reviews</h3>
+            <p>
+              Each new champion gets a review that ends in a verdict: whale (worth spending on), skip, or somewhere in between. The
+              verdict weighs the kit, the legacy piece, which teams the champion fits, and how much it costs to make them work, for
+              both spenders and free-to-play players. If a later update changes the verdict, the review says so with a dated note
+              rather than being quietly rewritten.
+            </p>
+            <h3>Where the information comes from</h3>
+            <p>
+              Quantum&apos;s own gameplay, official patch notes and announcements, and public tests. Only content that is already
+              released or publicly announced goes on the site.
+            </p>
+            <h3>Corrections</h3>
+            <p>
+              If something is wrong, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or message {DISCORD_HANDLE} on
+              Discord. Errors are fixed on the page itself, and a guide that changes after publishing shows an &ldquo;Updated&rdquo; date
+              under its title.
+            </p>
+            <h3>Independence</h3>
+            <p>
+              No developer or publisher pays for coverage, and no one can buy a tier placement. Ads on the site are run by Google
+              AdSense and do not influence rankings. Any sponsored content, in videos or on the site, is labelled as sponsored.
+              Business inquiries go to <a href={`mailto:${BUSINESS_EMAIL}`}>{BUSINESS_EMAIL}</a>.
+            </p>
+            <h3>How AI is used</h3>
+            <p>
+              Guides are written and edited using Quantum&apos;s YouTube videos, gameplay, and personal game knowledge. AI tools assist
+              with steps that can be replicated (including, but not limited to, creation of templates, fact checking, and data
+              validation). All information posted on this website is human-reviewed and approved. In the event you notice something
+              that is incorrect, please contact <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or reach out on Discord{' '}
+              {DISCORD_HANDLE}.
+            </p>
+            <p>
+              More ways to get in touch are on the <Link href="/contact" prefetch={false}>Contact</Link> page.
+            </p>
           </div>
         </div>
       </section>

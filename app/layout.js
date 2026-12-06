@@ -86,6 +86,10 @@ export default function RootLayout({ children }) {
         <footer className="footer">
           <p>&copy; 2026 Quantum Game Guides. All rights reserved.</p>
           <p className="footer-links">
+            <a href="/about">About</a>
+            <span className="sep">·</span>
+            <a href="/contact">Contact</a>
+            <span className="sep">·</span>
             <a href="/privacy-policy">Privacy Policy</a>
             <span className="sep">·</span>
             <a href="/terms">Terms &amp; Conditions</a>

@@ -1,4 +1,5 @@
 import { getResolvedHeros } from '@/src/dcdl/lib/data'
+import { getOfficialHeros } from '@/src/dcdl/lib/tier-db'
 import { renderCard, renderLogoCard, publicImage, OG_SIZE, OG_CONTENT_TYPE } from '@/src/lib/og'
 
 // Share card for a champion: full art, name, rarity/class, Quantum's tier.
@@ -14,7 +15,7 @@ export function generateStaticParams() {
 
 export default async function Image({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
-  const hero = getResolvedHeros().find((h) => h.id === id)
+  const hero = (await getOfficialHeros()).find((h) => h.id === id)
   if (!hero) return renderLogoCard('DC: Dark Legion')
   const art = (await publicImage(hero.imageFull)) ?? (await publicImage(hero.imageHeadshot))
   const [name, variant] = hero.name.split(/\s*\((.*)\)\s*$/)

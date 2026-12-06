@@ -30,6 +30,7 @@ Rules that come up every time:
 - **A teaser is not a release.** "Coming next week", "get ready", "he's still out there", a roadmap or a feedback-report plan are announcements. Write them as "planned" or "announced", with the date of the post, and never as "out".
 - Dev plans are always "subject to change": say so when a draft leans on them.
 - **Facts only from the posts.** If a post doesn't name it (e.g. which legacy piece came with an ascension), don't guess; leave it out and flag it for Quantum.
+- **Linking a legacy piece:** there are no legacy piece pages (since 2026-12-05). Link a unique piece to its owner's champion page with `#legacy` (owners in `src/dcdl/data/legacy-owners.json`) and a shared piece to `/games/dc-dark-legion/legacy-tier-list?piece=<id>`. Old `/legacy/<id>` links in stored guides are rewritten when the guide renders, so they still work.
 - Direction matters: "slightly adjusted Green Arrow's base Attack" is a `change`, not a buff or nerf, because the post doesn't say which way.
 - Some DCDL content rolls out per server ("Hypertime Tracker updates on some servers"). Use the History `servers` note, never claim a global date.
 - Void Hunters is pre-launch: everything is a test, a plan or a dev update. Godforge is in beta tests (Duels minigame, Beta 2). Say so.

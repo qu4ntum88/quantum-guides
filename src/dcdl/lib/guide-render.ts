@@ -1,4 +1,5 @@
 import { unified } from 'unified'
+import { legacyHref } from './legacy-links'
 import remarkParse from 'remark-parse'
 import remarkGfm from 'remark-gfm'
 import remarkRehype from 'remark-rehype'
@@ -92,9 +93,20 @@ function processCallouts(html: string): string {
   )
 }
 
+// Legacy pieces lost their own pages on 2026-12-05. Guides written before then link to
+// /games/dc-dark-legion/legacy/<id>; point those links straight at the piece's new home
+// (its owner's champion page, or the tier list pop-up) instead of through a redirect,
+// without editing the stored guides (an edit would stamp them "Updated").
+const OLD_LEGACY_LINK = /href="(?:https:\/\/www\.quantumgameguides\.com)?\/games\/dc-dark-legion\/legacy\/([a-z0-9_]+)\/?"/g
+const relinkLegacy = (html: string) =>
+  html.replace(OLD_LEGACY_LINK, (m, id: string) => (id === 'community' ? m : `href="${legacyHref(id).replace(/&/g, '&amp;')}"`))
+
 export async function renderGuideBody(body: string): Promise<{ html: string; headings: Heading[] }> {
   const parsed = parseGuideBody(body)
-  if (parsed.format === 'blocks') return extractAndIdHeadings(blocksToHtml(parsed.blocks))
+  if (parsed.format === 'blocks') {
+    const r = extractAndIdHeadings(blocksToHtml(parsed.blocks))
+    return { ...r, html: relinkLegacy(r.html) }
+  }
   const withIds = extractAndIdHeadings(await renderMarkdown(stripAstroSyntax(parsed.markdown)))
-  return { html: processCallouts(withIds.html), headings: withIds.headings }
+  return { html: relinkLegacy(processCallouts(withIds.html)), headings: withIds.headings }
 }

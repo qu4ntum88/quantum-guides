@@ -17,7 +17,14 @@ import StrategyGuide, { type InGameGuide } from '@/src/dcdl/components/champion/
 import EntityHistory from '@/src/dcdl/components/history/EntityHistory'
 import ChampionEventStrip from '@/src/dcdl/components/history/ChampionEventStrip'
 import { getEntityHistory } from '@/src/dcdl/lib/history-db'
+import SignatureLegacy, { type SignaturePiece } from '@/src/dcdl/components/champion/SignatureLegacy'
+import { getLegacyDetails } from '@/src/dcdl/lib/legacy-details'
+import { uniquePiecesOf } from '@/src/dcdl/lib/legacy-links'
+import '@/src/dcdl/components/legacy/legacy-detail.css'
 import { getGuide } from '@/src/dcdl/lib/content-db'
+import { getOfficialHeros, getTierChanges } from '@/src/dcdl/lib/tier-db'
+import { fmtDay } from '@/src/lib/guide-dates'
+import championUpdated from '@/src/dcdl/data/champion-updated.json'
 import JsonLd from '@/app/components/JsonLd'
 import { breadcrumbLd, DCDL_CRUMB } from '@/src/lib/seo'
 import fs from 'fs'
@@ -57,7 +64,7 @@ export function generateStaticParams() {
 // engines instead of inheriting the generic site title/description.
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params
-  const hero = getResolvedHeros().find((h) => h.id === id)
+  const hero = (await getOfficialHeros()).find((h) => h.id === id)
   if (!hero) return {}
 
   const canonical = `/games/dc-dark-legion/heros/${hero.id}`
@@ -93,7 +100,9 @@ const Null = () => <span style={{ color: '#ef4444', fontWeight: 700 }}>null</spa
 
 export default async function HeroPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
-  const allHeros = getResolvedHeros().slice().sort((a, b) => a.name.localeCompare(b.name))
+  // Same tier source as the tier list (Supabase first, heros.json fallback), so the badge,
+  // the take card and the list never disagree between a tier save and the next commit.
+  const allHeros = (await getOfficialHeros()).slice().sort((a, b) => a.name.localeCompare(b.name))
   const hero = allHeros.find((h) => h.id === id)
   if (!hero) return notFound()
 
@@ -109,6 +118,30 @@ export default async function HeroPage({ params }: { params: Promise<{ id: strin
   const history = await getEntityHistory('dcdl', 'champion', hero.id)
   // The full review guide, linked only once it is approved (getGuide returns approved guides only).
   const review = hero.reviewGuide ? await getGuide(hero.reviewGuide).catch(() => null) : null
+
+  // Dated tier moves (official_tier_history, logged since 2026-12-05). An older previousTier has no date.
+  const lastMove = ((await getTierChanges('champion')).get(hero.id) ?? []).find((c) => c.from && c.to === hero.tier) ?? null
+  const tierNote = lastMove
+    ? ` (moved from ${lastMove.from} on ${fmtDay(lastMove.date)})`
+    : hero.previousTier && hero.previousTier !== hero.tier ? ` (previously ${hero.previousTier})` : ''
+  // "Last updated": the last commit that changed this champion's data (champion-updated.json,
+  // kept by the commit hook) or a later tier move saved on the site.
+  const lastUpdated = [(championUpdated as Record<string, string>)[hero.id], lastMove?.date]
+    .filter((d): d is string => !!d).sort().pop() ?? null
+
+  // This champion's unique legacy piece(s), shown in full in the Signature Legacy Piece section.
+  const allLegacy = getResolvedLegacy()
+  const signature: SignaturePiece[] = await Promise.all(
+    uniquePiecesOf(hero.id)
+      .map((pid) => allLegacy.find((l) => l.id === pid))
+      .filter((l): l is NonNullable<typeof l> => !!l)
+      .map(async (piece) => ({
+        piece,
+        details: getLegacyDetails(piece.id),
+        history: await getEntityHistory('dcdl', 'legacy', piece.id),
+        alsoUsedBy: piece.champions.filter((h) => h.id !== hero.id),
+      })),
+  )
 
   const linkedAscended = hero.ascendsTo ? (allHeros.find((h) => h.id === hero.ascendsTo) ?? null) : null
   const linkedBase = hero.ascendedFrom ? (allHeros.find((h) => h.id === hero.ascendedFrom) ?? null) : null
@@ -158,6 +191,11 @@ export default async function HeroPage({ params }: { params: Promise<{ id: strin
           )}
           <PageTierBadges quantumTier={hero.tier} entityType="champion" entityId={id} />
           <PageEntryBadges isNew={hero.isNew} isP2W={hero.isP2W} isWatching={hero.isWatching} previousTier={hero.previousTier} currentTier={hero.tier} />
+          {lastUpdated && (
+            <p style={{ margin: 0, fontSize: '0.8rem', color: '#9a9ab0' }}>
+              Last updated <time dateTime={lastUpdated}>{fmtDay(lastUpdated)}</time>
+            </p>
+          )}
           {hero.starBreakpoint && (
             <div style={{ display: 'flex', gap: '2px', fontSize: '1.6rem', lineHeight: 1 }}>
               {Array.from({ length: 5 }, (_, i) => (
@@ -213,6 +251,13 @@ export default async function HeroPage({ params }: { params: Promise<{ id: strin
         {/* Quantum's Take */}
         <div className="card">
           <h2>Quantum&apos;s Take</h2>
+          {hero.tier && (
+            <p style={{ marginBottom: '1rem' }}>
+              Current tier: <G>{hero.tier}</G>{tierNote}, on the{' '}
+              <a href="/games/dc-dark-legion/champion-tier-list" style={{ color: 'var(--gold)' }}>champion tier list</a>.
+              {review?.pubDate && <> The take below is from my review of {fmtDay(review.pubDate)} and reflects the game at that time; the tier is kept current.</>}
+            </p>
+          )}
           <p style={{ marginBottom: '1rem' }}>
             <G>{firstName}</G> is a{' '}
             {hero.rarity ? <G>{hero.rarity} </G> : <><Null />{' '}</>}
@@ -270,7 +315,7 @@ export default async function HeroPage({ params }: { params: Promise<{ id: strin
           <StrategyGuide
             guide={gameData.guide}
             notes={hero.guideNotes}
-            legacy={getResolvedLegacy()}
+            legacy={allLegacy}
             heros={allHeros}
           >
             {hero.uniqueLegacyRequired && (
@@ -304,6 +349,8 @@ export default async function HeroPage({ params }: { params: Promise<{ id: strin
           skills={hero.skills ?? []}
           upgrades={hero.upgrades ?? []}
         />
+
+        <SignatureLegacy firstName={firstName} pieces={signature} />
 
         {gameData && (
           <ChampionGameData

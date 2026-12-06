@@ -18,12 +18,17 @@ import { DEFAULT_GUIDE_GAME, toGuideGame, type GuideGame } from '@/src/lib/guide
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL
 const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
 
-async function fetchTable<T>(table: string, order = 'sort.asc', filter = ''): Promise<T[] | null> {
+/** Cache tag on every CMS read; `revalidateSite()` expires it after an admin save. */
+export const CMS_TAG = 'cms'
+
+async function fetchTable<T>(table: string, order = 'sort.asc', filter = '', fresh = false): Promise<T[] | null> {
   if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return null
   try {
     const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}?select=*&order=${order}${filter}`, {
       headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` },
-      next: { revalidate: 86400 },
+      // `fresh` skips the data cache (the sitemap): a build can otherwise bake in a
+      // day-old copy of the table, which is how the Dec 2026 sitemap lost 36 guides.
+      ...(fresh ? { cache: 'no-store' as const } : { next: { revalidate: 86400, tags: [CMS_TAG] } }),
     })
     if (!res.ok) return null
     return (await res.json()) as T[]
@@ -41,6 +46,8 @@ export type GuideMeta = {
   description: string
   author: string | null
   pubDate: string | null
+  /** Last change to a published guide's text (DB trigger), else null. */
+  editedOn: string | null
   coverImage: string | null
   tags: string[]
 }
@@ -84,6 +91,7 @@ type GuideRow = {
   body: string | null
   author: string | null
   pub_date: string | null
+  edited_on?: string | null
   cover_image: string | null
   tags: string[] | null
   event_type: string | null
@@ -122,6 +130,7 @@ const rowToGuideFull = (r: GuideRow): GuideFull => ({
   description: r.description ?? '',
   author: r.author ?? null,
   pubDate: normDate(r.pub_date),
+  editedOn: normDate(r.edited_on),
   coverImage: r.cover_image ?? null,
   tags: r.tags ?? [],
   body: r.body ?? '',
@@ -152,6 +161,7 @@ function readGuideFiles(): GuideFull[] {
       description: data.description ? String(data.description) : '',
       author: data.author ? String(data.author) : null,
       pubDate: normDate(data.pubDate),
+      editedOn: null,
       coverImage: data.coverImage ? String(data.coverImage) : null,
       tags: Array.isArray(data.tags) ? (data.tags as string[]) : [],
       body: content,
@@ -205,19 +215,19 @@ function sortGuides<T extends { pubDate: string | null }>(guides: T[]): T[] {
 // ── Public API ───────────────────────────────────────────────────────────────
 
 /** Published guides for one game's section (default DCDL); `'all'` for every game (the sitemap). */
-export async function getGuidesFull(game: GuideGame | 'all' = DEFAULT_GUIDE_GAME): Promise<GuideFull[]> {
+export async function getGuidesFull(game: GuideGame | 'all' = DEFAULT_GUIDE_GAME, fresh = false): Promise<GuideFull[]> {
   // Only approved rows are public. RLS already hides pending editor
   // submissions from the anon key; the explicit filter makes that intent
   // visible at the call site rather than depending on policy alone.
   // The file fallback is decided on the whole table, not per game, so an empty
   // Invokers section stays empty instead of falling back to the DCDL files.
-  const rows = await fetchTable<GuideRow>('guides', 'pub_date.desc', '&status=eq.approved')
+  const rows = await fetchTable<GuideRow>('guides', 'pub_date.desc', '&status=eq.approved', fresh)
   const guides = rows && rows.length > 0 ? rows.map(rowToGuideFull) : readGuideFiles()
   return sortGuides(game === 'all' ? guides : guides.filter((g) => g.game === game))
 }
 
-export async function getGuidesList(game: GuideGame | 'all' = DEFAULT_GUIDE_GAME): Promise<GuideMeta[]> {
-  const guides = await getGuidesFull(game)
+export async function getGuidesList(game: GuideGame | 'all' = DEFAULT_GUIDE_GAME, fresh = false): Promise<GuideMeta[]> {
+  const guides = await getGuidesFull(game, fresh)
   return guides.map(({ body: _body, eventType: _e, eventDates: _d, recommendedFor: _r, keyRewards: _k, ...meta }) => meta)
 }
 

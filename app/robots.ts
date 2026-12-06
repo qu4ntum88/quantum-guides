@@ -47,7 +47,8 @@ export default function robots(): MetadataRoute.Robots {
         disallow: '/',
       },
     ],
-    sitemap: `${BASE}/sitemap.xml`,
+    // guides have their own live sitemap (see app/guides-sitemap.xml/route.ts)
+    sitemap: [`${BASE}/sitemap.xml`, `${BASE}/guides-sitemap.xml`],
     host: BASE,
   }
 }

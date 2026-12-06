@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { legacyHref } from '@/src/dcdl/lib/legacy-links'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getResolvedHeros, getLegacy } from '@/src/dcdl/lib/data'
@@ -46,7 +47,7 @@ export default async function CommunityTierListPage({ params }: Params) {
         name: l.name,
         img: l.image ?? null,
         tier: l.tier as string,
-        href: `/games/dc-dark-legion/legacy/${l.id}`,
+        href: legacyHref(l.id),
       }))
     : applyTierList(getResolvedHeros(), list.entries).map((h) => ({
         id: h.id,

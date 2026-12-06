@@ -1,4 +1,5 @@
-import { revalidatePath } from 'next/cache'
+import { revalidatePath, revalidateTag } from 'next/cache'
+import { CMS_TAG } from '@/src/dcdl/lib/content-db'
 
 /**
  * Rebuild every page on its next visit. Called by the LIVE admin routes after a
@@ -15,5 +16,10 @@ import { revalidatePath } from 'next/cache'
  * straight to Supabase) shows within a day, or on the next deploy.
  */
 export function revalidateSite() {
+  // expire the cached CMS reads too: a page rebuilt from a day-old copy of the
+  // guides table would otherwise still miss the change
+  revalidateTag(CMS_TAG, { expire: 0 })
   revalidatePath('/', 'layout')
+  // sitemap.ts is a static route handler, outside the layout, so it needs its own call
+  revalidatePath('/sitemap.xml')
 }

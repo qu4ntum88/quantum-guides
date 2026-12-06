@@ -112,3 +112,60 @@
   .ld-recs li { grid-template-columns: 1fr; gap: 0.3rem; }
 }
 @media (prefers-reduced-motion: reduce) { .ld-track__dot { transition: none; } }
+
+/* Signature Legacy Piece section on champion pages (SignatureLegacy.tsx) */
+.sig-legacy { scroll-margin-top: 5rem; }
+.sig-legacy__intro { margin: 0.5rem 0 1.25rem; line-height: 1.65; color: #cfcae0; }
+.sig-legacy__piece + .sig-legacy__piece { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.sig-legacy .ld-panel { max-width: none; box-shadow: none; }
+.sig-legacy__also { margin-top: 1.25rem; }
+.sig-legacy__also h4 { font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: #a9a3bd; margin: 0 0 0.6rem; }
+.sig-legacy__champs { display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); }
+.sig-legacy__champ {
+  display: flex; flex-direction: column; align-items: center; gap: 0.35rem; padding: 0.55rem 0.4rem;
+  border-radius: 0.5rem; text-decoration: none; background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08); color: #e9e6f2; font-size: 0.72rem; text-align: center; line-height: 1.25;
+}
+.sig-legacy__champ:hover { border-color: var(--gold); }
+.sig-legacy__champ img { width: 3.25rem; height: 3.25rem; object-fit: cover; border-radius: 0.4rem; }
+.sig-legacy .eh { margin-top: 1.25rem; }
+.sig-legacy__more { margin: 1rem 0 0; font-size: 0.85rem; }
+.sig-legacy__more a { color: var(--gold); }
+
+/* Legacy tier list pop-up (LegacyPopup.tsx) */
+.ld-backdrop {
+  position: fixed; inset: 0; z-index: 1100; overflow-y: auto; overscroll-behavior: contain;
+  background: rgba(4, 2, 10, 0.78); backdrop-filter: blur(3px);
+  display: flex; justify-content: center; align-items: flex-start; padding: 3rem 1rem;
+}
+.ld-panel--modal { max-width: 54rem; }
+.ld-close {
+  position: absolute; top: 0.6rem; right: 0.75rem; width: 2.25rem; height: 2.25rem; border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(0, 0, 0, 0.35); color: #fff;
+  font-size: 1.4rem; line-height: 1; cursor: pointer;
+}
+.ld-close:hover { border-color: var(--gold, #f5c518); }
+.ld-owner { margin: 1.25rem 0 0; line-height: 1.6; color: #cfcae0; font-size: 0.9rem; }
+.ld-owner a { color: var(--gold, #f5c518); font-weight: 700; }
+.ld-panel--modal .eh { margin-top: 1.25rem; }
+.ld-panel--modal .ld-foot .ld-link { margin-top: 0; font-size: 0.82rem; }
+@media (max-width: 600px) {
+  .ld-backdrop { padding: 0.5rem; }
+}
+
+/* Sortable table of every piece under the legacy tier list (LegacyTable.tsx) */
+.lt-wrap { overflow-x: auto; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 0.5rem; }
+.lt-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; min-width: 760px; }
+.lt-table th { text-align: left; padding: 0.55rem 0.6rem; background: rgba(255, 255, 255, 0.04); color: #a9a3bd; font-weight: 600; white-space: nowrap; }
+.lt-table th button { background: none; border: none; padding: 0; color: inherit; font: inherit; cursor: pointer; }
+.lt-table th button:hover { color: var(--gold, #f5c518); }
+.lt-table td { padding: 0.5rem 0.6rem; border-top: 1px solid rgba(255, 255, 255, 0.06); vertical-align: middle; color: #e3dff0; }
+.lt-table td a { color: var(--gold, #f5c518); }
+.lt-piece { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; text-decoration: none; }
+.lt-piece img { width: 2rem; height: 2.5rem; object-fit: cover; border-radius: 0.25rem; flex-shrink: 0; }
+.lt-muted { color: #777; font-size: 0.78rem; }
+
+/* Intro copy on the legacy tier list */
+.legacy-intro { max-width: 860px; }
+.legacy-intro h2 { font-family: 'Unbounded', sans-serif; font-size: 1.1rem; color: var(--gold, #f5c518); margin: 0 0 0.6rem; }
+.legacy-intro p { line-height: 1.7; color: #cfcae0; margin: 0 0 0.8rem; font-size: 0.95rem; }

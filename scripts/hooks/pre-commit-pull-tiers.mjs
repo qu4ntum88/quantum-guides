@@ -121,7 +121,7 @@ try {
   staged = git(['diff', '--cached', '--name-only', '--', DATA_DIR, ...OTHER_STAMPED])
     .split('\n')
     .map((s) => s.trim())
-    .filter((s) => s.endsWith('.json') && !s.endsWith('data-updated.json'))
+    .filter((s) => s.endsWith('.json') && !s.endsWith('data-updated.json') && !s.endsWith('champion-updated.json'))
 } catch {
   finish()
 }
@@ -143,6 +143,20 @@ if (fingerprint([STAMP_FILE]) !== beforeStamp) {
   } catch {
     // Non-fatal: the stamp is written, just not staged.
   }
+}
+
+// Per-champion "Last updated" dates (champion-updated.json): only champions whose heros.json
+// entry or game-data file really changed get today.
+const CHAMP_STAMP = `${DATA_DIR}/champion-updated.json`
+const beforeChamp = fingerprint([CHAMP_STAMP])
+try {
+  node(['scripts/stamp-champion-dates.mjs'])
+  if (fingerprint([CHAMP_STAMP]) !== beforeChamp) {
+    git(['add', '--', CHAMP_STAMP])
+    notes.push("Stamped today's date on the changed champions in champion-updated.json.")
+  }
+} catch {
+  // best-effort
 }
 
 finish()

@@ -1,4 +1,5 @@
 import { getDataLastUpdated } from '@/src/dcdl/lib/data'
+import { legacyHref } from '@/src/dcdl/lib/legacy-links'
 import {
   getArchive, getBleedRules, getCaveats, getChampionFirsts, getChampionReruns, getDevStatements,
   getMilestones, getObservations, getQuantumsTake, formatDate,
@@ -93,7 +94,7 @@ export default function EventHistoryPage() {
                 <p>{fact.what}</p>
                 {legacy && (
                   <p className="evh-champ-legacy">
-                    Legacy: <a href={`/games/dc-dark-legion/legacy/${legacy.id}`}>{legacy.name}</a> ({formatDate(legacy.date)})
+                    Legacy: <a href={legacyHref(legacy.id)}>{legacy.name}</a> ({formatDate(legacy.date)})
                   </p>
                 )}
                 <SourceLine sources={fact.sources} />

@@ -1,8 +1,13 @@
+import Link from 'next/link'
 import '../legal.css'
+import { pageMeta } from '@/src/lib/seo'
+import { CONTACT_EMAIL, BUSINESS_EMAIL, DISCORD_URL } from '@/src/lib/contact'
 
-export const metadata = {
-  title: 'Disclaimer — Quantum Game Guides',
-}
+export const metadata = pageMeta({
+  title: 'Disclaimer',
+  description: 'Quantum Game Guides is an independent fan site, not affiliated with the developers or publishers of the games it covers. How tier lists, ads and sponsorships work.',
+  path: '/disclaimer',
+})
 
 export default function Disclaimer() {
   return (
@@ -16,15 +21,17 @@ export default function Disclaimer() {
       <section className="legal-body">
         <div className="container">
           <div className="legal-content">
-            <p className="legal-updated">Last updated: May 5, 2026</p>
+            <p className="legal-updated">Last updated: December 5, 2026</p>
 
             <h2>Fan Site — No Affiliation</h2>
             <p>
               Quantum Game Guides is an independent fan site created by and for players of mobile and hero collector RPGs. We are not affiliated with, endorsed by, sponsored by, or officially connected to any of the game developers or publishers whose games are covered on this site, including:
             </p>
             <ul>
-              <li><strong>DC: Dark Legion</strong> — DC Comics, Warner Bros. Discovery, and any associated developers or publishers</li>
-              <li><strong>Void Hunters</strong> — associated developers and publishers</li>
+              <li><strong>DC: Dark Legion</strong> — FunPlus International AG, DC Comics, Warner Bros. Discovery, and any associated developers or publishers</li>
+              <li><strong>Godforge</strong> — Fateless Ltd. and any associated developers or publishers</li>
+              <li><strong>Invokers: Titan Legacy</strong> — HitZone Games and any associated developers or publishers</li>
+              <li><strong>Void Hunters</strong> — Artifex Mundi and any associated developers or publishers</li>
             </ul>
             <p>
               All game names, logos, characters, artwork, and trademarks featured on this site are the property of their respective owners. Their use here is for fan, commentary, and informational purposes and does not imply any ownership or endorsement.
@@ -38,14 +45,17 @@ export default function Disclaimer() {
               Always cross-reference important decisions with current in-game data and official sources.
             </p>
 
-            <h2>Community Tier Lists</h2>
+            <h2>Tier Lists</h2>
             <p>
-              Tier ratings displayed on this site represent aggregated community votes submitted by registered users. They reflect community opinion at a point in time and do not constitute professional game advice. Tier positions shift as the meta evolves, new content is released, or new votes are submitted. No tier rating should be treated as definitive.
+              The main tier lists on this site are Quantum&apos;s own rankings (the DC: Dark Legion legacy list is ranked jointly with Tyvokka). Community vote results are shown separately, as the combined votes of registered users, and creator tier lists are the opinion of the creator named on them. The Invokers per-boss rankings are the game&apos;s official lists, shown as published. All of them reflect a point in time and are opinion, not professional advice: they shift as the meta evolves and new content is released.
             </p>
 
             <h2>Advertising Disclosure</h2>
             <p>
-              This site displays advertising through Google AdSense. Advertising revenue helps support the operation of this site. The presence of ads does not influence our content, tier ratings, or game coverage decisions. We receive no direct compensation from game developers for coverage.
+              This site displays advertising through Google AdSense. Advertising revenue helps support the operation of this site. The presence of ads does not influence our content, tier ratings, or game coverage decisions. We receive no direct compensation from game developers for coverage, and no one can pay for a tier placement.
+            </p>
+            <p>
+              Quantum takes part in content creator programs run by some of the games covered here, which can include early access to information under a non-disclosure agreement. This site only covers content that has been released or publicly announced. Any sponsored content, in videos or on this site, is labelled as sponsored. Business inquiries go to <a href={`mailto:${BUSINESS_EMAIL}`}>{BUSINESS_EMAIL}</a>.
             </p>
             <p>
               Links to external resources (official game sites, databases, Discord servers) are provided as a convenience to visitors and do not represent a paid or sponsored relationship unless explicitly stated.
@@ -58,7 +68,7 @@ export default function Disclaimer() {
 
             <h2>Contact</h2>
             <p>
-              For questions or concerns, reach us through our <a href="https://discord.gg/BSPQuvGdSP" target="_blank" rel="noopener noreferrer">Discord community</a> or via <a href="https://www.youtube.com/@Quantumx86" target="_blank" rel="noopener noreferrer">YouTube</a>.
+              For corrections, questions or concerns, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or see the <Link href="/contact" prefetch={false}>Contact</Link> page. You can also reach us through our <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer">Discord community</a>. We are a fan site and can&apos;t help with game accounts, purchases or bans; please contact the game&apos;s own support for those.
             </p>
           </div>
         </div>

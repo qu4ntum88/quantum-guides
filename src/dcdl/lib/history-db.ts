@@ -67,3 +67,33 @@ export async function getEntityHistory(game: GuideGame, entityType: HistoryEntit
     return []
   }
 }
+
+/** Every approved entry of one entity type, grouped by entity id (one request; the legacy tier list's pop-ups). */
+export async function getAllEntityHistory(game: GuideGame, entityType: HistoryEntityType): Promise<Record<string, HistoryEntry[]>> {
+  if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return {}
+  const q = new URLSearchParams({
+    select: 'id,entity_id,event_date,kind,title,body,take,servers,author',
+    game: `eq.${game}`,
+    entity_type: `eq.${entityType}`,
+    status: 'eq.approved',
+    order: 'event_date.desc,created_at.desc',
+  })
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/entity_history?${q}`, {
+      headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` },
+      next: { revalidate: 86400 },
+    })
+    if (!res.ok) return {}
+    const rows = (await res.json()) as (Row & { entity_id: string })[]
+    const out: Record<string, HistoryEntry[]> = {}
+    for (const r of rows) {
+      ;(out[r.entity_id] ??= []).push({
+        id: r.id, eventDate: r.event_date, kind: r.kind, title: r.title, body: r.body,
+        take: r.take, servers: r.servers, author: r.author,
+      })
+    }
+    return out
+  } catch {
+    return {}
+  }
+}

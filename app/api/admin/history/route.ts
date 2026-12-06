@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { LEGACY_LIST, legacyOwner } from '@/src/dcdl/lib/legacy-links'
 import { revalidatePath } from 'next/cache'
 import { supabaseAdmin } from '@/src/lib/supabase'
 import { requireRole } from '@/src/lib/roles-server'
@@ -25,7 +26,12 @@ async function refreshPages(ids: string[]) {
   for (const r of data ?? []) refreshPage(r.entity_type, r.entity_id)
 }
 function refreshPage(entityType: string, entityId: string) {
-  revalidatePath(entityType === 'legacy' ? `/games/dc-dark-legion/legacy/${entityId}` : `/games/dc-dark-legion/heros/${entityId}`)
+  if (entityType !== 'legacy') return revalidatePath(`/games/dc-dark-legion/heros/${entityId}`)
+  // A legacy piece's History shows in the legacy tier list's pop-up, and a unique piece's
+  // also on its owner's champion page (there are no legacy piece pages any more).
+  revalidatePath(LEGACY_LIST)
+  const owner = legacyOwner(entityId)
+  if (owner) revalidatePath(`/games/dc-dark-legion/heros/${owner}`)
 }
 
 async function guard() {

@@ -139,13 +139,68 @@ export function writeConsent(
 
 export function openPreferences(): void {
   if (!isBrowser()) return
+  // Where Google's consent message is in charge (EEA, UK, Switzerland), reopen it
+  // instead of our own modal, so there is one place to change the choice.
+  if (googleCmpApplies && window.googlefc?.callbackQueue) {
+    window.googlefc.callbackQueue.push(window.googlefc.showRevocationMessage)
+    return
+  }
   window.dispatchEvent(new Event(OPEN_PREFERENCES_EVENT))
 }
+
+// ── Google's certified consent message (AdSense → Privacy & messaging) ───────
+//
+// Ads can only serve in the EEA, UK and Switzerland behind a Google-certified CMP,
+// so there Google's own "European regulations" message asks for consent (it is
+// published from the AdSense account, and adsbygoogle.js loads it). It exposes the
+// IAB TCF API, `__tcfapi`, and sets Consent Mode signals itself. Our banner steps
+// aside whenever that API reports `gdprApplies`, so a visitor never sees two
+// banners; everywhere else our banner runs as before. If the message has not been
+// published, `__tcfapi` never appears and our banner shows after the wait.
+
+type TcfCallback = (data: { gdprApplies?: boolean; eventStatus?: string; listenerId?: number } | null, success: boolean) => void
 
 declare global {
   interface Window {
     dataLayer?: unknown[]
+    __tcfapi?: (command: string, version: number, callback: TcfCallback, parameter?: unknown) => void
+    googlefc?: { callbackQueue?: unknown[]; showRevocationMessage?: () => void }
   }
+}
+
+let googleCmpApplies = false
+
+/** Resolves true when Google's consent message is in charge for this visitor. */
+export function detectGoogleCmp(timeoutMs = 3000): Promise<boolean> {
+  if (!isBrowser()) return Promise.resolve(false)
+  return new Promise((resolve) => {
+    let done = false
+    const finish = (applies: boolean) => {
+      if (done) return
+      done = true
+      clearInterval(poll)
+      clearTimeout(timer)
+      googleCmpApplies = applies
+      if (applies) {
+        // A choice made earlier in our own banner must not override Google's
+        // signals on later visits (the head script re-applies it on every load).
+        try { window.localStorage.removeItem(CONSENT_STORAGE_KEY) } catch {}
+      }
+      resolve(applies)
+    }
+    const listen = () => {
+      if (!window.__tcfapi) return false
+      window.__tcfapi('addEventListener', 2, (data, success) => {
+        if (!success || !data || typeof data.gdprApplies !== 'boolean') return
+        if (data.listenerId != null) window.__tcfapi?.('removeEventListener', 2, () => {}, data.listenerId)
+        finish(data.gdprApplies)
+      })
+      return true
+    }
+    const poll = setInterval(() => { if (listen()) clearInterval(poll) }, 200)
+    const timer = setTimeout(() => finish(false), timeoutMs)
+    if (listen()) clearInterval(poll)
+  })
 }
 
 export function pushConsentToDataLayer(categories: ConsentCategories): void {

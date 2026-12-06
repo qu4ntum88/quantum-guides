@@ -1,8 +1,12 @@
 import '../legal.css'
+import { pageMeta } from '@/src/lib/seo'
+import { CONTACT_EMAIL, DISCORD_URL } from '@/src/lib/contact'
 
-export const metadata = {
-  title: 'Terms & Conditions — Quantum Game Guides',
-}
+export const metadata = pageMeta({
+  title: 'Terms & Conditions',
+  description: 'The terms for using Quantum Game Guides: accounts, community voting and creator tier lists, content ownership, advertising and liability.',
+  path: '/terms',
+})
 
 export default function Terms() {
   return (
@@ -16,7 +20,7 @@ export default function Terms() {
       <section className="legal-body">
         <div className="container">
           <div className="legal-content">
-            <p className="legal-updated">Last updated: May 5, 2026</p>
+            <p className="legal-updated">Last updated: December 5, 2026</p>
 
             <p>
               By accessing or using Quantum Game Guides (quantumgameguides.com), you agree to be bound by these Terms &amp; Conditions. If you do not agree, please do not use this site.
@@ -36,7 +40,10 @@ export default function Terms() {
 
             <h2>User Accounts</h2>
             <p>
-              Account creation is optional and provided through Clerk, our authentication provider. You are responsible for keeping your account credentials confidential and for all activity under your account. We reserve the right to suspend or terminate accounts that violate these Terms.
+              Account creation is optional and provided through Clerk, our authentication provider. You must be at least 13 years old to create an account (16 where your local law requires it). You are responsible for keeping your account credentials confidential and for all activity under your account. We reserve the right to suspend or terminate accounts that violate these Terms.
+            </p>
+            <p>
+              You can ask for your account and its data to be deleted at any time by emailing <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> from the address on the account. See the <a href="/privacy-policy">Privacy Policy</a> for what is deleted.
             </p>
 
             <h2>Community Voting</h2>
@@ -45,9 +52,14 @@ export default function Terms() {
             </p>
             <ul>
               <li>Your votes represent your genuine opinion</li>
-              <li>Vote results are aggregated and displayed publicly</li>
+              <li>Vote results are aggregated and displayed publicly; individual votes are not</li>
               <li>We reserve the right to reset, adjust, or remove vote data at any time, including to address manipulation</li>
             </ul>
+
+            <h2>Content You Publish</h2>
+            <p>
+              Members of the Creator Program can publish their own tier lists, and editors can submit guides. Published tier lists show the creator name you chose, publicly. You keep ownership of what you create and give Quantum Game Guides permission to display it on the site. We may review, edit for formatting, decline or remove any user content, at any time and for any reason, including content that is inaccurate, offensive, infringing or covers unreleased game content.
+            </p>
 
             <h2>Intellectual Property</h2>
             <p>
@@ -84,7 +96,7 @@ export default function Terms() {
 
             <h2>Contact</h2>
             <p>
-              Questions about these Terms? Reach us through our <a href="https://discord.gg/BSPQuvGdSP" target="_blank" rel="noopener noreferrer">Discord community</a>.
+              Questions about these Terms? Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or reach us through our <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer">Discord community</a>.
             </p>
           </div>
         </div>

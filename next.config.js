@@ -1,5 +1,18 @@
 // Old Godforge hero-page ids (the ravenpyros API's numbers) → slugs; written by scripts/sync-godforge.mjs.
 const gfLegacyIds = require('./src/gf/data/legacy-ids.json')
+// DCDL legacy pieces no longer have pages of their own (folded 2026-12-05, see
+// src/dcdl/lib/legacy-links.ts): a unique piece forwards to its owner's champion page, a
+// shared one to the legacy tier list with its pop-up open. Listed one by one so
+// /legacy/community-tier keeps working.
+const dcdlLegacy = require('./src/dcdl/data/legacy.json')
+const dcdlLegacyOwners = require('./src/dcdl/data/legacy-owners.json')
+const legacyRedirects = dcdlLegacy.map(({ id }) => ({
+  source: `/games/dc-dark-legion/legacy/${id}`,
+  destination: dcdlLegacyOwners[id] && id !== '_about'
+    ? `/games/dc-dark-legion/heros/${dcdlLegacyOwners[id]}#legacy`
+    : `/games/dc-dark-legion/legacy-tier-list?piece=${id}`,
+  permanent: true,
+}))
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -21,6 +34,7 @@ const nextConfig = {
       { source: '/games/dc-dark-legion', destination: '/games/dc-dark-legion/champion-tier-list', permanent: true },
       { source: '/games/dc-dark-legion/tier-list', destination: '/games/dc-dark-legion/champion-tier-list', permanent: true },
       { source: '/games/dc-dark-legion/legacy', destination: '/games/dc-dark-legion/legacy-tier-list', permanent: true },
+      ...legacyRedirects,
       { source: '/games/invokers', destination: '/games/invokers/guides', permanent: true },
       // Godforge and Void Hunters databases merged into their tier lists (2026-10-16).
       { source: '/games/godforge/heroes', destination: '/games/godforge/hero-tier-list', permanent: true },
@@ -72,7 +86,6 @@ const nextConfig = {
   // Keys are globs, so `[id]` would be read as a character class: match with `**` instead.
   outputFileTracingExcludes: {
     '/games/dc-dark-legion/heros/**': ['public/**/*'],
-    '/games/dc-dark-legion/legacy/**': ['public/**/*'],
     '/og-default.png': ['public/**/*'],
     '/games/dc-dark-legion/guides/**': ['public/**/*'],
     // The file-writing admin routes save images under public/ with computed paths, so the

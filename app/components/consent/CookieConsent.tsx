@@ -10,6 +10,7 @@ import {
   OPEN_PREFERENCES_EVENT,
   OptionalCategory,
   currentCategories,
+  detectGoogleCmp,
   hasStoredConsent,
   pushConsentToDataLayer,
   writeConsent,
@@ -37,14 +38,22 @@ export default function CookieConsent() {
   const [bannerDismissed, setBannerDismissed] = useState(false)
   const [draft, setDraft] = useState<OptionalState>(() => toOptional(DENY_OPTIONAL))
 
+  // 'google' = Google's certified consent message handles this visitor (EEA/UK/CH)
+  const [manager, setManager] = useState<'pending' | 'google' | 'own'>('pending')
+  useEffect(() => {
+    let live = true
+    detectGoogleCmp().then((g) => { if (live) setManager(g ? 'google' : 'own') })
+    return () => { live = false }
+  }, [])
+
   const decided = isClient && hasStoredConsent()
-  const showBanner = isClient && !decided && !bannerDismissed && !showModal
+  const showBanner = isClient && manager === 'own' && !decided && !bannerDismissed && !showModal
 
   // Re-apply a saved choice to the dataLayer for returning visitors. Pushing to
   // an external system (not setState) is exactly what effects are for.
   useEffect(() => {
-    if (isClient && hasStoredConsent()) pushConsentToDataLayer(currentCategories())
-  }, [isClient])
+    if (isClient && manager === 'own' && hasStoredConsent()) pushConsentToDataLayer(currentCategories())
+  }, [isClient, manager])
 
   // Open the preferences modal on request from the footer / cookie policy.
   useEffect(() => {

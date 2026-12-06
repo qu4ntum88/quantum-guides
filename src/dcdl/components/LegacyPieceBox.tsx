@@ -4,16 +4,26 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "./ui/tooltip"
 import TierBadge from "./TierBadge"
 import { EntryBadgeGroup } from "./EntryBadges"
 import type { LegacyResolved } from "../lib/data"
+import { legacyHref } from "../lib/legacy-links"
+import { useLegacyPopup } from "./legacy/LegacyPopup"
 
 const PLACEHOLDER = "/dcdl/heros/headshot_images/_placeholder.webp"
 
 // `compact` is the downsized tile used inside the Tier List view's cells.
+// The tile links to where the piece lives (its owner's page, or the legacy tier list's
+// pop-up); on the legacy tier list itself a click opens the pop-up in place.
 export default function LegacyPieceBox({ piece, communityTier, compact = false }: { piece: LegacyResolved; communityTier?: string; compact?: boolean }) {
+  const popup = useLegacyPopup()
   return (
     <Tooltip>
       <TooltipTrigger asChild>
         <a
-          href={`/games/dc-dark-legion/legacy/${piece.id}`}
+          href={legacyHref(piece.id)}
+          onClick={popup ? (e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
+            e.preventDefault()
+            popup.open(piece.id)
+          } : undefined}
           className="block group relative aspect-4/5 overflow-hidden border border-white/10 bg-slate-700 bg-linear-to-b from-purple-900/90 to-purple-500/50 shadow-md"
         >
           <img

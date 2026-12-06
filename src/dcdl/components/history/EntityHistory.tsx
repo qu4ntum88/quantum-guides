@@ -19,11 +19,15 @@ const fmt = (d: string) =>
  * written like a short post with Quantum's take underneath. Renders nothing until
  * at least one entry has been approved.
  */
-export default function EntityHistory({ name, entries }: { name: string; entries: HistoryEntry[] }) {
+export default function EntityHistory({
+  name, entries, headingId = 'history-heading', level = 2, plain = false,
+}: { name: string; entries: HistoryEntry[]; headingId?: string; level?: 2 | 3; plain?: boolean }) {
   if (entries.length === 0) return null
+  const Heading = level === 3 ? 'h3' : 'h2'
+  const EntryHeading = level === 3 ? 'h4' : 'h3'
   return (
-    <section className="card eh" aria-labelledby="history-heading">
-      <h2 id="history-heading">{name} History</h2>
+    <section className={plain ? 'eh' : 'card eh'} aria-labelledby={headingId}>
+      <Heading id={headingId}>{name} History</Heading>
       <ol className="eh-list">
         {entries.map((e) => {
           const k = HISTORY_KINDS[e.kind] ?? HISTORY_KINDS.change
@@ -35,7 +39,7 @@ export default function EntityHistory({ name, entries }: { name: string; entries
                   <time dateTime={e.eventDate}>{fmt(e.eventDate)}</time>
                   {e.servers && <span className="eh-servers">{e.servers}</span>}
                 </header>
-                <h3 className="eh-title">{e.title}</h3>
+                <EntryHeading className="eh-title">{e.title}</EntryHeading>
                 {e.body && <TakeBody text={e.body} />}
                 {e.take && (
                   <div className="eh-take">

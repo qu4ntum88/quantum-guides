@@ -127,7 +127,8 @@ export function articleLd({
     ...(description ? { description } : {}),
     mainEntityOfPage: abs(path),
     image: abs(image || SITE_LOGO),
-    author: author ? { '@type': 'Person', name: author } : { '@id': `${SITE_URL}/#organization` },
+    // the author is the Quantum persona; url points at the About page that describes him
+    author: author ? { '@type': 'Person', name: author, url: `${SITE_URL}/about` } : { '@id': `${SITE_URL}/#organization` },
     publisher: { '@id': `${SITE_URL}/#organization` },
     ...(published ? { datePublished: published } : {}),
     ...(modified || published ? { dateModified: modified || published } : {}),
