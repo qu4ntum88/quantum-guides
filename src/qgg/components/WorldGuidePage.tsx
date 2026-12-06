@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import { getGameInfo, getGuide, getGuidesFull, getGuidesList, getPatchNotes } from '@/src/dcdl/lib/content-db'
 import { renderGuideBody } from '@/src/dcdl/lib/guide-render'
 import GuideBody from '@/src/dcdl/components/guide/GuideBody'
-import PatchNotesCard from '@/src/dcdl/components/PatchNotesCard'
+import PatchNotesTeaser from '@/src/dcdl/components/PatchNotesTeaser'
 import WorldHero, { type World } from '@/src/qgg/components/WorldHero'
 import JsonLd from '@/app/components/JsonLd'
 import { fmtDay, guideUpdated } from '@/src/lib/guide-dates'
@@ -133,10 +133,7 @@ export async function WorldGameNews({ game }: { game: GuideGame }) {
       )}
       {latest && (
         <div style={{ '--gold': 'var(--w-accent)' } as React.CSSProperties}>
-          <PatchNotesCard
-            patchNotes={latest.body}
-            title={latest.title && latest.title !== 'Patch Notes' ? latest.title : 'Latest Patch Notes'}
-          />
+          <PatchNotesTeaser title={latest.title} body={latest.body} date={latest.publishedAt} />
         </div>
       )}
     </>

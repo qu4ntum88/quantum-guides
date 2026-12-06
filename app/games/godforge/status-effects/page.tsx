@@ -10,6 +10,8 @@ export const metadata = pageMeta({
   title: 'Godforge Status Effects: Every Buff, Debuff & Disable',
   description: 'Every Godforge status effect in one searchable grid: all buffs, debuffs and disables with what each one does.',
   path: '/games/godforge/status-effects',
+  // A glossary of the game's own effect text, so it stays out of search (AdSense: low-value content).
+  noindex: true,
 })
 
 function getStatusEffects(): GfStatusEffect[] {

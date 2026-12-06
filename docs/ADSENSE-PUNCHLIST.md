@@ -1,7 +1,7 @@
 # AdSense punch list (December 2026)
 
 Written 2026-12-06 from the three pages AdSense linked in its rejection, checked against the live site.
-Numbers are from the live site on 2026-12-06 unless marked otherwise.
+Updated the same day after the second round of fixes.
 
 ## What Google is actually checking
 
@@ -20,104 +20,89 @@ Policies → spam policies) come down to five tests:
 5. **Is it accurate and honest?** The site must not claim content it doesn't have, and the
    information must be right.
 
-The AI-use line on About is not part of any of this. Google judges the content, not the tools used to make it.
+Google's own fix for pages that don't meet this is to expand them, merge them, or keep them out of
+search (noindex). A noindexed page stays on the site and stays linked; it just isn't counted.
 
-## Done so far
+The AI-use line on About is not part of any of this.
 
-- **2026-11-30:** data-only unit pages (Godforge, Invokers, Void Hunters) set to noindex; new
-  homepage; thin guides unpublished.
-- **2026-12-05 (deployed):**
+## Done
+
+- **2026-11-30:** data-only unit pages (Godforge, Invokers, Void Hunters) noindex; new homepage;
+  thin guides unpublished.
+- **2026-12-05:**
   - every guide in a live sitemap with real dates
   - Contact page; Privacy, Terms, Disclaimer and Cookies rewritten
   - Google's consent message for the EU
   - About page under the Quantum name
   - 71 legacy piece pages removed (redirects)
   - champion tiers from one source, with dates
-- **2026-12-06 (local, not yet deployed):**
-  - champion page sections fold; a jump bar reaches each one
-  - the take card's three template sentences (repeated on all 77 champion pages) are now a facts panel
-  - **14 champion pages printed a red "null"** for empty fields; that's fixed
-  - a broken link on the Invokers hub is fixed (Battle-stats has no Titan list)
+- **2026-12-06, round 1:**
+  - champion sections fold, with a jump bar
+  - the repeated take-card sentences became a facts panel
+  - red "null" fixed on 14 champion pages
+  - broken Invokers link fixed
+- **2026-12-06, round 2:**
+  - **Official patch notes are no longer republished.** The hubs (DCDL, Godforge, Invokers, Void
+    Hunters) show a short "Latest update" card: date, title and the update's section headings,
+    never the developers' text. The archive is now an **Updates** list in the same form, out of
+    search. The full text is untouched in Supabase (`patch_notes`: 110, `game_posts`: 781 official
+    posts), where the patch-day work reads it.
+  - **37 champion pages without a published review are out of search.** They stay public and
+    linked. A champion page goes back into search by itself when its review guide is approved
+    (approval refreshes the site); it joins the sitemap at the next deploy.
+  - **Godforge dungeon pages** (10, plus the index) out of search: their kits come from RavenPyros.
+  - **Status effects pages** (all three games) out of search: they're the game's own glossary text.
+  - **Battle for Gotham planner** now has a written section under the tool: what it's for, how to
+    use it, how sharing works.
+  - All of these are out of the sitemap.
 
-## Punch list, most likely blockers first
+What's in search now: the homepage, About/Contact/legal pages, every published guide, both DCDL tier
+lists, Best Teams, Combat Cycle, Supreme Commander, Event History, Base Skins, the Gotham planner,
+infographics, community votes, 40 reviewed champion pages, and each game's hub and tier list plus the
+unit pages that have a take.
 
-### 1. The official patch notes are republished word for word (highest risk)
+## What Quantum needs to do
 
-- `/games/dc-dark-legion/patch-notes` is about **40,600 words**, almost all of it the developers' own
-  notes copied from Discord.
-- The latest full patch note is also embedded on the homepage, the DCDL guides hub, and the Godforge,
-  Invokers and Void Hunters hubs (`PatchNotesCard`, `WorldGameNews`).
-- The homepage even advertises "every official patch note since 2024 in one archive".
+### Before reapplying (this week)
 
-This is the scraped-content pattern Google names, and crediting the source doesn't fix it. **Fix:**
-noindex the archive, or turn each entry into a short Quantum summary ("what changed, who it matters
-for") that links to the official post. On hubs, show the headline plus a two- or three-line summary
-instead of the full text. Then reword the homepage line. The full text can stay one click away on an
-unindexed page.
+1. **Infographics page.** Three of the four graphics are other creators' images with no
+   description. Add two or three sentences under each in your words: what it shows, who it's for,
+   when it was made. Without that, it's other people's work and Google will weigh it that way.
+   (Site Admin → DC: Dark Legion → Infographics.) The alternative is to take the page out of search.
+2. **Champion tier list intro.** The page is mostly tiles (about 320 words). A short paragraph on
+   how you rank (what S+ means, which modes count most, how often it changes) makes it your page,
+   not a grid.
+3. **Six out-of-date takes.** Blue Beetle, Superman, Lobo, Mr. Freeze, Green Lantern and Black
+   Canary Mythic+ name a tier that isn't their current one. One "Update:" line in each take.
+4. **Three thin guides** (under 400 words: 1 DCDL, 1 Invokers, 1 Void Hunters). Expand or
+   unpublish. I can list them for you.
+5. **Search Console**, once the deploy is live:
+   - Sitemaps → resubmit `sitemap.xml` and `guides-sitemap.xml`.
+   - URL Inspection → request indexing for the homepage, both tier lists, the guides hub and three
+     or four reviewed champion pages.
+   - Pages report over the next weeks: the noindexed pages should move to "Excluded by 'noindex'".
+6. **Wait 2–4 weeks** for the recrawl, then reapply in AdSense. Reapplying sooner gets judged on
+   the old crawl.
 
-### 2. Champion pages are mostly game text (high risk: scaled content)
+### Ongoing (this is what keeps approval)
 
-- 77 champion pages are indexed, each 1,900–3,300 words.
-- Most of that is the game's own text: kits, stat curves, lore, the in-game A.C.C. guide.
-- Quantum's own words (take plus notes) come to **under 150 words on every page**, and under 100
-  on 36 of them.
-- 37 champions have no Whale or Skip review behind their take.
+- **Whale or Skip reviews for the 37 unreviewed champions.** Each one adds a guide and puts a
+  champion page back in search. Send the old transcripts when you can; I'll check each against the
+  current kit and flag what changed since the video.
+- **Past event guides.** 12 drafts from the game files are being written as pending guides; read
+  and approve them in Site Admin.
+- **Patch day:** a short write-up in your words for each update ("what changed, who it matters
+  for") does more than any amount of copied notes ever did.
+- **Godforge dungeons:** after the beta datamine (in about two days), rebuild the dungeon pages
+  from our own game files, then add your strategy per boss. They go back into search then.
 
-To Google these look like one template filled 77 times. **Pick one:**
+## Godforge and RavenPyros
 
-- **(a) Expand.** Write 200+ words of original analysis per champion: when to pull, best teams,
-  build, mistakes to avoid. Start with the 36 shortest. The 38 missing reviews in the tracker do
-  exactly this.
-- **(b) Noindex until written.** Keep the pages public, but noindex champions without a full review
-  until they get one, the same rule the other three games already follow (`isUnitIndexable`). That
-  cuts the indexed set to about 40 strong pages.
-
-My recommendation: do (b) now and (a) over time; each new review then re-adds a page to search.
-
-### 3. Godforge dungeon pages come from another fan site's data
-
-- 10 dungeon pages are indexed, about 250 words each.
-- Their text is boss kit text from the RavenPyros data, which is another fan site's work.
-
-That's scraped content. **Fix:** noindex them until each has Quantum's own strategy (the Dungeon Recs
-admin tab is the place to write it).
-
-### 4. Pages with too little text, or text that's only game data
-
-| Page | Words | Problem | Fix |
-|---|---|---|---|
-| Infographics | 130 | images only | 150+ words on what each graphic covers and when it was made |
-| Battle for Gotham planner | 113 | a tool with no explanation | short guide text: what it's for, how leagues use it |
-| Champion tier list | 324 | ranking only | the tier criteria and what changed recently |
-| Godforge dungeons index | 144 | list only | intro, or noindex together with item 3 |
-| Status effects (Godforge 255, Invokers 1,136, Void Hunters 2,058) | — | game glossary text | noindex, or add which effects matter for which boss |
-
-### 5. Thin guides still published
-
-Three approved guides are under 400 words: 1 DCDL, 1 Invokers, 1 Void Hunters. Expand or unpublish
-them. (Median DCDL guide: 844 words, which is fine.)
-
-### 6. Accuracy
-
-Six champion takes name a different tier than the badge: Blue Beetle, Superman, Lobo, Mr. Freeze,
-Green Lantern and Black Canary Mythic+. The take card now dates the take and states the current
-tier. A one-line "Update" in Quantum's words on each would close it out.
-
-### 7. Keep adding original content
-
-Google asks for a "reason to visit and return". This is what keeps approval once it's granted.
-
-- **Whale or Skip backlog:** 38 champions. Each one adds a review guide and a full champion page.
-- **Past event guides:** 12 drafts are being written now from the game files, for events with full
-  data. Each needs Quantum's review before publishing.
-- Patch-day reaction guides and History entries, as already planned.
-
-## Before reapplying
-
-1. Deploy items 1–5. Items 1–3 are code switches plus a little writing.
-2. In Search Console, inspect and request indexing for the homepage, both tier lists, the guides
-   hub and a few strong champion pages. Use the Pages report to confirm the noindexed pages drop out.
-3. Wait for Google to recrawl (2–4 weeks) before resubmitting in AdSense. A resubmission against
-   the old crawl gets the same answer.
-4. Keep a short note of what changed (removed pages, added content). Google's reconsideration
-   advice asks for examples of both.
+The dungeon data was saved into the repo in June (`src/gf/data/dungeons.json`,
+`dungeon-stages.json`), so the site no longer depends on RavenPyros being up. Two things still lean
+on him: the images on those pages load from ravenpyros.com, and the kit text is his copy of the
+game's text. Copying his site wholesale wouldn't fix AdSense (still someone else's content), so the
+plan is: beta datamine → boss kits, stages and icons from our own files → Quantum's strategy on top.
+The game files already give us boss stats, portraits and skill icons
+(`E:\GameAssets\Exports\godforge\bosses\`); the boss skill text is what the beta datamine needs to
+confirm.

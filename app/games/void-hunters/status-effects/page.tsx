@@ -12,6 +12,8 @@ export const metadata = pageMeta({
   description:
     'Full reference for every Void Hunters status effect: buffs, debuffs and disables with what each one does and how it stacks.',
   path: '/games/void-hunters/status-effects',
+  // A glossary of the game's own effect text, so it stays out of search (AdSense: low-value content).
+  noindex: true,
 })
 
 /** Name, portrait and page of every hunter shown on an effect card. */

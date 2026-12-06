@@ -8,6 +8,9 @@ export const metadata = pageMeta({
   title: 'Godforge Dungeons: Every Dungeon & Boss Guide',
   description: 'Every Godforge ascension and equipment dungeon: the boss, stage count, rewards and recommended heroes for each.',
   path: '/games/godforge/dungeons',
+  // Boss kits and stages come from the RavenPyros data (another fan site's), so these pages stay out
+  // of search until they're rebuilt from our own datamine with Quantum's strategy on them.
+  noindex: true,
 })
 
 type Dungeon = {

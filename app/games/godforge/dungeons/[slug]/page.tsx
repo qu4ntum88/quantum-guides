@@ -142,6 +142,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: `${d.name} Godforge Guide: Boss, Stages & Best Heroes`,
     description: `How to beat ${d.name} in Godforge: the boss, every stage, the rewards and the heroes we recommend.`,
     path: `/games/godforge/dungeons/${slug}`,
+    // Boss kits and stages come from the RavenPyros data (another fan site's), so these pages stay out
+    // of search until they're rebuilt from our own datamine with Quantum's strategy on them.
+    noindex: true,
   })
 }
 

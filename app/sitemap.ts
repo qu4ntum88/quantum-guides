@@ -28,6 +28,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     getOfficialTiersUpdatedAt().catch(() => null),
   ])
   const guides = allGuides.filter((g) => g.game === 'dcdl')
+  const reviewed = new Set(guides.map((g) => g.id)) // approved guides only
   const invGuides = allGuides.filter((g) => g.game === 'invokers')
   const gfGuides = allGuides.filter((g) => g.game === 'godforge')
   const vhGuides = allGuides.filter((g) => g.game === 'voidhunters')
@@ -55,13 +56,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     [`${D}/base-skins`, getDataUpdatedISO('base-skins.json', 'base-skins-notes.json')],
     [`${D}/ship-combat-guides`],
     [`${D}/infographics`, getDataUpdatedISO('infographics.json', 'shards-per-star.json')],
-    [`${D}/patch-notes`, patchNotes[0]?.publishedAt],
-    ...getResolvedHeros().map((h): Entry => [`${D}/heros/${h.id}`, getDataUpdatedISO('heros.json', `${h.id}.json`)]),
+    // Only champions whose review guide is published (the rest are noindex, see heros/[id]/page.tsx).
+    ...getResolvedHeros()
+      .filter((h) => h.reviewGuide && reviewed.has(h.reviewGuide))
+      .map((h): Entry => [`${D}/heros/${h.id}`, getDataUpdatedISO('heros.json', `${h.id}.json`)]),
   ]
 
   // Void Hunters: hub, hunter database, status effects, and every hunter page.
   if (PUBLIC_SECTIONS.voidHunters) {
-    entries.push(['/games/void-hunters/guides', vhGuides[0]?.pubDate], ['/games/void-hunters/hunter-tier-list'], ['/games/void-hunters/status-effects'])
+    entries.push(['/games/void-hunters/guides', vhGuides[0]?.pubDate], ['/games/void-hunters/hunter-tier-list'])
     try {
       const hunters = JSON.parse(
         fs.readFileSync(path.join(process.cwd(), 'src/vh/data/hunters.json'), 'utf8')
@@ -74,18 +77,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Godforge: hub, database, tier list, status effects, dungeons, and every hero/dungeon page.
   if (PUBLIC_SECTIONS.godforge) {
     const G = '/games/godforge'
-    entries.push([G, gfGuides[0]?.pubDate], [`${G}/hero-tier-list`], [`${G}/status-effects`], [`${G}/dungeons`])
+    entries.push([G, gfGuides[0]?.pubDate], [`${G}/hero-tier-list`])
     entries.push(...getGfHeroSlugs().filter((s) => isUnitIndexable('godforge', s)).map((s): Entry => [`${G}/heroes/${s}`]))
-    try {
-      const dungeons = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'src/gf/data/dungeons.json'), 'utf8')) as { slug: string }[]
-      entries.push(...dungeons.map((d): Entry => [`${G}/dungeons/${d.slug}`]))
-    } catch {}
+    // Dungeon pages are noindex until rebuilt on our own data (see dungeons/[slug]/page.tsx).
   }
 
   // Invokers: hub, guides, both tier lists (overall + one per boss), status effects, every unit page.
   if (PUBLIC_SECTIONS.invokers) {
     const inv = getDataUpdatedISO('inv/roster.json', 'inv/tier-lists.json')
-    entries.push(['/games/invokers/guides', latest(inv, invGuides[0]?.pubDate)], ['/games/invokers/status-effects', inv])
+    entries.push(['/games/invokers/guides', latest(inv, invGuides[0]?.pubDate)])
     for (const kind of ['Invoker', 'Titan'] as const) {
       // the per-boss lists are the game's official rankings shown as-is, so they stay out (noindex)
       entries.push([tierListPath(kind), inv])

@@ -123,10 +123,10 @@ const PILLARS: { title: string; text: string; icon: string; links: { label: stri
   },
   {
     title: 'News and updates',
-    text: 'Every official patch note since 2024 in one archive, write-ups on what each update changes, and a record of which champions ran in which event.',
+    text: 'Write-ups on what each update changes, a dated list of every update since 2024, and a record of which champions ran in which event.',
     icon: 'M5 4h11l3 3v13H5ZM8 9h8M8 13h8M8 17h5',
     links: [
-      { label: 'Patch notes', href: `${D}/patch-notes` },
+      { label: 'Updates', href: `${D}/patch-notes` },
       { label: 'Event history', href: `${D}/event-history` },
     ],
   },

@@ -83,9 +83,15 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   if (hero.tier) desc += ` Quantum's tier rating: ${hero.tier}.`
   desc += ' Skills, base stats, Force talents, recommended legacy pieces and community tier votes.'
 
+  // AdSense "low value content": a champion page is mostly game text until Quantum's full
+  // review is published, so it stays out of search until then (still public and linked).
+  // Approving the review guide revalidates the site, which flips this.
+  const review = hero.reviewGuide ? await getGuide(hero.reviewGuide).catch(() => null) : null
+
   // The share image comes from ./opengraph-image.tsx.
   return {
     title: `${hero.name} — DC: Dark Legion Tier & Guide | Quantum Game Guides`,
+    ...(review ? {} : { robots: { index: false, follow: true } }),
     description: desc,
     alternates: { canonical },
     openGraph: {

@@ -1,5 +1,5 @@
 import '../../godforge/game.css'
-import PatchNotesCard from '@/src/dcdl/components/PatchNotesCard'
+import PatchNotesTeaser from '@/src/dcdl/components/PatchNotesTeaser'
 import { getGuidesList, getGameInfo, getInfographics, getPatchNotes } from '@/src/dcdl/lib/content-db'
 import { getBaseSkins } from '@/src/dcdl/lib/base-skins'
 import JsonLd from '@/app/components/JsonLd'
@@ -28,9 +28,9 @@ const PATH = '/games/dc-dark-legion/guides'
 export async function generateMetadata() {
   const { gameCodes } = await getGameInfo()
   return pageMeta({
-    title: gameCodes.length > 0 ? 'DC: Dark Legion Guides, Codes & Patch Notes' : 'DC: Dark Legion Guides & Patch Notes',
+    title: gameCodes.length > 0 ? 'DC: Dark Legion Guides, Codes & Updates' : 'DC: Dark Legion Guides & Updates',
     description:
-      'Written DC: Dark Legion guides by Quantum, the latest patch notes' +
+      "Written DC: Dark Legion guides by Quantum, what's in the latest update" +
       (gameCodes.length > 0 ? ', active game codes' : '') +
       ', the newest server, and links to every tier list, team and planning tool on the site.',
     path: PATH,
@@ -147,11 +147,13 @@ export default async function GuidesPage() {
             {/* Main column */}
             <div style={{ flex: '1 1 480px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
 
-              {/* Patch Notes — latest entry, with a link to the full archive */}
+              {/* Latest update: date, title and section headings only (no copied notes) */}
               {latestPatch && (
-                <PatchNotesCard
-                  patchNotes={latestPatch.body}
-                  archiveHref={patchEntries.length > 1 ? '/games/dc-dark-legion/patch-notes' : undefined}
+                <PatchNotesTeaser
+                  title={latestPatch.title}
+                  body={latestPatch.body}
+                  date={latestPatch.publishedAt}
+                  allHref={patchEntries.length > 1 ? '/games/dc-dark-legion/patch-notes' : undefined}
                 />
               )}
 

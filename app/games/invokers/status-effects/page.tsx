@@ -12,6 +12,8 @@ export const metadata = pageMeta({
   description:
     'Every buff and debuff in Invokers: Titan Legacy with what it does, and the Invokers and Titans whose skills apply it. Search by effect or by name.',
   path: PATH,
+  // A glossary of the game's own effect text, so it stays out of search (AdSense: low-value content).
+  noindex: true,
 })
 
 export default function InvokersStatusEffectsPage() {

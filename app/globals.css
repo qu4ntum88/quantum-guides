@@ -511,3 +511,15 @@ h3 {
 .guide-prose .qgg-al-center  { text-align: center; }
 .guide-prose .qgg-al-right   { text-align: right; }
 .guide-prose .qgg-al-justify { text-align: justify; }
+
+/* Patch-note teaser (src/dcdl/components/PatchNotesTeaser.tsx): headings only, never the full notes. */
+.pnt__top { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; border-bottom: 1px solid rgba(204,164,83,0.2); padding-bottom: 0.5rem; margin-bottom: 0.75rem; }
+.pnt__label { font-family: Unbounded, sans-serif; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
+.pnt__all { font-size: 0.72rem; color: var(--gold); text-decoration: none; opacity: 0.85; white-space: nowrap; }
+.pnt__all:hover { opacity: 1; text-decoration: underline; }
+.pnt__title { margin: 0; font-size: 1.05rem; color: #fff; }
+.pnt__date { margin: 0.2rem 0 0; font-size: 0.8rem; color: #9a96aa; }
+.pnt__in { margin: 0.85rem 0 0.35rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #bdb8cc; }
+.pnt__list { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.25rem; font-size: 0.88rem; color: #dcd8e8; }
+.pnt__note { margin: 0.85rem 0 0; font-size: 0.75rem; color: #7f7b8f; font-style: italic; }
+.pnt-index { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1rem; }
