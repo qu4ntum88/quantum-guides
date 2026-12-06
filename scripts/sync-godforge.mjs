@@ -5,13 +5,13 @@
 // Writes:
 //   src/gf/data/game/heroes/<slug>.json   one per hero in heroes.json, in the GfHero shape the
 //                                         hero page renders, plus summary + lore
-//   src/gf/data/legacy-ids.json           old numeric hero-page ids → slug (for redirects)
 //   public/godforge/abilities/<slug>/*.webp  ability icons
 //
 // heroes.json stays the roster (slugs, local portraits/full art, rarity, realm…). Only heroes
 // on it are written, so the export's held "Exalted" entries and bosses never reach the site.
-// heroes-api.json (the ravenpyros API data) is still read for the old ids and the archetype
-// descriptions; ravenpyros remains the source for dungeons, bosses and weapons.
+// No fan-site data is read. src/gf/data/legacy-ids.json (old numeric hero-page ids → slug, used by the
+// redirects in next.config.js) is frozen: those ids belong to the old site and never change, so
+// this script no longer writes it.
 //
 //   node scripts/sync-godforge.mjs          # dry run
 //   node scripts/sync-godforge.mjs --write
@@ -33,7 +33,8 @@ const HP_SCALE = 15
 // Ascension stat codes. 0, 1 and 8 are HP / ATK / DEF; they always come as a trio with the
 // same value, so the order between them doesn't matter for display.
 const ASC_STAT = { 0: 'hp', 1: 'atk', 8: 'def', 3: 'cdmg', 4: 'spd', 5: 'res', 6: 'acc', 7: 'init', 10: 'divinity' }
-// Awakening stat codes, decoded by matching every hero against the labelled ravenpyros data.
+// Awakening stat codes (decoded in Oct 2026 by matching every hero's awakening bonuses against
+// labelled data; re-check against the in-game Awakening screen if a new code shows up).
 const AWK_STAT = {
   11: 'ignore_def', 15: 'ignore_res', 17: 'turnmeter_mult', 18: 'divinity_mult', 19: 'barrier_mult',
   20: 'shield_mult', 21: 'heal_mult', 26: 'dmg_mult', 27: 'damage_reduction_mult', 29: 'ignore_res',
@@ -73,9 +74,17 @@ function richText(text) {
 
 // ── Inputs ───────────────────────────────────────────────────────────────────
 const roster = read(path.join(ROOT, 'src/gf/data/heroes.json')).filter((h) => h.rarity)
-const api = read(path.join(ROOT, 'src/gf/data/heroes-api.json')).heroes.filter((h) => !h._error)
-const apiByName = new Map(api.map((h) => [norm(h.name), h]))
-const archetypeDesc = Object.fromEntries(api.filter((h) => h.archetype_description).map((h) => [h.archetype, h.archetype_description]))
+// Archetype bonus text. The client has no English text (it comes from the game's server), so it's
+// kept by hand here: check it against the hero screen in game when an archetype is changed.
+// Old numeric id per slug, kept in each hero file's `id` (frozen map, see the header).
+const oldIdBySlug = Object.fromEntries(Object.entries(read(path.join(ROOT, 'src/gf/data/legacy-ids.json'))).map(([id, slug]) => [slug, Number(id)]))
+const ARCHETYPE_DESC = {
+  Brawler: 'Increase all stats by 0.5% for each piece of chain armor attuned',
+  Defender: 'Reduce incoming damage by 1% for each piece of plate armor attuned',
+  Invoker: 'Increase outgoing healing and turn meter boosts by 1% for each piece of cloth armor attuned',
+  Slayer: 'Increase on hit damage by 1% for each piece of leather armor attuned',
+  Disruptor: 'Ignore 1% of enemy resistance for each piece of nightweave armor attuned',
+}
 
 const exported = new Map()
 const heroesDir = path.join(EXPORT, 'heroes')
@@ -90,7 +99,6 @@ for (const realm of fs.readdirSync(heroesDir)) {
 // ── Build ────────────────────────────────────────────────────────────────────
 const icons = []
 const records = []
-const legacyIds = {}
 const missing = []
 const unknownCodes = new Set()
 
@@ -99,8 +107,6 @@ for (const r of roster) {
   if (!ex) { missing.push(r.name); continue }
   const { dir, h } = ex
   if (h.playable === false || h.implemented === false) continue
-  const old = apiByName.get(norm(r.name))
-  if (old) legacyIds[String(old.id)] = r.id
 
   const iconPath = (icon) => {
     if (!icon) return null
@@ -175,7 +181,7 @@ for (const r of roster) {
   const faction = (h.realm || r.faction || '').toUpperCase()
 
   records.push({
-    id: old?.id ?? 0,
+    id: oldIdBySlug[r.id] ?? 0,
     slug: r.id,
     name: h.name,
     title: h.title || null,
@@ -188,7 +194,7 @@ for (const r of roster) {
     allegiance_icon: h.allegiance ? `/godforge/gf_heroes/allegiances/Allegiance_${h.allegiance}.png` : null,
     archetype: h.archetype || r.archetype,
     archetype_icon: h.archetype ? `/godforge/gf_heroes/archetypes/Archetype_${h.archetype}.png` : null,
-    archetype_description: archetypeDesc[h.archetype] ?? null,
+    archetype_description: ARCHETYPE_DESC[h.archetype] ?? null,
     faction: h.realm || r.faction,
     faction_icon: faction ? `/godforge/gf_heroes/factions/${faction}.png` : null,
     portrait_url: r.portrait || r.fullArt,
@@ -224,7 +230,6 @@ fs.mkdirSync(OUT, { recursive: true })
 const keep = new Set(records.map((r) => `${r.slug}.json`))
 for (const f of fs.readdirSync(OUT)) if (!keep.has(f)) fs.rmSync(path.join(OUT, f))
 for (const r of records) fs.writeFileSync(path.join(OUT, `${r.slug}.json`), JSON.stringify(r, null, 1) + '\n')
-fs.writeFileSync(path.join(ROOT, 'src/gf/data/legacy-ids.json'), JSON.stringify(legacyIds, null, 1) + '\n')
 
 let n = 0
 for (const [src, dest] of icons) {
@@ -233,4 +238,4 @@ for (const [src, dest] of icons) {
   await sharp(src).resize({ width: 128, height: 128, fit: 'inside', withoutEnlargement: true }).webp({ quality: 85 }).toFile(dest)
   n++
 }
-console.log(`Wrote ${records.length} hero files, legacy-ids.json and ${n} icons.`)
+console.log(`Wrote ${records.length} hero files and ${n} icons.`)

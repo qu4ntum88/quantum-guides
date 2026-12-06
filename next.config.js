@@ -1,4 +1,4 @@
-// Old Godforge hero-page ids (the ravenpyros API's numbers) → slugs; written by scripts/sync-godforge.mjs.
+// Old numeric Godforge hero-page ids → slugs, for the redirects below. Frozen: nothing rewrites it.
 const gfLegacyIds = require('./src/gf/data/legacy-ids.json')
 // DCDL legacy pieces no longer have pages of their own (folded 2026-12-05, see
 // src/dcdl/lib/legacy-links.ts): a unique piece forwards to its owner's champion page, a

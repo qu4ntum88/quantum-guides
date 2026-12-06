@@ -143,7 +143,17 @@ const JOBS: Record<string, JobDef> = {
   'gf-site-sync': {
     group: 'Godforge', label: 'Update the hero pages from the export',
     cwd: REPO, args: [path.join(REPO, 'scripts', 'sync-godforge.mjs'), '--write'],
-    note: 'Rewrites src/gf/data/game/heroes (kit, stats, ascension/awakening, summary, lore), legacy-ids.json and ability icons. Commit afterwards.',
+    note: 'Rewrites src/gf/data/game/heroes (kit, stats, ascension/awakening, summary, lore) and ability icons. Commit afterwards.',
+  },
+  'gf-dungeons-preview': {
+    group: 'Godforge', label: 'Update the dungeon pages — preview',
+    cwd: REPO, args: [path.join(REPO, 'scripts', 'sync-gf-dungeons.mjs')],
+    note: 'Reads the dungeon export (Exports\\godforge\\dungeons, built by the extraction): dungeons, stages, waves, boss and minion kits, drop chances. Writes nothing.',
+  },
+  'gf-dungeons-apply': {
+    group: 'Godforge', label: 'Update the dungeon pages — apply',
+    cwd: REPO, args: [path.join(REPO, 'scripts', 'sync-gf-dungeons.mjs'), '--write'],
+    note: 'Rewrites src/gf/data/dungeons.json, dungeon-stages.json and the art in public/godforge/dungeons. Never touches dungeon-notes.json (video ids) or the Dungeon Recs. Commit afterwards.',
   },
 }
 

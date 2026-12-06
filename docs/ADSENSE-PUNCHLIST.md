@@ -66,7 +66,8 @@ The AI-use line on About is not part of any of this.
   - **37 champion pages without a published review are out of search.** They stay public and
     linked. A champion page goes back into search by itself when its review guide is approved
     (approval refreshes the site); it joins the sitemap at the next deploy.
-  - **Godforge dungeon pages** (10, plus the index) out of search: their kits come from RavenPyros.
+  - **Godforge dungeon pages** (9, plus the index) out of search: data only so far (built from our own
+    game files since 2026-12-06), no strategy on them yet.
   - **Status effects pages** (all three games) out of search: they're the game's own glossary text.
   - **Battle for Gotham planner** now has a written section under the tool: what it's for, how to
     use it, how sharing works.
@@ -163,15 +164,39 @@ hub). Property: `quantumgameguides.com` at https://search.google.com/search-cons
 
 ## Godforge and RavenPyros
 
-The dungeon data was saved into the repo in June (`src/gf/data/dungeons.json`,
-`dungeon-stages.json`), so the site no longer depends on RavenPyros being up. Two things still lean
-on him: the images on those pages load from ravenpyros.com, and the kit text is his copy of the
-game's text. Quantum's call (2026-12-06): break away from RavenPyros entirely and rebuild from our own datamine,
-since his data comes from the game too. What still uses it: the dungeon pages (boss kits, stages,
-rewards, images), weapons data, and `sync-godforge.mjs` (old hero ids, archetype descriptions).
-After the beta datamine: boss kits, stages, rewards and icons from our own files, the hero sync
-without `heroes-api.json`, then Quantum's strategy on top. The hub's link to RavenPyros as a
-community resource can stay (a link isn't a dependency).
-The game files already give us boss stats, portraits and skill icons
-(`E:\GameAssets\Exports\godforge\bosses\`); the boss skill text is what the beta datamine needs to
-confirm.
+**Done 2026-12-06: nothing in the repo reads RavenPyros data or loads an image from ravenpyros.com.**
+The hub's link to RavenPyros as a community resource stays (a link isn't a dependency).
+
+- **Dungeon pages** are rebuilt from our own game files: `node scripts/sync-gf-dungeons.mjs --write`
+  (Site Admin → Site → Game Data → "Update the dungeon pages"). Stages, waves, enemy levels and
+  stars, energy cost and drop chances come from the client's config tables and match the old data
+  exactly. Boss and minion kits come out as slot, icon, cooldown, Divinity cost and damage formula.
+  Key art, portraits, ability icons and reward icons are local WebP in `public/godforge/dungeons/`.
+- **What the current client can't give:** ability names and descriptions, currency names and the
+  archetype bonus text. They're localization text the game downloads from its server (the client's
+  language files are empty), so the skill cards say "Skill text isn't in the current game files
+  yet". Old RavenPyros text was dropped rather than kept.
+- **Hero sync** no longer reads `heroes-api.json` (deleted, with `sync-gf-heroes.mjs` and
+  `merge-gf-attrs.mjs`). The old numeric hero ids in `legacy-ids.json` are frozen for the
+  redirects; the archetype text is hand-kept in `sync-godforge.mjs`.
+- **Weapons** (export only, not on the site): godforge.gg's weapon pages replace the RavenPyros API.
+
+**Re-check on the beta client (~2026-12-08):** re-run `node E:\GameAssets\Exports\_pipeline\godforge\update.mjs`,
+then the dungeon sync (preview first), and check:
+
+1. Whether the client ships English text (`Godforge_Data\StreamingAssets\Localizations\en.mpc`
+   bigger than a 13-byte stub, or a cache under `AppData\LocalLow\Fateless Games\Godforge` after
+   logging in). If yes, fill ability names/descriptions (`KIT_TEXT` in `sync-gf-dungeons.mjs`),
+   currency names and archetype text from it.
+2. Any new dungeon key or level the sync reports as skipped (add it to `ORDER` once released).
+   Forge of Brokkr's kit stays held (`KIT_HELD`) until it's out.
+3. Currency names (spelled out from icon names, e.g. "Lesser Strength Stones") and the meaning of
+   ids 812, 813 and 1000 (Brokkrite, core weapon crafting boost, Beta Tokens). The old data
+   called 1000 "Tokens of Valor"; no official post names it, so the page says "Beta Tokens" after its icon.
+4. Annwn's affinity: the config says Eternal, which godforge.gg has split into Valor and Wrath.
+5. What gear "Grade 1–5" quality means in game.
+6. Passive ability icons: only passives whose icon file name matches their key get one (Fafnir's
+   icon files are named Burning Breath, Hardened Scales, Venomous Breath, Weakened Scales).
+7. Seven weapon icons not in the current client art (Hildglans, Pridwen, Inannor, Aegis, Golden Bow,
+   Divine Bow, Huntress), and Frost Wand, which is in the game files but not on godforge.gg.
+8. The video ids in `src/gf/data/dungeon-notes.json` (carried over from June).

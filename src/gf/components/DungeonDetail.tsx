@@ -7,13 +7,17 @@ import { StatusEffectToken } from './StatusEffectToken'
 
 // ── Types ──────────────────────────────────────────────────────────────────────
 
+// Built by scripts/sync-gf-dungeons.mjs from our own game-file export. The current client has no
+// English ability text (the game downloads it from its server), so name/description can be null:
+// the card then shows the slot with its cooldown, Divinity cost and damage.
 type Skill = {
   type: string
-  name: string
+  name: string | null
   icon_url?: string | null
-  description: string
+  description: string | null
   cooldown?: number | null
   divinity_cost?: number | null
+  damage?: string | null
 }
 
 type MinionSkill = Skill & { divinity_cost?: number | null; cooldown?: number | null }
@@ -24,7 +28,7 @@ type Minion = {
 }
 
 type BossData = {
-  id: number | null
+  id: string | number | null
   name: string
   portrait_url: string | null
   skills?: Skill[]
@@ -33,7 +37,7 @@ type BossData = {
 }
 
 type DungeonMeta = {
-  id: number
+  id: string | number
   name: string
   slug: string
   type: 'ascension_dungeon' | 'equipment_dungeon'
@@ -48,11 +52,11 @@ type HeroSlot = {
   position: number
   enemy_level: number
   star_rank: number
-  hero: { id: number; name: string; portrait_url: string | null; rarity: string }
+  hero: { id: string | number; name: string; portrait_url: string | null; rarity: string }
 }
 
 type Wave = {
-  id: number
+  id: string | number
   wave_number: number
   is_boss_wave: boolean
   name: string | null
@@ -66,11 +70,11 @@ type GearDetail = {
 }
 
 type Stage = {
-  id: number
+  id: string | number
   stage_number: number
   energy_cost: number
   is_boss_stage: boolean
-  boss: { id: number; name: string; portrait_url: string | null } | null
+  boss: { id: string | number; name: string; portrait_url: string | null } | null
   wave_count: number
   waves: Wave[]
   reward_summary: {
@@ -106,6 +110,9 @@ function RichSkillText({ text }: { text: string }) {
     </>
   )
 }
+
+// "125%DEF+110%ATK" (export shorthand) -> "125% DEF + 110% ATK"
+const formatDamage = (d: string) => d.replace(/%(?=[A-Z])/g, '% ').split('+').join(' + ')
 
 // ── Constants ──────────────────────────────────────────────────────────────────
 
@@ -369,8 +376,8 @@ function SkillList({ skills, compact = false }: { skills: Skill[]; compact?: boo
             </div>
             <div style={{ flex: 1 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap', marginBottom: '0.3rem' }}>
-                <span style={{ fontWeight: 600, color: '#e5e7eb', fontSize: compact ? '0.88rem' : '0.95rem' }}>
-                  {skill.name}
+                <span style={{ fontWeight: 600, color: skill.name ? '#e5e7eb' : '#9ca3af', fontSize: compact ? '0.88rem' : '0.95rem' }}>
+                  {skill.name ?? `${skill.type} skill`}
                 </span>
                 {skill.cooldown != null && (
                   <span style={{ fontSize: '0.72rem', color: '#60a5fa', background: 'rgba(59,130,246,0.1)', padding: '0.1rem 0.45rem', borderRadius: '4px' }}>
@@ -382,10 +389,21 @@ function SkillList({ skills, compact = false }: { skills: Skill[]; compact?: boo
                     {skill.divinity_cost.toLocaleString()} Divinity
                   </span>
                 )}
+                {skill.damage && (
+                  <span style={{ fontSize: '0.72rem', color: '#f87171', background: 'rgba(239,68,68,0.1)', padding: '0.1rem 0.45rem', borderRadius: '4px' }}>
+                    {formatDamage(skill.damage)}
+                  </span>
+                )}
               </div>
-              <p style={{ margin: 0, fontSize: '0.85rem', color: '#9ca3af', lineHeight: 1.65 }}>
-                <RichSkillText text={skill.description} />
-              </p>
+              {skill.description ? (
+                <p style={{ margin: 0, fontSize: '0.85rem', color: '#9ca3af', lineHeight: 1.65 }}>
+                  <RichSkillText text={skill.description} />
+                </p>
+              ) : (
+                <p style={{ margin: 0, fontSize: '0.8rem', color: '#666', lineHeight: 1.6 }}>
+                  Skill text isn&apos;t in the current game files yet.
+                </p>
+              )}
             </div>
           </div>
         )
@@ -527,7 +545,7 @@ function StageRow({
                   <>
                     {icon?.icon_url ? (
                       <img
-                        src={`https://www.ravenpyros.com${icon.icon_url}`}
+                        src={icon.icon_url}
                         alt={icon.name}
                         title={icon.name}
                         style={{ width: '22px', height: '22px', objectFit: 'contain', flexShrink: 0 }}
@@ -603,7 +621,7 @@ function StageRow({
                     >
                       {info.icon_url ? (
                         <img
-                          src={`https://www.ravenpyros.com${info.icon_url}`}
+                          src={info.icon_url}
                           alt={info.name}
                           style={{ width: '16px', height: '16px', objectFit: 'contain', flexShrink: 0 }}
                         />

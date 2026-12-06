@@ -7,10 +7,12 @@ import { pageMeta } from '@/src/lib/seo'
 
 type Skill = {
   type: string
-  name: string
-  description: string
+  name: string | null
+  icon_url?: string | null
+  description: string | null
   cooldown?: number | null
   divinity_cost?: number | null
+  damage?: string | null
 }
 
 type Minion = {
@@ -19,7 +21,7 @@ type Minion = {
 }
 
 type BossData = {
-  id: number | null
+  id: string | number | null
   name: string
   portrait_url: string | null
   skills?: Skill[]
@@ -28,7 +30,7 @@ type BossData = {
 }
 
 type DungeonMeta = {
-  id: number
+  id: string | number
   name: string
   slug: string
   type: 'ascension_dungeon' | 'equipment_dungeon'
@@ -43,7 +45,7 @@ type HeroSlot = {
   enemy_level: number
   star_rank: number
   hero: {
-    id: number
+    id: string | number
     name: string
     portrait_url: string | null
     rarity: string
@@ -51,7 +53,7 @@ type HeroSlot = {
 }
 
 type Wave = {
-  id: number
+  id: string | number
   wave_number: number
   is_boss_wave: boolean
   name: string | null
@@ -70,11 +72,11 @@ type RewardGuaranteed = {
 }
 
 type Stage = {
-  id: number
+  id: string | number
   stage_number: number
   energy_cost: number
   is_boss_stage: boolean
-  boss: { id: number; name: string; portrait_url: string | null } | null
+  boss: { id: string | number; name: string; portrait_url: string | null } | null
   wave_count: number
   waves: Wave[]
   reward_summary: {
@@ -142,8 +144,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: `${d.name} Godforge Guide: Boss, Stages & Best Heroes`,
     description: `How to beat ${d.name} in Godforge: the boss, every stage, the rewards and the heroes we recommend.`,
     path: `/games/godforge/dungeons/${slug}`,
-    // Boss kits and stages come from the RavenPyros data (another fan site's), so these pages stay out
-    // of search until they're rebuilt from our own datamine with Quantum's strategy on them.
+    // Boss kits, stages and rewards are built from our own game-file export (scripts/sync-gf-dungeons.mjs),
+    // but there's no strategy on them yet, so these pages stay out of search until Quantum adds it.
     noindex: true,
   })
 }
