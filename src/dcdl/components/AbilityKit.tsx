@@ -108,7 +108,7 @@ export default function AbilityKit({
   if (slots.length === 0 && orphans.length === 0) return null
 
   return (
-    <section className="card ak" aria-labelledby="ak-heading">
+    <section id="abilities" className="card ak" aria-labelledby="ak-heading">
       <div className="ak__head">
         <h2 id="ak-heading" className="ak__title">Champion Abilities</h2>
         <p className="ak__note">

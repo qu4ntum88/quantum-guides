@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Fold from '@/src/dcdl/components/Fold'
 import { LegacyDetailView, type LegacyDetails } from '@/src/dcdl/components/legacy/LegacyDetail'
 import EntityHistory from '@/src/dcdl/components/history/EntityHistory'
 import type { HistoryEntry } from '@/src/dcdl/lib/history-db'
@@ -23,9 +24,18 @@ export type SignaturePiece = {
 export default function SignatureLegacy({ firstName, pieces }: { firstName: string; pieces: SignaturePiece[] }) {
   if (pieces.length === 0) return null
   const plural = pieces.length > 1
+  const names = pieces.map(({ piece }) => piece.name).join(' and ')
+  const rank = pieces[0].piece.rank
   return (
-    <section id={LEGACY_ANCHOR} className="card sig-legacy" aria-labelledby="sig-legacy-heading">
-      <h2 id="sig-legacy-heading">Signature Legacy Piece{plural ? 's' : ''}</h2>
+    <Fold
+      id={LEGACY_ANCHOR}
+      titleId="sig-legacy-heading"
+      className="sig-legacy"
+      kicker={`Unique to ${firstName}`}
+      title={`Signature Legacy Piece${plural ? 's' : ''}`}
+      art={pieces[0].piece.image ?? null}
+      teaser={`${names}${!plural && rank ? ` · ${rank}` : ''} · Gear Effects at every star${pieces.some((p) => p.history.length > 0) ? ', skills and history' : ' and its skills'}`}
+    >
       <p className="sig-legacy__intro">
         {plural
           ? `${firstName} has ${pieces.length} unique legacy pieces. Skills marked Exclusive only work when ${firstName} wears the piece.`
@@ -56,6 +66,6 @@ export default function SignatureLegacy({ firstName, pieces }: { firstName: stri
           </p>
         </div>
       ))}
-    </section>
+    </Fold>
   )
 }

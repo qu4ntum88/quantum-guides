@@ -1,0 +1,210 @@
+/* Collapsible champion-page sections (Fold.tsx). Purple/gold kit, Unbounded titles. */
+
+.fold {
+  --fold-accent: var(--gold, #cca453);
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(55, 32, 97, 0.28), rgba(26, 26, 26, 0) 120px),
+    var(--light-bg, #1a1a1a);
+  border: 1px solid var(--border, #333);
+  border-radius: 12px;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  interpolate-size: allow-keywords;
+}
+/* gold hairline along the top edge */
+.fold::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(204, 164, 83, 0.55), transparent);
+  pointer-events: none;
+}
+.fold:hover { border-color: rgba(204, 164, 83, 0.45); }
+.fold[open] {
+  border-color: rgba(204, 164, 83, 0.4);
+  box-shadow: 0 12px 40px -18px rgba(55, 32, 97, 0.9), inset 0 0 0 1px rgba(204, 164, 83, 0.06);
+}
+
+/* ── bar ─────────────────────────────────────────────── */
+.fold__bar {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem 1.1rem 1.5rem;
+  cursor: pointer;
+  position: relative;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.fold__bar::-webkit-details-marker { display: none; }
+.fold__bar::marker { content: ''; }
+/* left accent rail: a short notch closed, full height open */
+.fold__bar::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 3px;
+  height: 34%;
+  border-radius: 0 3px 3px 0;
+  background: var(--fold-accent);
+  transform: translateY(-50%);
+  opacity: 0.55;
+  transition: height 0.3s ease, opacity 0.3s ease;
+}
+.fold__bar:hover::before { opacity: 1; height: 56%; }
+.fold[open] > .fold__bar::before { height: 100%; opacity: 1; border-radius: 0; }
+.fold[open] > .fold__bar { border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+.fold__bar:focus-visible { outline: 2px solid var(--fold-accent); outline-offset: -4px; border-radius: 12px; }
+
+.fold__art {
+  flex: none;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 40%, rgba(204, 164, 83, 0.25), rgba(55, 32, 97, 0.5) 70%);
+  border: 1px solid rgba(204, 164, 83, 0.35);
+  overflow: hidden;
+}
+.fold__art img { width: 88%; height: 88%; object-fit: contain; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6)); }
+
+.fold__heading { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.2rem; }
+.fold__kicker {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fold-accent);
+}
+.fold .fold__title {
+  margin: 0;
+  font-family: Unbounded, 'Inter', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+  color: #fff;
+}
+.fold__teaser {
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: #a9a6b8;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.fold[open] .fold__teaser { color: #8b889b; }
+
+.fold__cue {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.55rem 0.4rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid rgba(204, 164, 83, 0.35);
+  background: rgba(204, 164, 83, 0.07);
+  color: var(--fold-accent);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.fold__cue-text::after { content: 'Show'; }
+.fold[open] > .fold__bar .fold__cue-text::after { content: 'Hide'; }
+.fold__bar:hover .fold__cue { background: var(--fold-accent); color: #1a1030; }
+.fold__chev {
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.fold__chev::before {
+  content: '';
+  width: 0.38rem;
+  height: 0.38rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-1px) rotate(45deg);
+}
+.fold[open] > .fold__bar .fold__chev { transform: rotate(180deg); }
+
+/* ── body ────────────────────────────────────────────── */
+.fold__body { padding: 1.25rem 1.5rem 1.5rem; }
+.fold[open] > .fold__body { animation: fold-in 0.35s ease both; }
+@keyframes fold-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+/* Smooth height where the browser supports animating <details> content. */
+@supports selector(::details-content) {
+  .fold::details-content {
+    block-size: 0;
+    overflow-y: clip;
+    transition: block-size 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), content-visibility 0.4s allow-discrete;
+  }
+  .fold[open]::details-content { block-size: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fold, .fold__bar::before, .fold__chev, .fold__cue { transition: none; }
+  .fold[open] > .fold__body { animation: none; }
+  .fold::details-content { transition: none; }
+}
+
+@media (max-width: 640px) {
+  .fold__bar { padding: 0.95rem 0.9rem 0.95rem 1.1rem; gap: 0.75rem; }
+  .fold__art { width: 2.6rem; height: 2.6rem; }
+  .fold .fold__title { font-size: 1rem; }
+  .fold__teaser { font-size: 0.8rem; }
+  .fold__cue { padding: 0.35rem; }
+  .fold__cue-text { display: none; }
+  .fold__body { padding: 1rem 1rem 1.25rem; }
+}
+
+/* ── jump bar (top of the champion page) ─────────────── */
+.champ-jump {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: -0.5rem 0 0;
+}
+.champ-jump a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(15, 15, 15, 0.55);
+  backdrop-filter: blur(6px);
+  color: #d8d4e6;
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+.champ-jump a::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold, #cca453);
+  opacity: 0.6;
+}
+.champ-jump a:hover { border-color: var(--gold, #cca453); color: #fff; background: rgba(55, 32, 97, 0.55); }
+
+/* Folded sections sit in one tight stack under the ability kit. */
+.fold-stack { display: flex; flex-direction: column; gap: 0.85rem; }
+.fold-stack:empty { display: none; }
+.fold-stack > .fold { margin-bottom: 0; }
+.fold { scroll-margin-top: 5rem; }

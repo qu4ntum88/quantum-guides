@@ -2,6 +2,7 @@
 // src/dcdl/data/game/champions/<id>.json by scripts/sync-dcdl-kits.mjs), with Quantum's
 // notes on it (`guideNotes` in heros.json) shown alongside. Legacy tiles open the pop-up.
 
+import Fold from '@/src/dcdl/components/Fold'
 import type { ReactNode } from 'react'
 import LegacyPieceBox from '../LegacyPieceBox'
 import TakeBody from '../TakeBody'
@@ -46,8 +47,18 @@ export default function StrategyGuide({ guide, notes, legacy, heros, children }:
   const champs = guide.champions.map((c) => ({ ...c, hero: c.id ? heros.find((h) => h.id === c.id) : undefined }))
 
   return (
-    <section className="card cgd sg" aria-labelledby="sg-title">
-      <h2 id="sg-title">Strategy Guide</h2>
+    <Fold
+      id="strategy-guide"
+      titleId="sg-title"
+      className="cgd sg"
+      kicker="In-game A.C.C. guide"
+      title="Strategy Guide"
+      teaser={[
+        guide.recommendedStats.length ? `Stats: ${guide.recommendedStats.slice(0, 3).join(', ')}` : null,
+        guide.legacyPieces.length ? `${guide.legacyPieces.length} legacy picks` : null,
+        guide.champions.length ? `${guide.champions.length} teammates` : null,
+      ].filter(Boolean).join(' · ') || "The game's own build advice"}
+    >
 
       {guide.overview && <div className="sg-overview"><TakeBody text={guide.overview} /></div>}
 
@@ -139,6 +150,6 @@ export default function StrategyGuide({ guide, notes, legacy, heros, children }:
           {notes && <TakeBody text={notes} />}
         </aside>
       )}
-    </section>
+    </Fold>
   )
 }

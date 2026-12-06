@@ -1,4 +1,5 @@
 import TakeBody from '@/src/dcdl/components/TakeBody'
+import Fold from '@/src/dcdl/components/Fold'
 import type { HistoryEntry, HistoryKind } from '@/src/dcdl/lib/history-db'
 import './history.css'
 
@@ -25,9 +26,7 @@ export default function EntityHistory({
   if (entries.length === 0) return null
   const Heading = level === 3 ? 'h3' : 'h2'
   const EntryHeading = level === 3 ? 'h4' : 'h3'
-  return (
-    <section className={plain ? 'eh' : 'card eh'} aria-labelledby={headingId}>
-      <Heading id={headingId}>{name} History</Heading>
+  const list = (
       <ol className="eh-list">
         {entries.map((e) => {
           const k = HISTORY_KINDS[e.kind] ?? HISTORY_KINDS.change
@@ -53,6 +52,26 @@ export default function EntityHistory({
           )
         })}
       </ol>
-    </section>
+  )
+  if (plain) {
+    return (
+      <section className="eh" aria-labelledby={headingId}>
+        <Heading id={headingId}>{name} History</Heading>
+        {list}
+      </section>
+    )
+  }
+  const latest = entries[0]
+  return (
+    <Fold
+      id="history"
+      titleId={headingId}
+      className="eh"
+      kicker="Changes over time"
+      title={`${name} History`}
+      teaser={`${entries.length} dated ${entries.length === 1 ? 'entry' : 'entries'} · latest: ${latest.title} (${fmt(latest.eventDate)})`}
+    >
+      {list}
+    </Fold>
   )
 }

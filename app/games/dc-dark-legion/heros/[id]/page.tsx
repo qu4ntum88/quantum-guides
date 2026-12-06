@@ -25,6 +25,10 @@ import { getGuide } from '@/src/dcdl/lib/content-db'
 import { getOfficialHeros, getTierChanges } from '@/src/dcdl/lib/tier-db'
 import { fmtDay } from '@/src/lib/guide-dates'
 import championUpdated from '@/src/dcdl/data/champion-updated.json'
+import FoldHashOpener from '@/src/dcdl/components/FoldHashOpener'
+import '@/src/dcdl/components/fold.css'
+import '@/src/dcdl/components/champion/take-facts.css'
+import { getChampionTimeline } from '@/src/dcdl/lib/event-history'
 import JsonLd from '@/app/components/JsonLd'
 import { breadcrumbLd, DCDL_CRUMB } from '@/src/lib/seo'
 import fs from 'fs'
@@ -96,7 +100,6 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 const G = ({ children }: { children: React.ReactNode }) => (
   <span style={{ color: 'var(--gold)', fontWeight: 700 }}>{children}</span>
 )
-const Null = () => <span style={{ color: '#ef4444', fontWeight: 700 }}>null</span>
 
 export default async function HeroPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
@@ -145,6 +148,33 @@ export default async function HeroPage({ params }: { params: Promise<{ id: strin
 
   const linkedAscended = hero.ascendsTo ? (allHeros.find((h) => h.id === hero.ascendsTo) ?? null) : null
   const linkedBase = hero.ascendedFrom ? (allHeros.find((h) => h.id === hero.ascendedFrom) ?? null) : null
+
+  // "Jump to" bar: one link per section this champion actually has.
+  const timeline = getChampionTimeline(hero.id)
+  const jump: [string, string][] = [
+    ['take', "Quantum's Take"],
+    ...((hero.ultimate || (hero.skills ?? []).length) ? [['abilities', 'Abilities'] as [string, string]] : []),
+    ...(signature.length ? [['legacy', 'Signature Legacy'] as [string, string]] : []),
+    ...(gameData?.guide ? [['strategy-guide', 'Strategy Guide'] as [string, string]] : []),
+    ...(gameData && (gameData.curves || gameData.talents?.length) ? [['stat-calculator', gameData.curves ? 'Stat Calculator' : 'Force Talents'] as [string, string]] : []),
+    ...(gameData?.lore?.length ? [['lore', 'Lore'] as [string, string]] : []),
+    ...(history.length ? [['history', 'History'] as [string, string]] : []),
+    ...(timeline.facts.length || timeline.events.some((e) => !e.isNew) ? [['events', 'Events'] as [string, string]] : []),
+  ]
+
+  const list = (xs?: string[] | null) => (xs && xs.length ? xs.join(', ') : null)
+  const takeFacts = ([
+    ['Rarity', hero.rarity],
+    ['Class', hero.class],
+    ['Damage', hero.damageType],
+    ['Best in', list(hero.gameModes)],
+    ['Where to get', list(hero.sourcesWhereAvailable)],
+    ['Spending verdict', hero.whaleOrSkipValue],
+    ['Transmute focus', list(hero.transmutePriorities)],
+    ['Unique legacy piece', hero.uniqueLegacyRequired
+      ? (signature.length ? <a href="#legacy">Needed for full strength</a> : 'Needed for full strength')
+      : null],
+  ] as [string, React.ReactNode][]).filter(([, v]) => v)
 
   return (
     <main>
@@ -248,8 +278,13 @@ export default async function HeroPage({ params }: { params: Promise<{ id: strin
           </div>
         )}
 
+        <nav className="champ-jump" aria-label={`Sections on ${firstName}'s page`}>
+          {jump.map(([href, label]) => <a key={href} href={`#${href}`}>{label}</a>)}
+        </nav>
+        <FoldHashOpener />
+
         {/* Quantum's Take */}
-        <div className="card">
+        <div className="card" id="take" style={{ scrollMarginTop: '5rem' }}>
           <h2>Quantum&apos;s Take</h2>
           {hero.tier && (
             <p style={{ marginBottom: '1rem' }}>
@@ -258,29 +293,18 @@ export default async function HeroPage({ params }: { params: Promise<{ id: strin
               {review?.pubDate && <> The take below is from my review of {fmtDay(review.pubDate)} and reflects the game at that time; the tier is kept current.</>}
             </p>
           )}
-          <p style={{ marginBottom: '1rem' }}>
-            <G>{firstName}</G> is a{' '}
-            {hero.rarity ? <G>{hero.rarity} </G> : <><Null />{' '}</>}
-            <G>{hero.class}</G> Champion who does{' '}
-            {hero.damageType ? <G>{hero.damageType}</G> : <Null />} damage.{' '}
-            <G>{firstName}</G> is best used in{' '}
-            {hero.gameModes && hero.gameModes.length > 0 ? <G>{hero.gameModes.join(', ')}</G> : <Null />}.
-          </p>
-          <p style={{ marginBottom: '1rem' }}>
-            They can be obtained in{' '}
-            {hero.sourcesWhereAvailable && hero.sourcesWhereAvailable.length > 0
-              ? <G>{hero.sourcesWhereAvailable.join(', ')}</G>
-              : <Null />}.{' '}
-            {hero.whaleOrSkipValue && (
-              <>Based on our analysis, <G>{firstName}</G> is <G>{hero.whaleOrSkipValue}</G>. Plan your spending decisions for Anvils and Selector Shards accordingly.</>
-            )}
-          </p>
-          <p style={{ marginBottom: hero.quantumsTake ? '1rem' : 0 }}>
-            You should focus on the following transmutes for <G>{firstName}</G>:{' '}
-            {hero.transmutePriorities && hero.transmutePriorities.length > 0
-              ? <G>{hero.transmutePriorities.join(', ')}</G>
-              : <Null />}.
-          </p>
+          {/* Facts as a panel, not template sentences: the same three sentences on all 77 pages read
+              as repeated text, and an empty field used to print a red "null". Empty facts are left out. */}
+          {takeFacts.length > 0 && (
+            <dl className="take-facts">
+              {takeFacts.map(([k, v]) => (
+                <div key={k} className="take-facts__item">
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
           {hero.quantumsTake && <ExpandableTake><TakeBody text={hero.quantumsTake} /></ExpandableTake>}
           {review && (
             <a href={`/games/dc-dark-legion/guides/${review.id}`} className="take-review-link">
@@ -309,29 +333,17 @@ export default async function HeroPage({ params }: { params: Promise<{ id: strin
           )}
         </div>
 
-        {/* The game's own Strategy Guide (with Quantum's notes) replaces the hand-picked legacy
-            list; champions the guide doesn't cover keep the hand-picked list. */}
-        {gameData?.guide ? (
-          <StrategyGuide
-            guide={gameData.guide}
-            notes={hero.guideNotes}
-            legacy={allLegacy}
-            heros={allHeros}
-          >
-            {hero.uniqueLegacyRequired && (
-              <p style={{ margin: hero.guideNotes ? '0 0 1rem' : 0, lineHeight: 1.65 }}>
-                <G>{firstName}</G> requires their unique legacy piece to operate at full capacity. Until you equip it, this champion may not work as well as intended. Treat the other pieces here as placeholders until you can afford the magic eye investment, if this is a champion you plan to invest heavily into.
-              </p>
-            )}
-          </StrategyGuide>
-        ) : (
+        {/* Champion Abilities */}
+        <AbilityKit
+          ultimate={hero.ultimate ?? null}
+          globalSkill={hero.globalSkill ?? null}
+          skills={hero.skills ?? []}
+          upgrades={hero.upgrades ?? []}
+        />
+
+        {!gameData?.guide && (
         <div className="card">
           <h4>Recommended Legacy Pieces</h4>
-          {hero.uniqueLegacyRequired && (
-            <p style={{ marginTop: '0.75rem', marginBottom: 0, lineHeight: 1.65 }}>
-              <G>{firstName}</G> requires their unique legacy piece to operate at full capacity. Until you equip it, this champion may not work as well as intended. The other legacy pieces recommended in this section are simply meant to be placeholders to use until you can afford the magic eye investment if this is a champion you plan to invest heavily into.
-            </p>
-          )}
             <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginTop: '0.75rem' }}>
               {hero.recommendedLegacyPieces?.map((p) => (
                 <div key={p.id} style={{ width: '10rem' }}>
@@ -342,33 +354,39 @@ export default async function HeroPage({ params }: { params: Promise<{ id: strin
         </div>
         )}
 
-        {/* Champion Abilities */}
-        <AbilityKit
-          ultimate={hero.ultimate ?? null}
-          globalSkill={hero.globalSkill ?? null}
-          skills={hero.skills ?? []}
-          upgrades={hero.upgrades ?? []}
-        />
+        {/* Everything below the kit starts folded (Fold.tsx); the jump bar opens each one. */}
+        <div className="fold-stack">
+          <SignatureLegacy firstName={firstName} pieces={signature} />
 
-        <SignatureLegacy firstName={firstName} pieces={signature} />
+          {/* The game's own Strategy Guide (with Quantum's notes) replaces the hand-picked legacy
+              list; champions the guide doesn't cover keep the hand-picked list. */}
+          {gameData?.guide && (
+            <StrategyGuide
+              guide={gameData.guide}
+              notes={hero.guideNotes}
+              legacy={allLegacy}
+              heros={allHeros}
+            />
+          )}
 
-        {gameData && (
-          <ChampionGameData
-            curves={gameData.curves} firstLevel={gameData.firstLevel} maxLevel={gameData.maxLevel}
-            talents={gameData.talents} lore={gameData.lore} stars={gameData.stars ?? null}
-            skillUnlocks={gameData.skillUnlocks ?? {}}
-            baseSkins={CALC_SKINS}
-            championId={hero.id}
-            skillNames={{
-              Ultimate: hero.ultimate?.name ?? '',
-              ...Object.fromEntries((hero.skills ?? []).map((s, i) => [`Skill ${i + 1}`, s.name])),
-            }}
-          />
-        )}
+          {gameData && (
+            <ChampionGameData
+              curves={gameData.curves} firstLevel={gameData.firstLevel} maxLevel={gameData.maxLevel}
+              talents={gameData.talents} lore={gameData.lore} stars={gameData.stars ?? null}
+              skillUnlocks={gameData.skillUnlocks ?? {}}
+              baseSkins={CALC_SKINS}
+              championId={hero.id}
+              skillNames={{
+                Ultimate: hero.ultimate?.name ?? '',
+                ...Object.fromEntries((hero.skills ?? []).map((s, i) => [`Skill ${i + 1}`, s.name])),
+              }}
+            />
+          )}
 
-        <EntityHistory name={firstName} entries={history} />
+          <EntityHistory name={firstName} entries={history} />
 
-        <ChampionEventStrip id={hero.id} name={firstName} />
+          <ChampionEventStrip id={hero.id} name={firstName} />
+        </div>
 
         <VotingWidget entityType="champion" entityId={id} />
 

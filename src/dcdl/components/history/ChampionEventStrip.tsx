@@ -1,4 +1,5 @@
 import { FACT_LABELS, formatDate, getChampionTimeline } from '@/src/dcdl/lib/event-history'
+import Fold from '@/src/dcdl/components/Fold'
 import './event-strip.css'
 
 /**
@@ -17,8 +18,13 @@ export default function ChampionEventStrip({ id, name }: { id: string; name: str
   ].sort((a, b) => a.date.localeCompare(b.date))
 
   return (
-    <section className="card" aria-labelledby="ces-heading">
-      <h2 id="ces-heading">{name} Release and Event History</h2>
+    <Fold
+      id="events"
+      titleId="ces-heading"
+      kicker="From the official announcements"
+      title={`${name} Release and Event History`}
+      teaser={rows.length === 1 ? `1 dated entry, ${formatDate(rows[0].date)}` : `${rows.length} dated entries, ${formatDate(rows[0].date)} to ${formatDate(rows[rows.length - 1].date)}`}
+    >
       <ol className="ces-list">
         {rows.map((r) => (
           <li key={r.date + r.kind + r.text}>
@@ -31,6 +37,6 @@ export default function ChampionEventStrip({ id, name }: { id: string; name: str
         <span>From the official announcements. Bleed dates differ per server.</span>
         <a href="/games/dc-dark-legion/event-history">Full event and Bleed history →</a>
       </div>
-    </section>
+    </Fold>
   )
 }

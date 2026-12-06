@@ -16,6 +16,7 @@ import {
 } from '../../lib/account-bonuses'
 import { useAccountProfile, useAccountSync } from '../../lib/account-profile'
 import GearLoadout from '../account/GearLoadout'
+import Fold from '../Fold'
 import './champion-data.css'
 
 /** kind: flat = added after every multiplier, pct = the (1 + talent% + gear%) bucket,
@@ -254,16 +255,27 @@ export default function ChampionGameData({ curves, firstLevel, maxLevel, talents
   return (
     <>
       {(stats.length > 0 || talents.length > 0) && (
-        <section className="card cgd cgd-calc" aria-labelledby="cgd-stats">
-          <div className="cgd-head">
-            <h2 id="cgd-stats">{stats.length ? 'Stat Calculator' : 'Force Talents'}</h2>
-            {stats.length > 0 && (
+        <Fold
+          id="stat-calculator"
+          titleId="cgd-stats"
+          className="cgd cgd-calc"
+          kicker={stats.length ? 'Interactive' : undefined}
+          title={stats.length ? 'Stat Calculator' : 'Force Talents'}
+          teaser={[
+            stats.length ? `Level ${firstLevel}–${top}` : null,
+            stars ? `0–${maxStar} stars` : null,
+            talents.length ? `${talents.length} Force talents with costs` : null,
+            stats.length && baseSkins.length ? 'base skins' : null,
+          ].filter(Boolean).join(' · ')}
+        >
+          {stats.length > 0 && (
+            <div className="cgd-head cgd-head--actions">
               <span className="cgd-actions">
                 <button type="button" onClick={() => { setLevel(top); setStar(maxStar); setTLevels(talents.map((t) => t.upgrades.length)) }}>Max all</button>
                 <button type="button" onClick={() => { setLevel(firstLevel); setStar(0); setTLevels(talents.map(() => 0)) }}>Reset</button>
               </span>
-            )}
-          </div>
+            </div>
+          )}
 
           {stats.length > 0 && (
             <>
@@ -630,12 +642,17 @@ export default function ChampionGameData({ curves, firstLevel, maxLevel, talents
               Enhanced talents count only when they are a plain stat boost.
             </p>
           )}
-        </section>
+        </Fold>
       )}
 
       {lore.length > 0 && (
-        <section className="card cgd" aria-labelledby="cgd-lore">
-          <h2 id="cgd-lore">Lore</h2>
+        <Fold
+          id="lore"
+          titleId="cgd-lore"
+          className="cgd"
+          title="Lore"
+          teaser={`${lore.length} chapter${lore.length === 1 ? '' : 's'}, each unlocked at a star rank`}
+        >
           <div className="cgd-lore">
             {lore.map((ch, i) => {
               const s = starLabel(ch.unlockStar)
@@ -653,7 +670,7 @@ export default function ChampionGameData({ curves, firstLevel, maxLevel, talents
               )
             })}
           </div>
-        </section>
+        </Fold>
       )}
     </>
   )

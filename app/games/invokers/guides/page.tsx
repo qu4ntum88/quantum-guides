@@ -26,6 +26,8 @@ export default async function InvokersHubPage() {
   const titans = getTitans()
   const icons = getIcons()
   const bosses = getTierLists('Invoker')
+  // Not every Invoker list has a Titan list (Battle-stats is Invokers only): link only real lists.
+  const titanLists = new Set(getTierLists('Titan').map((t) => t.id))
   const effects = getEffects()
   const top = [...invokers].sort((a, b) => (b.overall?.score ?? 0) - (a.overall?.score ?? 0)).slice(0, 12)
   const topTitans = [...titans].sort((a, b) => (b.overall?.score ?? 0) - (a.overall?.score ?? 0)).slice(0, 6)
@@ -77,8 +79,12 @@ export default async function InvokersHubPage() {
                 <strong>{b.boss}</strong>
                 <span>
                   <Link prefetch={false} href={tierListPath('Invoker', b.id)}>Invokers</Link>
-                  {' · '}
-                  <Link prefetch={false} href={tierListPath('Titan', b.id)}>Titans</Link>
+                  {titanLists.has(b.id) && (
+                    <>
+                      {' · '}
+                      <Link prefetch={false} href={tierListPath('Titan', b.id)}>Titans</Link>
+                    </>
+                  )}
                 </span>
               </div>
             ))}
