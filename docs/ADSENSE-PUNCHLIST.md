@@ -21,7 +21,23 @@ Policies → spam policies) come down to five tests:
    information must be right.
 
 Google's own fix for pages that don't meet this is to expand them, merge them, or keep them out of
-search (noindex). A noindexed page stays on the site and stays linked; it just isn't counted.
+search (noindex).
+
+**What noindex does and doesn't do.** It tells Google Search not to count a page. It helps with the
+Search side (thin, scaled and doorway pages across the index), and it tells Google which pages are
+the site's real content. It does **not** hide the page from an AdSense reviewer, person or crawler,
+who browses the site as a visitor does. So noindex is a partial fix. The real fixes are:
+
+- **removing copied text from the site entirely** (done for the patch notes: the text is gone from
+  every public page, not just hidden from search);
+- **replacing other people's data with our own** (the Godforge dungeons, after the beta datamine);
+- **raising the share of each page that is Quantum's own writing** (reviews, tier reasoning,
+  legacy write-ups, patch reactions). This is the biggest lever, and the transcripts below are how
+  to get there without writing everything again by hand.
+
+Reference pages built from game data (kits, stats, status effects) are normal on game guide sites
+that carry ads. They're fine when the site as a whole is mostly original work; the problem is when
+they *are* the site.
 
 The AI-use line on About is not part of any of this.
 
@@ -72,17 +88,36 @@ unit pages that have a take.
 2. **Champion tier list intro.** The page is mostly tiles (about 320 words). A short paragraph on
    how you rank (what S+ means, which modes count most, how often it changes) makes it your page,
    not a grid.
-3. **Six out-of-date takes.** Blue Beetle, Superman, Lobo, Mr. Freeze, Green Lantern and Black
-   Canary Mythic+ name a tier that isn't their current one. One "Update:" line in each take.
+3. **Tier moves don't need explaining one by one.** Every take card now shows the champion's
+   current tier and the date of the review the take came from, so a monthly move reads correctly.
+   The reasoning belongs in a "How I rank" section on the tier list pages, built from your tier list
+   video transcripts (see below). Optional: six takes (Blue Beetle, Superman, Lobo, Mr. Freeze,
+   Green Lantern, Black Canary Mythic+) state a tier in their text; a short "Update:" line would
+   tidy those.
 4. **Three thin guides** (under 400 words: 1 DCDL, 1 Invokers, 1 Void Hunters). Expand or
    unpublish. I can list them for you.
-5. **Search Console**, once the deploy is live:
-   - Sitemaps → resubmit `sitemap.xml` and `guides-sitemap.xml`.
-   - URL Inspection → request indexing for the homepage, both tier lists, the guides hub and three
-     or four reviewed champion pages.
-   - Pages report over the next weeks: the noindexed pages should move to "Excluded by 'noindex'".
+5. **Search Console:** follow the walkthrough at the end of this file.
 6. **Wait 2–4 weeks** for the recrawl, then reapply in AdSense. Reapplying sooner gets judged on
    the old crawl.
+
+### Transcripts: the fastest way to more original text
+
+Your videos already hold the reasoning Google wants to see. Instead of you sifting through hundreds
+of videos, the captions for the whole channel (612 videos) can be pulled automatically:
+
+- **vidIQ** works but costs 5 credits per transcript, with 114 credits left this month, so it can
+  only cover about 20 videos.
+- **yt-dlp** (a free, open-source tool) can save the auto-captions of every public video on your
+  own channel in one run, at no cost. It needs installing once (with your OK).
+
+Once they're on disk they get sorted by type and turned into drafts for you to approve:
+
+| Videos | Becomes |
+|---|---|
+| Monthly champion tier lists | "How I rank" section on the tier list page; the reason for each move, dated |
+| Legacy piece tier lists | a write-up per legacy piece (in its pop-up and on its champion's page) |
+| Patch note reactions | a short "Quantum's take" per update, next to the update's headings |
+| Whale or Skip | reviews for the 37 unreviewed champions (checked against today's kit) |
 
 ### Ongoing (this is what keeps approval)
 
@@ -96,13 +131,47 @@ unit pages that have a take.
 - **Godforge dungeons:** after the beta datamine (in about two days), rebuild the dungeon pages
   from our own game files, then add your strategy per boss. They go back into search then.
 
+## Search Console walkthrough
+
+Do this once the latest deploy is live (the site shows the new "Latest update" card on the guides
+hub). Property: `quantumgameguides.com` at https://search.google.com/search-console.
+
+1. **Check for a manual action first.** Left menu → Security & Manual Actions → **Manual actions**.
+   - "No issues detected": Google Search hasn't penalised the site. The rejection is AdSense only.
+   - An issue listed: open it, then **Request Review** and describe what changed (copied patch notes
+     removed, game-data pages taken out of search, data moved off another fan site, more original
+     writing). The "Done" list above is that description.
+2. **Resubmit the sitemaps.** Indexing → **Sitemaps** → under "Add a new sitemap" type
+   `sitemap.xml` → Submit. Then do the same with `guides-sitemap.xml`. Both should show "Success".
+3. **Ask Google to recrawl the key pages.** Paste each full address into the **search bar at the top**
+   (URL Inspection), wait for the result, then click **Request indexing**. There's a daily limit of
+   roughly 10, so spread them over two days:
+   - `https://quantumgameguides.com/`
+   - `https://quantumgameguides.com/games/dc-dark-legion/champion-tier-list`
+   - `https://quantumgameguides.com/games/dc-dark-legion/legacy-tier-list`
+   - `https://quantumgameguides.com/games/dc-dark-legion/guides`
+   - `https://quantumgameguides.com/about`
+   - three or four champion pages that have a review, and your newest guides
+4. **Spot-check one noindexed page.** Inspect
+   `https://quantumgameguides.com/games/dc-dark-legion/patch-notes` → **Test live URL**. It should say
+   indexing isn't allowed because of a "noindex" tag. That's correct; don't request indexing for it.
+   Don't use the Removals tool either; it's temporary and not needed.
+5. **Watch, don't touch.** Indexing → **Pages**, over the next 2–4 weeks: "Excluded by 'noindex'
+   tag" grows as Google recrawls, and the old legacy piece addresses show under "Page with
+   redirect". Both are expected.
+6. **Reapply in AdSense** after that: AdSense → **Sites** → quantumgameguides.com → **Request review**.
+
 ## Godforge and RavenPyros
 
 The dungeon data was saved into the repo in June (`src/gf/data/dungeons.json`,
 `dungeon-stages.json`), so the site no longer depends on RavenPyros being up. Two things still lean
 on him: the images on those pages load from ravenpyros.com, and the kit text is his copy of the
-game's text. Copying his site wholesale wouldn't fix AdSense (still someone else's content), so the
-plan is: beta datamine → boss kits, stages and icons from our own files → Quantum's strategy on top.
+game's text. Quantum's call (2026-12-06): break away from RavenPyros entirely and rebuild from our own datamine,
+since his data comes from the game too. What still uses it: the dungeon pages (boss kits, stages,
+rewards, images), weapons data, and `sync-godforge.mjs` (old hero ids, archetype descriptions).
+After the beta datamine: boss kits, stages, rewards and icons from our own files, the hero sync
+without `heroes-api.json`, then Quantum's strategy on top. The hub's link to RavenPyros as a
+community resource can stay (a link isn't a dependency).
 The game files already give us boss stats, portraits and skill icons
 (`E:\GameAssets\Exports\godforge\bosses\`); the boss skill text is what the beta datamine needs to
 confirm.
