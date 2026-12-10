@@ -154,7 +154,7 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "If this attack is caused by [Retaliate], increase this hero’s next Core Ability by 5%.",
+   "description": "If this attack is caused by [Retaliate], increase this hero's next Core Ability by 5%.",
    "skill_type": "Basic"
   }
  ],
@@ -163,7 +163,7 @@
    "id": 0,
    "type": "Basic",
    "name": "Queen's Rebuke",
-   "description": "Attack all enemies 225%ATK with a 75% chance to decrease the duration of a random Buff on each target by 1 turn. If the target has no Buff, inflict 10% increased damage.",
+   "description": "Attack all enemies 225%ATK, then has a 75% chance to decrease the duration of a random Buff on each target by 1 turn. Inflict 10% increased damage on each target with no Buff.",
    "icon_url": "/godforge/abilities/ishtar/ICON_Ishtar_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
@@ -173,8 +173,8 @@
    "awakening_bonuses": [
     {
      "level": 5,
-     "description": "If this attack is caused by Retaliate, increase this hero’s next Core Ability by 5%.",
-     "upgrade_description": "If this attack is caused by [Retaliate], increase this hero’s next Core Ability by 5%."
+     "description": "If this attack is caused by Retaliate, increase this hero's next Core Ability by 5%.",
+     "upgrade_description": "If this attack is caused by [Retaliate], increase this hero's next Core Ability by 5%."
     }
    ]
   },
@@ -182,7 +182,7 @@
    "id": 1,
    "type": "Core",
    "name": "Unyielding Desire",
-   "description": "Attack all enemies 320%ATK with an 80% chance to increase the duration of a random Debuff on each target by 1 turn. If Anu is an ally, increase the duration of all Debuff on each target by 1 turn instead.\nIf the target has no Debuff then decrease the target’s RES by 5% (stacking up to 4 times).",
+   "description": "Attack all enemies 320%ATK, then has an 80% chance to increase the duration of a random Debuff on each target by 1 turn.\n\nIncrease the duration of all Debuffs on each target by 1 turn instead if Anu is an ally. Decrease the RES of each target with no Debuff by 5% (stacking up to 4 times).",
    "icon_url": "/godforge/abilities/ishtar/ICON_Ishtar_Core.webp",
    "divinity_cost": null,
    "damage_formula": [
@@ -196,7 +196,7 @@
    "id": 2,
    "type": "Passive",
    "name": "Carnal Acolytes",
-   "description": "When this hero is attacked, has a 50% chance to redirect the damage to a random ally. If Anu or Gilgamesh is an ally, will always redirect the damage.",
+   "description": "When this hero is attacked, has a 50% chance to redirect the damage to a random ally. If Anu or Gilgamesh is an ally, always redirect the damage.",
    "icon_url": "/godforge/abilities/ishtar/ICON_Ishtar_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -207,7 +207,7 @@
    "id": 3,
    "type": "Ultimate",
    "name": "Scorned Wrath",
-   "description": "Attack 1 enemy 555%ATK 2 times. If the target is defeated, increase the damage of this hero's next AoE attack by 50%.",
+   "description": "Place [Retaliate] on this hero for 3 turns, then attack 1 enemy 555%ATK. If the target is defeated, increase this hero's Divinity by 50%, otherwise has an 80% chance to place [Charm] on the target for 2 turns.",
    "icon_url": "/godforge/abilities/ishtar/ICON_Ishtar_Ultimate.webp",
    "divinity_cost": 3500,
    "damage_formula": [
@@ -254,7 +254,7 @@
    "id": 4,
    "type": "Imprint",
    "name": "Carnal Acolytes",
-   "description": "When this hero is attacked, has a 25% chance to redirect the damage to a random ally. If Anu or Gilgamesh is an ally, will always redirect the damage.",
+   "description": "When this hero is attacked, has a 50% chance to redirect the damage to a random ally. If Anu or Gilgamesh is an ally, always redirect the damage.",
    "icon_url": "/godforge/abilities/ishtar/ICON_Ishtar_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

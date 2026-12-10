@@ -124,7 +124,7 @@
   {
    "level": 3,
    "type": "Ability",
-   "description": "If an enemy’s Turn Meter falls below 50%, place [Despair] on the target for 1 turn.",
+   "description": "If an enemy's Turn Meter falls below 50%, place [Despair] on that target for 1 turn.",
    "skill_type": "Ultimate"
   },
   {
@@ -154,8 +154,8 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "Also, remove the heroes [Shield] and [Barrier] then steal 1 random Buff.",
-   "skill_type": "Passive"
+   "description": "Also remove 2 random Buff from each enemy.",
+   "skill_type": "Core"
   }
  ],
  "skills": [
@@ -163,11 +163,11 @@
    "id": 0,
    "type": "Basic",
    "name": "Snake Bite",
-   "description": "Attack 1 enemy 360%ATK with a 50% chance to place [Charm] on the target for 2 turns.",
+   "description": "Attack 1 enemy 325%ATK, then has a 50% chance to place [Charm] on the target for 2 turns.",
    "icon_url": "/godforge/abilities/xtabay/ICON_Xtabay_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "360%ATK"
+    "325%ATK"
    ],
    "effects": [
     {
@@ -186,11 +186,11 @@
    "id": 1,
    "type": "Core",
    "name": "Cursed Paradise",
-   "description": "Attack all enemies 295%ATK with an 80% chance to place a [Hex II] on each target for 2 turns.",
+   "description": "Attack all enemies 265%ATK, then has an 80% chance to place [Hex II] on each target for 2 turns.",
    "icon_url": "/godforge/abilities/xtabay/ICON_Xtabay_Core.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "295%ATK"
+    "265%ATK"
    ],
    "cooldown": 4,
    "effects": [
@@ -204,41 +204,41 @@
      "visibility": "Displayed"
     }
    ],
-   "awakening_bonuses": []
+   "awakening_bonuses": [
+    {
+     "level": 5,
+     "description": "Also remove 2 random Buff from each enemy.",
+     "upgrade_description": "Also remove 2 random Buff from each enemy."
+    }
+   ]
   },
   {
    "id": 2,
    "type": "Passive",
    "name": "Deathly Allure",
-   "description": "When attacking an enemy under [Charm], increase the duration of 1 random Debuff on the target by 1 turn.",
+   "description": "When attacking an enemy under [Charm], increase the duration of 1 random Debuff on that target by 1 turn.",
    "icon_url": "/godforge/abilities/xtabay/ICON_Xtabay_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
    "effects": [],
-   "awakening_bonuses": [
-    {
-     "level": 5,
-     "description": "Also, remove the heroes Shield and Barrier then steal 1 random Buff.",
-     "upgrade_description": "Also, remove the heroes [Shield] and [Barrier] then steal 1 random Buff."
-    }
-   ]
+   "awakening_bonuses": []
   },
   {
    "id": 3,
    "type": "Ultimate",
    "name": "Entwined Fates",
-   "description": "Attack all enemies 295%ATK with an 80% chance to reduce each target’s Turn Meter by 20% and place [SPD Down II] on each target for 2 turns.",
+   "description": "Attack all enemies 265%ATK, then has an 80% chance to decrease each target's Turn Meter by 20%. Also place [SPD Down II] on each target for 2 turns.",
    "icon_url": "/godforge/abilities/xtabay/ICON_Xtabay_Ultimate.webp",
-   "divinity_cost": 3375,
+   "divinity_cost": 3400,
    "damage_formula": [
-    "295%ATK"
+    "265%ATK"
    ],
    "effects": [
     {
      "effect_name": "SPD Down II",
      "target": "AllEnemy",
      "target_label": "All Enemies",
-     "chance": 100,
+     "chance": 80,
      "hits": 1,
      "duration": 2,
      "visibility": "Displayed"
@@ -256,8 +256,8 @@
    "awakening_bonuses": [
     {
      "level": 3,
-     "description": "If an enemy’s Turn Meter falls below 50%, place Despair on the target for 1 turn.",
-     "upgrade_description": "If an enemy’s Turn Meter falls below 50%, place [Despair] on the target for 1 turn."
+     "description": "If an enemy's Turn Meter falls below 50%, place Despair on that target for 1 turn.",
+     "upgrade_description": "If an enemy's Turn Meter falls below 50%, place [Despair] on that target for 1 turn."
     }
    ]
   },
@@ -265,7 +265,7 @@
    "id": 4,
    "type": "Imprint",
    "name": "Deathly Allure",
-   "description": "When attacking an enemy under [Charm], has a 50% chance to increase the duration of 1 random Debuff on the target by 1 turn.",
+   "description": "When attacking an enemy under [Charm], increase the duration of 1 random Debuff on that target by 1 turn.",
    "icon_url": "/godforge/abilities/xtabay/ICON_Xtabay_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

@@ -124,7 +124,7 @@
   {
    "level": 3,
    "type": "Ability",
-   "description": "Receives 20% reduced damage from critical attacks.",
+   "description": "Decrease incoming damage to this hero from Critical Hits by 20%.",
    "skill_type": "Passive"
   },
   {
@@ -163,7 +163,7 @@
    "id": 0,
    "type": "Basic",
    "name": "Sun Javelin",
-   "description": "Attack 1 enemy 320%ATK with a 50% chance to place [ATK Down II] on the target for 1 turn. If Xbalanque is an ally, he joins the attack.",
+   "description": "Attack 1 enemy 320%ATK, then has a 50% chance to place [ATK Down II] on the target for 2 turns. If Xbalanque is an ally, Xbalanque joins the attack.",
    "icon_url": "/godforge/abilities/hunahpu/ICON_Hunahpu_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
@@ -176,7 +176,7 @@
      "target_label": "Target",
      "chance": 50,
      "hits": 1,
-     "duration": 1,
+     "duration": 2,
      "visibility": "Displayed"
     }
    ],
@@ -186,11 +186,11 @@
    "id": 1,
    "type": "Core",
    "name": "Panther's Guile",
-   "description": "Attack 1 enemy 450%ATK with a 50% chance to decrease the target’s Turn Meter by 20%. If Xbalanque is an ally, increase his Turn Meter by the same amount.",
+   "description": "Attack 1 enemy 455%ATK, then has a 50% chance to decrease the target's Turn Meter by 50%. If Xbalanque is an ally, increase the Turn Meter of Xbalanque by the same amount.",
    "icon_url": "/godforge/abilities/hunahpu/ICON_Hunahpu_Core.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "450%ATK"
+    "455%ATK"
    ],
    "cooldown": 5,
    "effects": [],
@@ -206,7 +206,7 @@
    "id": 2,
    "type": "Passive",
    "name": "Twin Motivation",
-   "description": "When this hero receives a critical attack, increase this hero’s Turn Meter by 10%. If Xbalanque is an ally, also increase his Turn Meter by the same amount.",
+   "description": "When hit by a Critical Hit, increase this hero's Turn Meter by 20%. If Xbalanque is an ally, also increase the Turn Meter of Xbalanque by the same amount. Can only occur once per turn.",
    "icon_url": "/godforge/abilities/hunahpu/ICON_Hunahpu_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -214,8 +214,8 @@
    "awakening_bonuses": [
     {
      "level": 3,
-     "description": "Receives 20% reduced damage from critical attacks.",
-     "upgrade_description": "Receives 20% reduced damage from critical attacks."
+     "description": "Decrease incoming damage to this hero from Critical Hits by 20%.",
+     "upgrade_description": "Decrease incoming damage to this hero from Critical Hits by 20%."
     }
    ]
   },
@@ -223,20 +223,20 @@
    "id": 3,
    "type": "Ultimate",
    "name": "Xibalba Slumber",
-   "description": "Attack all enemies 450%ATK. If the target has higher HP than this hero, has a 50% chance to place [Sleep] on the target for 1 turn otherwise increase this hero’s Turn Meter by 20%. If Xbalanque is an ally, increase his Divinity by 20%.",
+   "description": "Attack all enemies 455%ATK, then has a 50% chance to place [Sleep] on each target for 2 turns if that target has higher MAX HP than this hero. Also increase this hero's Turn Meter by 20%. If Xbalanque is an ally, increase the Divinity of Xbalanque by 20%.",
    "icon_url": "/godforge/abilities/hunahpu/ICON_Hunahpu_Ultimate.webp",
    "divinity_cost": 2200,
    "damage_formula": [
-    "450%ATK"
+    "455%ATK"
    ],
    "effects": [
     {
      "effect_name": "Sleep",
-     "target": "Single",
-     "target_label": "Target",
+     "target": "AllEnemy",
+     "target_label": "All Enemies",
      "chance": 50,
      "hits": 1,
-     "duration": 1,
+     "duration": 2,
      "visibility": "Displayed"
     }
    ],
@@ -246,7 +246,7 @@
    "id": 4,
    "type": "Imprint",
    "name": "Twin Motivation",
-   "description": "When this hero receives a critical attack, increase this hero’s Turn Meter by 5%.",
+   "description": "When hit by a Critical Hit, increase this hero's Turn Meter by 20%. If Xbalanque is an ally, also increase the Turn Meter of Xbalanque by the same amount. Can only occur once per turn.",
    "icon_url": "/godforge/abilities/hunahpu/ICON_Hunahpu_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

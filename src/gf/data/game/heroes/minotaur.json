@@ -172,7 +172,7 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "Strong Hits increase the damage inflicted by 5% per stack of [Bleed] on the target.",
+   "description": "Crushing Hits increase the damage inflicted by 5% per stack of [Bleed] on the target.",
    "skill_type": "Passive"
   }
  ],
@@ -181,11 +181,11 @@
    "id": 0,
    "type": "Basic",
    "name": "Gore",
-   "description": "Attack 1 enemy 10%HP+125%ATK with a 50% chance to place 2 stacks of [Bleed] on the target. Strong Hits always place 3 stacks of [Bleed].",
+   "description": "Attack 1 enemy 12%HP+105%ATK, then has a 50% chance to place 2 stacks of [Bleed] on the target. Place 3 stacks of [Bleed] on that target instead, if this ability is a Crushing Hit.",
    "icon_url": "/godforge/abilities/minotaur/ICON_Minotaur_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "10%HP+125%ATK"
+    "12%HP+105%ATK"
    ],
    "effects": [
     {
@@ -213,41 +213,68 @@
    "id": 1,
    "type": "Core",
    "name": "Locked Horns",
-   "description": "Attack 5%HP+70%ATK 3 random enemies with a 30% chance to place [Stun] on the target for 1 turn.",
+   "description": "Attack a random enemy 7%HP+60%ATK 3 times. Each hit has a 30% chance to place [Taunt] on the target for 3 turns.\n\nConsume all stacks of [Bleed] on each target, then increase the damage inflicted by 5% per stack of [Bleed] consumed. Always place [Taunt] on the target for 3 turns, if this hero's HP is below 50%.",
    "icon_url": "/godforge/abilities/minotaur/ICON_Minotaur_Core.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "5%HP+70%ATK",
-    "5%HP+70%ATK",
-    "5%HP+70%ATK"
+    "7%HP+60%ATK",
+    "7%HP+60%ATK",
+    "7%HP+60%ATK"
    ],
    "cooldown": 5,
    "effects": [
     {
-     "effect_name": "Stun",
+     "effect_name": "Taunt",
      "target": "Single",
      "target_label": "Target",
      "chance": 30,
      "hits": 1,
-     "duration": 1,
+     "duration": 3,
      "visibility": "Displayed"
     },
     {
-     "effect_name": "Stun",
+     "effect_name": "Taunt",
      "target": "Single",
      "target_label": "Target",
-     "chance": 30,
+     "chance": 100,
      "hits": 1,
-     "duration": 1,
+     "duration": 3,
      "visibility": "Displayed"
     },
     {
-     "effect_name": "Stun",
+     "effect_name": "Taunt",
      "target": "Single",
      "target_label": "Target",
      "chance": 30,
      "hits": 1,
-     "duration": 1,
+     "duration": 3,
+     "visibility": "Displayed"
+    },
+    {
+     "effect_name": "Taunt",
+     "target": "Single",
+     "target_label": "Target",
+     "chance": 100,
+     "hits": 1,
+     "duration": 3,
+     "visibility": "Displayed"
+    },
+    {
+     "effect_name": "Taunt",
+     "target": "Single",
+     "target_label": "Target",
+     "chance": 30,
+     "hits": 1,
+     "duration": 3,
+     "visibility": "Displayed"
+    },
+    {
+     "effect_name": "Taunt",
+     "target": "Single",
+     "target_label": "Target",
+     "chance": 100,
+     "hits": 1,
+     "duration": 3,
      "visibility": "Displayed"
     }
    ],
@@ -257,7 +284,7 @@
    "id": 2,
    "type": "Passive",
    "name": "Red Haze",
-   "description": "Increase the chance to Strong Hit by 20% while at full Divinity.",
+   "description": "When this hero retaliates, gain a 20% additional chance to Crushing Hit.",
    "icon_url": "/godforge/abilities/minotaur/ICON_Minotaur_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -265,8 +292,8 @@
    "awakening_bonuses": [
     {
      "level": 5,
-     "description": "Strong Hits increase the damage inflicted by 5% per stack of Bleed on the target.",
-     "upgrade_description": "Strong Hits increase the damage inflicted by 5% per stack of [Bleed] on the target."
+     "description": "Crushing Hits increase the damage inflicted by 5% per stack of Bleed on the target.",
+     "upgrade_description": "Crushing Hits increase the damage inflicted by 5% per stack of [Bleed] on the target."
     }
    ]
   },
@@ -274,20 +301,11 @@
    "id": 3,
    "type": "Ultimate",
    "name": "Mess with the Bull, Get the Horns",
-   "description": "Remove a random Disable from this hero and place [Stalwart] and [Retaliate] on this hero for 2 turns.",
+   "description": "Remove a random Disable from this hero, then place [Retaliate] on this hero for 2 turns. Also gain [Barrier] 5%HP.",
    "icon_url": "/godforge/abilities/minotaur/ICON_Minotaur_Ultimate.webp",
    "divinity_cost": 1575,
    "damage_formula": [],
    "effects": [
-    {
-     "effect_name": "Stalwart",
-     "target": "Self",
-     "target_label": "Self",
-     "chance": 100,
-     "hits": 1,
-     "duration": 2,
-     "visibility": "Displayed"
-    },
     {
      "effect_name": "Retaliate",
      "target": "Self",
@@ -304,7 +322,7 @@
    "id": 4,
    "type": "Imprint",
    "name": "Red Haze",
-   "description": "Increase the chance to Strong Hit by 10% while at full Divinity.",
+   "description": "When this hero retaliates, gain a 20% additional chance to Crushing Hit.",
    "icon_url": "/godforge/abilities/minotaur/ICON_Minotaur_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

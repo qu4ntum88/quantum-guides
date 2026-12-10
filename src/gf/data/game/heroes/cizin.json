@@ -108,7 +108,7 @@
   {
    "level": 1,
    "type": "Ability",
-   "description": "If the target is under [Acid] also activate Blaze without reducing its duration.",
+   "description": "Each hit inflicts 5% increased damage for each stack of [Bleed] on the target.",
    "skill_type": "Core"
   },
   {
@@ -131,14 +131,14 @@
    "level": 2,
    "type": "Stat",
    "description": null,
-   "stat": "ignore_res",
-   "multiplier": 0.2,
+   "stat": "strong_hit_chance_mult",
+   "multiplier": 0.15,
    "flat_bonus": 0
   },
   {
    "level": 3,
    "type": "Ability",
-   "description": "Place [Precision] on all allies instead.",
+   "description": "If any target is under [Acid], Blaze and [Bleed], place [Petrify] on the target for 2 turns.",
    "skill_type": "Ultimate"
   },
   {
@@ -168,7 +168,7 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "When an enemy receives damage from [Acid], has a 50% chance to increase the duration of [Acid] and Blaze on the target by 1 turn.",
+   "description": "Before activating, spread each [Acid], Blaze and [Bleed] on the defeated enemy then increase the duration of [Acid], Blaze and [Bleed] on all enemies by 1 turn.",
    "skill_type": "Passive"
   }
  ],
@@ -177,7 +177,7 @@
    "id": 0,
    "type": "Basic",
    "name": "Pestilence Sweep",
-   "description": "Attack all enemies 250%ATK with a 40% chance to place [Acid] on each target for 2 turns",
+   "description": "Attack all enemies 250%ATK, then has a 50% chance to place [Acid] on each target for 2 turns.",
    "icon_url": "/godforge/abilities/cizin/ICON_Cizin_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
@@ -188,7 +188,7 @@
      "effect_name": "Acid",
      "target": "AllEnemy",
      "target_label": "All Enemies",
-     "chance": 40,
+     "chance": 50,
      "hits": 1,
      "duration": 2,
      "visibility": "Displayed"
@@ -200,11 +200,12 @@
    "id": 1,
    "type": "Core",
    "name": "Ground Quake",
-   "description": "Attack all enemies 355%ATK with a 75% chance to place [Blaze II] on each target for 2 turns.",
+   "description": "Attack all enemies 180%ATK 2 times. Before attacking, place [Blaze II] on each target for 2 turns. Each hit has a 60% chance to place 2 stacks of [Bleed] on each target.",
    "icon_url": "/godforge/abilities/cizin/ICON_Cizin_Core.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "355%ATK"
+    "180%ATK",
+    "180%ATK"
    ],
    "cooldown": 4,
    "effects": [
@@ -212,17 +213,35 @@
      "effect_name": "Blaze II",
      "target": "AllEnemy",
      "target_label": "All Enemies",
-     "chance": 75,
+     "chance": 100,
      "hits": 1,
      "duration": 2,
+     "visibility": "Displayed"
+    },
+    {
+     "effect_name": "Bleed",
+     "target": "AllEnemy",
+     "target_label": "All Enemies",
+     "chance": 60,
+     "hits": 1,
+     "duration": 1,
+     "visibility": "Displayed"
+    },
+    {
+     "effect_name": "Bleed",
+     "target": "AllEnemy",
+     "target_label": "All Enemies",
+     "chance": 60,
+     "hits": 1,
+     "duration": 1,
      "visibility": "Displayed"
     }
    ],
    "awakening_bonuses": [
     {
      "level": 1,
-     "description": "If the target is under Acid also activate Blaze without reducing its duration.",
-     "upgrade_description": "If the target is under [Acid] also activate Blaze without reducing its duration."
+     "description": "Each hit inflicts 5% increased damage for each stack of Bleed on the target.",
+     "upgrade_description": "Each hit inflicts 5% increased damage for each stack of [Bleed] on the target."
     }
    ]
   },
@@ -239,8 +258,8 @@
   {
    "id": 3,
    "type": "Passive",
-   "name": "Ashes of Decay",
-   "description": "If an enemy is under [Acid], reduce their incoming Healing by 50%.",
+   "name": "Stench of Xibalba",
+   "description": "When an enemy under [Acid] is defeated, activate the [Acid], Blaze and [Bleed] on all other enemies.",
    "icon_url": "/godforge/abilities/cizin/ICON_Cizin_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -248,8 +267,8 @@
    "awakening_bonuses": [
     {
      "level": 5,
-     "description": "When an enemy receives damage from Acid, has a 50% chance to increase the duration of Acid and Blaze on the target by 1 turn.",
-     "upgrade_description": "When an enemy receives damage from [Acid], has a 50% chance to increase the duration of [Acid] and Blaze on the target by 1 turn."
+     "description": "Before activating, spread each Acid, Blaze and Bleed on the defeated enemy then increase the duration of Acid, Blaze and Bleed on all enemies by 1 turn.",
+     "upgrade_description": "Before activating, spread each [Acid], Blaze and [Bleed] on the defeated enemy then increase the duration of [Acid], Blaze and [Bleed] on all enemies by 1 turn."
     }
    ]
   },
@@ -257,45 +276,45 @@
    "id": 4,
    "type": "Ultimate",
    "name": "Rite of Flame and Decay",
-   "description": "Attack all enemies 355%ATK then activate [Acid] and Blaze on each target. Also place [Precision] on this hero for 1 turn.",
+   "description": "Attack all enemies 355%ATK. Before attacking, place [Vulnerable II] on each target for 2 turns. Also activate the [Acid], Blaze and [Bleed] on each target without reducing the duration.",
    "icon_url": "/godforge/abilities/cizin/ICON_Cizin_Ultimate.webp",
-   "divinity_cost": 3600,
+   "divinity_cost": 3500,
    "damage_formula": [
     "355%ATK"
    ],
    "effects": [
     {
-     "effect_name": "Precision",
-     "target": "Self",
-     "target_label": "Self",
+     "effect_name": "Vulnerable II",
+     "target": "AllEnemy",
+     "target_label": "All Enemies",
      "chance": 100,
      "hits": 1,
-     "duration": 1,
+     "duration": 2,
      "visibility": "Displayed"
     },
     {
-     "effect_name": "Precision",
-     "target": "AllAlly",
-     "target_label": "All Allies",
+     "effect_name": "Petrify",
+     "target": "AllEnemy",
+     "target_label": "All Enemies",
      "chance": 100,
      "hits": 1,
-     "duration": 1,
+     "duration": 2,
      "visibility": "Displayed"
     }
    ],
    "awakening_bonuses": [
     {
      "level": 3,
-     "description": "Place Precision on all allies instead.",
-     "upgrade_description": "Place [Precision] on all allies instead."
+     "description": "If any target is under Acid, Blaze and Bleed, place Petrify on the target for 2 turns.",
+     "upgrade_description": "If any target is under [Acid], Blaze and [Bleed], place [Petrify] on the target for 2 turns."
     }
    ]
   },
   {
    "id": 5,
    "type": "Imprint",
-   "name": "Ashes of Decay",
-   "description": "If an enemy is under [Acid], reduce their incoming Healing by 25%.",
+   "name": "Stench of Xibalba",
+   "description": "When an enemy under [Acid] is defeated, activate the [Acid], Blaze and [Bleed] on all other enemies.",
    "icon_url": "/godforge/abilities/cizin/ICON_Cizin_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

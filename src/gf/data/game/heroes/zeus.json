@@ -138,7 +138,7 @@
   {
    "level": 3,
    "type": "Ability",
-   "description": "If the initial target was defeated, also increase the Divinity of all allies by 20%.",
+   "description": "If the initial target was defeated, then also increase the Divinity of all allies 20%.",
    "skill_type": "Ultimate"
   },
   {
@@ -168,35 +168,41 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "Also inflict excess damage to all enemies which cannot be critical.",
-   "skill_type": "Passive"
+   "description": "If the target is defeated, gain an Extra Turn.",
+   "skill_type": "Basic"
   }
  ],
  "skills": [
   {
    "id": 0,
    "type": "Basic",
-   "name": "Thunderstrike",
-   "description": "Attack 1 enemy 225%ATK 2 times. Each hit will [Ricochet] to a random enemy inflicting damage 225%ATK and apply [DEF Down II] on the target for 2 turns.",
+   "name": "Thunderspark",
+   "description": "Attack 1 enemy 150%ATK 2 times. Each hit will [Ricochet] to a random enemy inflicting damage 140%ATK, then place [DEF Down II] on that enemy for 2 turns.",
    "icon_url": "/godforge/abilities/zeus/ICON_Zeus_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "225%ATK",
-    "225%ATK"
+    "150%ATK",
+    "150%ATK"
    ],
    "effects": [],
-   "awakening_bonuses": []
+   "awakening_bonuses": [
+    {
+     "level": 5,
+     "description": "If the target is defeated, gain an Extra Turn.",
+     "upgrade_description": "If the target is defeated, gain an Extra Turn."
+    }
+   ]
   },
   {
    "id": 1,
    "type": "Core",
    "name": "Strike from the Heavens",
-   "description": "Attack 1 enemy 580%ATK. Then, attacks all other enemies 580%ATK.",
+   "description": "Attack 1 enemy 290%ATK, then attack all other enemies 190% ATK.",
    "icon_url": "/godforge/abilities/zeus/ICON_Zeus_Core.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "580%ATK",
-    "335%ATK"
+    "290%ATK",
+    "190%ATK"
    ],
    "cooldown": 4,
    "effects": [
@@ -221,7 +227,7 @@
   {
    "id": 2,
    "type": "Leader Bonus",
-   "description": "33% CDMG% in All Battles",
+   "description": "33% CDMG in All Battles",
    "icon_url": "/godforge/abilities/zeus/ICON_Leader_CriticalDamage.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -231,25 +237,19 @@
   {
    "id": 3,
    "type": "Passive",
-   "name": "King of the Gods",
-   "description": "When this hero defeats an enemy, the next attack of each ally will inflict +30% increased damage.",
+   "name": "King of Gods",
+   "description": "When an ally joins this hero in attacking, each hit will [Ricochet] to a random enemy inflicting 140%ATK. If the initial target is a Boss, inflict damage equal to 1% of the target's MAX HP instead.",
    "icon_url": "/godforge/abilities/zeus/ICON_Zeus_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
    "effects": [],
-   "awakening_bonuses": [
-    {
-     "level": 5,
-     "description": "Also inflict excess damage to all enemies which cannot be critical.",
-     "upgrade_description": "Also inflict excess damage to all enemies which cannot be critical."
-    }
-   ]
+   "awakening_bonuses": []
   },
   {
    "id": 4,
    "type": "Ultimate",
    "name": "Assemble the Council",
-   "description": "Place [ATK Up II] on this hero for 2 turns, then attack 1 enemy 580%ATK. All allies will team up and join the attack.\n\nIf the target enemy is defeated, increase this hero’s ATK and CDMG by 10% (stacking up to 5 times). The stat gains carry over waves.",
+   "description": "Place [ATK Up II] on this hero for 2 turns, then attack 1 enemy 580%ATK. All allies join this attack. Increase this hero's ATK and CDMG by 10% (stacking up to 5 times) if the target is defeated. Stacks do not reset between waves.",
    "icon_url": "/godforge/abilities/zeus/ICON_Zeus_Ultimate.webp",
    "divinity_cost": 3500,
    "damage_formula": [
@@ -269,21 +269,19 @@
    "awakening_bonuses": [
     {
      "level": 3,
-     "description": "If the initial target was defeated, also increase the Divinity of all allies by 20%.",
-     "upgrade_description": "If the initial target was defeated, also increase the Divinity of all allies by 20%."
+     "description": "If the initial target was defeated, then also increase the Divinity of all allies 20%.",
+     "upgrade_description": "If the initial target was defeated, then also increase the Divinity of all allies 20%."
     }
    ]
   },
   {
    "id": 5,
    "type": "Imprint",
-   "name": "King of the Gods",
-   "description": "When this hero defeats an enemy, this hero's next attack will inflict +15% increased damage.",
+   "name": "King of Gods",
+   "description": "When an ally joins this hero in attacking, each hit will [Ricochet] to a random enemy inflicting 140%ATK. If the initial target is a Boss, inflict damage equal to 1% of the target's MAX HP instead.",
    "icon_url": "/godforge/abilities/zeus/ICON_Zeus_Passive.webp",
    "divinity_cost": null,
-   "damage_formula": [
-    "200%ATK+350%DEF"
-   ],
+   "damage_formula": [],
    "effects": [],
    "awakening_bonuses": []
   }

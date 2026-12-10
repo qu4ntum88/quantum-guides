@@ -200,7 +200,7 @@
    "id": 1,
    "type": "Core",
    "name": "Sanctuary of Wisdom",
-   "description": "Place [Shield] 400%DEF on each ally, then decrease the incoming damage to each ally by 5% (stacking up to 3 times).",
+   "description": "Grant [Shield] 400%DEF to each ally, then decrease incoming damage to each ally by 5% (stacking up to 3 times).",
    "icon_url": "/godforge/abilities/athena/ICON_Athena_Core.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -228,7 +228,7 @@
    "id": 2,
    "type": "Passive",
    "name": "Medusa's Glare",
-   "description": "When an ally under [Shield] is attacked, decrease the attacker's Divinity by 5%. If the attacker's Divinity is below 50%, has a 50% chance to place [Petrify] on the attacker for 1 turn.",
+   "description": "When an ally has a [Shield] and is attacked, decrease the attacker's Divinity by 5%. If the attacker's Divinity is below 50%, has a 50% chance to place [Petrify] on the attacker for 1 turn.",
    "icon_url": "/godforge/abilities/athena/ICON_Athena_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -264,11 +264,11 @@
    "id": 3,
    "type": "Ultimate",
    "name": "Gorgon's Wrath",
-   "description": "Attack all enemies 140%DEF+110%ATK, then has an 80% chance to place [Petrify] on each target for 1 turn. The [Petrify] cannot be resisted or blocked if this hero is under [Shield].",
+   "description": "Attack all enemies 145%DEF+110%ATK, then has an 80% chance to place [Petrify] on each target for 1 turn. The [Petrify] cannot be resisted or blocked if this hero has a [Shield].",
    "icon_url": "/godforge/abilities/athena/ICON_Athena_Ultimate.webp",
    "divinity_cost": 3600,
    "damage_formula": [
-    "140%DEF+110%ATK"
+    "145%DEF+110%ATK"
    ],
    "effects": [
     {
@@ -302,22 +302,11 @@
    "id": 4,
    "type": "Imprint",
    "name": "Medusa's Glare",
-   "description": "When this hero is attacked under [Shield], decrease the attacker's Divinity by 5%. If the attacker's Divinity is below 50%, has a 50% chance to place [Petrify] on the attacker for 1 turn.",
+   "description": "When an ally has a [Shield] and is attacked, decrease the attacker's Divinity by 5%. If the attacker's Divinity is below 50%, has a 50% chance to place [Petrify] on the attacker for 1 turn.",
    "icon_url": "/godforge/abilities/athena/ICON_Athena_Passive.webp",
    "divinity_cost": null,
-   "damage_formula": [
-    "220%DEF+120%ATK"
-   ],
+   "damage_formula": [],
    "effects": [
-    {
-     "effect_name": "DEF Up II",
-     "target": "AllAlly",
-     "target_label": "All Allies",
-     "chance": 100,
-     "hits": 1,
-     "duration": 1,
-     "visibility": "Displayed"
-    },
     {
      "effect_name": "Petrify",
      "target": "AttackerAsTarget",

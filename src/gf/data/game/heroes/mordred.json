@@ -124,7 +124,7 @@
   {
    "level": 3,
    "type": "Ability",
-   "description": "If a target is under [Confuse] and [Corrupt], remove their [Shield] or [Barrier] before attacking.",
+   "description": "If a target is under [Confuse] and [Corrupt], remove the target's [Shield] or [Barrier] before attacking.",
    "skill_type": "Ultimate"
   },
   {
@@ -154,7 +154,7 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "Also increase this hero’s Divinity 5% when an enemy is attacked by their ally.",
+   "description": "Also increase this hero's Divinity by 5% when an enemy is attacked by another enemy.",
    "skill_type": "Passive"
   }
  ],
@@ -210,7 +210,7 @@
    "id": 2,
    "type": "Passive",
    "name": "Ruin of Camelot",
-   "description": "Enemies have a 30% chance to reflect 100% damage when attacked by an ally.",
+   "description": "Enemies have a 30% chance to reflect 100% of the damage when attacked by another enemy.",
    "icon_url": "/godforge/abilities/mordred/ICON_Mordred_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -218,8 +218,8 @@
    "awakening_bonuses": [
     {
      "level": 5,
-     "description": "Also increase this hero’s Divinity 5% when an enemy is attacked by their ally.",
-     "upgrade_description": "Also increase this hero’s Divinity 5% when an enemy is attacked by their ally."
+     "description": "Also increase this hero's Divinity by 5% when an enemy is attacked by another enemy.",
+     "upgrade_description": "Also increase this hero's Divinity by 5% when an enemy is attacked by another enemy."
     }
    ]
   },
@@ -227,7 +227,7 @@
    "id": 3,
    "type": "Ultimate",
    "name": "Bane of Avalon",
-   "description": "Attack all enemies 300%ATK. If a target is under [Confuse], inflict 30% increased damage. If a target is under [Corrupt], decrease their Turn Meter by 15%.",
+   "description": "Attack all enemies 300%ATK. If a target is under [Confuse], inflict 30% increased damage. If a target is under [Corrupt], decrease the target's Turn Meter by 15%.",
    "icon_url": "/godforge/abilities/mordred/ICON_Mordred_Ultimate.webp",
    "divinity_cost": 2700,
    "damage_formula": [
@@ -237,8 +237,8 @@
    "awakening_bonuses": [
     {
      "level": 3,
-     "description": "If a target is under Confuse and Corrupt, remove their Shield or Barrier before attacking.",
-     "upgrade_description": "If a target is under [Confuse] and [Corrupt], remove their [Shield] or [Barrier] before attacking."
+     "description": "If a target is under Confuse and Corrupt, remove the target's Shield or Barrier before attacking.",
+     "upgrade_description": "If a target is under [Confuse] and [Corrupt], remove the target's [Shield] or [Barrier] before attacking."
     }
    ]
   },
@@ -246,7 +246,7 @@
    "id": 4,
    "type": "Imprint",
    "name": "Ruin of Camelot",
-   "description": "Enemies have a 30% chance to reflect 50% damage when attacked by an ally.",
+   "description": "Enemies have a 30% chance to reflect 100% of the damage when attacked by another enemy.",
    "icon_url": "/godforge/abilities/mordred/ICON_Mordred_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

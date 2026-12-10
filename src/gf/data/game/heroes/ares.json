@@ -108,15 +108,15 @@
   {
    "level": 1,
    "type": "Ability",
-   "description": "Also increase this hero’s Turn Meter by 10% when an enemy is defeated.",
+   "description": "Also increase this hero's Turn Meter by 10% when an enemy is defeated.",
    "skill_type": "Core"
   },
   {
    "level": 2,
    "type": "Stat",
    "description": null,
-   "stat": "dmg_mult",
-   "multiplier": 0.3,
+   "stat": "strong_hit_chance_mult",
+   "multiplier": 0.15,
    "flat_bonus": 0
   },
   {
@@ -131,15 +131,15 @@
    "level": 2,
    "type": "Stat",
    "description": null,
-   "stat": "divinity_mult",
+   "stat": "ignore_res",
    "multiplier": 0.2,
    "flat_bonus": 0
   },
   {
    "level": 3,
    "type": "Ability",
-   "description": "Place [Block Revive] on enemies defeated by this ability.",
-   "skill_type": "Ultimate"
+   "description": "Each time this hero or an enemy receives a Buff, increase the damage of his next ability by 10%.",
+   "skill_type": "Passive"
   },
   {
    "level": 4,
@@ -168,8 +168,8 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "Each time this hero receives a Buff, increase the damage of his next ability by 10%.",
-   "skill_type": "Passive"
+   "description": "All allies join the attack and if the attack is a Crushing Hit, increase the ATK of each Slayer and Brawler on the team by 5% (stacking up to 4 times).",
+   "skill_type": "Ultimate"
   }
  ],
  "skills": [
@@ -177,13 +177,13 @@
    "id": 0,
    "type": "Basic",
    "name": "Furious Onslaught",
-   "description": "Attack 1 enemy 3 times 155%ATK and decrease the target’s DEF by 2% (stacking up to 10 times). Each Strong Hit also decreases the target’s FTH by 5 (stacking up to 10 times).",
+   "description": "Attack 1 enemy 165%ATK 3 times. Each hit decreases the target's DEF by 2% (stacking up to 10 times). Each Crushing Hit also decreases the target's FTH by 2% (stacking up to 10 times).",
    "icon_url": "/godforge/abilities/ares/ICON_Ares_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "155%ATK",
-    "155%ATK",
-    "155%ATK"
+    "165%ATK",
+    "165%ATK",
+    "165%ATK"
    ],
    "effects": [],
    "awakening_bonuses": []
@@ -192,19 +192,19 @@
    "id": 1,
    "type": "Core",
    "name": "Brutal Cleave",
-   "description": "Attack all enemies 325%ATK and ignore [Shield] and [Barrier] on each target. If the attack is a Strong Hit, remove all [Shield] and [Barrier] from each target. If an enemy is defeated, increase this hero’s Divinity by 10%.",
+   "description": "Attack all enemies 345%ATK, then ignore each target's [Shield] and [Barrier]. Ignore 20% of each target's DEF if the attack is a Crushing Hit. If an enemy is defeated, increase this hero's Divinity by 10%.",
    "icon_url": "/godforge/abilities/ares/ICON_Ares_Core.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "325%ATK"
+    "345%ATK"
    ],
    "cooldown": 4,
    "effects": [],
    "awakening_bonuses": [
     {
      "level": 1,
-     "description": "Also increase this hero’s Turn Meter by 10% when an enemy is defeated.",
-     "upgrade_description": "Also increase this hero’s Turn Meter by 10% when an enemy is defeated."
+     "description": "Also increase this hero's Turn Meter by 10% when an enemy is defeated.",
+     "upgrade_description": "Also increase this hero's Turn Meter by 10% when an enemy is defeated."
     }
    ]
   },
@@ -222,16 +222,16 @@
    "id": 3,
    "type": "Passive",
    "name": "Warborn Frenzy",
-   "description": "Each time an enemy receives a Debuff, increases this hero’s chance to Strong Hit by 5% on their next ability.",
+   "description": "Each time an enemy receives a Debuff, gain a 5% additional chance to Crushing Hit on this hero's next ability. Can only occur once per turn.",
    "icon_url": "/godforge/abilities/ares/ICON_Ares_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
    "effects": [],
    "awakening_bonuses": [
     {
-     "level": 5,
-     "description": "Each time this hero receives a Buff, increase the damage of his next ability by 10%.",
-     "upgrade_description": "Each time this hero receives a Buff, increase the damage of his next ability by 10%."
+     "level": 3,
+     "description": "Each time this hero or an enemy receives a Buff, increase the damage of his next ability by 10%.",
+     "upgrade_description": "Each time this hero or an enemy receives a Buff, increase the damage of his next ability by 10%."
     }
    ]
   },
@@ -239,38 +239,19 @@
    "id": 4,
    "type": "Ultimate",
    "name": "Carnage Momentum",
-   "description": "Attack 1 enemy 2 times 315%ATK. Each hit ignores Protect, [Intercept], [Immortal] and [Ward]. If the attack is a Strong Hit, also ignores 20% of the target’s DEF.",
+   "description": "Attack 1 enemy 335%ATK 2 times. Each hit ignores Protect, [Intercept], [Immortal] and [Ward].\n\nAll Slayer and Brawler allies join the attack if the attack is a Crushing Hit.",
    "icon_url": "/godforge/abilities/ares/ICON_Ares_Ultimate.webp",
    "divinity_cost": 3275,
    "damage_formula": [
-    "315%ATK",
-    "315%ATK"
+    "335%ATK",
+    "335%ATK"
    ],
-   "effects": [
-    {
-     "effect_name": "Block Revive",
-     "target": "Single",
-     "target_label": "Target",
-     "chance": 100,
-     "hits": 1,
-     "duration": 1,
-     "visibility": "Displayed"
-    },
-    {
-     "effect_name": "Block Revive",
-     "target": "Single",
-     "target_label": "Target",
-     "chance": 100,
-     "hits": 1,
-     "duration": 1,
-     "visibility": "Displayed"
-    }
-   ],
+   "effects": [],
    "awakening_bonuses": [
     {
-     "level": 3,
-     "description": "Place Block Revive on enemies defeated by this ability.",
-     "upgrade_description": "Place [Block Revive] on enemies defeated by this ability."
+     "level": 5,
+     "description": "All allies join the attack and if the attack is a Crushing Hit, increase the ATK of each Slayer and Brawler on the team by 5% (stacking up to 4 times).",
+     "upgrade_description": "All allies join the attack and if the attack is a Crushing Hit, increase the ATK of each Slayer and Brawler on the team by 5% (stacking up to 4 times)."
     }
    ]
   },
@@ -278,7 +259,7 @@
    "id": 5,
    "type": "Imprint",
    "name": "Warborn Frenzy",
-   "description": "Each time an enemy receives a Debuff, increases this hero’s chance to Strong Hit by 2.5% on their next ability.",
+   "description": "Each time an enemy receives a Debuff, gain a 5% additional chance to Crushing Hit on this hero's next ability. Can only occur once per turn.",
    "icon_url": "/godforge/abilities/ares/ICON_Ares_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

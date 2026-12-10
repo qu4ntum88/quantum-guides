@@ -108,7 +108,7 @@
   {
    "level": 1,
    "type": "Ability",
-   "description": "If the target resists [Sleep], blocks or is immune, steal 30% of the target's Turn Meter.",
+   "description": "If the target resists [Sleep], blocks or is immune, steal 30% of the target's Turn Meter. The steal cannot be resisted.",
    "skill_type": "Core"
   },
   {
@@ -219,8 +219,8 @@
    "awakening_bonuses": [
     {
      "level": 1,
-     "description": "If the target resists Sleep, blocks or is immune, steal 30% of the target's Turn Meter.",
-     "upgrade_description": "If the target resists [Sleep], blocks or is immune, steal 30% of the target's Turn Meter."
+     "description": "If the target resists Sleep, blocks or is immune, steal 30% of the target's Turn Meter. The steal cannot be resisted.",
+     "upgrade_description": "If the target resists [Sleep], blocks or is immune, steal 30% of the target's Turn Meter. The steal cannot be resisted."
     }
    ]
   },
@@ -312,7 +312,7 @@
    "id": 5,
    "type": "Imprint",
    "name": "Unending Mischief",
-   "description": "When [Sleep] expires or is removed from an enemy, decrease their Turn Meter by 10%.",
+   "description": "When [Sleep] expires or is removed from an enemy, decrease their Turn Meter by 20%.",
    "icon_url": "/godforge/abilities/loki/ICON_Loki_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

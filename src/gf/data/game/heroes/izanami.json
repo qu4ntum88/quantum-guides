@@ -108,7 +108,7 @@
   {
    "level": 1,
    "type": "Ability",
-   "description": "Also decrease the target’s Divinity by 100.",
+   "description": "Also increase that target's Divinity Cost by 5%.",
    "skill_type": "Basic"
   },
   {
@@ -138,7 +138,7 @@
   {
    "level": 3,
    "type": "Ability",
-   "description": "If an enemy is defeated when under FTH Down, place [Banish] on them for 1 Turn.",
+   "description": "If an enemy is defeated under FTH Down, decrease the Turn Meter of all enemies by 100%, then place [Despair] on each enemy for 1 turn.",
    "skill_type": "Passive"
   },
   {
@@ -168,7 +168,7 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "Will steal Turn Meter from all enemies instead.",
+   "description": "Will Steal Turn Meter from All Enemies Instead.",
    "skill_type": "Ultimate"
   }
  ],
@@ -177,18 +177,18 @@
    "id": 0,
    "type": "Basic",
    "name": "Fading Slash",
-   "description": "Attack 1 enemy 340%ATK+50%ACC with a 40% chance to place [FTH Down II] on the target for 2 turns.",
+   "description": "Attack 1 enemy 290%ATK+50%ACC with a 50% chance to place [FTH Down II] on the target for 2 turns.",
    "icon_url": "/godforge/abilities/izanami/ICON_Izanami_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "340%ATK"
+    "290%ATK"
    ],
    "effects": [
     {
      "effect_name": "FTH Down II",
      "target": "Single",
      "target_label": "Target",
-     "chance": 40,
+     "chance": 50,
      "hits": 1,
      "duration": 2,
      "visibility": "Displayed"
@@ -197,8 +197,8 @@
    "awakening_bonuses": [
     {
      "level": 1,
-     "description": "Also decrease the target’s Divinity by 100.",
-     "upgrade_description": "Also decrease the target’s Divinity by 100."
+     "description": "Also increase that target's Divinity Cost by 5%.",
+     "upgrade_description": "Also increase that target's Divinity Cost by 5%."
     }
    ]
   },
@@ -206,21 +206,21 @@
    "id": 1,
    "type": "Core",
    "name": "Withering Essence",
-   "description": "Remove [Shield] from all enemies then attack all enemies 280%ATK+50%ACC with a 75% chance to place [Corrupt] on the target with the highest HP for 3 turns. If Izanagi is an ally, he will join the attack using his Core ability.",
+   "description": "Remove 1 random Buff from all enemies, then attack all enemies 240%ATK+50%ACC. Also has a 75% chance to place [Corrupt] on each target for 2 turns. If Izanagi is an ally, Izanagi joins the attack using Izanagi's Core Ability.",
    "icon_url": "/godforge/abilities/izanami/ICON_Izanami_Core.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "280%ATK"
+    "240%ATK"
    ],
    "cooldown": 5,
    "effects": [
     {
      "effect_name": "Corrupt",
-     "target": "EnemyWithHighestStat",
-     "target_label": "EnemyWithHighestStat",
+     "target": "AllEnemy",
+     "target_label": "All Enemies",
      "chance": 75,
      "hits": 1,
-     "duration": 3,
+     "duration": 2,
      "visibility": "Displayed"
     }
    ],
@@ -230,15 +230,15 @@
    "id": 2,
    "type": "Passive",
    "name": "Eternal Decay",
-   "description": "When this hero attacks an enemy under FTH Down decrease their Turn Meter by 5%.",
+   "description": "When this hero attacks an enemy under FTH Down, decrease that enemy's Turn Meter by 20%. Can only occur once per turn.",
    "icon_url": "/godforge/abilities/izanami/ICON_Izanami_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
    "effects": [
     {
-     "effect_name": "Banish",
-     "target": "Single",
-     "target_label": "Target",
+     "effect_name": "Despair",
+     "target": "AllEnemy",
+     "target_label": "All Enemies",
      "chance": 100,
      "hits": 1,
      "duration": 1,
@@ -248,8 +248,8 @@
    "awakening_bonuses": [
     {
      "level": 3,
-     "description": "If an enemy is defeated when under FTH Down, place Banish on them for 1 Turn.",
-     "upgrade_description": "If an enemy is defeated when under FTH Down, place [Banish] on them for 1 Turn."
+     "description": "If an enemy is defeated under FTH Down, decrease the Turn Meter of all enemies by 100%, then place Despair on each enemy for 1 turn.",
+     "upgrade_description": "If an enemy is defeated under FTH Down, decrease the Turn Meter of all enemies by 100%, then place [Despair] on each enemy for 1 turn."
     }
    ]
   },
@@ -257,11 +257,11 @@
    "id": 3,
    "type": "Ultimate",
    "name": "Yomi Malediction",
-   "description": "Attack all enemies 280%ATK+50%ACC with a 75% chance to place [SPD Down II] and [Curse II] on each target for 2 turns then decrease their Turn Meter by 20%.",
+   "description": "Attack all enemies 240%ATK+50%ACC, then has a 75% chance to place [SPD Down II] and [Hex II] on each target for 2 turns. Also decrease the Turn Meter of each target by 20%.",
    "icon_url": "/godforge/abilities/izanami/ICON_Izanami_Ultimate.webp",
    "divinity_cost": 3825,
    "damage_formula": [
-    "280%ATK"
+    "240%ATK"
    ],
    "effects": [
     {
@@ -274,7 +274,7 @@
      "visibility": "Displayed"
     },
     {
-     "effect_name": "Curse II",
+     "effect_name": "Hex II",
      "target": "AllEnemy",
      "target_label": "All Enemies",
      "chance": 75,
@@ -286,8 +286,8 @@
    "awakening_bonuses": [
     {
      "level": 5,
-     "description": "Will steal Turn Meter from all enemies instead.",
-     "upgrade_description": "Will steal Turn Meter from all enemies instead."
+     "description": "Will Steal Turn Meter from All Enemies Instead.",
+     "upgrade_description": "Will Steal Turn Meter from All Enemies Instead."
     }
    ]
   },
@@ -295,7 +295,7 @@
    "id": 4,
    "type": "Imprint",
    "name": "Eternal Decay",
-   "description": "When attacking enemies under FTH Down decrease their Turn Meter by 2.5%.",
+   "description": "When this hero attacks an enemy under FTH Down, decrease that enemy's Turn Meter by 20%. Can only occur once per turn.",
    "icon_url": "/godforge/abilities/izanami/ICON_Izanami_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

@@ -124,8 +124,8 @@
   {
    "level": 3,
    "type": "Ability",
-   "description": "If this hero’s HP falls below 50%, place 2 [Mend] on this hero for 1 turns.",
-   "skill_type": "Passive"
+   "description": "If this hero has less then 25% HP, place [Immortal] on this hero for 2 turns.",
+   "skill_type": "Ultimate"
   },
   {
    "level": 4,
@@ -154,7 +154,7 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "When [Taunt] expires on an enemy, attack the target using Curse of Gawain. Will not put Curse of Gawain on cooldown.",
+   "description": "When [Taunt] expires on an enemy, attack the target using Basic Ability.",
    "skill_type": "Core"
   }
  ],
@@ -163,17 +163,17 @@
    "id": 0,
    "type": "Basic",
    "name": "Curse of Gawain",
-   "description": "Attack 1 enemy 5%HP+55%ATK 3 times. Before attacking, has a 75% chance to place [Drain I] on the target for 3 turns.",
+   "description": "Attack 1 enemy 5%HP+45%ATK 3 times. Before attacking, has a 75% chance to place [Drain II] on the target for 3 turns.",
    "icon_url": "/godforge/abilities/green_knight/ICON_GreenKnight_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "5%HP+55%ATK",
-    "5%HP+55%ATK",
-    "5%HP+55%ATK"
+    "5%HP+45%ATK",
+    "5%HP+45%ATK",
+    "5%HP+45%ATK"
    ],
    "effects": [
     {
-     "effect_name": "Drain I",
+     "effect_name": "Drain II",
      "target": "Single",
      "target_label": "Target",
      "chance": 100,
@@ -188,7 +188,7 @@
    "id": 1,
    "type": "Core",
    "name": "Trial of Chivalry",
-   "description": "Steals all Buffs from an enemy then has a 75% chance to place [Taunt] on the target for 3 turns which cannot be blocked or removed. Also place [Retaliate] for 3 turns on this hero.",
+   "description": "Steal all Buff from 1 enemy, then has a 75% chance to place [Taunt] on the target for 3 turns. The [Taunt] cannot be blocked or removed. Also place [Retaliate] and [Sharpen II] on this hero for 3 turns.",
    "icon_url": "/godforge/abilities/green_knight/ICON_GreenKnight_Core.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -211,13 +211,22 @@
      "hits": 1,
      "duration": 3,
      "visibility": "Displayed"
+    },
+    {
+     "effect_name": "Sharpen II",
+     "target": "Self",
+     "target_label": "Self",
+     "chance": 100,
+     "hits": 1,
+     "duration": 3,
+     "visibility": "Displayed"
     }
    ],
    "awakening_bonuses": [
     {
      "level": 5,
-     "description": "When Taunt expires on an enemy, attack the target using Curse of Gawain. Will not put Curse of Gawain on cooldown.",
-     "upgrade_description": "When [Taunt] expires on an enemy, attack the target using Curse of Gawain. Will not put Curse of Gawain on cooldown."
+     "description": "When Taunt expires on an enemy, attack the target using Basic Ability.",
+     "upgrade_description": "When [Taunt] expires on an enemy, attack the target using Basic Ability."
     }
    ]
   },
@@ -225,48 +234,50 @@
    "id": 2,
    "type": "Passive",
    "name": "Exchange of Blows",
-   "description": "Reflects 30% of the damage inflicted to this hero back to the enemy.",
+   "description": "Reflect 30% of incoming damage to this hero back to the enemy.",
    "icon_url": "/godforge/abilities/green_knight/ICON_GreenKnight_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
+   "effects": [],
+   "awakening_bonuses": []
+  },
+  {
+   "id": 3,
+   "type": "Ultimate",
+   "name": "Great Cleave",
+   "description": "Attack 1 enemy 17%HP+160%ATK, then inflict 50% of the damage inflicted to each enemy under [Taunt]. This attack is always a normal hit and ignores the target's DEF.\n\nDestroy the target's MAX HP by 20% of the damage inflicted if this hero's HP is below 25%. Cannot destroy that target's MAX HP by more than 50%.",
+   "icon_url": "/godforge/abilities/green_knight/ICON_GreenKnight_Ultimate.webp",
+   "divinity_cost": 2475,
+   "damage_formula": [
+    "17%HP+160%ATK"
+   ],
    "effects": [
     {
-     "effect_name": "Mend",
+     "effect_name": "Immortal",
      "target": "Self",
      "target_label": "Self",
      "chance": 100,
      "hits": 1,
-     "duration": 1,
-     "visibility": "Displayed"
-    },
-    {
-     "effect_name": "Mend",
-     "target": "Self",
-     "target_label": "Self",
-     "chance": 100,
-     "hits": 1,
-     "duration": 1,
+     "duration": 2,
      "visibility": "Displayed"
     }
    ],
    "awakening_bonuses": [
     {
      "level": 3,
-     "description": "If this hero’s HP falls below 50%, place 2 Mend on this hero for 1 turns.",
-     "upgrade_description": "If this hero’s HP falls below 50%, place 2 [Mend] on this hero for 1 turns."
+     "description": "If this hero has less then 25% HP, place Immortal on this hero for 2 turns.",
+     "upgrade_description": "If this hero has less then 25% HP, place [Immortal] on this hero for 2 turns."
     }
    ]
   },
   {
-   "id": 3,
-   "type": "Ultimate",
-   "name": "Great Cleave",
-   "description": "Attack 1 enemy 20%HP+200%ATK. Inflicts 50% of the damage dealt to enemies under [Taunt]. This attack is always normal hit and ignores the target's DEF.",
-   "icon_url": "/godforge/abilities/green_knight/ICON_GreenKnight_Ultimate.webp",
-   "divinity_cost": 2475,
-   "damage_formula": [
-    "20%HP+200%ATK"
-   ],
+   "id": 4,
+   "type": "Imprint",
+   "name": "Exchange of Blows",
+   "description": "Reflect 30% of incoming damage to this hero back to the enemy.",
+   "icon_url": null,
+   "divinity_cost": null,
+   "damage_formula": [],
    "effects": [],
    "awakening_bonuses": []
   }

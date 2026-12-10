@@ -154,7 +154,7 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "When [Immortal] activates on a hero, increase their Turn Meter by 50%.",
+   "description": "When [Immortal] activates on an ally, increase the Turn Meter of that ally by 50%.",
    "skill_type": "Passive"
   }
  ],
@@ -163,11 +163,11 @@
    "id": 0,
    "type": "Basic",
    "name": "Imperial Restraint",
-   "description": "Attack 1 enemy 160%DEF+155%ATK then has a 50% chance to place [Taunt] on the target for 1 turn.",
+   "description": "Attack 1 enemy 175%DEF+140%ATK, then has a 50% chance to place [Taunt] on the target for 1 turn.",
    "icon_url": "/godforge/abilities/xiwangmu/ICON_Xiwangmu_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "160%DEF+155%ATK"
+    "175%DEF+140%ATK"
    ],
    "effects": [
     {
@@ -201,7 +201,7 @@
    "id": 1,
    "type": "Core",
    "name": "Kunlun's Blessing",
-   "description": "Place [ACC Up II] and [RES Up II] on all allies for 2 turns then gain an Extra Turn.",
+   "description": "Place [ACC Up II] and [RES Up II] on all allies for 2 turns, then gain an Extra Turn.",
    "icon_url": "/godforge/abilities/xiwangmu/ICON_Xiwangmu_Core.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -250,8 +250,8 @@
    "awakening_bonuses": [
     {
      "level": 5,
-     "description": "When Immortal activates on a hero, increase their Turn Meter by 50%.",
-     "upgrade_description": "When [Immortal] activates on a hero, increase their Turn Meter by 50%."
+     "description": "When Immortal activates on an ally, increase the Turn Meter of that ally by 50%.",
+     "upgrade_description": "When [Immortal] activates on an ally, increase the Turn Meter of that ally by 50%."
     }
    ]
   },
@@ -259,7 +259,7 @@
    "id": 3,
    "type": "Ultimate",
    "name": "Nurturing Balance",
-   "description": "Remove 1 random Debuff from all allies then equalise this hero’s HP to the enemy with the highest current HP, and place [Shield] on all allies equal to 25% of this hero’s current HP.",
+   "description": "Remove 1 random Debuff from all allies, then equalize this hero's HP to the enemy with the highest Current HP. Also grant a [Shield] to all allies equal to 25% of this hero's Current HP.",
    "icon_url": "/godforge/abilities/xiwangmu/ICON_Xiwangmu_Ultimate.webp",
    "divinity_cost": 3825,
    "damage_formula": [],
@@ -270,18 +270,18 @@
    "id": 4,
    "type": "Imprint",
    "name": "Peach of Immortality",
-   "description": "At the start of each wave, place [Immortal] on this hero for 1 turn.",
+   "description": "At the start of each wave, place [Immortal] on all allies for 2 turns.",
    "icon_url": "/godforge/abilities/xiwangmu/ICON_Xiwangmu_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
    "effects": [
     {
      "effect_name": "Immortal",
-     "target": "Self",
-     "target_label": "Self",
+     "target": "AllAlly",
+     "target_label": "All Allies",
      "chance": 100,
      "hits": 1,
-     "duration": 1,
+     "duration": 2,
      "visibility": "Displayed"
     }
    ],

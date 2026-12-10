@@ -172,7 +172,7 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "Enemies under Curse receive 25% reduced Turn Meter and Divinity from allies.",
+   "description": "Enemies under Aetherburn receive 50% decreased Turn Meter and Divinity Gain from allies.",
    "skill_type": "Passive"
   }
  ],
@@ -181,12 +181,12 @@
    "id": 0,
    "type": "Basic",
    "name": "Torrent of Calamity",
-   "description": "Attack 1 enemy 175%ATK 2 times. Each hit has a 50% chance to place [Vulnerable II] on the target for 2 turns. If the target is under Curse, each hit also has a 35% chance to spread 1 random Debuff to all enemies.",
+   "description": "Attack 1 enemy 140%ATK+50%ACC 2 times. Each hit has a 50% chance to place [Vulnerable II] on the target for 2 turns. If the target is under Aetherburn, each hit also has a 35% chance to spread 1 random Debuff to all enemies.",
    "icon_url": "/godforge/abilities/onryo/ICON_Onryo_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "175%ATK",
-    "175%ATK"
+    "140%ATK",
+    "140%ATK"
    ],
    "effects": [
     {
@@ -214,16 +214,16 @@
    "id": 1,
    "type": "Core",
    "name": "Cursed Presence",
-   "description": "Attack all enemies 455%ATK with a 75% chance to place [Curse I] on each target for 2 turns.",
+   "description": "Attack all enemies 205%ATK+50%ACC, then has a 75% chance to place [Aetherburn I] on each target for 2 turns.",
    "icon_url": "/godforge/abilities/onryo/ICON_Onryo_Core.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "455%ATK"
+    "205%ATK"
    ],
    "cooldown": 5,
    "effects": [
     {
-     "effect_name": "Curse I",
+     "effect_name": "Aetherburn I",
      "target": "AllEnemy",
      "target_label": "All Enemies",
      "chance": 75,
@@ -238,7 +238,7 @@
    "id": 2,
    "type": "Passive",
    "name": "Haunting Terror",
-   "description": "When attacking an enemy under Curse, trigger 1 random effect on the target:\nPlace [Despair], [Sleep], [Confuse], [Terrify], [Corrupt], or [Hex I]  on the target for 1 turn.",
+   "description": "When attacking an enemy under Aetherburn, trigger 1 random effect on the target: Place [Despair], [Sleep], [Confuse] or [Terrify] on that target for 1 turn.",
    "icon_url": "/godforge/abilities/onryo/ICON_Onryo_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -246,8 +246,8 @@
    "awakening_bonuses": [
     {
      "level": 5,
-     "description": "Enemies under Curse receive 25% reduced Turn Meter and Divinity from allies.",
-     "upgrade_description": "Enemies under Curse receive 25% reduced Turn Meter and Divinity from allies."
+     "description": "Enemies under Aetherburn receive 50% decreased Turn Meter and Divinity Gain from allies.",
+     "upgrade_description": "Enemies under Aetherburn receive 50% decreased Turn Meter and Divinity Gain from allies."
     }
    ]
   },
@@ -255,11 +255,11 @@
    "id": 3,
    "type": "Ultimate",
    "name": "Wrath of the Dead",
-   "description": "Attack all enemies 260%ATK then decrease each target’s Divinity by 5%. Will decrease by a further 5% for each Debuff or Disable on the target. If a target is under Curse, then increase the duration of Curse by 1 turn.",
+   "description": "Attack all enemies 205%ATK+50%ACC, then decrease the Divinity of each target by 5%. Also decrease the Divinity of each target by an additional 5% for each Debuff or Disable on that target. If a target is under Aetherburn, increase the duration of Aetherburn on that target by 1 turn.",
    "icon_url": "/godforge/abilities/onryo/ICON_Onryo_Ultimate.webp",
    "divinity_cost": 3325,
    "damage_formula": [
-    "260%ATK"
+    "205%ATK"
    ],
    "effects": [],
    "awakening_bonuses": []
@@ -268,7 +268,7 @@
    "id": 4,
    "type": "Imprint",
    "name": "Haunting Terror",
-   "description": "When attacking an enemy under Curse, has a 50% chance to trigger 1 random effect on the target:\nPlace [Despair], [Sleep], [Confuse], [Terrify], [Corrupt], or [Hex I] on the target for 1 turn.",
+   "description": "When attacking an enemy under Aetherburn, trigger 1 random effect on the target: Place [Despair], [Sleep], [Confuse] or [Terrify] on that target for 1 turn.",
    "icon_url": "/godforge/abilities/onryo/ICON_Onryo_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

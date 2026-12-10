@@ -26,7 +26,7 @@
   "init": 95,
   "acc": 30,
   "res": 55,
-  "initial_divinity": 225,
+  "initial_divinity": 250,
   "crate": 10,
   "cdmg": 50
  },
@@ -108,7 +108,7 @@
   {
    "level": 1,
    "type": "Ability",
-   "description": "Also place [Barrier] 30%HP on this hero.",
+   "description": "Also gain [Barrier] 30%HP.",
    "skill_type": "Passive"
   },
   {
@@ -177,11 +177,11 @@
    "id": 0,
    "type": "Basic",
    "name": "Hydra Club",
-   "description": "Attack all enemies 5%HP+75%ATK, then has a 50% chance to place [Acid] on each target for 2 turns. Increase the damage inflicted by 1% for each 1% of missing HP on this hero.",
+   "description": "Attack all enemies 7%HP+75%ATK, then has a 75% chance to place [Acid] on each target for 2 turns. Increase the damage inflicted by 1% for each 1% of missing HP on this hero.",
    "icon_url": "/godforge/abilities/hercules/ICON_Hercules_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "5%HP+75%ATK"
+    "7%HP+75%ATK"
    ],
    "effects": [
     {
@@ -206,11 +206,11 @@
    "id": 1,
    "type": "Core",
    "name": "Herc Smash",
-   "description": "Attack 1 enemy 15%HP+180%ATK, then has an 80% chance to place [Taunt] on the target for 2 turns. Increase the damage inflicted by 50%, then place [Taunt] on that target for 3 turns instead if this hero is under [Immortal].",
+   "description": "Attack 1 enemy 17%HP+180%ATK, and place [Taunt] on the target for 2 turns. If this hero is under [Immortal], increase the damage inflicted by 100% and place [Taunt] for 3 turns instead.",
    "icon_url": "/godforge/abilities/hercules/ICON_Hercules_Core.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "15%HP+180%ATK"
+    "17%HP+180%ATK"
    ],
    "cooldown": 4,
    "effects": [
@@ -239,7 +239,7 @@
    "id": 2,
    "type": "Passive",
    "name": "Zero to Hero",
-   "description": "Prevent this hero's defeat. When this triggers, gain an Extra Turn.",
+   "description": "100% chance to prevent this hero’s death and grant them an Instant Turn.",
    "icon_url": "/godforge/abilities/hercules/ICON_Hercules_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -248,8 +248,8 @@
    "awakening_bonuses": [
     {
      "level": 1,
-     "description": "Also place Barrier 30%HP on this hero.",
-     "upgrade_description": "Also place [Barrier] 30%HP on this hero."
+     "description": "Also gain Barrier 30%HP.",
+     "upgrade_description": "Also gain [Barrier] 30%HP."
     }
    ]
   },
@@ -257,7 +257,7 @@
    "id": 3,
    "type": "Ultimate",
    "name": "Twelve Labors",
-   "description": "Sacrifice 10% of this hero's Current HP, then increase ATK by 5% (stacking up to 12 times). Stacks do not reset between waves.\n\nAlso place [Barrier] 5%HP on this hero.\n\nWhen at max stacks, place [Immortal] and [ATK Up II] on this hero for 1 turn.",
+   "description": "Sacrifice 10% of this hero's Current HP, then increase ATK by 5% (stacking up to 12 times). Also gain [Barrier] 5%HP. When at max stacks, place [Immortal] and [ATK Up II] on this hero for 1 turn.",
    "icon_url": "/godforge/abilities/hercules/ICON_Hercules_Ultimate.webp",
    "divinity_cost": 1575,
    "damage_formula": [],
@@ -302,7 +302,7 @@
    "id": 4,
    "type": "Imprint",
    "name": "Zero to Hero",
-   "description": "Prevent this hero's defeat. When this triggers, gain an Extra Turn.",
+   "description": "100% chance to prevent this hero’s death and grant them an Instant Turn.",
    "icon_url": "/godforge/abilities/hercules/ICON_Hercules_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

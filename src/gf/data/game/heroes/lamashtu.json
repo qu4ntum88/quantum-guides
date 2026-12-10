@@ -106,6 +106,12 @@
  ],
  "awakening_bonuses": [
   {
+   "level": 1,
+   "type": "Ability",
+   "description": "Also, increase this hero's Divinity by 200.",
+   "skill_type": "Basic"
+  },
+  {
    "level": 2,
    "type": "Stat",
    "description": null,
@@ -179,7 +185,13 @@
     "245%ATK"
    ],
    "effects": [],
-   "awakening_bonuses": []
+   "awakening_bonuses": [
+    {
+     "level": 1,
+     "description": "Also, increase this hero's Divinity by 200.",
+     "upgrade_description": "Also, increase this hero's Divinity by 200."
+    }
+   ]
   },
   {
    "id": 1,
@@ -311,60 +323,6 @@
      "hits": 1,
      "duration": 2,
      "visibility": "Displayed"
-    },
-    {
-     "effect_name": "Vulnerable II",
-     "target": "AllEnemy",
-     "target_label": "All Enemies",
-     "chance": 50,
-     "hits": 1,
-     "duration": 2,
-     "visibility": "Displayed"
-    },
-    {
-     "effect_name": "Acid",
-     "target": "AllEnemy",
-     "target_label": "All Enemies",
-     "chance": 50,
-     "hits": 1,
-     "duration": 2,
-     "visibility": "Displayed"
-    },
-    {
-     "effect_name": "Vulnerable II",
-     "target": "AllEnemy",
-     "target_label": "All Enemies",
-     "chance": 50,
-     "hits": 1,
-     "duration": 2,
-     "visibility": "Displayed"
-    },
-    {
-     "effect_name": "Acid",
-     "target": "AllEnemy",
-     "target_label": "All Enemies",
-     "chance": 50,
-     "hits": 1,
-     "duration": 2,
-     "visibility": "Displayed"
-    },
-    {
-     "effect_name": "Vulnerable II",
-     "target": "AllEnemy",
-     "target_label": "All Enemies",
-     "chance": 50,
-     "hits": 1,
-     "duration": 2,
-     "visibility": "Displayed"
-    },
-    {
-     "effect_name": "Acid",
-     "target": "AllEnemy",
-     "target_label": "All Enemies",
-     "chance": 50,
-     "hits": 1,
-     "duration": 2,
-     "visibility": "Displayed"
     }
    ],
    "awakening_bonuses": []
@@ -373,7 +331,7 @@
    "id": 4,
    "type": "Imprint",
    "name": "Soul Eruption",
-   "description": "When this hero defeats an enemy, inflict 50%ATK damage to all enemies. The damage ignores 100% DEF and cannot be a Critical.",
+   "description": "When this hero defeats an enemy, inflict 100%ATK damage to all enemies. The damage ignores 100% DEF and cannot be a Critical.",
    "icon_url": "/godforge/abilities/lamashtu/ICON_Lamashtu_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

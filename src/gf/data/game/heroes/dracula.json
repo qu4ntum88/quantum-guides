@@ -108,22 +108,22 @@
   {
    "level": 1,
    "type": "Ability",
-   "description": "Place 2 stacks of [Bleed] on all enemies instead.",
+   "description": "Place 2 stacks of [Bleed] on all enemies instead which cannot be resisted.",
    "skill_type": "Basic"
   },
   {
    "level": 2,
    "type": "Stat",
    "description": null,
-   "stat": "dmg_mult",
-   "multiplier": 0.3,
+   "stat": "ignore_def",
+   "multiplier": 0.1,
    "flat_bonus": 0
   },
   {
    "level": 2,
    "type": "Stat",
    "description": null,
-   "stat": "heal_mult",
+   "stat": "dmg_mult",
    "multiplier": 0.3,
    "flat_bonus": 0
   },
@@ -138,7 +138,7 @@
   {
    "level": 3,
    "type": "Ability",
-   "description": "Also, Destroy each target's HP for 10% of the damage inflicted (up to 60% of the target's HP)",
+   "description": "Also destroy an amount of the MAX HP of each target equal to 10% of the damage inflicted. Cannot destroy more than 60% of the MAX HP of each target.",
    "skill_type": "Ultimate"
   },
   {
@@ -168,7 +168,7 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "At the start of an ally's turn, steal 5% of their current HP and increase this hero's Divinity by 2%",
+   "description": "When an enemy takes damage from [Bleed], increase this hero's Divinity by 5%. Can only occur once per turn.",
    "skill_type": "Passive"
   }
  ],
@@ -177,12 +177,12 @@
    "id": 0,
    "type": "Basic",
    "name": "Transfusion",
-   "description": "Attack 1 enemy 5%HP+80%ATK 2 times. Each hit has a 75% chance to place 2 stacks of [Bleed] on the target. Also, heal 5%HP this hero if the target under [Bleed].",
+   "description": "Attack 1 enemy 7%HP+65%ATK 2 times. Each hit has a 75% chance to place 2 stacks of [Bleed] on the target. Also heal 5%HP this hero if the target is under [Bleed].",
    "icon_url": "/godforge/abilities/dracula/ICON_Dracula_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "5%HP+80%ATK",
-    "5%HP+80%ATK"
+    "7%HP+65%ATK",
+    "7%HP+65%ATK"
    ],
    "effects": [
     {
@@ -225,8 +225,8 @@
    "awakening_bonuses": [
     {
      "level": 1,
-     "description": "Place 2 stacks of Bleed on all enemies instead.",
-     "upgrade_description": "Place 2 stacks of [Bleed] on all enemies instead."
+     "description": "Place 2 stacks of Bleed on all enemies instead which cannot be resisted.",
+     "upgrade_description": "Place 2 stacks of [Bleed] on all enemies instead which cannot be resisted."
     }
    ]
   },
@@ -234,7 +234,7 @@
    "id": 1,
    "type": "Core",
    "name": "Blood Mist",
-   "description": "Place 4 stacks of [Bleed] on all enemies, then has a 80% chance to place [Taunt] on each target for 2 turns. Also remove 1 random Buff from each target and gain an Extra Turn.",
+   "description": "Place 4 stacks of [Bleed] on all enemies, then has an 80% chance to place [Taunt] on each target for 2 turns. Also remove 1 random Buff from each target. Gain an Extra Turn.",
    "icon_url": "/godforge/abilities/dracula/ICON_Dracula_Core.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -265,16 +265,17 @@
    "id": 2,
    "type": "Passive",
    "name": "Symphony of the Night",
-   "description": "At the start of an enemy’s turn, if they are under [Bleed] increase the damage of this hero’s next attack by 10%.",
+   "description": "At the start of this hero's turn, activate all [Bleed] on all enemies.",
    "icon_url": "/godforge/abilities/dracula/ICON_Dracula_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
+   "cooldown": 2,
    "effects": [],
    "awakening_bonuses": [
     {
      "level": 5,
-     "description": "At the start of an ally's turn, steal 5% of their current HP and increase this hero's Divinity by 2%",
-     "upgrade_description": "At the start of an ally's turn, steal 5% of their current HP and increase this hero's Divinity by 2%"
+     "description": "When an enemy takes damage from Bleed, increase this hero's Divinity by 5%. Can only occur once per turn.",
+     "upgrade_description": "When an enemy takes damage from [Bleed], increase this hero's Divinity by 5%. Can only occur once per turn."
     }
    ]
   },
@@ -282,21 +283,21 @@
    "id": 3,
    "type": "Ultimate",
    "name": "Sanguine Tides",
-   "description": "Attack all enemies 5%HP+35%ATK 4 times. Before attacking, consumes all stacks of [Bleed] on each target and increases the damage inflicted by 8% per stack of [Bleed] consumed.",
+   "description": "Attack all enemies 3%HP+30%ATK 4 times. Before attacking, remove all stacks of [Bleed] on each target, then increase the damage inflicted by 8% per stack of [Bleed] removed.",
    "icon_url": "/godforge/abilities/dracula/ICON_Dracula_Ultimate.webp",
    "divinity_cost": 4725,
    "damage_formula": [
-    "5%HP+35%ATK",
-    "5%HP+35%ATK",
-    "5%HP+35%ATK",
-    "5%HP+35%ATK"
+    "3%HP+30%ATK",
+    "3%HP+30%ATK",
+    "3%HP+30%ATK",
+    "3%HP+30%ATK"
    ],
    "effects": [],
    "awakening_bonuses": [
     {
      "level": 3,
-     "description": "Also, Destroy each target's HP for 10% of the damage inflicted (up to 60% of the target's HP)",
-     "upgrade_description": "Also, Destroy each target's HP for 10% of the damage inflicted (up to 60% of the target's HP)"
+     "description": "Also destroy an amount of the MAX HP of each target equal to 10% of the damage inflicted. Cannot destroy more than 60% of the MAX HP of each target.",
+     "upgrade_description": "Also destroy an amount of the MAX HP of each target equal to 10% of the damage inflicted. Cannot destroy more than 60% of the MAX HP of each target."
     }
    ]
   },
@@ -304,10 +305,11 @@
    "id": 4,
    "type": "Imprint",
    "name": "Symphony of the Night",
-   "description": "At the start of an enemy’s turn, if they are under [Bleed] increase the damage of this hero’s next attack by 5%.",
+   "description": "At the start of this hero's turn, activate all [Bleed] on all enemies.",
    "icon_url": "/godforge/abilities/dracula/ICON_Dracula_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
+   "cooldown": 2,
    "effects": [],
    "awakening_bonuses": []
   }

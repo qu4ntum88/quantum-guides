@@ -108,7 +108,7 @@
   {
    "level": 1,
    "type": "Ability",
-   "description": "Each time an enemy gains a Buff, increase the Turn Meter of this hero by 10%. This can trigger up to 1 time per enemy turn.",
+   "description": "Each time an enemy gains a Buff, increase this hero's Turn Meter by 10%. Can only occur once per turn.",
    "skill_type": "Passive"
   },
   {
@@ -138,7 +138,7 @@
   {
    "level": 3,
    "type": "Ability",
-   "description": "Increase the Turn Meter of all allies by 5%.",
+   "description": "Also increase the Turn Meter of all allies by 10%.",
    "skill_type": "Basic"
   },
   {
@@ -168,7 +168,7 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "After using Ultimate Ability, this hero empowers the next ally Ultimate Ability and will restore 30% of their Divinity after use.",
+   "description": "After this hero uses the Ultimate Ability, empower the next ally's Ultimate Ability and restore 30% of that ally's Divinity after use.",
    "skill_type": "Ultimate"
   }
  ],
@@ -177,18 +177,18 @@
    "id": 0,
    "type": "Basic",
    "name": "Celestial Slash",
-   "description": "Attack 1 enemy 340%ATK+50%FTH. Increase the Divinity of all allies by 5%. If Izanami is an ally, she will join the attack.",
+   "description": "Attack 1 enemy 285%ATK+50%FTH. Increase the Divinity of all allies by 5%. If Izanami is an ally, Izanami joins the attack.",
    "icon_url": "/godforge/abilities/izanagi/ICON_Izanagi_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "340%ATK"
+    "285%ATK"
    ],
    "effects": [],
    "awakening_bonuses": [
     {
      "level": 3,
-     "description": "Increase the Turn Meter of all allies by 5%.",
-     "upgrade_description": "Increase the Turn Meter of all allies by 5%."
+     "description": "Also increase the Turn Meter of all allies by 10%.",
+     "upgrade_description": "Also increase the Turn Meter of all allies by 10%."
     }
    ]
   },
@@ -196,7 +196,7 @@
    "id": 1,
    "type": "Core",
    "name": "Blessed Infusion",
-   "description": "Place [FTH Up II] on all allies for 2 turns. Reduce the Divinity Cost of all allies by 5% (Up to 3 times).",
+   "description": "Revive 1 random ally with 50% HP and 50% Turn Meter, then place [FTH Up II] and [SPD Up II] on all allies for 2 turns.\n\nAlso decrease the Divinity Cost of all allies by 3% (stacking up to 5 times). If Izanami is on the team, decrease the Divinity Cost of Izanami by 6% instead.",
    "icon_url": "/godforge/abilities/izanagi/ICON_Izanagi_Core.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -204,6 +204,15 @@
    "effects": [
     {
      "effect_name": "FTH Up II",
+     "target": "AllAlly",
+     "target_label": "All Allies",
+     "chance": 100,
+     "hits": 1,
+     "duration": 2,
+     "visibility": "Displayed"
+    },
+    {
+     "effect_name": "SPD Up II",
      "target": "AllAlly",
      "target_label": "All Allies",
      "chance": 100,
@@ -228,7 +237,7 @@
    "id": 3,
    "type": "Passive",
    "name": "Breath of Life",
-   "description": "For every 5 Buff placed on the enemy team, activate this hero’s Basic Ability against the enemy with the highest Turn Meter.",
+   "description": "For every 5 Buffs placed on the enemy team, cast this hero's Basic Ability against the enemy with the highest Turn Meter.",
    "icon_url": "/godforge/abilities/izanagi/ICON_Izanagi_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -236,8 +245,8 @@
    "awakening_bonuses": [
     {
      "level": 1,
-     "description": "Each time an enemy gains a Buff, increase the Turn Meter of this hero by 10%. This can trigger up to 1 time per enemy turn.",
-     "upgrade_description": "Each time an enemy gains a Buff, increase the Turn Meter of this hero by 10%. This can trigger up to 1 time per enemy turn."
+     "description": "Each time an enemy gains a Buff, increase this hero's Turn Meter by 10%. Can only occur once per turn.",
+     "upgrade_description": "Each time an enemy gains a Buff, increase this hero's Turn Meter by 10%. Can only occur once per turn."
     }
    ]
   },
@@ -245,7 +254,7 @@
    "id": 4,
    "type": "Ultimate",
    "name": "Purification",
-   "description": "Place [ATK Up II] on all allies for 2 turns then increase the Divinity of all allies by 20%. Also increases the damage of each ally’s next Ultimate Ability by 30%.\n\nIf Izanami is an ally and has been defeated, revive her with 50% HP and 100% Turn Meter.",
+   "description": "Place [ATK Up II] on all allies for 2 turns, then increase the Divinity of all allies by 20%. Also increase the damage of each ally's next Ultimate Ability by 30%.\n\nIf Izanami is an ally and has been defeated, revive Izanami with 50% HP and 100% Turn Meter.",
    "icon_url": "/godforge/abilities/izanagi/ICON_Izanagi_Ultimate.webp",
    "divinity_cost": 4400,
    "damage_formula": [],
@@ -263,8 +272,8 @@
    "awakening_bonuses": [
     {
      "level": 5,
-     "description": "After using Ultimate Ability, this hero empowers the next ally Ultimate Ability and will restore 30% of their Divinity after use.",
-     "upgrade_description": "After using Ultimate Ability, this hero empowers the next ally Ultimate Ability and will restore 30% of their Divinity after use."
+     "description": "After this hero uses the Ultimate Ability, empower the next ally's Ultimate Ability and restore 30% of that ally's Divinity after use.",
+     "upgrade_description": "After this hero uses the Ultimate Ability, empower the next ally's Ultimate Ability and restore 30% of that ally's Divinity after use."
     }
    ]
   },
@@ -272,7 +281,7 @@
    "id": 5,
    "type": "Imprint",
    "name": "Breath of Life",
-   "description": "For every 5 Buff placed on the enemy team, activate this hero’s Basic Ability against the enemy with the highest Turn Meter.",
+   "description": "For every 5 Buffs placed on the enemy team, cast this hero's Basic Ability against the enemy with the highest Turn Meter.",
    "icon_url": "/godforge/abilities/izanagi/ICON_Izanagi_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

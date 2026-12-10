@@ -117,15 +117,15 @@
    "level": 2,
    "type": "Stat",
    "description": null,
-   "stat": "ignore_res",
+   "stat": "strong_hit_chance_mult",
    "multiplier": 0.1,
    "flat_bonus": 0
   },
   {
    "level": 3,
    "type": "Ability",
-   "description": "Has a 20% chance to join an attack using the Basic Ability. If the ally is from Izumo, will use the Core Abilty instead.",
-   "skill_type": "Passive"
+   "description": "Also place [ACC Down II] on the target for 2 turns. If this attack is a retaliate, will also decrease the target's ACC by 5% (stacking up to 4 times).",
+   "skill_type": "Basic"
   },
   {
    "level": 4,
@@ -154,8 +154,8 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "Will now Steal the Divinity instead.",
-   "skill_type": "Core"
+   "description": "Has a 20% chance to join an attack using the Basic Ability. Will use the Core Ability instead, if the triggering attack is from a ally from Izumo,",
+   "skill_type": "Passive"
   }
  ],
  "skills": [
@@ -163,11 +163,11 @@
    "id": 0,
    "type": "Basic",
    "name": "Iaijutsu",
-   "description": "Attack 1 enemy 15%HP+135%ATK with 50% chance to place [DEF Down II] on the target for 2 turns.",
+   "description": "Attack 1 enemy 11%HP+115%ATK, then has a 50% chance to place [DEF Down II] on the target for 2 turns.",
    "icon_url": "/godforge/abilities/kenshin/ICON_Kenshin_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "15%HP+135%ATK"
+    "11%HP+115%ATK"
    ],
    "effects": [
     {
@@ -180,7 +180,7 @@
      "visibility": "Displayed"
     },
     {
-     "effect_name": "DEF Down II",
+     "effect_name": "ACC Down II",
      "target": "Single",
      "target_label": "Target",
      "chance": 50,
@@ -189,73 +189,73 @@
      "visibility": "Displayed"
     }
    ],
-   "awakening_bonuses": []
+   "awakening_bonuses": [
+    {
+     "level": 3,
+     "description": "Also place ACC Down II on the target for 2 turns. If this attack is a retaliate, will also decrease the target's ACC by 5% (stacking up to 4 times).",
+     "upgrade_description": "Also place [ACC Down II] on the target for 2 turns. If this attack is a retaliate, will also decrease the target's ACC by 5% (stacking up to 4 times)."
+    }
+   ]
   },
   {
    "id": 1,
    "type": "Core",
    "name": "Fight with the Sword",
-   "description": "Attack all enemies 10%HP+110%ATK then decrease each target’s Turn Meter by 10%. If a target is under DEF Down, will also decrease their Divinity by 10%.",
+   "description": "Attack all enemies 9%HP+95%ATK, then decrease each target's DEF by 5% (stacking up to 4 times). Also decrease each target's Divinity by 10%, if that target is under DEF Down.",
    "icon_url": "/godforge/abilities/kenshin/ICON_Kenshin_Core.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "10%HP+110%ATK"
+    "9%HP+95%ATK"
    ],
    "cooldown": 5,
-   "effects": [],
-   "awakening_bonuses": [
-    {
-     "level": 5,
-     "description": "Will now Steal the Divinity instead.",
-     "upgrade_description": "Will now Steal the Divinity instead."
-    }
-   ]
-  },
-  {
-   "id": 2,
-   "type": "Leader Bonus",
-   "description": "25% ATK in Arena Battles",
-   "icon_url": "/godforge/abilities/kenshin/ICON_Leader_Attack.webp",
-   "divinity_cost": null,
-   "damage_formula": [],
    "effects": [],
    "awakening_bonuses": []
   },
   {
-   "id": 3,
+   "id": 2,
    "type": "Passive",
-   "name": "Quick Draw",
-   "description": "Increase this hero’s Turn Meter by 10% when joining an attack or retaliating.",
+   "name": "Oath of Vengeance",
+   "description": "When an ally is attacked, has a 20% chance to retaliate against the attacker using the Basic Ability. Can only occur once per turn.",
    "icon_url": "/godforge/abilities/kenshin/ICON_Kenshin_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
    "effects": [],
    "awakening_bonuses": [
     {
-     "level": 3,
-     "description": "Has a 20% chance to join an attack using the Basic Ability. If the ally is from Izumo, will use the Core Abilty instead.",
-     "upgrade_description": "Has a 20% chance to join an attack using the Basic Ability. If the ally is from Izumo, will use the Core Abilty instead."
+     "level": 5,
+     "description": "Has a 20% chance to join an attack using the Basic Ability. Will use the Core Ability instead, if the triggering attack is from a ally from Izumo,",
+     "upgrade_description": "Has a 20% chance to join an attack using the Basic Ability. Will use the Core Ability instead, if the triggering attack is from a ally from Izumo,"
     }
    ]
   },
   {
-   "id": 4,
+   "id": 3,
    "type": "Ultimate",
-   "name": "Honour Bound",
-   "description": "Attack all enemies 10%HP+110%ATK which ignores [Intercept] and Protect. If the target is under a [Shield] will remove the 50% of the [Shield] before attacking. If the target is under [Barrier], will steal 25% before attacking.",
+   "name": "Honor bound",
+   "description": "Remove 50% of the target's [Shield], then attack 1 enemy 16%HP+165%ATK. Heal 20% HP this hero, then gain [Barrier] 10% HP, if the target is defeated. Sacrifice 20% of this hero's Current HP, then heal all allies for the same amount instead, if the target is not defeated.",
    "icon_url": "/godforge/abilities/kenshin/ICON_Kenshin_Ultimate.webp",
    "divinity_cost": 2875,
    "damage_formula": [
-    "10%HP+110%ATK"
+    "16%HP+165%ATK"
    ],
-   "effects": [],
+   "effects": [
+    {
+     "effect_name": "Sacrifice Health",
+     "target": "Self",
+     "target_label": "Self",
+     "chance": 100,
+     "hits": 1,
+     "duration": 0,
+     "visibility": "Displayed"
+    }
+   ],
    "awakening_bonuses": []
   },
   {
-   "id": 5,
+   "id": 4,
    "type": "Imprint",
-   "name": "Quick Draw",
-   "description": "Increase this hero’s Turn Meter by 5% when joining an attack or retaliating.",
+   "name": "Oath of Vengeance",
+   "description": "When an ally is attacked, has a 20% chance to retaliate against the attacker using the Basic Ability. Can only occur once per turn.",
    "icon_url": "/godforge/abilities/kenshin/ICON_Kenshin_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

@@ -26,7 +26,7 @@
   "init": 96,
   "acc": 30,
   "res": 20,
-  "initial_divinity": 500,
+  "initial_divinity": 550,
   "crate": 10,
   "cdmg": 50
  },
@@ -124,8 +124,8 @@
   {
    "level": 3,
    "type": "Ability",
-   "description": "Has a chance to steal 2 random Buffs.",
-   "skill_type": "Core"
+   "description": "Also decrease this hero's Divinity Cost by 1% (stacking up to 15 times).",
+   "skill_type": "Passive"
   },
   {
    "level": 4,
@@ -154,7 +154,7 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "Also, increase the cooldown of the Core Ability on a random enemy by 1 turn.",
+   "description": "Also increase the cooldown of each target's Core Ability by 2 turns.",
    "skill_type": "Ultimate"
   }
  ],
@@ -163,7 +163,7 @@
    "id": 0,
    "type": "Basic",
    "name": "Chaos Strike",
-   "description": "Attack 1 enemy 335%ATK with a 50% chance to place [FTH Down II] on the target for 1 turn.",
+   "description": "Attack 1 enemy 335%ATK, then has a 50% chance to place [FTH Down II] on the target for 2 turns.",
    "icon_url": "/godforge/abilities/set/ICON_Set_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
@@ -172,29 +172,11 @@
    "effects": [
     {
      "effect_name": "FTH Down II",
-     "target": "AllEnemy",
-     "target_label": "All Enemies",
-     "chance": 100,
-     "hits": 1,
-     "duration": 2,
-     "visibility": "Displayed"
-    },
-    {
-     "effect_name": "FTH Down I",
-     "target": "AllEnemy",
-     "target_label": "All Enemies",
+     "target": "Single",
+     "target_label": "Target",
      "chance": 50,
      "hits": 1,
      "duration": 2,
-     "visibility": "Displayed"
-    },
-    {
-     "effect_name": "FTH Down I",
-     "target": "AllEnemy",
-     "target_label": "All Enemies",
-     "chance": 50,
-     "hits": 1,
-     "duration": 1,
      "visibility": "Displayed"
     }
    ],
@@ -204,40 +186,40 @@
    "id": 1,
    "type": "Core",
    "name": "Jealous Retribution",
-   "description": "Attack 1 enemy 480%ATK with a 50% chance to steal a random Buff. Decrease the cooldown of this ability by 1 turn if a Buff is not stolen.",
+   "description": "Attack 1 enemy 475%ATK, then has a 75% chance to steal 1 random Buff from the target. Decrease the cooldown of this ability by 1 turn if a Buff is not stolen.",
    "icon_url": "/godforge/abilities/set/ICON_Set_Core.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "480%ATK"
+    "475%ATK"
    ],
    "cooldown": 4,
    "effects": [],
-   "awakening_bonuses": [
-    {
-     "level": 3,
-     "description": "Has a chance to steal 2 random Buffs.",
-     "upgrade_description": "Has a chance to steal 2 random Buffs."
-    }
-   ]
+   "awakening_bonuses": []
   },
   {
    "id": 2,
    "type": "Passive",
    "name": "Eternal Spite",
-   "description": "When an enemy places a Debuff on this hero, increase their Ultimate Divinity cost 2%.",
+   "description": "When an enemy places a Debuff on this hero, increase the Divinity Cost of the target's Ultimate Ability by 2%.",
    "icon_url": "/godforge/abilities/set/ICON_Set_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
    "effects": [],
-   "awakening_bonuses": []
+   "awakening_bonuses": [
+    {
+     "level": 3,
+     "description": "Also decrease this hero's Divinity Cost by 1% (stacking up to 15 times).",
+     "upgrade_description": "Also decrease this hero's Divinity Cost by 1% (stacking up to 15 times)."
+    }
+   ]
   },
   {
    "id": 3,
    "type": "Ultimate",
    "name": "Seeds of Chaos",
-   "description": "Attack all enemies 275%ATK with a 50% chance to place [Despair] on each target for 1 turn, and a 75% chance to place [ACC Down II] on each target for 2 turns.",
+   "description": "Attack all enemies 275%ATK, then has a 50% chance to place [Despair] on each target for 1 turn. Also has an 80% chance to place [ACC Down II] on each target for 2 turns.",
    "icon_url": "/godforge/abilities/set/ICON_Set_Ultimate.webp",
-   "divinity_cost": 3600,
+   "divinity_cost": 3800,
    "damage_formula": [
     "275%ATK"
    ],
@@ -255,7 +237,7 @@
      "effect_name": "ACC Down II",
      "target": "AllEnemy",
      "target_label": "All Enemies",
-     "chance": 75,
+     "chance": 80,
      "hits": 1,
      "duration": 2,
      "visibility": "Displayed"
@@ -264,8 +246,8 @@
    "awakening_bonuses": [
     {
      "level": 5,
-     "description": "Also, increase the cooldown of the Core Ability on a random enemy by 1 turn.",
-     "upgrade_description": "Also, increase the cooldown of the Core Ability on a random enemy by 1 turn."
+     "description": "Also increase the cooldown of each target's Core Ability by 2 turns.",
+     "upgrade_description": "Also increase the cooldown of each target's Core Ability by 2 turns."
     }
    ]
   },
@@ -273,7 +255,7 @@
    "id": 4,
    "type": "Imprint",
    "name": "Eternal Spite",
-   "description": "When an enemy places a Debuff on this hero, increase their Ultimate Divinity cost 1%.",
+   "description": "When an enemy places a Debuff on this hero, increase the Divinity Cost of the target's Ultimate Ability by 2%.",
    "icon_url": "/godforge/abilities/set/ICON_Set_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

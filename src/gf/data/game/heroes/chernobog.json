@@ -108,8 +108,8 @@
   {
    "level": 1,
    "type": "Ability",
-   "description": "Place [Banish] on enemies defeated by this ability for 2.",
-   "skill_type": "Ultimate"
+   "description": "Place [Immortal] on this hero for 1 turn which does not reduce on turn.",
+   "skill_type": "Core"
   },
   {
    "level": 2,
@@ -138,8 +138,8 @@
   {
    "level": 3,
    "type": "Ability",
-   "description": "Place [Phoenix] on this hero for 1 turn which does not reduce on turn.",
-   "skill_type": "Core"
+   "description": "Has a 20% chance to repeat the attack.",
+   "skill_type": "Basic"
   },
   {
    "level": 4,
@@ -168,7 +168,7 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "After 5 enemy turns, if this hero is defeated, revive this hero with 100% HP and Turn Meter. If Belobog is an ally, remove [Banish] and [Block Revive] before reviving.",
+   "description": "Revive this Hero with 100% HP and Turn Meter 5 turns after this hero is defeated.\nIf Belobog is on the team, remove [Banish] and [Block Revive] before reviving.",
    "skill_type": "Passive"
   }
  ],
@@ -177,11 +177,14 @@
    "id": 0,
    "type": "Basic",
    "name": "Law of Misfortune",
-   "description": "Attack 1 420%ATK enemy with a 50% chance to place [Terrify] on the target for 2 turns. If this hero joins an attack or [Retaliate]'s, attack all enemies 420%ATK instead. Attacks ignore [Intercept] and [Charm].",
+   "description": "Attack 1 enemy 420%ATK, then has a 50% chance to place [Terrify] on the target for 2 turns.\n\nAttack all enemies 240% ATK instead if this hero joins an attack or retaliates. Ignore [Intercept] and [Charm].",
    "icon_url": "/godforge/abilities/chernobog/ICON_Chernobog_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "420%ATK"
+    "420%ATK",
+    "240%ATK",
+    "420%ATK",
+    "240%ATK"
    ],
    "effects": [
     {
@@ -192,15 +195,48 @@
      "hits": 1,
      "duration": 2,
      "visibility": "Displayed"
+    },
+    {
+     "effect_name": "Terrify",
+     "target": "AllEnemy",
+     "target_label": "All Enemies",
+     "chance": 50,
+     "hits": 1,
+     "duration": 2,
+     "visibility": "Displayed"
+    },
+    {
+     "effect_name": "Terrify",
+     "target": "Single",
+     "target_label": "Target",
+     "chance": 50,
+     "hits": 1,
+     "duration": 2,
+     "visibility": "Displayed"
+    },
+    {
+     "effect_name": "Terrify",
+     "target": "AllEnemy",
+     "target_label": "All Enemies",
+     "chance": 50,
+     "hits": 1,
+     "duration": 2,
+     "visibility": "Displayed"
     }
    ],
-   "awakening_bonuses": []
+   "awakening_bonuses": [
+    {
+     "level": 3,
+     "description": "Has a 20% chance to repeat the attack.",
+     "upgrade_description": "Has a 20% chance to repeat the attack."
+    }
+   ]
   },
   {
    "id": 1,
    "type": "Core",
    "name": "Dark Assault",
-   "description": "Attack 1 enemy 235%ATK 3 times. Place [Retaliate] on this hero for 2 turns. If Belobog is an ally, Buff cannot be removed or reduced. Also, if the enemy is defeated, increase this hero's Divinity by 100%.",
+   "description": "Attack 1 enemy 235%ATK 3 times, then place [Retaliate] on this hero for 2 turns. The [Retaliate] cannot be removed or reduced if Belobog is on the team. Also increase this hero's Divinity by 100% if the target is defeated.",
    "icon_url": "/godforge/abilities/chernobog/ICON_Chernobog_Core.webp",
    "divinity_cost": null,
    "damage_formula": [
@@ -229,7 +265,7 @@
      "visibility": "Displayed"
     },
     {
-     "effect_name": "Phoenix",
+     "effect_name": "Immortal",
      "target": "Self",
      "target_label": "Self",
      "chance": 100,
@@ -240,9 +276,9 @@
    ],
    "awakening_bonuses": [
     {
-     "level": 3,
-     "description": "Place Phoenix on this hero for 1 turn which does not reduce on turn.",
-     "upgrade_description": "Place [Phoenix] on this hero for 1 turn which does not reduce on turn."
+     "level": 1,
+     "description": "Place Immortal on this hero for 1 turn which does not reduce on turn.",
+     "upgrade_description": "Place [Immortal] on this hero for 1 turn which does not reduce on turn."
     }
    ]
   },
@@ -250,7 +286,7 @@
    "id": 2,
    "type": "Passive",
    "name": "Imposing Presence",
-   "description": "After this hero joins an attack, gains an Extra Turn or Retaliates, this hero's next ability will ignore 15% of the target's DEF and ignore [Shield], [Barrier], [Immortal], [Ward] and DEF Up.",
+   "description": "After this hero joins an attack, gains an Extra Turn or retaliates, this hero's next ability ignores 15% of the target's DEF and ignores [Shield], [Barrier], [Immortal], [Ward] and DEF Up.",
    "icon_url": "/godforge/abilities/chernobog/ICON_Chernobog_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -258,8 +294,8 @@
    "awakening_bonuses": [
     {
      "level": 5,
-     "description": "After 5 enemy turns, if this hero is defeated, revive this hero with 100% HP and Turn Meter. If Belobog is an ally, remove Banish and Block Revive before reviving.",
-     "upgrade_description": "After 5 enemy turns, if this hero is defeated, revive this hero with 100% HP and Turn Meter. If Belobog is an ally, remove [Banish] and [Block Revive] before reviving."
+     "description": "Revive this Hero with 100% HP and Turn Meter 5 turns after this hero is defeated.\nIf Belobog is on the team, remove Banish and Block Revive before reviving.",
+     "upgrade_description": "Revive this Hero with 100% HP and Turn Meter 5 turns after this hero is defeated.\nIf Belobog is on the team, remove [Banish] and [Block Revive] before reviving."
     }
    ]
   },
@@ -267,7 +303,7 @@
    "id": 3,
    "type": "Ultimate",
    "name": "Extinguish Light",
-   "description": "Attack 1 enemy 235%ATK 3 times. If the target's MAX HP is greater than this hero, each hit will inflict an additional 5% of the target's MAX HP. If the target's MAX HP is lower than this hero, each hit will always Strong Hit.",
+   "description": "Attack 1 enemy 235%ATK 3 times. Each hit inflicts an additional 5% of the target's MAX HP if the target's MAX HP is greater than this hero's MAX HP.\n\nIf the target's MAX HP is lower than this hero's MAX HP, each hit is always a Crushing Hit.",
    "icon_url": "/godforge/abilities/chernobog/ICON_Chernobog_Ultimate.webp",
    "divinity_cost": 2825,
    "damage_formula": [
@@ -275,48 +311,14 @@
     "235%ATK",
     "235%ATK"
    ],
-   "effects": [
-    {
-     "effect_name": "Banish",
-     "target": "Single",
-     "target_label": "Target",
-     "chance": 100,
-     "hits": 1,
-     "duration": 2,
-     "visibility": "Displayed"
-    },
-    {
-     "effect_name": "Banish",
-     "target": "Single",
-     "target_label": "Target",
-     "chance": 100,
-     "hits": 1,
-     "duration": 2,
-     "visibility": "Displayed"
-    },
-    {
-     "effect_name": "Banish",
-     "target": "Single",
-     "target_label": "Target",
-     "chance": 100,
-     "hits": 1,
-     "duration": 2,
-     "visibility": "Displayed"
-    }
-   ],
-   "awakening_bonuses": [
-    {
-     "level": 1,
-     "description": "Place Banish on enemies defeated by this ability for 2.",
-     "upgrade_description": "Place [Banish] on enemies defeated by this ability for 2."
-    }
-   ]
+   "effects": [],
+   "awakening_bonuses": []
   },
   {
    "id": 4,
    "type": "Imprint",
    "name": "Imposing Presence",
-   "description": "After this hero joins an attack, gains an Extra Turn or Retaliates, this hero's next ability will ignore 15% of the target's DEF and ignore [Shield], [Barrier], [Immortal], [Ward] and DEF Up.",
+   "description": "After this hero joins an attack, gains an Extra Turn or retaliates, this hero's next ability ignores 15% of the target's DEF and ignores [Shield], [Barrier], [Immortal], [Ward] and DEF Up.",
    "icon_url": "/godforge/abilities/chernobog/ICON_Chernobog_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

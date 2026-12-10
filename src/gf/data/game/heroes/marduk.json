@@ -108,7 +108,7 @@
   {
    "level": 1,
    "type": "Ability",
-   "description": "Also increase the duration of 1 random buff on each ally by 1 turn.",
+   "description": "Also increase the duration of 1 random Buff on each ally by 1 turn.",
    "skill_type": "Basic"
   },
   {
@@ -138,7 +138,7 @@
   {
    "level": 3,
    "type": "Ability",
-   "description": "Also place [Phoenix] on each ally for 2 turns which cannot be removed.",
+   "description": "Place Block Debuff and [Phoenix] on each ally for 2 turns which cannot be removed.",
    "skill_type": "Core"
   },
   {
@@ -168,7 +168,7 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "If this passive activates this hero’s Core Ability, increase this hero’s Divinity by 100%.",
+   "description": "If this passive activates this hero's Core Ability, increase this hero's Divinity by 100%.",
    "skill_type": "Passive"
   }
  ],
@@ -177,18 +177,18 @@
    "id": 0,
    "type": "Basic",
    "name": "Stormforged Decree",
-   "description": "Attack 1 enemy 315%ATK then spread 1 Buff from each ally and place it on all allies.",
+   "description": "Attack 1 enemy 350%ATK, then spread 1 Buff from this hero to all allies.",
    "icon_url": "/godforge/abilities/marduk/ICON_Marduk_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "315%ATK"
+    "350%ATK"
    ],
    "effects": [],
    "awakening_bonuses": [
     {
      "level": 1,
-     "description": "Also increase the duration of 1 random buff on each ally by 1 turn.",
-     "upgrade_description": "Also increase the duration of 1 random buff on each ally by 1 turn."
+     "description": "Also increase the duration of 1 random Buff on each ally by 1 turn.",
+     "upgrade_description": "Also increase the duration of 1 random Buff on each ally by 1 turn."
     }
    ]
   },
@@ -196,11 +196,11 @@
    "id": 1,
    "type": "Core",
    "name": "Ride the Lightning",
-   "description": "Remove all Debuffs from all allies then attack 1 enemy 445%ATK. All allies will join in the attack. Also, place Block Debuff on each ally for 2 turns.",
+   "description": "Remove all Debuff from all allies, then attack 1 enemy 500%ATK. All allies join the attack. Also place Block Debuff on each ally for 2 turns.",
    "icon_url": "/godforge/abilities/marduk/ICON_Marduk_Core.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "445%ATK"
+    "500%ATK"
    ],
    "cooldown": 4,
    "effects": [
@@ -214,9 +214,18 @@
      "visibility": "Displayed"
     },
     {
+     "effect_name": "Block Debuff",
+     "target": "AllAlly",
+     "target_label": "All Allies",
+     "chance": 100,
+     "hits": 1,
+     "duration": 2,
+     "visibility": "Displayed"
+    },
+    {
      "effect_name": "Phoenix",
-     "target": "Single",
-     "target_label": "Target",
+     "target": "AllAlly",
+     "target_label": "All Allies",
      "chance": 100,
      "hits": 1,
      "duration": 2,
@@ -226,26 +235,16 @@
    "awakening_bonuses": [
     {
      "level": 3,
-     "description": "Also place Phoenix on each ally for 2 turns which cannot be removed.",
-     "upgrade_description": "Also place [Phoenix] on each ally for 2 turns which cannot be removed."
+     "description": "Place Block Debuff and Phoenix on each ally for 2 turns which cannot be removed.",
+     "upgrade_description": "Place Block Debuff and [Phoenix] on each ally for 2 turns which cannot be removed."
     }
    ]
   },
   {
    "id": 2,
-   "type": "Leader Bonus",
-   "description": "30% SPD in Dungeon Battles",
-   "icon_url": "/godforge/abilities/marduk/ICON_Leader_Speed.webp",
-   "divinity_cost": null,
-   "damage_formula": [],
-   "effects": [],
-   "awakening_bonuses": []
-  },
-  {
-   "id": 3,
    "type": "Passive",
    "name": "Grounded Surge",
-   "description": "For every 10 debuffs this hero’s team receives, activate this hero’s Core Ability.",
+   "description": "For every 10 Debuff this hero's team receives, activate this hero's Core Ability.",
    "icon_url": "/godforge/abilities/marduk/ICON_Marduk_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -253,16 +252,16 @@
    "awakening_bonuses": [
     {
      "level": 5,
-     "description": "If this passive activates this hero’s Core Ability, increase this hero’s Divinity by 100%.",
-     "upgrade_description": "If this passive activates this hero’s Core Ability, increase this hero’s Divinity by 100%."
+     "description": "If this passive activates this hero's Core Ability, increase this hero's Divinity by 100%.",
+     "upgrade_description": "If this passive activates this hero's Core Ability, increase this hero's Divinity by 100%."
     }
    ]
   },
   {
-   "id": 4,
+   "id": 3,
    "type": "Ultimate",
    "name": "Invigorating Jolt",
-   "description": "Remove all Disables from all allies then place [Stalwart] and [SPD Up II] on all allies for 2 turns. Also increase the Divinity and Turn Meter of all allies by 30%.",
+   "description": "Remove all Disable from all allies, then place [Stalwart] and [SPD Up II] on each ally for 2 turns. Also increase the Divinity and Turn Meter of all allies by 30%.",
    "icon_url": "/godforge/abilities/marduk/ICON_Marduk_Ultimate.webp",
    "divinity_cost": 3725,
    "damage_formula": [],
@@ -289,10 +288,10 @@
    "awakening_bonuses": []
   },
   {
-   "id": 5,
+   "id": 4,
    "type": "Imprint",
    "name": "Grounded Surge",
-   "description": "For every 10 debuffs this hero’s receives, activate their Core Ability.",
+   "description": "For every 10 Debuff this hero's team receives, activate this hero's Core Ability.",
    "icon_url": "/godforge/abilities/marduk/ICON_Marduk_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

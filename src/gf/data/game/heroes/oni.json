@@ -172,7 +172,7 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "Also has a 50% chance to place [Despair] on the attacker for 1 turn.",
+   "description": "Also has a 50% chance to place [Corrupt] on the attacker for 1 turn.",
    "skill_type": "Passive"
   }
  ],
@@ -181,13 +181,22 @@
    "id": 0,
    "type": "Basic",
    "name": "Flesh Feast",
-   "description": "Attack 1 enemy 10%HP+130%ATK with a 50% chance to place [Drain I] on the target for 2 turns.",
+   "description": "Sacrifice 10% of this hero's Current HP. Attack 1 enemy 11%HP+115%ATK, then has a 50% chance to place 2 stacks of [Drain I] on the target for 2 turns.",
    "icon_url": "/godforge/abilities/oni/ICON_Oni_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "10%HP+130%ATK"
+    "11%HP+115%ATK"
    ],
    "effects": [
+    {
+     "effect_name": "Sacrifice Health",
+     "target": "Self",
+     "target_label": "Self",
+     "chance": 100,
+     "hits": 1,
+     "duration": 0,
+     "visibility": "Displayed"
+    },
     {
      "effect_name": "Drain I",
      "target": "Single",
@@ -204,19 +213,19 @@
    "id": 1,
    "type": "Core",
    "name": "Monstrous Pummel",
-   "description": "Attack 5%HP+55%ATK 4 random enemies. Each hit has a 50% chance to place [Hex I] on the target for 2 turns.",
+   "description": "Attack a random enemy 5%HP+50%ATK 4 times. Each hit has a 50% chance to place [Curse I] on the target for 2 turns. The [Curse I] cannot be resisted if this hero's HP is below 50%.",
    "icon_url": "/godforge/abilities/oni/ICON_Oni_Core.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "5%HP+55%ATK",
-    "5%HP+55%ATK",
-    "5%HP+55%ATK",
-    "5%HP+55%ATK"
+    "5%HP+50%ATK",
+    "5%HP+50%ATK",
+    "5%HP+50%ATK",
+    "5%HP+50%ATK"
    ],
    "cooldown": 5,
    "effects": [
     {
-     "effect_name": "Hex I",
+     "effect_name": "Curse I",
      "target": "Single",
      "target_label": "Target",
      "chance": 50,
@@ -225,7 +234,7 @@
      "visibility": "Displayed"
     },
     {
-     "effect_name": "Hex I",
+     "effect_name": "Curse I",
      "target": "Single",
      "target_label": "Target",
      "chance": 50,
@@ -234,7 +243,7 @@
      "visibility": "Displayed"
     },
     {
-     "effect_name": "Hex I",
+     "effect_name": "Curse I",
      "target": "Single",
      "target_label": "Target",
      "chance": 50,
@@ -243,7 +252,43 @@
      "visibility": "Displayed"
     },
     {
-     "effect_name": "Hex I",
+     "effect_name": "Curse I",
+     "target": "Single",
+     "target_label": "Target",
+     "chance": 50,
+     "hits": 1,
+     "duration": 2,
+     "visibility": "Displayed"
+    },
+    {
+     "effect_name": "Curse I",
+     "target": "Single",
+     "target_label": "Target",
+     "chance": 50,
+     "hits": 1,
+     "duration": 2,
+     "visibility": "Displayed"
+    },
+    {
+     "effect_name": "Curse I",
+     "target": "Single",
+     "target_label": "Target",
+     "chance": 50,
+     "hits": 1,
+     "duration": 2,
+     "visibility": "Displayed"
+    },
+    {
+     "effect_name": "Curse I",
+     "target": "Single",
+     "target_label": "Target",
+     "chance": 50,
+     "hits": 1,
+     "duration": 2,
+     "visibility": "Displayed"
+    },
+    {
+     "effect_name": "Curse I",
      "target": "Single",
      "target_label": "Target",
      "chance": 50,
@@ -258,13 +303,13 @@
    "id": 2,
    "type": "Passive",
    "name": "Mark of the Wicked",
-   "description": "Reflect 20% of damage inflicted on this hero to all enemies under Hex.",
+   "description": "Reflect 20% of incoming damage to this hero onto all enemies under Drain.",
    "icon_url": "/godforge/abilities/oni/ICON_Oni_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
    "effects": [
     {
-     "effect_name": "Despair",
+     "effect_name": "Corrupt",
      "target": "AttackerAsTarget",
      "target_label": "AttackerAsTarget",
      "chance": 50,
@@ -276,8 +321,8 @@
    "awakening_bonuses": [
     {
      "level": 5,
-     "description": "Also has a 50% chance to place Despair on the attacker for 1 turn.",
-     "upgrade_description": "Also has a 50% chance to place [Despair] on the attacker for 1 turn."
+     "description": "Also has a 50% chance to place Corrupt on the attacker for 1 turn.",
+     "upgrade_description": "Also has a 50% chance to place [Corrupt] on the attacker for 1 turn."
     }
    ]
   },
@@ -285,11 +330,11 @@
    "id": 3,
    "type": "Ultimate",
    "name": "Yokai's Hex",
-   "description": "Attack 1 enemy 15%HP+185%ATK. If the target is under Hex, has an 80% chance to spread Hex to all enemies.",
+   "description": "Remove 50% of the target's [Shield], then attack 1 enemy 15%HP+165%ATK. Also remove 50% of that target's [Barrier] if that target is under Drain or Curse.",
    "icon_url": "/godforge/abilities/oni/ICON_Oni_Ultimate.webp",
    "divinity_cost": 2375,
    "damage_formula": [
-    "15%HP+185%ATK"
+    "15%HP+165%ATK"
    ],
    "effects": [],
    "awakening_bonuses": []
@@ -298,7 +343,7 @@
    "id": 4,
    "type": "Imprint",
    "name": "Mark of the Wicked",
-   "description": "Reflect 10% of damage inflicted on this hero to all enemies under Hex.",
+   "description": "Reflect 20% of incoming damage to this hero onto all enemies under Drain.",
    "icon_url": "/godforge/abilities/oni/ICON_Oni_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

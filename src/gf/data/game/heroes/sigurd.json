@@ -172,7 +172,7 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "Has a 50% chance to counterattack when this hero is attacked with a weak hit.",
+   "description": "If the enemy is a Boss has a 50% chance to receive no damage and Heal 10% this hero.",
    "skill_type": "Passive"
   }
  ],
@@ -181,11 +181,11 @@
    "id": 0,
    "type": "Basic",
    "name": "Fateful Desire",
-   "description": "Attack 1 enemy 10%HP+135%ATK and place [Barrier] [Barrier] equal to 5% of the damage inflicted. If Brynhild is an ally, also place the [Barrier] on her.",
+   "description": "Attack 1 enemy 11%HP+110%ATK. Gain a [Barrier] equal to 5% of the damage inflicted. Grant the [Barrier] to all allies instead if Brynhild is an ally.",
    "icon_url": "/godforge/abilities/sigurd/ICON_Sigurd_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "10%HP+135%ATK"
+    "11%HP+110%ATK"
    ],
    "effects": [],
    "awakening_bonuses": []
@@ -194,11 +194,11 @@
    "id": 1,
    "type": "Core",
    "name": "Majestic Leap",
-   "description": "Attack 1 enemy 15%HP+190%ATK then place [FTH Up I] on this hero for 1 turn. If Brynhild is an ally, also place FTH Up Ion her. Will always Strong Hit against Bosses.",
+   "description": "Attack 1 enemy 16%HP+160%ATK. Place [FTH Up II] on this hero for 2 turns. Place [FTH Up II] on all allies for 2 turns instead if Brynhild is an ally. The attack is always a Crushing Hit against Bosses.",
    "icon_url": "/godforge/abilities/sigurd/ICON_Sigurd_Core.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "15%HP+190%ATK"
+    "16%HP+160%ATK"
    ],
    "cooldown": 4,
    "effects": [
@@ -208,7 +208,7 @@
      "target_label": "Self",
      "chance": 100,
      "hits": 1,
-     "duration": 1,
+     "duration": 2,
      "visibility": "Displayed"
     },
     {
@@ -217,7 +217,7 @@
      "target_label": "All Allies",
      "chance": 100,
      "hits": 1,
-     "duration": 1,
+     "duration": 2,
      "visibility": "Displayed"
     }
    ],
@@ -227,7 +227,7 @@
    "id": 2,
    "type": "Passive",
    "name": "Dragonhorn Skin",
-   "description": "When this hero is attacked, heal for 30% of the damage inflicted.",
+   "description": "When this hero is attacked, heal this hero for 30% of the damage inflicted.",
    "icon_url": "/godforge/abilities/sigurd/ICON_Sigurd_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -235,8 +235,8 @@
    "awakening_bonuses": [
     {
      "level": 5,
-     "description": "Has a 50% chance to counterattack when this hero is attacked with a weak hit.",
-     "upgrade_description": "Has a 50% chance to counterattack when this hero is attacked with a weak hit."
+     "description": "If the enemy is a Boss has a 50% chance to receive no damage and Heal 10% this hero.",
+     "upgrade_description": "If the enemy is a Boss has a 50% chance to receive no damage and Heal 10% this hero."
     }
    ]
   },
@@ -244,20 +244,39 @@
    "id": 3,
    "type": "Ultimate",
    "name": "Dragonslayer",
-   "description": "Attack 1 enemy 15%HP+190%ATK. Inflicts 20% increased damage to Bosses. If the target is defeated, decrease the damage this hero receives by 10% (stacking up to 3 times).",
+   "description": "Attack 1 enemy 16%HP+160%ATK. Inflict 20% increased damage to Bosses. Decrease incoming damage to this hero by 10% (stacking up to 3 times) if the target is defeated.\n\nPlace 1 stack of [Banish] on each enemy defeated by this ability. Place [Block Revive] on that target instead if this hero's HP is below 25%.",
    "icon_url": "/godforge/abilities/sigurd/ICON_Sigurd_Ultimate.webp",
    "divinity_cost": 1925,
    "damage_formula": [
-    "15%HP+190%ATK"
+    "16%HP+160%ATK"
    ],
-   "effects": [],
+   "effects": [
+    {
+     "effect_name": "Banish",
+     "target": "Single",
+     "target_label": "Target",
+     "chance": 100,
+     "hits": 1,
+     "duration": 1,
+     "visibility": "Displayed"
+    },
+    {
+     "effect_name": "Block Revive",
+     "target": "Single",
+     "target_label": "Target",
+     "chance": 100,
+     "hits": 1,
+     "duration": 1,
+     "visibility": "Displayed"
+    }
+   ],
    "awakening_bonuses": []
   },
   {
    "id": 4,
    "type": "Imprint",
    "name": "Dragonhorn Skin",
-   "description": "When this hero is attacked, heal for 15% of the damage inflicted.",
+   "description": "When this hero is attacked, heal this hero for 30% of the damage inflicted.",
    "icon_url": "/godforge/abilities/sigurd/ICON_Sigurd_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

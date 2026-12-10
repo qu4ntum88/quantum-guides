@@ -108,8 +108,8 @@
   {
    "level": 1,
    "type": "Ability",
-   "description": "If an enemy is already under [SPD Down II], has a 35% chance to place [Sleep] for 1 turn instead.",
-   "skill_type": "Basic"
+   "description": "Increase this hero's FTH by 1% (stacking up to 30 times) after placing a Debuff.",
+   "skill_type": "Core"
   },
   {
    "level": 2,
@@ -123,8 +123,8 @@
    "level": 2,
    "type": "Stat",
    "description": null,
-   "stat": "dmg_mult",
-   "multiplier": 0.3,
+   "stat": "strong_hit_chance_mult",
+   "multiplier": 0.15,
    "flat_bonus": 0
   },
   {
@@ -138,8 +138,8 @@
   {
    "level": 3,
    "type": "Ability",
-   "description": "For each Debuff on an enemy, reduce the damage they inflict by 5%, up to a maximum of 25%.",
-   "skill_type": "Passive"
+   "description": "If an enemy is already under SPD Down, place [Stun] on the target for 1 turn.",
+   "skill_type": "Basic"
   },
   {
    "level": 4,
@@ -168,8 +168,8 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "If an enemy is already under [SPD Down II] has a 75% chance to place an additional Debuff.",
-   "skill_type": "Core"
+   "description": "Spread all Debuff instead.",
+   "skill_type": "Passive"
   }
  ],
  "skills": [
@@ -177,37 +177,37 @@
    "id": 0,
    "type": "Basic",
    "name": "Spirit Shackles",
-   "description": "Attack all enemies 200%ATK+50%FTH with a 35% chance to place [SPD Down II] on each target for 1 turn.",
+   "description": "Attack all enemies 185%ATK+50%FTH, then has a 35% chance to place [SPD Down II] on each target for 2 turns.",
    "icon_url": "/godforge/abilities/yan_wang/ICON_YanWang_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "200%ATK"
+    "185%ATK"
    ],
    "effects": [
+    {
+     "effect_name": "Stun",
+     "target": "AllEnemy",
+     "target_label": "All Enemies",
+     "chance": 100,
+     "hits": 1,
+     "duration": 1,
+     "visibility": "Displayed"
+    },
     {
      "effect_name": "SPD Down II",
      "target": "AllEnemy",
      "target_label": "All Enemies",
      "chance": 35,
      "hits": 1,
-     "duration": 1,
-     "visibility": "Displayed"
-    },
-    {
-     "effect_name": "Sleep",
-     "target": "AllEnemy",
-     "target_label": "All Enemies",
-     "chance": 35,
-     "hits": 1,
-     "duration": 1,
+     "duration": 2,
      "visibility": "Displayed"
     }
    ],
    "awakening_bonuses": [
     {
-     "level": 1,
-     "description": "If an enemy is already under SPD Down II, has a 35% chance to place Sleep for 1 turn instead.",
-     "upgrade_description": "If an enemy is already under [SPD Down II], has a 35% chance to place [Sleep] for 1 turn instead."
+     "level": 3,
+     "description": "If an enemy is already under SPD Down, place Stun on the target for 1 turn.",
+     "upgrade_description": "If an enemy is already under SPD Down, place [Stun] on the target for 1 turn."
     }
    ]
   },
@@ -215,19 +215,19 @@
    "id": 1,
    "type": "Core",
    "name": "Dreadful Omen",
-   "description": "Attack all enemies 285%ATK+50%FTH with a 75% chance to place a random [DEF Down II], [ATK Down II], [ACC Down II], or [RES Down II] on each target for 2 turns.",
+   "description": "Attack all enemies 270%ATK+50%FTH, then has a 75% chance to place a random [DEF Down II], [ATK Down II], [ACC Down II] or [RES Down II] on each target for 2 turns.\n\nPlace an additional Debuff on each target already under SPD Down.",
    "icon_url": "/godforge/abilities/yan_wang/ICON_YanWang_Core.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "285%ATK"
+    "270%ATK"
    ],
-   "cooldown": 4,
+   "cooldown": 5,
    "effects": [],
    "awakening_bonuses": [
     {
-     "level": 5,
-     "description": "If an enemy is already under SPD Down II has a 75% chance to place an additional Debuff.",
-     "upgrade_description": "If an enemy is already under [SPD Down II] has a 75% chance to place an additional Debuff."
+     "level": 1,
+     "description": "Increase this hero's FTH by 1% (stacking up to 30 times) after placing a Debuff.",
+     "upgrade_description": "Increase this hero's FTH by 1% (stacking up to 30 times) after placing a Debuff."
     }
    ]
   },
@@ -245,16 +245,17 @@
    "id": 3,
    "type": "Passive",
    "name": "Judgement of Diyu",
-   "description": "Increase this hero’s FTH by 2% (stacking up to 30%) after placing a Debuff.",
+   "description": "When an enemy is defeated, spread 1 random Debuff from that enemy to all enemies.",
    "icon_url": "/godforge/abilities/yan_wang/ICON_YanWang_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
+   "cooldown": 2,
    "effects": [],
    "awakening_bonuses": [
     {
-     "level": 3,
-     "description": "For each Debuff on an enemy, reduce the damage they inflict by 5%, up to a maximum of 25%.",
-     "upgrade_description": "For each Debuff on an enemy, reduce the damage they inflict by 5%, up to a maximum of 25%."
+     "level": 5,
+     "description": "Spread all Debuff instead.",
+     "upgrade_description": "Spread all Debuff instead."
     }
    ]
   },
@@ -262,29 +263,29 @@
    "id": 4,
    "type": "Ultimate",
    "name": "Infernal Silence",
-   "description": "Attack all enemies 285%ATK+50%FTH, then has a 50% chance to place [Lock Core], and [Lock Ultimate] on each target for 2 turns.",
+   "description": "Attack all enemies 270%ATK+50%FTH, then has an 80% chance to place [Lock Core] and [Lock Ultimate] on each target for 1 turn.",
    "icon_url": "/godforge/abilities/yan_wang/ICON_YanWang_Ultimate.webp",
-   "divinity_cost": 3825,
+   "divinity_cost": 3600,
    "damage_formula": [
-    "285%ATK"
+    "270%ATK"
    ],
    "effects": [
     {
      "effect_name": "Lock Core",
      "target": "AllEnemy",
      "target_label": "All Enemies",
-     "chance": 75,
+     "chance": 80,
      "hits": 1,
-     "duration": 2,
+     "duration": 1,
      "visibility": "Displayed"
     },
     {
      "effect_name": "Lock Ultimate",
      "target": "AllEnemy",
      "target_label": "All Enemies",
-     "chance": 75,
+     "chance": 80,
      "hits": 1,
-     "duration": 2,
+     "duration": 1,
      "visibility": "Displayed"
     }
    ],
@@ -294,10 +295,11 @@
    "id": 5,
    "type": "Imprint",
    "name": "Judgement of Diyu",
-   "description": "Increase this hero’s FTH by 1% (stacking up to 15%) after placing a Debuff.",
+   "description": "When an enemy is defeated, spread 1 random Debuff from that enemy to all enemies.",
    "icon_url": null,
    "divinity_cost": null,
    "damage_formula": [],
+   "cooldown": 2,
    "effects": [],
    "awakening_bonuses": []
   }

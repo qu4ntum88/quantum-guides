@@ -181,7 +181,7 @@
    "id": 0,
    "type": "Basic",
    "name": "Shadow Pounce",
-   "description": "Attack 1 enemy 330%ATK and decrease the target’s Turn Meter by 10%. If the target is under [Despair] decrease the Turn Meter by 20% instead.",
+   "description": "Attack 1 enemy 330%ATK, then decrease the target's Turn Meter by 10%. Decrease the target's Turn Meter by 20% instead if the target is under [Despair].",
    "icon_url": "/godforge/abilities/volkodlak/ICON_Volkodlak_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
@@ -194,20 +194,20 @@
    "id": 1,
    "type": "Core",
    "name": "Rabid Bite",
-   "description": "Attack 1 enemy 260%ATK 2 times. Each hit has a 20% chance to place [Lock Core] on the target for 1 turn.",
+   "description": "Attack 1 enemy 260%ATK 2 times. Each hit has a 40% chance to place [Lock Core] on the target for 1 turn.",
    "icon_url": "/godforge/abilities/volkodlak/ICON_Volkodlak_Core.webp",
    "divinity_cost": null,
    "damage_formula": [
     "260%ATK",
     "260%ATK"
    ],
-   "cooldown": 5,
+   "cooldown": 4,
    "effects": [
     {
      "effect_name": "Lock Core",
      "target": "Single",
      "target_label": "Target",
-     "chance": 20,
+     "chance": 40,
      "hits": 1,
      "duration": 1,
      "visibility": "Displayed"
@@ -216,7 +216,7 @@
      "effect_name": "Lock Ultimate",
      "target": "Single",
      "target_label": "Target",
-     "chance": 20,
+     "chance": 40,
      "hits": 1,
      "duration": 1,
      "visibility": "Displayed"
@@ -225,7 +225,7 @@
      "effect_name": "Lock Core",
      "target": "Single",
      "target_label": "Target",
-     "chance": 20,
+     "chance": 40,
      "hits": 1,
      "duration": 1,
      "visibility": "Displayed"
@@ -234,7 +234,7 @@
      "effect_name": "Lock Ultimate",
      "target": "Single",
      "target_label": "Target",
-     "chance": 20,
+     "chance": 40,
      "hits": 1,
      "duration": 1,
      "visibility": "Displayed"
@@ -252,7 +252,7 @@
    "id": 2,
    "type": "Passive",
    "name": "Mark of the Predator",
-   "description": "When a hero under a Disable receives Divinity or Turn Meter, this hero gains 50% of same amount.",
+   "description": "When attacking an enemy under a Disable, this hero has a 50% chance to remove 1 random Buff from the target.",
    "icon_url": "/godforge/abilities/volkodlak/ICON_Volkodlak_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -263,7 +263,7 @@
    "id": 3,
    "type": "Ultimate",
    "name": "Primal Howl",
-   "description": "Attack all enemies 270%ATK with a 50% chance to place [Despair] on each target for 1 turn.",
+   "description": "Attack all enemies 270%ATK, then has a 50% chance to place [Despair] on each target for 1 turn.",
    "icon_url": "/godforge/abilities/volkodlak/ICON_Volkodlak_Ultimate.webp",
    "divinity_cost": 3375,
    "damage_formula": [
@@ -286,7 +286,7 @@
    "id": 4,
    "type": "Imprint",
    "name": "Mark of the Predator",
-   "description": "When a hero under a Disable receives Divinity or Turn Meter, this hero gains 25% of same amount.",
+   "description": "When attacking an enemy under a Disable, this hero has a 50% chance to remove 1 random Buff from the target.",
    "icon_url": "/godforge/abilities/volkodlak/ICON_Volkodlak_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

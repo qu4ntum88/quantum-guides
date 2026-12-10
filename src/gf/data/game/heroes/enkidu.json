@@ -172,7 +172,7 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "Strong Hits ignore 10% of the target’s DEF.",
+   "description": "Crushing Hits ignore 10% of the target's DEF.",
    "skill_type": "Passive"
   }
  ],
@@ -181,12 +181,12 @@
    "id": 0,
    "type": "Basic",
    "name": "Clay Resilience",
-   "description": "Attack 1 enemy 5%HP+70%ATK 2 times. Each hit will heal for 30% of the damage inflicted. If Gilgamesh is an ally, he will join the attack.",
+   "description": "Attack 1 enemy 6%HP+65%ATK 2 times. Gain a [Barrier] equal to 25% of the damage inflicted. If Gilgamesh is an ally, Gilgamesh will join the attack.",
    "icon_url": "/godforge/abilities/enkidu/ICON_Enkidu_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "5%HP+70%ATK",
-    "5%HP+70%ATK"
+    "6%HP+65%ATK",
+    "6%HP+65%ATK"
    ],
    "effects": [],
    "awakening_bonuses": []
@@ -195,11 +195,11 @@
    "id": 1,
    "type": "Core",
    "name": "Kings Rival",
-   "description": "Attack 1 enemy 15%HP+185%ATK and reduce the target’s SPD by 10 (stacking up to 4 times). If the attack is a Strong Hit will increase the damage inflicted by 20% of the target’s ATK.",
+   "description": "Attack 1 enemy 16%HP+170%ATK. Decrease the target's SPD by 5% (stacking up to 3 times). Increase the damage inflicted by 20% of the target's ATK, if the attack is a Crushing Hit. If this hero's HP is below 50%, gain a 15% additional chance to Crushing Hit.",
    "icon_url": "/godforge/abilities/enkidu/ICON_Enkidu_Core.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "15%HP+185%ATK"
+    "16%HP+170%ATK"
    ],
    "cooldown": 5,
    "effects": [],
@@ -209,7 +209,7 @@
    "id": 2,
    "type": "Passive",
    "name": "Wildman",
-   "description": "Increase this hero’s chance to Strong Hit by 15%.",
+   "description": "Gain a 1% additional chance to Crushing Hit for every 2.5% of this hero's missing HP.",
    "icon_url": "/godforge/abilities/enkidu/ICON_Enkidu_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -217,8 +217,8 @@
    "awakening_bonuses": [
     {
      "level": 5,
-     "description": "Strong Hits ignore 10% of the target’s DEF.",
-     "upgrade_description": "Strong Hits ignore 10% of the target’s DEF."
+     "description": "Crushing Hits ignore 10% of the target's DEF.",
+     "upgrade_description": "Crushing Hits ignore 10% of the target's DEF."
     }
    ]
   },
@@ -226,18 +226,27 @@
    "id": 3,
    "type": "Ultimate",
    "name": "Feral Rage",
-   "description": "Attack 5%HP+55%ATK 4 random enemies. Each hit has a 50% chance to place [Blunt I] on the target for 2 turns. If the attack is a Strong Hit place [Blunt II] instead.",
+   "description": "Sacrifice 50% of this hero's Current HP, then attack a random enemy 5%HP+50%ATK 4 times.\n\nEach hit has a 50% chance to place [DEF Down I] on the target for 2 turns.\nPlace [DEF Down II] on that target instead which cannot be resisted, if that hit is a Crushing Hit.",
    "icon_url": "/godforge/abilities/enkidu/ICON_Enkidu_Ultimate.webp",
    "divinity_cost": 3275,
    "damage_formula": [
-    "5%HP+55%ATK",
-    "5%HP+55%ATK",
-    "5%HP+55%ATK",
-    "5%HP+55%ATK"
+    "5%HP+50%ATK",
+    "5%HP+50%ATK",
+    "5%HP+50%ATK",
+    "5%HP+50%ATK"
    ],
    "effects": [
     {
-     "effect_name": "Blunt I",
+     "effect_name": "Sacrifice Health",
+     "target": "Self",
+     "target_label": "Self",
+     "chance": 100,
+     "hits": 1,
+     "duration": 0,
+     "visibility": "Displayed"
+    },
+    {
+     "effect_name": "DEF Down I",
      "target": "Single",
      "target_label": "Target",
      "chance": 50,
@@ -246,7 +255,7 @@
      "visibility": "Displayed"
     },
     {
-     "effect_name": "Blunt II",
+     "effect_name": "DEF Down II",
      "target": "Single",
      "target_label": "Target",
      "chance": 50,
@@ -255,7 +264,7 @@
      "visibility": "Displayed"
     },
     {
-     "effect_name": "Blunt I",
+     "effect_name": "DEF Down I",
      "target": "Single",
      "target_label": "Target",
      "chance": 50,
@@ -264,7 +273,7 @@
      "visibility": "Displayed"
     },
     {
-     "effect_name": "Blunt II",
+     "effect_name": "DEF Down II",
      "target": "Single",
      "target_label": "Target",
      "chance": 50,
@@ -273,7 +282,7 @@
      "visibility": "Displayed"
     },
     {
-     "effect_name": "Blunt I",
+     "effect_name": "DEF Down I",
      "target": "Single",
      "target_label": "Target",
      "chance": 50,
@@ -282,7 +291,7 @@
      "visibility": "Displayed"
     },
     {
-     "effect_name": "Blunt II",
+     "effect_name": "DEF Down II",
      "target": "Single",
      "target_label": "Target",
      "chance": 50,
@@ -291,7 +300,7 @@
      "visibility": "Displayed"
     },
     {
-     "effect_name": "Blunt I",
+     "effect_name": "DEF Down I",
      "target": "Single",
      "target_label": "Target",
      "chance": 50,
@@ -300,7 +309,7 @@
      "visibility": "Displayed"
     },
     {
-     "effect_name": "Blunt II",
+     "effect_name": "DEF Down II",
      "target": "Single",
      "target_label": "Target",
      "chance": 50,
@@ -315,7 +324,7 @@
    "id": 4,
    "type": "Imprint",
    "name": "Wildman",
-   "description": "Increase this hero’s chance to Strong Hit by 7.5%.",
+   "description": "Gain a 1% additional chance to Crushing Hit for every 2.5% of this hero's missing HP.",
    "icon_url": "/godforge/abilities/enkidu/ICON_Enkidu_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

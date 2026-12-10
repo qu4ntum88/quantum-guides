@@ -117,14 +117,14 @@
    "level": 2,
    "type": "Stat",
    "description": null,
-   "stat": "heal_mult",
+   "stat": "shield_mult",
    "multiplier": 0.2,
    "flat_bonus": 0
   },
   {
    "level": 3,
    "type": "Ability",
-   "description": "When Blaze inflicts damage to this hero, heal for 100% of the damage.",
+   "description": "Negate all damage Blaze inflicts to this hero, then grant a [Shield] to all allies equal to the damage negated.",
    "skill_type": "Passive"
   },
   {
@@ -154,8 +154,8 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "If Chang'e is an ally, place [Protect II] on all allies for 2 turns.",
-   "skill_type": "Core"
+   "description": "If this hero is under Blaze has a 50% chance to repeat the attack 1 time.",
+   "skill_type": "Basic"
   }
  ],
  "skills": [
@@ -163,72 +163,65 @@
    "id": 0,
    "type": "Basic",
    "name": "Sun and Moon",
-   "description": "Attack 1 enemy 160%DEF+145%ATK then place [Intercept] on the ally with the lowest HP for 1 turn. If Chang'e is an ally, she will join the attack.",
+   "description": "Attack 1 enemy 60%DEF+40%ATK 3 times, then place [Intercept] on the ally with the highest ATK for 1 turn.",
    "icon_url": "/godforge/abilities/hou_yi/ICON_HouYi_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "160%DEF+145%ATK"
+    "60%DEF+40%ATK",
+    "60%DEF+40%ATK",
+    "60%DEF+40%ATK"
    ],
    "effects": [
     {
      "effect_name": "Intercept",
-     "target": "AllyWithLeastStat",
-     "target_label": "AllyWithLeastStat",
+     "target": "AllyWithHighestStat",
+     "target_label": "AllyWithHighestStat",
      "chance": 100,
      "hits": 1,
      "duration": 1,
-     "visibility": "Displayed"
-    }
-   ],
-   "awakening_bonuses": []
-  },
-  {
-   "id": 1,
-   "type": "Core",
-   "name": "Solar Protection",
-   "description": "Attack all enemies 130%DEF+120%ATK with a 40% chance to place [Taunt] for 1 turn. If Chang'e is an ally, place [Protect II] on her for 2 turns.",
-   "icon_url": "/godforge/abilities/hou_yi/ICON_HouYi_Core.webp",
-   "divinity_cost": null,
-   "damage_formula": [
-    "130%DEF+120%ATK"
-   ],
-   "cooldown": 4,
-   "effects": [
-    {
-     "effect_name": "Taunt",
-     "target": "AllEnemy",
-     "target_label": "All Enemies",
-     "chance": 40,
-     "hits": 1,
-     "duration": 1,
-     "visibility": "Displayed"
-    },
-    {
-     "effect_name": "Protect II",
-     "target": "AllAlly",
-     "target_label": "All Allies",
-     "chance": 100,
-     "hits": 1,
-     "duration": 2,
-     "visibility": "Displayed"
-    },
-    {
-     "effect_name": "Protect II",
-     "target": "AllAlly",
-     "target_label": "All Allies",
-     "chance": 100,
-     "hits": 1,
-     "duration": 2,
      "visibility": "Displayed"
     }
    ],
    "awakening_bonuses": [
     {
      "level": 5,
-     "description": "If Chang'e is an ally, place Protect II on all allies for 2 turns.",
-     "upgrade_description": "If Chang'e is an ally, place [Protect II] on all allies for 2 turns."
+     "description": "If this hero is under Blaze has a 50% chance to repeat the attack 1 time.",
+     "upgrade_description": "If this hero is under Blaze has a 50% chance to repeat the attack 1 time."
     }
    ]
+  },
+  {
+   "id": 1,
+   "type": "Core",
+   "name": "Solar Protection",
+   "description": "Attack all enemies 145%DEF+110%ATK, then place [Protect II] on all allies for 2 turns. If Luoshen is an ally, the [Protect II] cannot be removed.",
+   "icon_url": "/godforge/abilities/hou_yi/ICON_HouYi_Core.webp",
+   "divinity_cost": null,
+   "damage_formula": [
+    "145%DEF+110%ATK"
+   ],
+   "cooldown": 4,
+   "effects": [
+    {
+     "effect_name": "Protect II",
+     "target": "AllAlly",
+     "target_label": "All Allies",
+     "chance": 100,
+     "hits": 1,
+     "duration": 2,
+     "visibility": "Displayed"
+    },
+    {
+     "effect_name": "Protect II",
+     "target": "AllAlly",
+     "target_label": "All Allies",
+     "chance": 100,
+     "hits": 1,
+     "duration": 2,
+     "visibility": "Displayed"
+    }
+   ],
+   "awakening_bonuses": []
   },
   {
    "id": 2,
@@ -244,7 +237,7 @@
    "id": 3,
    "type": "Passive",
    "name": "Sun Ward",
-   "description": "When an ally receives Blaze, there is a 50% chance this hero receives it instead.",
+   "description": "When Blaze inflicts damage to this hero, grant a [Shield] to all allies equal to 50% of the damage inflicted.",
    "icon_url": "/godforge/abilities/hou_yi/ICON_HouYi_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -252,8 +245,8 @@
    "awakening_bonuses": [
     {
      "level": 3,
-     "description": "When Blaze inflicts damage to this hero, heal for 100% of the damage.",
-     "upgrade_description": "When Blaze inflicts damage to this hero, heal for 100% of the damage."
+     "description": "Negate all damage Blaze inflicts to this hero, then grant a Shield to all allies equal to the damage negated.",
+     "upgrade_description": "Negate all damage Blaze inflicts to this hero, then grant a [Shield] to all allies equal to the damage negated."
     }
    ]
   },
@@ -261,27 +254,18 @@
    "id": 4,
    "type": "Ultimate",
    "name": "Nine Suns Shall Fall",
-   "description": "Remove Blaze from all allies except this hero, then attack 1 enemy 225%DEF+210%ATK. Has a 75% chance to place [ATK Down II] on all enemies except the target for 2 turns. If there are no other enemies alive, place [Blunt II] on the target for 2 turns.",
+   "description": "Transfer all Blaze and Vulnerable from all allies to this hero, then attack 1 enemy 255%DEF+195%ATK. Has an 80% chance to place [ATK Down II] on all enemies for 2 turns.",
    "icon_url": "/godforge/abilities/hou_yi/ICON_HouYi_Ultimate.webp",
-   "divinity_cost": 3725,
+   "divinity_cost": 2800,
    "damage_formula": [
-    "225%DEF+210%ATK"
+    "255%DEF+195%ATK"
    ],
    "effects": [
     {
      "effect_name": "ATK Down II",
-     "target": "AllEnemyExceptMainTarget",
-     "target_label": "AllEnemyExceptMainTarget",
-     "chance": 75,
-     "hits": 1,
-     "duration": 2,
-     "visibility": "Displayed"
-    },
-    {
-     "effect_name": "Blunt II",
-     "target": "Single",
-     "target_label": "Target",
-     "chance": 100,
+     "target": "AllEnemy",
+     "target_label": "All Enemies",
+     "chance": 80,
      "hits": 1,
      "duration": 2,
      "visibility": "Displayed"
@@ -293,7 +277,7 @@
    "id": 5,
    "type": "Imprint",
    "name": "Sun Ward",
-   "description": "When an ally receives Blaze, there is a 25% chance this hero receives it instead.",
+   "description": "When Blaze inflicts damage to this hero, grant a [Shield] to all allies equal to 50% of the damage inflicted.",
    "icon_url": "/godforge/abilities/hou_yi/ICON_HouYi_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

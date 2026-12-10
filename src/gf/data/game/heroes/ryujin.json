@@ -163,11 +163,11 @@
    "id": 0,
    "type": "Basic",
    "name": "Rising Tide",
-   "description": "Attack all enemies 95%DEF+85%ATK with a 40% chance to place [ATK Down II] on each target for 2 turns.",
+   "description": "Attack all enemies 95%DEF+75%ATK, then has a 40% chance to place [ATK Down II] on each target for 2 turns.",
    "icon_url": "/godforge/abilities/ryujin/ICON_Ryujin_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "95%DEF+85%ATK"
+    "95%DEF+75%ATK"
    ],
    "effects": [
     {
@@ -186,7 +186,7 @@
    "id": 1,
    "type": "Core",
    "name": "Dragon Patron",
-   "description": "Place [Ward] on this hero for 2 turns and [Protect II] on all allies except this hero for 2 turns.",
+   "description": "Place [Ward] on this hero for 1 turn, then place [Protect II] on all allies except this hero for 2 turns.",
    "icon_url": "/godforge/abilities/ryujin/ICON_Ryujin_Core.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -198,7 +198,7 @@
      "target_label": "Self",
      "chance": 100,
      "hits": 1,
-     "duration": 2,
+     "duration": 1,
      "visibility": "Displayed"
     },
     {
@@ -221,19 +221,9 @@
   },
   {
    "id": 2,
-   "type": "Leader Bonus",
-   "description": "20% SPD in All Battles",
-   "icon_url": "/godforge/abilities/ryujin/ICON_Leader_Speed.webp",
-   "divinity_cost": null,
-   "damage_formula": [],
-   "effects": [],
-   "awakening_bonuses": []
-  },
-  {
-   "id": 3,
    "type": "Passive",
    "name": "Ebb and Flow",
-   "description": "When an ally under Protect has their Turn Meter decreased, increase their Divinity by 10%.\n\nWhen an ally under Protect has their Divinity decreased, increase their Turn Meter by 10%.",
+   "description": "When an enemy decreases the Turn Meter of an ally under Protect placed by this hero, increase that ally's Divinity by 10%. When an enemy decreases the Divinity of an ally under Protect placed by this hero, increase that ally's Turn Meter by 10%.",
    "icon_url": "/godforge/abilities/ryujin/ICON_Ryujin_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -247,23 +237,23 @@
    ]
   },
   {
-   "id": 4,
+   "id": 3,
    "type": "Ultimate",
    "name": "Tidal Surge",
-   "description": "Attack all enemies 135%DEF+120%ATK then decrease the rank of each Debuff on all allies and heal 200%DEF them. If an ally has no Debuff, place [Shield] 250%DEF on all allies.",
+   "description": "Attack all enemies 135%DEF+105%ATK, then decrease the rank of each Debuff on all allies. Also heal 150%DEF all allies. If an ally has no Debuff, grant [Shield] 200%DEF to that ally.",
    "icon_url": "/godforge/abilities/ryujin/ICON_Ryujin_Ultimate.webp",
    "divinity_cost": 2925,
    "damage_formula": [
-    "135%DEF+120%ATK"
+    "135%DEF+105%ATK"
    ],
    "effects": [],
    "awakening_bonuses": []
   },
   {
-   "id": 5,
+   "id": 4,
    "type": "Imprint",
    "name": "Ebb and Flow",
-   "description": "When this hero is under Protect has their Turn Meter decreased, increase their Divinity by 5%.\n\nWhen an ally under Protect has their Divinity decreased, increase their Turn Meter by 5%.",
+   "description": "When an enemy decreases the Turn Meter of an ally under Protect placed by this hero, increase that ally's Divinity by 10%. When an enemy decreases the Divinity of an ally under Protect placed by this hero, increase that ally's Turn Meter by 10%.",
    "icon_url": "/godforge/abilities/ryujin/ICON_Ryujin_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

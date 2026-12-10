@@ -172,8 +172,8 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "If an ally is fully healed, increase their Turn Meter by 20%.",
-   "skill_type": "Ultimate"
+   "description": "If an ally is fully healed, also increase their Turn Meter by 20%.",
+   "skill_type": "Core"
   }
  ],
  "skills": [
@@ -181,11 +181,11 @@
    "id": 0,
    "type": "Basic",
    "name": "Thorn Lash",
-   "description": "Attack 1 enemy 300%ATK then place [Radiance I] on the ally with the lowest HP for 1 turn.",
+   "description": "Attack 1 enemy 290%ATK, then place [Radiance I] on the ally with the lowest HP for 2 turns.",
    "icon_url": "/godforge/abilities/vesna/ICON_Vesna_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "300%ATK"
+    "290%ATK"
    ],
    "effects": [
     {
@@ -194,7 +194,7 @@
      "target_label": "AllyWithLeastStat",
      "chance": 100,
      "hits": 1,
-     "duration": 1,
+     "duration": 2,
      "visibility": "Displayed"
     }
    ],
@@ -204,19 +204,25 @@
    "id": 1,
    "type": "Core",
    "name": "Eternal Spring",
-   "description": "Heal 10%HP all allies. If an ally is fully healed, place shield 5%HP on them.",
+   "description": "Heal 15%HP all allies, then convert 100% of each ally's Overheal into a [Shield] on that ally.",
    "icon_url": "/godforge/abilities/vesna/ICON_Vesna_Core.webp",
    "divinity_cost": null,
    "damage_formula": [],
    "cooldown": 5,
    "effects": [],
-   "awakening_bonuses": []
+   "awakening_bonuses": [
+    {
+     "level": 5,
+     "description": "If an ally is fully healed, also increase their Turn Meter by 20%.",
+     "upgrade_description": "If an ally is fully healed, also increase their Turn Meter by 20%."
+    }
+   ]
   },
   {
    "id": 2,
    "type": "Passive",
    "name": "Harmony of Growth",
-   "description": "For each Buff on an ally, increase this hero’s healing output by 5%.",
+   "description": "For each Buff placed by this hero, increase the Healing Potency of this hero by 4% (stacking up to 10 times).",
    "icon_url": "/godforge/abilities/vesna/ICON_Vesna_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -226,25 +232,38 @@
   {
    "id": 3,
    "type": "Ultimate",
-   "name": "New Beginnings",
-   "description": "Remove 1 Debuff from all allies then heal 15%HP all allies. Also extend the duration of 1 random Buff by 1 turn.",
+   "name": "Winter's End",
+   "description": "Remove 1 Debuff from each ally, then place [SPD Up I] and [Mend] on each ally for 2 turns.",
    "icon_url": "/godforge/abilities/vesna/ICON_Vesna_Ultimate.webp",
    "divinity_cost": 2600,
    "damage_formula": [],
-   "effects": [],
-   "awakening_bonuses": [
+   "effects": [
     {
-     "level": 5,
-     "description": "If an ally is fully healed, increase their Turn Meter by 20%.",
-     "upgrade_description": "If an ally is fully healed, increase their Turn Meter by 20%."
+     "effect_name": "SPD Up I",
+     "target": "AllAlly",
+     "target_label": "All Allies",
+     "chance": 100,
+     "hits": 1,
+     "duration": 2,
+     "visibility": "Displayed"
+    },
+    {
+     "effect_name": "Mend",
+     "target": "AllAlly",
+     "target_label": "All Allies",
+     "chance": 100,
+     "hits": 1,
+     "duration": 2,
+     "visibility": "Displayed"
     }
-   ]
+   ],
+   "awakening_bonuses": []
   },
   {
    "id": 4,
    "type": "Imprint",
    "name": "Harmony of Growth",
-   "description": "For each Buff on an ally, increase this hero’s healing output by 2.5%.",
+   "description": "For each Buff placed by this hero, increase the Healing Potency of this hero by 4% (stacking up to 10 times).",
    "icon_url": "/godforge/abilities/vesna/ICON_Vesna_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

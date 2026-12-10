@@ -163,7 +163,7 @@
    "id": 0,
    "type": "Basic",
    "name": "Misdirection",
-   "description": "Attack 1 enemy 345%ATK+50%SPD and transfer 5% of the target’s Turn Meter with the ally with the highest Turn Meter. If this hero is under [Vanish], transfer 10% Turn Meter instead.",
+   "description": "Attack 1 enemy 345%ATK+50%SPD and transfer 5% of the target’s Turn Meter to the ally with the highest Turn Meter. If this hero is under [Vanish], transfer 10% Turn Meter instead.",
    "icon_url": "/godforge/abilities/jiutian/ICON_Jiutian_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
@@ -194,10 +194,19 @@
      "visibility": "Displayed"
     },
     {
+     "effect_name": "SPD Down II",
+     "target": "AllEnemy",
+     "target_label": "All Enemies",
+     "chance": 80,
+     "hits": 1,
+     "duration": 2,
+     "visibility": "Displayed"
+    },
+    {
      "effect_name": "Vanish",
-     "target": "Single",
-     "target_label": "Target",
-     "chance": 0,
+     "target": "AllyWithHighestStat",
+     "target_label": "AllyWithHighestStat",
+     "chance": 100,
      "hits": 1,
      "duration": 0,
      "visibility": "Displayed"
@@ -244,7 +253,17 @@
     "195%ATK",
     "195%ATK"
    ],
-   "effects": [],
+   "effects": [
+    {
+     "effect_name": "Lock Core",
+     "target": "Single",
+     "target_label": "Target",
+     "chance": 100,
+     "hits": 1,
+     "duration": 1,
+     "visibility": "Displayed"
+    }
+   ],
    "awakening_bonuses": [
     {
      "level": 5,
@@ -257,7 +276,7 @@
    "id": 5,
    "type": "Imprint",
    "name": "Veiled Sabotage",
-   "description": "When this hero gains [Vanish], increase the Turn Meter of all allies by 5% and decrease the Turn Meter of all enemies by 5%.",
+   "description": "When this hero gains [Vanish], increase the Turn Meter of all allies by 10% and decrease the Turn Meter of all enemies by 10%.",
    "icon_url": "/godforge/abilities/jiutian/ICON_Jiutian_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

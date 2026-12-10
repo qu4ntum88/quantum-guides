@@ -108,7 +108,7 @@
   {
    "level": 1,
    "type": "Ability",
-   "description": "Chance to place at random [Aetherburn II], [Blaze II], or [Acid] on the target for 3 turns, or 2 stacks of [Bleed] instead.",
+   "description": "Chance to place at random [Aetherburn II], [Blaze II], [Acid] on the target for 3 turns instead.",
    "skill_type": "Core"
   },
   {
@@ -131,15 +131,15 @@
    "level": 2,
    "type": "Stat",
    "description": null,
-   "stat": "divinity_mult",
-   "multiplier": 0.2,
+   "stat": "strong_hit_chance_mult",
+   "multiplier": 0.15,
    "flat_bonus": 0
   },
   {
    "level": 3,
    "type": "Ability",
-   "description": "If an enemy has all 4 Debuffs removed, place [Banish] on them for 2 turns.",
-   "skill_type": "Ultimate"
+   "description": "Each time an enemy Debuff activates, increase this hero's ACC by 10 (stacking up to 30 times). Stacks across waves.",
+   "skill_type": "Passive"
   },
   {
    "level": 4,
@@ -168,8 +168,8 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "Each time an enemy Debuff activates, increase this hero’s ACC by 10 (up to 20 times).",
-   "skill_type": "Passive"
+   "description": "Increase the rank of Aetherburn and Blaze before activating. Activating Debuff will not reduce its duration.",
+   "skill_type": "Ultimate"
   }
  ],
  "skills": [
@@ -177,11 +177,11 @@
    "id": 0,
    "type": "Basic",
    "name": "Dark Magicks",
-   "description": "Attack all enemies 230%ATK+50%ACC with a 35% chance to place [Vulnerable II] on each target for 2 turns. Then activate a random Debuff on each target.",
+   "description": "Attack all enemies 215%ATK+50%ACC, then has a 35% chance to place [Vulnerable II] on each target for 2 turns.",
    "icon_url": "/godforge/abilities/morgan_le_fay/ICON_MorganLeFay_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "230%ATK"
+    "215%ATK"
    ],
    "effects": [
     {
@@ -200,21 +200,21 @@
    "id": 1,
    "type": "Core",
    "name": "Spellbook of Corruption",
-   "description": "Attack all enemies 130%ATK+50%ACC 3 times. Each hit has a 50% chance to place at random, [Aetherburn II], [Blaze II] or [Acid] on the target for 2 turns, or 2 stacks of [Bleed].",
+   "description": "Attack all enemies 120%ATK+50%ACC 3 times. Each hit has a 50% chance to place at random [Aetherburn II], [Blaze II] or [Acid] on each target for 2 turns.",
    "icon_url": "/godforge/abilities/morgan_le_fay/ICON_MorganLeFay_Core.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "130%ATK",
-    "130%ATK",
-    "130%ATK"
+    "120%ATK",
+    "120%ATK",
+    "120%ATK"
    ],
    "cooldown": 4,
    "effects": [],
    "awakening_bonuses": [
     {
      "level": 1,
-     "description": "Chance to place at random Aetherburn II, Blaze II, or Acid on the target for 3 turns, or 2 stacks of Bleed instead.",
-     "upgrade_description": "Chance to place at random [Aetherburn II], [Blaze II], or [Acid] on the target for 3 turns, or 2 stacks of [Bleed] instead."
+     "description": "Chance to place at random Aetherburn II, Blaze II, Acid on the target for 3 turns instead.",
+     "upgrade_description": "Chance to place at random [Aetherburn II], [Blaze II], [Acid] on the target for 3 turns instead."
     }
    ]
   },
@@ -222,16 +222,16 @@
    "id": 2,
    "type": "Passive",
    "name": "Sorceress Edict",
-   "description": "This hero gains bonus effects when a Debuff activates:\nAetherburn Increase this hero’s Divinity by 50\nBlaze Increase this hero’s next Core Ability damage by 5%\n[Acid] Increase this hero’s Turn Meter by 10%\n[Bleed] Heal this hero 1000%ACC.",
+   "description": "Gain bonus effects when an enemy Debuff activates:\nIf Aetherburn activates, increase this hero's Divinity by 2.5%.\nIf Blaze activates, heal 1000%ACC this hero.\nIf [Acid] activates, increase this hero's Turn Meter by 10%.",
    "icon_url": "/godforge/abilities/morgan_le_fay/ICON_MorganLeFay_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
    "effects": [],
    "awakening_bonuses": [
     {
-     "level": 5,
-     "description": "Each time an enemy Debuff activates, increase this hero’s ACC by 10 (up to 20 times).",
-     "upgrade_description": "Each time an enemy Debuff activates, increase this hero’s ACC by 10 (up to 20 times)."
+     "level": 3,
+     "description": "Each time an enemy Debuff activates, increase this hero's ACC by 10 (stacking up to 30 times). Stacks across waves.",
+     "upgrade_description": "Each time an enemy Debuff activates, increase this hero's ACC by 10 (stacking up to 30 times). Stacks across waves."
     }
    ]
   },
@@ -239,28 +239,18 @@
    "id": 3,
    "type": "Ultimate",
    "name": "Ruin of Avalon",
-   "description": "Before attacking remove all Aetherburn and [Bleed] stacks, [Acid] and Blaze from all enemies, then attack all enemies 330%ATK+50%ACC.\n\nFor every 5 Debuffs removed, increase the damage dealt by 25%. If 20 or more Debuffs were removed, increase this hero’s Turn Meter by 100%.",
+   "description": "Activate all Aetherburn, [Acid] and Blaze on all enemies, then attack all enemies 300%ATK+50%ACC.\n\nIf an enemy falls below 50% HP, steal 10% of the target's Turn Meter. Refund 25% of this ability's Divinity Cost if a target is defeated.",
    "icon_url": "/godforge/abilities/morgan_le_fay/ICON_MorganLeFay_Ultimate.webp",
    "divinity_cost": 3500,
    "damage_formula": [
-    "330%ATK"
+    "300%ATK"
    ],
-   "effects": [
-    {
-     "effect_name": "Banish",
-     "target": "AllEnemy",
-     "target_label": "All Enemies",
-     "chance": 100,
-     "hits": 1,
-     "duration": 2,
-     "visibility": "Displayed"
-    }
-   ],
+   "effects": [],
    "awakening_bonuses": [
     {
-     "level": 3,
-     "description": "If an enemy has all 4 Debuffs removed, place Banish on them for 2 turns.",
-     "upgrade_description": "If an enemy has all 4 Debuffs removed, place [Banish] on them for 2 turns."
+     "level": 5,
+     "description": "Increase the rank of Aetherburn and Blaze before activating. Activating Debuff will not reduce its duration.",
+     "upgrade_description": "Increase the rank of Aetherburn and Blaze before activating. Activating Debuff will not reduce its duration."
     }
    ]
   },
@@ -268,7 +258,7 @@
    "id": 4,
    "type": "Imprint",
    "name": "Sorceress Edict",
-   "description": "This hero gains bonus effects when a Debuff activates:\nAetherburn Increase this hero’s Divinity by 25\nBlaze Increase this hero’s next Core Ability damage by 2.5%\n[Acid] Increase this hero’s Turn Meter by 5%\n[Bleed] Heal this hero 500%ACC.",
+   "description": "Gain bonus effects when an enemy Debuff activates:\nIf Aetherburn activates, increase this hero's Divinity by 2.5%.\nIf Blaze activates, heal 1000%ACC this hero.\nIf [Acid] activates, increase this hero's Turn Meter by 10%.",
    "icon_url": "/godforge/abilities/morgan_le_fay/ICON_MorganLeFay_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

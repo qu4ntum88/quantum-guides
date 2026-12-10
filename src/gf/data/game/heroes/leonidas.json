@@ -154,7 +154,7 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "Converts 15% of damage inflicted on an ally into [Barrier]",
+   "description": "Convert 15% of incoming damage to an ally into a [Barrier].",
    "skill_type": "Passive"
   }
  ],
@@ -163,7 +163,7 @@
    "id": 0,
    "type": "Basic",
    "name": "Spear Thrust",
-   "description": "Attack 1 enemy 165%DEF+130%ATK with a 50% chance to place [DEF Down II] for 2 turns.\n\nIf Spartan is an ally, will heal this hero and Spartan by 30% of the damage dealt.",
+   "description": "Attack 1 enemy 165%DEF+130%ATK, then has a 50% chance to place [DEF Down II] on the target for 2 turns. If Spartan is an ally, heal this hero and Spartan for 30% of the damage inflicted.",
    "icon_url": "/godforge/abilities/leonidas/ICON_Leonidas_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
@@ -201,12 +201,12 @@
    "id": 1,
    "type": "Core",
    "name": "No Mercy",
-   "description": "Attack 1 enemy 130%DEF+105%ATK with a 50% chance to place [Stun] for 2 turns. The second hit will instantly defeat the target if their HP is below 10% HP.",
+   "description": "Attack 1 enemy 115%DEF+95%ATK 2 times. The first hit has a 50% chance to place [Stun] on the target for 2 turns. The second hit instantly defeats the target if the target is below 10% HP.",
    "icon_url": "/godforge/abilities/leonidas/ICON_Leonidas_Core.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "130%DEF+105%ATK",
-    "130%DEF+105%ATK"
+    "115%DEF+95%ATK",
+    "115%DEF+95%ATK"
    ],
    "cooldown": 4,
    "effects": [
@@ -236,7 +236,7 @@
    "id": 3,
    "type": "Passive",
    "name": "Spartan Resolve",
-   "description": "Has a 50% chance to convert 100% of damage inflicted on this hero into [Barrier]. The [Barrier] cannot exceed more than 10% of this hero’s health.",
+   "description": "Has a 50% chance to convert 100% of incoming damage into a [Barrier]. The [Barrier] cannot exceed more than 10% of this hero's health.",
    "icon_url": "/godforge/abilities/leonidas/ICON_Leonidas_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -244,8 +244,8 @@
    "awakening_bonuses": [
     {
      "level": 5,
-     "description": "Converts 15% of damage inflicted on an ally into Barrier",
-     "upgrade_description": "Converts 15% of damage inflicted on an ally into [Barrier]"
+     "description": "Convert 15% of incoming damage to an ally into a Barrier.",
+     "upgrade_description": "Convert 15% of incoming damage to an ally into a [Barrier]."
     }
    ]
   },
@@ -253,7 +253,7 @@
    "id": 4,
    "type": "Ultimate",
    "name": "Battle Fervour",
-   "description": "Place [Sharpen II] on this hero for 2 turns, then attack all enemies 135%DEF+110%ATK. If Leonidas has a [Barrier], will consume 100% of the barrier to deal additional damage equal to 20% of the [Barrier] amount.",
+   "description": "Place [Sharpen II] on this hero for 2 turns, then attack all enemies 135%DEF+110%ATK. If this hero has a [Barrier], consume 100% of this hero's [Barrier] to inflict additional damage equal to 20% of the [Barrier] amount.",
    "icon_url": "/godforge/abilities/leonidas/ICON_Leonidas_Ultimate.webp",
    "divinity_cost": 2475,
    "damage_formula": [
@@ -276,7 +276,7 @@
    "id": 5,
    "type": "Imprint",
    "name": "Spartan Resolve",
-   "description": "Has a 50% chance to convert 50% of incoming damage from attacks into [Barrier]. The [Barrier] cannot exceed more than 10% of this hero’s health.",
+   "description": "Has a 50% chance to convert 100% of incoming damage into a [Barrier]. The [Barrier] cannot exceed more than 10% of this hero's health.",
    "icon_url": "/godforge/abilities/leonidas/ICON_Leonidas_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

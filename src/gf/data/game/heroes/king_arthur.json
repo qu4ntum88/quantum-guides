@@ -108,7 +108,7 @@
   {
    "level": 1,
    "type": "Ability",
-   "description": "Additionally, place [Intercept] on allies from Avalon for 1 turn.",
+   "description": "Additionally, place [Intercept] on allies from Avalon for 2 turns.",
    "skill_type": "Basic"
   },
   {
@@ -138,8 +138,8 @@
   {
    "level": 3,
    "type": "Ability",
-   "description": "Damage from [Intercept] is reduced by 100%.",
-   "skill_type": "Passive"
+   "description": "When an ally under [Vanish] is attacked, decrease the incoming damage by 25% and increase this hero's Divinity by 5%.",
+   "skill_type": "Ultimate"
   },
   {
    "level": 4,
@@ -168,8 +168,8 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "When an ally under [Vanish] is attacked, reduce the damage received by 25% and increase this hero’s Divinity by 5%.",
-   "skill_type": "Ultimate"
+   "description": "Damage from [Intercept] is decreased by 100% and heals all allies instead.",
+   "skill_type": "Passive"
   }
  ],
  "skills": [
@@ -177,11 +177,11 @@
    "id": 0,
    "type": "Basic",
    "name": "Loyal Strike",
-   "description": "Attack 1 enemy 160%DEF+160%ATK. Place [Intercept] on the ally with the Highest FTH for 2 turns.",
+   "description": "Attack 1 enemy 170%DEF+140%ATK, then place [Intercept] on the ally with the Highest ATK for 2 turns.",
    "icon_url": "/godforge/abilities/king_arthur/ICON_KingArthur_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "160%DEF+160%ATK"
+    "170%DEF+140%ATK"
    ],
    "effects": [
     {
@@ -206,20 +206,20 @@
    "awakening_bonuses": [
     {
      "level": 1,
-     "description": "Additionally, place Intercept on allies from Avalon for 1 turn.",
-     "upgrade_description": "Additionally, place [Intercept] on allies from Avalon for 1 turn."
+     "description": "Additionally, place Intercept on allies from Avalon for 2 turns.",
+     "upgrade_description": "Additionally, place [Intercept] on allies from Avalon for 2 turns."
     }
    ]
   },
   {
    "id": 1,
    "type": "Core",
-   "name": "Excaliburs Call",
-   "description": "Attack all enemies 130%DEF+130%ATK with a 75% chance to place [ATK Down II] and [FTH Down II] on each target for 2 turns.",
+   "name": "Excalibur's Call",
+   "description": "Attack all enemies 140%DEF+115%ATK, then has a 75% chance to place [ATK Down II] and [FTH Down II] on each target for 2 turns.",
    "icon_url": "/godforge/abilities/king_arthur/ICON_KingArthur_Core.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "130%DEF+130%ATK"
+    "140%DEF+115%ATK"
    ],
    "cooldown": 5,
    "effects": [
@@ -258,24 +258,24 @@
    "id": 3,
    "type": "Passive",
    "name": "Blessing of the Grail",
-   "description": "When this hero Intercepts an attack, reduce the damage taken by 50% and heal 10%HP this hero.",
+   "description": "When this hero redirects an attack under [Intercept], decrease incoming damage to this hero by 50%, then heal 10%HP this hero.",
    "icon_url": "/godforge/abilities/king_arthur/ICON_KingArthur_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
    "effects": [],
    "awakening_bonuses": [
     {
-     "level": 3,
-     "description": "Damage from Intercept is reduced by 100%.",
-     "upgrade_description": "Damage from [Intercept] is reduced by 100%."
+     "level": 5,
+     "description": "Damage from Intercept is decreased by 100% and heals all allies instead.",
+     "upgrade_description": "Damage from [Intercept] is decreased by 100% and heals all allies instead."
     }
    ]
   },
   {
    "id": 4,
    "type": "Ultimate",
-   "name": "Kings Oath",
-   "description": "Place [Ward] for 2 turns on this hero then place [Vanish] on all allies except this hero for 2 turns.\n\nAlso has an 80% chance to place [Taunt] on all enemies for 1 turn.",
+   "name": "King's Oath",
+   "description": "Place [Ward] on this hero for 1 turn, then place [Vanish] on all allies except this hero for 2 turns. Also has an 80% chance to place [Taunt] on all enemies for 1 turn.",
    "icon_url": "/godforge/abilities/king_arthur/ICON_KingArthur_Ultimate.webp",
    "divinity_cost": 2925,
    "damage_formula": [],
@@ -286,7 +286,7 @@
      "target_label": "Self",
      "chance": 100,
      "hits": 1,
-     "duration": 2,
+     "duration": 1,
      "visibility": "Displayed"
     },
     {
@@ -310,9 +310,9 @@
    ],
    "awakening_bonuses": [
     {
-     "level": 5,
-     "description": "When an ally under Vanish is attacked, reduce the damage received by 25% and increase this hero’s Divinity by 5%.",
-     "upgrade_description": "When an ally under [Vanish] is attacked, reduce the damage received by 25% and increase this hero’s Divinity by 5%."
+     "level": 3,
+     "description": "When an ally under Vanish is attacked, decrease the incoming damage by 25% and increase this hero's Divinity by 5%.",
+     "upgrade_description": "When an ally under [Vanish] is attacked, decrease the incoming damage by 25% and increase this hero's Divinity by 5%."
     }
    ]
   },
@@ -320,7 +320,7 @@
    "id": 5,
    "type": "Imprint",
    "name": "Blessing of the Grail",
-   "description": "When this hero Intercepts an attack, reduce the damage taken by 25% and heal 10%HP this hero.",
+   "description": "When this hero redirects an attack under [Intercept], decrease incoming damage to this hero by 50%, then heal 10%HP this hero.",
    "icon_url": "/godforge/abilities/king_arthur/ICON_KingArthur_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

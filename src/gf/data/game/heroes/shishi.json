@@ -172,7 +172,7 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "Place [Barrier] 50%DEF on this hero when an enemy places a Debuff on them.",
+   "description": "Will also heal any ally when that ally receives a Debuff.",
    "skill_type": "Passive"
   }
  ],
@@ -238,7 +238,7 @@
    "id": 3,
    "type": "Passive",
    "name": "Steadfast",
-   "description": "Heal 5%MAXHP an ally when an enemy places a Debuff on that ally. Can only occur once per turn.",
+   "description": "Heal 5%MAXHP this hero when an enemy places a Debuff on this hero. Can only occur once per turn.",
    "icon_url": "/godforge/abilities/shishi/ICON_Shishi_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -246,8 +246,8 @@
    "awakening_bonuses": [
     {
      "level": 5,
-     "description": "Place Barrier 50%DEF on this hero when an enemy places a Debuff on them.",
-     "upgrade_description": "Place [Barrier] 50%DEF on this hero when an enemy places a Debuff on them."
+     "description": "Will also heal any ally when that ally receives a Debuff.",
+     "upgrade_description": "Will also heal any ally when that ally receives a Debuff."
     }
    ]
   },
@@ -255,7 +255,7 @@
    "id": 4,
    "type": "Ultimate",
    "name": "Guardian's Roar",
-   "description": "Place [Shield] 150%DEF on all allies, then decrease this hero's Core Ability cooldown by 1 turn. Also has a 40% chance to place [Stun] on all enemies for 1 turn.",
+   "description": "Grant [Shield] 150%DEF to all allies, then decrease this hero's Core Ability cooldown by 1 turn. Also has a 40% chance to place [Stun] on all enemies for 1 turn.",
    "icon_url": "/godforge/abilities/shishi/ICON_Shishi_Ultimate.webp",
    "divinity_cost": 2925,
    "damage_formula": [],

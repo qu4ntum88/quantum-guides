@@ -124,7 +124,7 @@
   {
    "level": 3,
    "type": "Ability",
-   "description": "If the first 2 hits are Strong Hits, the final hit is guaranteed to be a Strong Hit and inflict 30% increased damage.",
+   "description": "If the first 2 hits are Crushing Hits, the final hit is guaranteed to be a Crushing Hit and inflict 30% increased damage.",
    "skill_type": "Basic"
   },
   {
@@ -175,8 +175,8 @@
    "awakening_bonuses": [
     {
      "level": 3,
-     "description": "If the first 2 hits are Strong Hits, the final hit is guaranteed to be a Strong Hit and inflict 30% increased damage.",
-     "upgrade_description": "If the first 2 hits are Strong Hits, the final hit is guaranteed to be a Strong Hit and inflict 30% increased damage."
+     "description": "If the first 2 hits are Crushing Hits, the final hit is guaranteed to be a Crushing Hit and inflict 30% increased damage.",
+     "upgrade_description": "If the first 2 hits are Crushing Hits, the final hit is guaranteed to be a Crushing Hit and inflict 30% increased damage."
     }
    ]
   },
@@ -237,15 +237,15 @@
    "id": 3,
    "type": "Ultimate",
    "name": "Double or Nothing",
-   "description": "Sacrifice 20% of this hero's Current HP, then attack a random enemy 5%HP+50%ATK 5 times. Each hit has a 50% chance to inflict bonus damage equal to 100% of the sacrificed HP amount. This bonus damage ignores 100% of the target's DEF but cannot be critical.",
+   "description": "Sacrifice 20% of this hero's Current HP, then attack a random enemy 4%HP+50%ATK 5 times. Each hit has a 50% chance to inflict bonus damage equal to 100% of the sacrificed HP amount. This bonus damage ignores 100% of the target's DEF but cannot be critical.",
    "icon_url": "/godforge/abilities/nezha/ICON_Nezha_Ultimate.webp",
    "divinity_cost": 3450,
    "damage_formula": [
-    "5%HP+50%ATK",
-    "5%HP+50%ATK",
-    "5%HP+50%ATK",
-    "5%HP+50%ATK",
-    "5%HP+50%ATK"
+    "4%HP+50%ATK",
+    "4%HP+50%ATK",
+    "4%HP+50%ATK",
+    "4%HP+50%ATK",
+    "4%HP+50%ATK"
    ],
    "effects": [
     {
@@ -264,7 +264,7 @@
    "id": 4,
    "type": "Imprint",
    "name": "Loaded Fortune",
-   "description": "At the start of turn gain 1 of these effects:\nIncrease Divinity by 50\nIncrease Turn Meter by 5%\nPlace [SPD Up II] on this hero for 1 turn\nPlace [Phoenix] on this hero for 1 turn",
+   "description": "At the start of turn gain 1 of these effects:\nIncrease Divinity by 100\nIncrease Turn Meter by 10%\nPlace [SPD Up II] on this hero for 2 turns\nPlace [Phoenix] on this hero for 2 turns",
    "icon_url": "/godforge/abilities/nezha/ICON_Nezha_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

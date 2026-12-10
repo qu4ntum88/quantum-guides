@@ -109,7 +109,7 @@
    "level": 1,
    "type": "Stat",
    "description": null,
-   "stat": "divinity_mult",
+   "stat": "ignore_res",
    "multiplier": 0.025,
    "flat_bonus": 0
   },
@@ -141,7 +141,7 @@
    "level": 3,
    "type": "Stat",
    "description": null,
-   "stat": "divinity_mult",
+   "stat": "ignore_res",
    "multiplier": 0.025,
    "flat_bonus": 0
   },
@@ -172,20 +172,20 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "Also heal 10%HP this hero for each debuff transferred.",
-   "skill_type": "Ultimate"
+   "description": "At the end of this hero's turn, steal 10% Turn Meter from the enemy with the highest Turn Meter.",
+   "skill_type": "Passive"
   }
  ],
  "skills": [
   {
    "id": 0,
    "type": "Basic",
-   "name": "Queen’s Vengeance",
-   "description": "Attack 1 enemy 300%ATK with a 75% chance to steal 1 random Buff.",
+   "name": "Queen's Vengeance",
+   "description": "Attack 1 enemy 310%ATK, then has a 75% chance to steal 1 random Buff from the target.",
    "icon_url": "/godforge/abilities/nitocris/ICON_Nitocris_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "300%ATK"
+    "310%ATK"
    ],
    "effects": [],
    "awakening_bonuses": []
@@ -194,11 +194,11 @@
    "id": 1,
    "type": "Core",
    "name": "Reclaim Glory",
-   "description": "Attack 1 enemy 430%ATK with a 75% chance to transfer all debuff from this hero to the target.",
+   "description": "Attack 1 enemy 440%ATK, then transfer all Debuff from this hero to the target. Decrease the target's Divinity by 5% for each Debuff transferred.",
    "icon_url": "/godforge/abilities/nitocris/ICON_Nitocris_Core.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "430%ATK"
+    "440%ATK"
    ],
    "cooldown": 5,
    "effects": [],
@@ -218,37 +218,37 @@
    "id": 3,
    "type": "Passive",
    "name": "Unwilling Usurper",
-   "description": "At the start of this hero’s turn, steal 10% Divinity from the enemy with the highest Turn Meter.",
+   "description": "At the start of this hero's turn, steal 10% of the Divinity of the enemy with the highest Divinity.",
    "icon_url": "/godforge/abilities/nitocris/ICON_Nitocris_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
    "effects": [],
-   "awakening_bonuses": []
+   "awakening_bonuses": [
+    {
+     "level": 5,
+     "description": "At the end of this hero's turn, steal 10% Turn Meter from the enemy with the highest Turn Meter.",
+     "upgrade_description": "At the end of this hero's turn, steal 10% Turn Meter from the enemy with the highest Turn Meter."
+    }
+   ]
   },
   {
    "id": 4,
    "type": "Ultimate",
    "name": "Drowned Banquet",
-   "description": "Transfer 1 random debuff from all allies to this hero then attack all enemies 245%ATK. Increase this hero’s Turn Meter by 10% for each debuff transferred to this hero.",
+   "description": "Transfer 1 random Debuff from each ally to this hero, then attack all enemies 255%ATK. Increase this hero's Turn Meter by 10% for each Debuff transferred to this hero.",
    "icon_url": "/godforge/abilities/nitocris/ICON_Nitocris_Ultimate.webp",
    "divinity_cost": 2875,
    "damage_formula": [
-    "245%ATK"
+    "255%ATK"
    ],
    "effects": [],
-   "awakening_bonuses": [
-    {
-     "level": 5,
-     "description": "Also heal 10%HP this hero for each debuff transferred.",
-     "upgrade_description": "Also heal 10%HP this hero for each debuff transferred."
-    }
-   ]
+   "awakening_bonuses": []
   },
   {
    "id": 5,
    "type": "Imprint",
    "name": "Unwilling Usurper",
-   "description": "At the start of this hero’s turn, steal 5% Divinity from the enemy with the highest Turn Meter.",
+   "description": "At the start of this hero's turn, steal 10% of the Divinity of the enemy with the highest Divinity.",
    "icon_url": "/godforge/abilities/nitocris/ICON_Nitocris_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

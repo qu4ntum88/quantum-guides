@@ -181,12 +181,12 @@
    "id": 0,
    "type": "Basic",
    "name": "Mortal Reminder",
-   "description": "Attack 1 enemy 5%HP+65%ATK 2 times. Each hit has a 40% chance to destroy MAX HP by 20% of the damage inflicted.\n\nCannot destroy more than 50% of the target’s MAX HP.",
+   "description": "Attack 1 enemy 6%HP+65%ATK 2 times. Each hit has a 40% chance to destroy the target's MAX HP by 20% of the damage inflicted. Cannot destroy more than 50% of the target's MAX HP.",
    "icon_url": "/godforge/abilities/shinigami/ICON_Shinigami_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "5%HP+65%ATK",
-    "5%HP+65%ATK"
+    "6%HP+65%ATK",
+    "6%HP+65%ATK"
    ],
    "effects": [],
    "awakening_bonuses": []
@@ -253,7 +253,7 @@
    "id": 2,
    "type": "Passive",
    "name": "Afterlife Calls",
-   "description": "Instantly defeat an enemy if they have less than 10% HP after attacking them.",
+   "description": "Instantly defeat an enemy with less than 10% HP after attacking that enemy.",
    "icon_url": "/godforge/abilities/shinigami/ICON_Shinigami_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -264,11 +264,11 @@
    "id": 3,
    "type": "Ultimate",
    "name": "Custodial Reaper",
-   "description": "Attack 1 enemy 15%HP+165%ATK with a 75% chance to place [Curse I] and [Drain I] on the target for 2 turns.\n\nIncreases the damage inflicted by 3% for each Debuff on the target.",
+   "description": "Attack 1 enemy 16%HP+165%ATK, then has a 75% chance to place [Curse I] and [Drain I] on the target for 2 turns. Increase the damage inflicted by 3% for each Debuff on the target.",
    "icon_url": "/godforge/abilities/shinigami/ICON_Shinigami_Ultimate.webp",
    "divinity_cost": 1575,
    "damage_formula": [
-    "15%HP+165%ATK"
+    "16%HP+165%ATK"
    ],
    "effects": [
     {
@@ -296,7 +296,7 @@
    "id": 4,
    "type": "Imprint",
    "name": "Afterlife Calls",
-   "description": "Instantly defeat an enemy if they have less than 5% HP after attacking them.",
+   "description": "Instantly defeat an enemy with less than 10% HP after attacking that enemy.",
    "icon_url": "/godforge/abilities/shinigami/ICON_Shinigami_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

@@ -87,7 +87,7 @@
   },
   {
    "rank": 4,
-   "stat": "init",
+   "stat": "spd",
    "multiplier": 0,
    "flat_bonus": 10
   },
@@ -108,8 +108,8 @@
   {
    "level": 1,
    "type": "Ability",
-   "description": "When an ally receives a Buff, increase its duration by 1 turn.",
-   "skill_type": "Passive"
+   "description": "Refresh the cooldown of the Core Ability of all allies except this hero instead.",
+   "skill_type": "Core"
   },
   {
    "level": 2,
@@ -138,8 +138,8 @@
   {
    "level": 3,
    "type": "Ability",
-   "description": "Refresh the cooldown of all ally Core Abilities instead.",
-   "skill_type": "Core"
+   "description": "Also, place [Ward] on each ally at the start of each wave.",
+   "skill_type": "Passive"
   },
   {
    "level": 4,
@@ -168,7 +168,7 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "After equalizing Turn Meter, gains an Extra Turn. If Chernobog is an ally, he also gains an Extra Turn.",
+   "description": "After equalizing Turn Meter, gains an Instant Turn. If Chernobog is an ally, he also gains an Instant Turn.",
    "skill_type": "Ultimate"
   }
  ],
@@ -177,11 +177,11 @@
    "id": 0,
    "type": "Basic",
    "name": "Prosperous Light",
-   "description": "Attack 1 enemy 355%ATK and place [ATK Up II] on all allies for 1 turn.",
+   "description": "Attack 1 enemy 285%ATK+50%SPD, then place [ATK Up II] on all allies for 1 turn.",
    "icon_url": "/godforge/abilities/belobog/ICON_Belobog_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "355%ATK"
+    "285%ATK"
    ],
    "effects": [
     {
@@ -200,13 +200,13 @@
    "id": 1,
    "type": "Core",
    "name": "Light's Protection",
-   "description": "Place Block Debuff and [Stalwart] on all allies for 2 turns and attack all enemies 290%ATK. Also decrease the Cooldown of all ally Core Abilities by 1 turn. If Chernobog is an ally, he joins the attack using his Core Ability.",
+   "description": "Place Block Debuff and [Stalwart] on all allies for 2 turns, then attack all enemies 235%ATK+50%SPD. Also decrease the cooldown of the Core Ability of all allies except this hero by 1 turn.\n\nIf Chernobog is an ally, Chernobog joins the attack using Chernobog's Core Ability.",
    "icon_url": "/godforge/abilities/belobog/ICON_Belobog_Core.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "290%ATK"
+    "235%ATK"
    ],
-   "cooldown": 4,
+   "cooldown": 5,
    "effects": [
     {
      "effect_name": "Block Debuff",
@@ -229,9 +229,9 @@
    ],
    "awakening_bonuses": [
     {
-     "level": 3,
-     "description": "Refresh the cooldown of all ally Core Abilities instead.",
-     "upgrade_description": "Refresh the cooldown of all ally Core Abilities instead."
+     "level": 1,
+     "description": "Refresh the cooldown of the Core Ability of all allies except this hero instead.",
+     "upgrade_description": "Refresh the cooldown of the Core Ability of all allies except this hero instead."
     }
    ]
   },
@@ -249,16 +249,35 @@
    "id": 3,
    "type": "Passive",
    "name": "Law of Time",
-   "description": "When an ally receives a Debuff, decrease its duration by 1 turn.",
+   "description": "Every 10 turns, place [Ward] on all allies for 1 turn.",
    "icon_url": "/godforge/abilities/belobog/ICON_Belobog_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
-   "effects": [],
+   "effects": [
+    {
+     "effect_name": "Ward",
+     "target": "AllAlly",
+     "target_label": "All Allies",
+     "chance": 100,
+     "hits": 1,
+     "duration": 1,
+     "visibility": "Displayed"
+    },
+    {
+     "effect_name": "Ward",
+     "target": "AllAlly",
+     "target_label": "All Allies",
+     "chance": 100,
+     "hits": 1,
+     "duration": 1,
+     "visibility": "Displayed"
+    }
+   ],
    "awakening_bonuses": [
     {
-     "level": 1,
-     "description": "When an ally receives a Buff, increase its duration by 1 turn.",
-     "upgrade_description": "When an ally receives a Buff, increase its duration by 1 turn."
+     "level": 3,
+     "description": "Also, place Ward on each ally at the start of each wave.",
+     "upgrade_description": "Also, place [Ward] on each ally at the start of each wave."
     }
    ]
   },
@@ -266,7 +285,7 @@
    "id": 4,
    "type": "Ultimate",
    "name": "Equilibrium of Power",
-   "description": "Increase the rank of all Buff on all allies by 1 and decrease the rank of all Debuff on all allies by 1. Also equalize the Turn Meter of all allies to the enemy with the highest Turn Meter.",
+   "description": "Increase the rank of all Buff on all allies by 1, then decrease the rank of all Debuff on all allies by 1. Also equalize the Turn Meter of all allies to the enemy with the highest Turn Meter.",
    "icon_url": "/godforge/abilities/belobog/ICON_Belobog_Ultimate.webp",
    "divinity_cost": 4175,
    "damage_formula": [],
@@ -274,8 +293,8 @@
    "awakening_bonuses": [
     {
      "level": 5,
-     "description": "After equalizing Turn Meter, gains an Extra Turn. If Chernobog is an ally, he also gains an Extra Turn.",
-     "upgrade_description": "After equalizing Turn Meter, gains an Extra Turn. If Chernobog is an ally, he also gains an Extra Turn."
+     "description": "After equalizing Turn Meter, gains an Instant Turn. If Chernobog is an ally, he also gains an Instant Turn.",
+     "upgrade_description": "After equalizing Turn Meter, gains an Instant Turn. If Chernobog is an ally, he also gains an Instant Turn."
     }
    ]
   },
@@ -283,11 +302,21 @@
    "id": 5,
    "type": "Imprint",
    "name": "Law of Time",
-   "description": "When an ally receives a Debuff, decrease its duration by 1 turn.",
+   "description": "Every 10 turns, place [Ward] on all allies for 1 turn.",
    "icon_url": "/godforge/abilities/belobog/ICON_Belobog_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
-   "effects": [],
+   "effects": [
+    {
+     "effect_name": "Ward",
+     "target": "AllAlly",
+     "target_label": "All Allies",
+     "chance": 100,
+     "hits": 1,
+     "duration": 1,
+     "visibility": "Displayed"
+    }
+   ],
    "awakening_bonuses": []
   }
  ]

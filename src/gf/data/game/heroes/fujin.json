@@ -108,7 +108,7 @@
   {
    "level": 1,
    "type": "Ability",
-   "description": "If an ally is attacked by AoE Attacks while under Protect, place [Barrier] 50% DEF on them",
+   "description": "If an ally is attacked by AoE while under Protect, grant [Barrier](50%DEF) to the attacked ally.",
    "skill_type": "Core"
   },
   {
@@ -138,7 +138,7 @@
   {
    "level": 3,
    "type": "Ability",
-   "description": "Reflect 25% of the reduced damage back to the attacker. If Raijin is an ally, reflect 100% of the damage reduced by him.",
+   "description": "Inflict 100% of the damage transferred by Protect when this hero attacks an enemy.",
    "skill_type": "Passive"
   },
   {
@@ -168,7 +168,7 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "Transfer all Debuff from all allies instead. If Raijin is an ally, increase his Turn Meter by 20% for each Debuff transferred.",
+   "description": "Transfer all Debuffs from all allies instead. If Raijin is an ally, increase the Turn Meter of Raijin by 20% for each Debuff transferred.",
    "skill_type": "Ultimate"
   }
  ],
@@ -177,18 +177,18 @@
    "id": 0,
    "type": "Basic",
    "name": "Gust of Wind",
-   "description": "Attack all enemies 95%DEF+95%ATK with a 30% chance to place [RES Down II] on each target for 2 turns. If Raijin is an ally, he will also join the attack.",
+   "description": "Attack all enemies 100%DEF+80%ATK, then has a 50% chance to place [RES Down II] on each target for 2 turns. If Raijin is an ally, Raijin also joins the attack.",
    "icon_url": "/godforge/abilities/fujin/ICON_Fujin_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "95%DEF+95%ATK"
+    "100%DEF+80%ATK"
    ],
    "effects": [
     {
      "effect_name": "RES Down II",
      "target": "AllEnemy",
      "target_label": "All Enemies",
-     "chance": 30,
+     "chance": 50,
      "hits": 1,
      "duration": 2,
      "visibility": "Displayed"
@@ -200,11 +200,11 @@
    "id": 1,
    "type": "Core",
    "name": "Windwall",
-   "description": "Attack all enemies 140%DEF+140%ATK and place [Protect II] on all allies except this hero for 2 turns. Then place [Stalwart] on all allies for 2 turns. If Raijin is an ally, place [Ward] on him for 2 turns.",
+   "description": "Attack all enemies 145%DEF+120%ATK, then place [Protect II] on all allies except this hero for 2 turns. Also place [Stalwart] on all allies for 2 turns. If Raijin is an ally, place [Ward] on Raijin for 2 turns.",
    "icon_url": "/godforge/abilities/fujin/ICON_Fujin_Core.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "140%DEF+140%ATK"
+    "145%DEF+120%ATK"
    ],
    "cooldown": 5,
    "effects": [
@@ -214,7 +214,7 @@
      "target_label": "AllAlliesExceptSelf",
      "chance": 100,
      "hits": 1,
-     "duration": 0,
+     "duration": 2,
      "visibility": "Displayed"
     },
     {
@@ -223,7 +223,7 @@
      "target_label": "All Allies",
      "chance": 100,
      "hits": 1,
-     "duration": 1,
+     "duration": 2,
      "visibility": "Displayed"
     },
     {
@@ -239,8 +239,8 @@
    "awakening_bonuses": [
     {
      "level": 1,
-     "description": "If an ally is attacked by AoE Attacks while under Protect, place Barrier 50% DEF on them",
-     "upgrade_description": "If an ally is attacked by AoE Attacks while under Protect, place [Barrier] 50% DEF on them"
+     "description": "If an ally is attacked by AoE while under Protect, grant Barrier(50%DEF) to the attacked ally.",
+     "upgrade_description": "If an ally is attacked by AoE while under Protect, grant [Barrier](50%DEF) to the attacked ally."
     }
    ]
   },
@@ -258,7 +258,7 @@
    "id": 3,
    "type": "Passive",
    "name": "Cyclone Barrier",
-   "description": "Allies receive 30% decreased damage from AoE attacks.",
+   "description": "Decrease incoming damage to all allies from AoE attacks by 30%.",
    "icon_url": "/godforge/abilities/fujin/ICON_Fujin_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -266,8 +266,8 @@
    "awakening_bonuses": [
     {
      "level": 3,
-     "description": "Reflect 25% of the reduced damage back to the attacker. If Raijin is an ally, reflect 100% of the damage reduced by him.",
-     "upgrade_description": "Reflect 25% of the reduced damage back to the attacker. If Raijin is an ally, reflect 100% of the damage reduced by him."
+     "description": "Inflict 100% of the damage transferred by Protect when this hero attacks an enemy.",
+     "upgrade_description": "Inflict 100% of the damage transferred by Protect when this hero attacks an enemy."
     }
    ]
   },
@@ -275,18 +275,28 @@
    "id": 4,
    "type": "Ultimate",
    "name": "Winds of Change",
-   "description": "Transfer 1 Debuff from each ally to this hero, then attack 1 enemy 240%DEF+240%ATK and transfer all Debuffs from this hero to the target. For each Debuff transferred, increase all allies Barrier50% DEF. If Raijin is an ally, transfer all Debuffs to this hero instead.",
+   "description": "Transfer 1 Debuff from each ally to this hero, then attack 1 enemy 250%DEF+205%ATK. Also transfer all Debuff from this hero to the target.\n\nFor each Debuff transferred to the target, grant [Barrier] 50%DEF to all allies. The [Barrier] cannot exceed 10,000. If Raijin is an ally, also place [ATK Down II] on the target for 2 turns, then spread 1 random Debuff to all enemies.",
    "icon_url": "/godforge/abilities/fujin/ICON_Fujin_Ultimate.webp",
    "divinity_cost": 4400,
    "damage_formula": [
-    "240%DEF+240%ATK"
+    "250%DEF+205%ATK"
    ],
-   "effects": [],
+   "effects": [
+    {
+     "effect_name": "ATK Down II",
+     "target": "Single",
+     "target_label": "Target",
+     "chance": 100,
+     "hits": 1,
+     "duration": 2,
+     "visibility": "Displayed"
+    }
+   ],
    "awakening_bonuses": [
     {
      "level": 5,
-     "description": "Transfer all Debuff from all allies instead. If Raijin is an ally, increase his Turn Meter by 20% for each Debuff transferred.",
-     "upgrade_description": "Transfer all Debuff from all allies instead. If Raijin is an ally, increase his Turn Meter by 20% for each Debuff transferred."
+     "description": "Transfer all Debuffs from all allies instead. If Raijin is an ally, increase the Turn Meter of Raijin by 20% for each Debuff transferred.",
+     "upgrade_description": "Transfer all Debuffs from all allies instead. If Raijin is an ally, increase the Turn Meter of Raijin by 20% for each Debuff transferred."
     }
    ]
   },
@@ -294,7 +304,7 @@
    "id": 5,
    "type": "Imprint",
    "name": "Cyclone Barrier",
-   "description": "Reduce the damage this hero receives from AoE Attacks by 15%.",
+   "description": "Decrease incoming damage to all allies from AoE attacks by 30%.",
    "icon_url": "/godforge/abilities/fujin/ICON_Fujin_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

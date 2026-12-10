@@ -26,7 +26,7 @@
   "init": 90,
   "acc": 25,
   "res": 15,
-  "initial_divinity": 350,
+  "initial_divinity": 600,
   "crate": 10,
   "cdmg": 50
  },
@@ -109,7 +109,7 @@
    "level": 1,
    "type": "Stat",
    "description": null,
-   "stat": "ignore_def",
+   "stat": "ignore_res",
    "multiplier": 0.025,
    "flat_bonus": 0
   },
@@ -141,7 +141,7 @@
    "level": 3,
    "type": "Stat",
    "description": null,
-   "stat": "ignore_def",
+   "stat": "ignore_res",
    "multiplier": 0.025,
    "flat_bonus": 0
   },
@@ -172,8 +172,8 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "Place [Vanish] on this hero for 2 turns after attacking.",
-   "skill_type": "Core"
+   "description": "At the start of each wave, place [Vanish] on this hero for 2 turns.",
+   "skill_type": "Passive"
   }
  ],
  "skills": [
@@ -181,11 +181,11 @@
    "id": 0,
    "type": "Basic",
    "name": "Shadow Rend",
-   "description": "Attack 1 enemy 330%ATK+50%ACC with a 75% chance to increase the duration of 1 random Debuff on the target by 1 turn.",
+   "description": "Attack 1 enemy 260%ATK+50%ACC, then has a 50% chance to steal 1 random Buff from the target.",
    "icon_url": "/godforge/abilities/bauk/ICON_Bauk_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "330%ATK"
+    "260%ATK"
    ],
    "effects": [],
    "awakening_bonuses": []
@@ -194,16 +194,16 @@
    "id": 1,
    "type": "Core",
    "name": "Dread Maul",
-   "description": "Attack 1 enemy 475%ATK+50%ACC with a 75% chance to place [Despair] for 1 turn.",
+   "description": "Attack 1 enemy 375%ATK+50%ACC, then has a 75% chance to place [Corrupt] on the target for 1 turn. Place [Corrupt] on the target for 2 turns instead if this hero is under [Vanish].",
    "icon_url": "/godforge/abilities/bauk/ICON_Bauk_Core.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "475%ATK"
+    "375%ATK"
    ],
    "cooldown": 5,
    "effects": [
     {
-     "effect_name": "Despair",
+     "effect_name": "Corrupt",
      "target": "Single",
      "target_label": "Target",
      "chance": 75,
@@ -211,6 +211,27 @@
      "duration": 1,
      "visibility": "Displayed"
     },
+    {
+     "effect_name": "Corrupt",
+     "target": "Single",
+     "target_label": "Target",
+     "chance": 75,
+     "hits": 1,
+     "duration": 2,
+     "visibility": "Displayed"
+    }
+   ],
+   "awakening_bonuses": []
+  },
+  {
+   "id": 2,
+   "type": "Passive",
+   "name": "Lurking Presence",
+   "description": "When this hero is under [Vanish] and an enemy receives a Buff, this hero has a 50% chance to retaliate against that enemy using the Basic Ability. Can only occur once per turn.",
+   "icon_url": "/godforge/abilities/bauk/ICON_Bauk_Passive.webp",
+   "divinity_cost": null,
+   "damage_formula": [],
+   "effects": [
     {
      "effect_name": "Vanish",
      "target": "Self",
@@ -224,42 +245,131 @@
    "awakening_bonuses": [
     {
      "level": 5,
-     "description": "Place Vanish on this hero for 2 turns after attacking.",
-     "upgrade_description": "Place [Vanish] on this hero for 2 turns after attacking."
+     "description": "At the start of each wave, place Vanish on this hero for 2 turns.",
+     "upgrade_description": "At the start of each wave, place [Vanish] on this hero for 2 turns."
     }
    ]
-  },
-  {
-   "id": 2,
-   "type": "Passive",
-   "name": "Lurking Presence",
-   "description": "When this hero receives a Debuff, he has a 50% chance to retaliate against the attacker.",
-   "icon_url": "/godforge/abilities/bauk/ICON_Bauk_Passive.webp",
-   "divinity_cost": null,
-   "damage_formula": [],
-   "effects": [],
-   "awakening_bonuses": []
   },
   {
    "id": 3,
    "type": "Ultimate",
    "name": "Shadow Ambush",
-   "description": "Attack 1 enemy 185%ATK+50%ACC 3 times with a 75% chance to steal 1 random Buff from the target. If this hero is under [Vanish] then steals 2 random Buffs from the target.",
+   "description": "Place [Vanish] on this hero for 2 turns, then attack 1 enemy 145%ATK+50%ACC 3 times.\n\nEach hit has a 30% chance to place [ACC Down I], [RES Down I] and [FTH Down I] on the target for 2 turns.\n\nPlace [Despair] on the target for 1 turn if all 3 Debuffs are placed.",
    "icon_url": "/godforge/abilities/bauk/ICON_Bauk_Ultimate.webp",
-   "divinity_cost": 2150,
+   "divinity_cost": 2650,
    "damage_formula": [
-    "185%ATK",
-    "185%ATK",
-    "185%ATK"
+    "145%ATK",
+    "145%ATK",
+    "145%ATK"
    ],
-   "effects": [],
+   "effects": [
+    {
+     "effect_name": "Vanish",
+     "target": "Self",
+     "target_label": "Self",
+     "chance": 100,
+     "hits": 1,
+     "duration": 2,
+     "visibility": "Displayed"
+    },
+    {
+     "effect_name": "ACC Down I",
+     "target": "Single",
+     "target_label": "Target",
+     "chance": 30,
+     "hits": 1,
+     "duration": 2,
+     "visibility": "Displayed"
+    },
+    {
+     "effect_name": "RES Down I",
+     "target": "Single",
+     "target_label": "Target",
+     "chance": 30,
+     "hits": 1,
+     "duration": 2,
+     "visibility": "Displayed"
+    },
+    {
+     "effect_name": "FTH Down I",
+     "target": "Single",
+     "target_label": "Target",
+     "chance": 30,
+     "hits": 1,
+     "duration": 2,
+     "visibility": "Displayed"
+    },
+    {
+     "effect_name": "ACC Down I",
+     "target": "Single",
+     "target_label": "Target",
+     "chance": 30,
+     "hits": 1,
+     "duration": 2,
+     "visibility": "Displayed"
+    },
+    {
+     "effect_name": "RES Down I",
+     "target": "Single",
+     "target_label": "Target",
+     "chance": 30,
+     "hits": 1,
+     "duration": 2,
+     "visibility": "Displayed"
+    },
+    {
+     "effect_name": "FTH Down I",
+     "target": "Single",
+     "target_label": "Target",
+     "chance": 30,
+     "hits": 1,
+     "duration": 2,
+     "visibility": "Displayed"
+    },
+    {
+     "effect_name": "ACC Down I",
+     "target": "Single",
+     "target_label": "Target",
+     "chance": 30,
+     "hits": 1,
+     "duration": 2,
+     "visibility": "Displayed"
+    },
+    {
+     "effect_name": "RES Down I",
+     "target": "Single",
+     "target_label": "Target",
+     "chance": 30,
+     "hits": 1,
+     "duration": 2,
+     "visibility": "Displayed"
+    },
+    {
+     "effect_name": "FTH Down I",
+     "target": "Single",
+     "target_label": "Target",
+     "chance": 30,
+     "hits": 1,
+     "duration": 2,
+     "visibility": "Displayed"
+    },
+    {
+     "effect_name": "Despair",
+     "target": "Single",
+     "target_label": "Target",
+     "chance": 100,
+     "hits": 1,
+     "duration": 1,
+     "visibility": "Displayed"
+    }
+   ],
    "awakening_bonuses": []
   },
   {
    "id": 4,
    "type": "Imprint",
    "name": "Lurking Presence",
-   "description": "When this hero receives a Debuff, he has a 25% chance to retaliate against the attacker.",
+   "description": "When this hero is under [Vanish] and an enemy receives a Buff, this hero has a 50% chance to retaliate against that enemy using the Basic Ability. Can only occur once per turn.",
    "icon_url": "/godforge/abilities/bauk/ICON_Bauk_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

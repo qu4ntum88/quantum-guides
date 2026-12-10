@@ -172,8 +172,8 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "If this hero’s HP is below 50%, also heals for 20% of the damage inflicted.",
-   "skill_type": "Ultimate"
+   "description": "Will place [DEF Down II] on each target instead. If Lagertha is an ally, place [Intercept] on her for 2 turns.",
+   "skill_type": "Core"
   }
  ],
  "skills": [
@@ -181,40 +181,22 @@
    "id": 0,
    "type": "Basic",
    "name": "Frenzied Slash",
-   "description": "Attack 1 enemy 5%HP+50%ATK 3 times. Each hit has a 15% chance to place [Blunt I] on the target for 2 turns. If Lagertha is an ally, they also join the attack.",
+   "description": "Sacrifice 10% of this hero's Current HP, then attack 1 enemy 4%HP+45%ATK 3 times. Each hit decreases the target's DEF by 1% (stacking up to 15 times). If Lagertha is an ally, Lagertha also joins the attack.",
    "icon_url": "/godforge/abilities/ragnar_lothbrok/ICON_RagnarLothbrok_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "5%HP+50%ATK",
-    "5%HP+50%ATK",
-    "5%HP+50%ATK"
+    "4%HP+45%ATK",
+    "4%HP+45%ATK",
+    "4%HP+45%ATK"
    ],
    "effects": [
     {
-     "effect_name": "Blunt I",
-     "target": "Single",
-     "target_label": "Target",
-     "chance": 15,
+     "effect_name": "Sacrifice Health",
+     "target": "Self",
+     "target_label": "Self",
+     "chance": 100,
      "hits": 1,
-     "duration": 2,
-     "visibility": "Displayed"
-    },
-    {
-     "effect_name": "Blunt I",
-     "target": "Single",
-     "target_label": "Target",
-     "chance": 15,
-     "hits": 1,
-     "duration": 2,
-     "visibility": "Displayed"
-    },
-    {
-     "effect_name": "Blunt I",
-     "target": "Single",
-     "target_label": "Target",
-     "chance": 15,
-     "hits": 1,
-     "duration": 2,
+     "duration": 0,
      "visibility": "Displayed"
     }
    ],
@@ -224,11 +206,11 @@
    "id": 1,
    "type": "Core",
    "name": "Maelstrom of Steel",
-   "description": "Attack all enemies 10%HP+105%ATK with a 75% chance to place [DEF Down I] for 2 turns.",
+   "description": "Attack all enemies 9%HP+95%ATK, then has an 80% chance to place [DEF Down I] on each target for 2 turns.",
    "icon_url": "/godforge/abilities/ragnar_lothbrok/ICON_RagnarLothbrok_Core.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "10%HP+105%ATK"
+    "9%HP+95%ATK"
    ],
    "cooldown": 5,
    "effects": [
@@ -236,18 +218,42 @@
      "effect_name": "DEF Down I",
      "target": "AllEnemy",
      "target_label": "All Enemies",
-     "chance": 75,
+     "chance": 80,
+     "hits": 1,
+     "duration": 2,
+     "visibility": "Displayed"
+    },
+    {
+     "effect_name": "DEF Down II",
+     "target": "AllEnemy",
+     "target_label": "All Enemies",
+     "chance": 80,
+     "hits": 1,
+     "duration": 2,
+     "visibility": "Displayed"
+    },
+    {
+     "effect_name": "Intercept",
+     "target": "AllAlly",
+     "target_label": "All Allies",
+     "chance": 100,
      "hits": 1,
      "duration": 2,
      "visibility": "Displayed"
     }
    ],
-   "awakening_bonuses": []
+   "awakening_bonuses": [
+    {
+     "level": 5,
+     "description": "Will place DEF Down II on each target instead. If Lagertha is an ally, place Intercept on her for 2 turns.",
+     "upgrade_description": "Will place [DEF Down II] on each target instead. If Lagertha is an ally, place [Intercept] on her for 2 turns."
+    }
+   ]
   },
   {
    "id": 2,
    "type": "Leader Bonus",
-   "description": "15%CDMG in All Battles",
+   "description": "15% CDMG in All Battles",
    "icon_url": "/godforge/abilities/ragnar_lothbrok/ICON_Leader_CriticalDamage.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -258,10 +264,11 @@
    "id": 3,
    "type": "Passive",
    "name": "Warlord of Midgard",
-   "description": "Place [Shield] 15%HP on this hero when their HP falls below 50%.",
+   "description": "At the start of this hero's turn, gain [Shield] 30%HP.",
    "icon_url": "/godforge/abilities/ragnar_lothbrok/ICON_RagnarLothbrok_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
+   "cooldown": 3,
    "effects": [],
    "awakening_bonuses": []
   },
@@ -269,30 +276,25 @@
    "id": 4,
    "type": "Ultimate",
    "name": "Nordic Onslaught",
-   "description": "Attack 1 enemy 10%HP+100%ATK 2 times. Each hit destroys the target’s Max HP for 5% of the damage inflicted (up to 25% of the target’s Max HP).",
+   "description": "Attack 1 enemy 9%HP+95%ATK 2 times. Each hit destroys an amount of the MAX HP of the target equal to 10% of the damage inflicted. Cannot destroy more than 25% of the MAX HP of the target. Reset the cooldown of this hero's Passive Ability if this hero defeats an enemy.",
    "icon_url": "/godforge/abilities/ragnar_lothbrok/ICON_RagnarLothbrok_Ultimate.webp",
    "divinity_cost": 2700,
    "damage_formula": [
-    "10%HP+100%ATK",
-    "10%HP+100%ATK"
+    "9%HP+95%ATK",
+    "9%HP+95%ATK"
    ],
    "effects": [],
-   "awakening_bonuses": [
-    {
-     "level": 5,
-     "description": "If this hero’s HP is below 50%, also heals for 20% of the damage inflicted.",
-     "upgrade_description": "If this hero’s HP is below 50%, also heals for 20% of the damage inflicted."
-    }
-   ]
+   "awakening_bonuses": []
   },
   {
    "id": 5,
    "type": "Imprint",
    "name": "Warlord of Midgard",
-   "description": "Place 15%HP on this hero when their HP falls below 25%.",
+   "description": "At the start of this hero's turn, gain [Shield] 30%HP.",
    "icon_url": "/godforge/abilities/ragnar_lothbrok/ICON_RagnarLothbrok_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
+   "cooldown": 3,
    "effects": [],
    "awakening_bonuses": []
   }

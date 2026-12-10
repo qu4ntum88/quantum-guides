@@ -154,7 +154,7 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "Place [Phoenix] on all allies instead.",
+   "description": "When an ally is defeated, activate this ultimate without consuming Divinity. Can only occur once per wave.",
    "skill_type": "Ultimate"
   }
  ],
@@ -235,7 +235,7 @@
    "id": 3,
    "type": "Passive",
    "name": "Harvest Cycle",
-   "description": "When any enemy is defeated, heal 1500%FTH all allies and increase their Turn Meter by 20%.",
+   "description": "When any enemy is defeated, heal 700%FTH all allies and increase their Turn Meter by 10%. Can only occur once per turn.",
    "icon_url": "/godforge/abilities/mokosh/ICON_Mokosh_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -252,20 +252,11 @@
    "id": 4,
    "type": "Ultimate",
    "name": "Guardian Mother",
-   "description": "Revive 1 defeated ally with 30% HP and 30% Turn Meter and place [Phoenix] on the target for 1 turn.",
+   "description": "Revive 1 random defeated ally with 30% HP and 30% Turn Meter, then place [Phoenix] on all allies for 1 turn.",
    "icon_url": "/godforge/abilities/mokosh/ICON_Mokosh_Ultimate.webp",
    "divinity_cost": 3275,
    "damage_formula": [],
    "effects": [
-    {
-     "effect_name": "Phoenix",
-     "target": "Single",
-     "target_label": "Target",
-     "chance": 100,
-     "hits": 1,
-     "duration": 1,
-     "visibility": "Displayed"
-    },
     {
      "effect_name": "Phoenix",
      "target": "AllAlly",
@@ -279,8 +270,8 @@
    "awakening_bonuses": [
     {
      "level": 5,
-     "description": "Place Phoenix on all allies instead.",
-     "upgrade_description": "Place [Phoenix] on all allies instead."
+     "description": "When an ally is defeated, activate this ultimate without consuming Divinity. Can only occur once per wave.",
+     "upgrade_description": "When an ally is defeated, activate this ultimate without consuming Divinity. Can only occur once per wave."
     }
    ]
   },
@@ -288,7 +279,7 @@
    "id": 5,
    "type": "Imprint",
    "name": "Harvest Cycle",
-   "description": "When any enemy is defeated, heal 1500%FTH this hero and increase Turn Meter by 10%.",
+   "description": "When any enemy is defeated, heal 700%FTH all allies and increase their Turn Meter by 10%. Can only occur once per turn.",
    "icon_url": "/godforge/abilities/mokosh/ICON_Mokosh_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

@@ -124,8 +124,8 @@
   {
    "level": 3,
    "type": "Ability",
-   "description": "Also heal 100%DEF this hero.",
-   "skill_type": "Passive"
+   "description": "Will place [ATK Down II] on all enemies instead.",
+   "skill_type": "Basic"
   },
   {
    "level": 4,
@@ -154,7 +154,7 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "Place [Stalwart] on all allies for 2 turns.",
+   "description": "Place [Stalwart] on all allies for  2 turns.",
    "skill_type": "Ultimate"
   }
  ],
@@ -163,12 +163,12 @@
    "id": 0,
    "type": "Basic",
    "name": "Titan Smash",
-   "description": "Attack 1 enemy 95%DEF+85%ATK 2 times with a 50% chance to place [ATK Down II] on the target for 2 turns.",
+   "description": "Attack 1 enemy 90%DEF+75%ATK 2 times, then has a 50% chance to place [ATK Down II] on the target for 2 turns.",
    "icon_url": "/godforge/abilities/gogmagog/ICON_Gogmagog_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "95%DEF+85%ATK",
-    "95%DEF+85%ATK"
+    "90%DEF+75%ATK",
+    "90%DEF+75%ATK"
    ],
    "effects": [
     {
@@ -179,19 +179,34 @@
      "hits": 1,
      "duration": 2,
      "visibility": "Displayed"
+    },
+    {
+     "effect_name": "ATK Down II",
+     "target": "AllEnemy",
+     "target_label": "All Enemies",
+     "chance": 50,
+     "hits": 1,
+     "duration": 2,
+     "visibility": "Displayed"
     }
    ],
-   "awakening_bonuses": []
+   "awakening_bonuses": [
+    {
+     "level": 3,
+     "description": "Will place ATK Down II on all enemies instead.",
+     "upgrade_description": "Will place [ATK Down II] on all enemies instead."
+    }
+   ]
   },
   {
    "id": 1,
    "type": "Core",
    "name": "Rockbreaker",
-   "description": "Attack 1 enemy 250%DEF+220%ATK with a 75% chance to place [Blunt II] on the target for 2 turns.",
+   "description": "Attack 1 enemy 235%DEF+190%ATK, then has a 75% chance to place [Blunt II] on the target for 2 turns.",
    "icon_url": "/godforge/abilities/gogmagog/ICON_Gogmagog_Core.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "250%DEF+220%ATK"
+    "235%DEF+190%ATK"
    ],
    "cooldown": 4,
    "effects": [
@@ -216,13 +231,7 @@
    "divinity_cost": null,
    "damage_formula": [],
    "effects": [],
-   "awakening_bonuses": [
-    {
-     "level": 3,
-     "description": "Also heal 100%DEF this hero.",
-     "upgrade_description": "Also heal 100%DEF this hero."
-    }
-   ]
+   "awakening_bonuses": []
   },
   {
    "id": 3,
@@ -264,8 +273,8 @@
    "awakening_bonuses": [
     {
      "level": 5,
-     "description": "Place Stalwart on all allies for 2 turns.",
-     "upgrade_description": "Place [Stalwart] on all allies for 2 turns."
+     "description": "Place Stalwart on all allies for  2 turns.",
+     "upgrade_description": "Place [Stalwart] on all allies for  2 turns."
     }
    ]
   },
@@ -273,7 +282,7 @@
    "id": 4,
    "type": "Imprint",
    "name": "Colossal Resilience",
-   "description": "When damage is inflicted on this hero, increase this hero's DEF and RES by 3% (up to 5 stacks).",
+   "description": "When damage is inflicted on this hero, increase this hero's DEF and RES by 6% (up to 5 stacks).",
    "icon_url": "/godforge/abilities/gogmagog/ICON_Gogmagog_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

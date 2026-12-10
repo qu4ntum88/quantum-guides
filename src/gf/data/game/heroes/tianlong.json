@@ -108,8 +108,8 @@
   {
    "level": 1,
    "type": "Ability",
-   "description": "Also resets the cooldown of this hero’s Core Ability.",
-   "skill_type": "Ultimate"
+   "description": "Also place [Stun] on the target for 1 turn.",
+   "skill_type": "Basic"
   },
   {
    "level": 2,
@@ -138,8 +138,8 @@
   {
    "level": 3,
    "type": "Ability",
-   "description": "When an ally [Intercept] expires, place [Intercept] on them for 1 turn.",
-   "skill_type": "Core"
+   "description": "Also decrease the Divinity Cost of each ally by 5% (stacking up to 4 times).",
+   "skill_type": "Ultimate"
   },
   {
    "level": 4,
@@ -164,6 +164,12 @@
    "stat": "weapon_mult",
    "multiplier": 0.25,
    "flat_bonus": 0
+  },
+  {
+   "level": 5,
+   "type": "Ability",
+   "description": "Damage from [Intercept] will always be a Glancing Hit.",
+   "skill_type": "Passive"
   }
  ],
  "skills": [
@@ -171,7 +177,7 @@
    "id": 0,
    "type": "Basic",
    "name": "Dragon's Edict",
-   "description": "Attack 1 enemy 175%DEF+150%ATK with a 75% chance to place [ATK Down II] on the target for 2 turns.",
+   "description": "Attack 1 enemy 175%DEF+150%ATK, then has a 75% chance to place [ATK Down II] and [Blunt II] on the target for 2 turns.",
    "icon_url": "/godforge/abilities/tianlong/ICON_Tianlong_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
@@ -186,15 +192,39 @@
      "hits": 1,
      "duration": 2,
      "visibility": "Displayed"
+    },
+    {
+     "effect_name": "Blunt II",
+     "target": "Single",
+     "target_label": "Target",
+     "chance": 75,
+     "hits": 1,
+     "duration": 2,
+     "visibility": "Displayed"
+    },
+    {
+     "effect_name": "Stun",
+     "target": "Single",
+     "target_label": "Target",
+     "chance": 100,
+     "hits": 1,
+     "duration": 1,
+     "visibility": "Displayed"
     }
    ],
-   "awakening_bonuses": []
+   "awakening_bonuses": [
+    {
+     "level": 1,
+     "description": "Also place Stun on the target for 1 turn.",
+     "upgrade_description": "Also place [Stun] on the target for 1 turn."
+    }
+   ]
   },
   {
    "id": 1,
    "type": "Core",
    "name": "Aerial Aegis",
-   "description": "Place [Immortal] on this hero for 2 turns then, and place [Intercept] on all allies except this hero for 2 turns. If an ally already has [Intercept], increase the duration by 1 turn instead.",
+   "description": "Place [Immortal] on this hero for 2 turns, then place [Intercept] on all allies except this hero for 2 turns. Also place [Stalwart] on all allies for 2 turns.",
    "icon_url": "/godforge/abilities/tianlong/ICON_Tianlong_Core.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -217,15 +247,18 @@
      "hits": 1,
      "duration": 2,
      "visibility": "Displayed"
+    },
+    {
+     "effect_name": "Stalwart",
+     "target": "AllAlly",
+     "target_label": "All Allies",
+     "chance": 100,
+     "hits": 1,
+     "duration": 2,
+     "visibility": "Displayed"
     }
    ],
-   "awakening_bonuses": [
-    {
-     "level": 3,
-     "description": "When an ally Intercept expires, place Intercept on them for 1 turn.",
-     "upgrade_description": "When an ally [Intercept] expires, place [Intercept] on them for 1 turn."
-    }
-   ]
+   "awakening_bonuses": []
   },
   {
    "id": 2,
@@ -241,29 +274,54 @@
    "id": 3,
    "type": "Passive",
    "name": "Skybound Ward",
-   "description": "When damaged by [Intercept], heal 100%DEF the attacked ally and place [Barrier] 50%DEF on this hero.",
+   "description": "At the start of this hero's turn, heal 10%HP each ally under [Intercept], then, grant [Barrier] 100%DEF to that ally.",
    "icon_url": "/godforge/abilities/tianlong/ICON_Tianlong_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
    "effects": [],
-   "awakening_bonuses": []
+   "awakening_bonuses": [
+    {
+     "level": 5,
+     "description": "Damage from Intercept will always be a Glancing Hit.",
+     "upgrade_description": "Damage from [Intercept] will always be a Glancing Hit."
+    }
+   ]
   },
   {
    "id": 4,
    "type": "Ultimate",
    "name": "Mandate of Heaven",
-   "description": "Remove all Debuffs from all allies, and attack all enemies 245%DEF+215%ATK. Also increase the DEF of all allies by 10% (stacking up to 3 times), and increase the duration of [Intercept] on all allies by 1 turn.",
+   "description": "Remove all Debuff from all allies, then attack all enemies 145%DEF+120%ATK. Also place Block Debuff and [Retaliate] on each ally for 2 turns. Increase the DEF of each ally under [Intercept] by 5% (stacking up to 6 times).",
    "icon_url": "/godforge/abilities/tianlong/ICON_Tianlong_Ultimate.webp",
-   "divinity_cost": 3375,
+   "divinity_cost": 3400,
    "damage_formula": [
-    "245%DEF+215%ATK"
+    "145%DEF+120%ATK"
    ],
-   "effects": [],
+   "effects": [
+    {
+     "effect_name": "Block Debuff",
+     "target": "AllAlly",
+     "target_label": "All Allies",
+     "chance": 100,
+     "hits": 1,
+     "duration": 2,
+     "visibility": "Displayed"
+    },
+    {
+     "effect_name": "Retaliate",
+     "target": "AllAlly",
+     "target_label": "All Allies",
+     "chance": 100,
+     "hits": 1,
+     "duration": 2,
+     "visibility": "Displayed"
+    }
+   ],
    "awakening_bonuses": [
     {
-     "level": 1,
-     "description": "Also resets the cooldown of this hero’s Core Ability.",
-     "upgrade_description": "Also resets the cooldown of this hero’s Core Ability."
+     "level": 3,
+     "description": "Also decrease the Divinity Cost of each ally by 5% (stacking up to 4 times).",
+     "upgrade_description": "Also decrease the Divinity Cost of each ally by 5% (stacking up to 4 times)."
     }
    ]
   },
@@ -271,7 +329,7 @@
    "id": 5,
    "type": "Imprint",
    "name": "Skybound Ward",
-   "description": "When damaged by [Intercept], heal 50%DEF the attacked ally and place [Barrier] 50%DEF on this hero.",
+   "description": "At the start of this hero's turn, heal 10%HP each ally under [Intercept], then, grant [Barrier] 100%DEF to that ally.",
    "icon_url": "/godforge/abilities/tianlong/ICON_Tianlong_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

@@ -131,14 +131,14 @@
    "level": 2,
    "type": "Stat",
    "description": null,
-   "stat": "dmg_mult",
+   "stat": "heal_mult",
    "multiplier": 0.3,
    "flat_bonus": 0
   },
   {
    "level": 3,
    "type": "Ability",
-   "description": "Stacks up to 20 times.",
+   "description": "Also, Increase each ally's Healing Gain, Turn Meter Gain and Divinity Gain by 2% (stacking up to 10 times).",
    "skill_type": "Basic"
   },
   {
@@ -177,18 +177,18 @@
    "id": 0,
    "type": "Basic",
    "name": "Invigorating Mist",
-   "description": "Attack 1 enemy 345%ATK+50%FTH and reduce the Divinity Cost of each ally by 15 (stacking up to 10 times).",
+   "description": "Attack 1 enemy 290%ATK+50%FTH, then heal 10%HP all allies.",
    "icon_url": "/godforge/abilities/viviane/ICON_Viviane_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "345%ATK"
+    "290%ATK"
    ],
    "effects": [],
    "awakening_bonuses": [
     {
      "level": 3,
-     "description": "Stacks up to 20 times.",
-     "upgrade_description": "Stacks up to 20 times."
+     "description": "Also, Increase each ally's Healing Gain, Turn Meter Gain and Divinity Gain by 2% (stacking up to 10 times).",
+     "upgrade_description": "Also, Increase each ally's Healing Gain, Turn Meter Gain and Divinity Gain by 2% (stacking up to 10 times)."
     }
    ]
   },
@@ -196,7 +196,7 @@
    "id": 1,
    "type": "Core",
    "name": "Aqueous Benediction",
-   "description": "Place [ATK Up II] and [DEF Up II] on all allies for 2 turns then increase the duration of all buff on all allies by 1 turn.",
+   "description": "Place [ATK Up II] and [DEF Up II] on all allies for 2 turns, then increase the duration of all Buff on all allies by 1 turn.",
    "icon_url": "/godforge/abilities/viviane/ICON_Viviane_Core.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -252,7 +252,7 @@
    "id": 3,
    "type": "Passive",
    "name": "Blessing of the Lake",
-   "description": "Allies inflict 20% increased damage with their Basic Abilities. This is doubled when joining attacks.",
+   "description": "Each ally inflicts 20% increased damage with the Basic Ability.",
    "icon_url": "/godforge/abilities/viviane/ICON_Viviane_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -269,11 +269,11 @@
    "id": 4,
    "type": "Ultimate",
    "name": "Melody of Avalon",
-   "description": "Remove all Disable from all allies. Also, remove all Debuff on allies from Avalon then attack 1 enemy 495%ATK+50%FTH with all allies joining the attack. If the target is defeated, increase the Turn Meter of all allies by 20%.",
+   "description": "Remove all Disable from all allies. Also remove all Debuff on allies from Avalon, then attack 1 enemy 415%ATK+50%FTH with all allies joining the attack. Increase the Turn Meter of all allies by 20% if that target is defeated.",
    "icon_url": "/godforge/abilities/viviane/ICON_Viviane_Ultimate.webp",
    "divinity_cost": 3725,
    "damage_formula": [
-    "495%ATK"
+    "415%ATK"
    ],
    "effects": [],
    "awakening_bonuses": []
@@ -282,7 +282,7 @@
    "id": 5,
    "type": "Imprint",
    "name": "Blessing of the Lake",
-   "description": "This hero inflicts 10% increased damage with their Basic Abilities. This is doubled when joining attacks.",
+   "description": "Each ally inflicts 20% increased damage with the Basic Ability.",
    "icon_url": "/godforge/abilities/viviane/ICON_Viviane_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

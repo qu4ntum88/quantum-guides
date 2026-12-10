@@ -110,11 +110,11 @@
    "id": 0,
    "type": "Basic",
    "name": "Heavy Swing",
-   "description": "Attack 1 enemy 10%HP+105%ATK with a 25% chance to place [Stun] on the target for 1 turn.",
+   "description": "Attack 1 enemy 9%HP+110%ATK, then has a 25% chance to place [Taunt] on the target for 1 turn. The [Taunt] cannot be removed or resisted if this hero's HP is below 50%.",
    "icon_url": "/godforge/abilities/yamawaro/ICON_Yamawaro_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "10%HP+105%ATK"
+    "9%HP+110%ATK"
    ],
    "effects": [
     {
@@ -142,11 +142,11 @@
    "id": 1,
    "type": "Ultimate",
    "name": "Equinox Slam",
-   "description": "Attack all enemies 10%HP+90%ATK with a 25% chance to place [ACC Down I] for 1 turn.",
+   "description": "Attack all enemies 7%HP+90%ATK, then has a 25% chance to place [ACC Down I] on each target for 2 turns.",
    "icon_url": "/godforge/abilities/yamawaro/ICON_Yamawaro_Ultimate.webp",
    "divinity_cost": 2825,
    "damage_formula": [
-    "10%HP+90%ATK"
+    "7%HP+90%ATK"
    ],
    "effects": [
     {
@@ -155,7 +155,7 @@
      "target_label": "All Enemies",
      "chance": 25,
      "hits": 1,
-     "duration": 1,
+     "duration": 2,
      "visibility": "Displayed"
     }
    ],

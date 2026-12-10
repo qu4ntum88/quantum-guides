@@ -124,7 +124,7 @@
   {
    "level": 3,
    "type": "Ability",
-   "description": "Also place [Shield] 15%HP on all allies.",
+   "description": "Also grant [Shield] 15%HP to all allies.",
    "skill_type": "Ultimate"
   },
   {
@@ -163,11 +163,11 @@
    "id": 0,
    "type": "Basic",
    "name": "Power Lance",
-   "description": "Attack 1 enemy 155%DEF+165%ATK. Has a 50% chance to place [ATK Down II] on the target for 2 turns.",
+   "description": "Attack 1 enemy 170%DEF+130%ATK with a 50% chance to place [ATK Down II] on the target for 2 turns.",
    "icon_url": "/godforge/abilities/brynhild/ICON_Brynhild_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "155%DEF+165%ATK"
+    "170%DEF+130%ATK"
    ],
    "effects": [
     {
@@ -186,7 +186,7 @@
    "id": 1,
    "type": "Core",
    "name": "Reading the Runes",
-   "description": "Place Def Up II for 2 turns on all allies, then place [Intercept] on the ally with the lowest HP for 2 turns.",
+   "description": "Place [DEF Up II] on all allies for 2 turns, then place [Intercept] on the ally with the lowest HP for 2 turns.",
    "icon_url": "/godforge/abilities/brynhild/ICON_Brynhild_Core.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -198,7 +198,7 @@
      "target_label": "All Allies",
      "chance": 100,
      "hits": 1,
-     "duration": 3,
+     "duration": 2,
      "visibility": "Displayed"
     },
     {
@@ -207,7 +207,7 @@
      "target_label": "AllyWithLeastStatExceptSelf",
      "chance": 100,
      "hits": 1,
-     "duration": 1,
+     "duration": 2,
      "visibility": "Displayed"
     },
     {
@@ -216,7 +216,7 @@
      "target_label": "AllAlliesExceptSelf",
      "chance": 100,
      "hits": 1,
-     "duration": 1,
+     "duration": 2,
      "visibility": "Displayed"
     }
    ],
@@ -242,7 +242,7 @@
    "id": 3,
    "type": "Passive",
    "name": "Valkyrie's Aegis",
-   "description": "When an ally's HP falls below 50%, place [Shield] 20%HP on them.",
+   "description": "When an ally's HP falls below 50%, grant [Shield] 20%HP to that ally.",
    "icon_url": "/godforge/abilities/brynhild/ICON_Brynhild_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -253,9 +253,9 @@
    "id": 4,
    "type": "Ultimate",
    "name": "Ring of Flames",
-   "description": "Remove all Disables from this hero, then place [Radiance II] on all allies for 2 turns. Can be used while under a Disable.",
+   "description": "Remove all Disable from this hero, then place [Radiance II] on all allies for 2 turns. This ability can be used while under a Disable.",
    "icon_url": "/godforge/abilities/brynhild/ICON_Brynhild_Ultimate.webp",
-   "divinity_cost": 1700,
+   "divinity_cost": 2100,
    "damage_formula": [],
    "effects": [
     {
@@ -264,15 +264,15 @@
      "target_label": "All Allies",
      "chance": 100,
      "hits": 1,
-     "duration": 3,
+     "duration": 2,
      "visibility": "Displayed"
     }
    ],
    "awakening_bonuses": [
     {
      "level": 3,
-     "description": "Also place Shield 15%HP on all allies.",
-     "upgrade_description": "Also place [Shield] 15%HP on all allies."
+     "description": "Also grant Shield 15%HP to all allies.",
+     "upgrade_description": "Also grant [Shield] 15%HP to all allies."
     }
    ]
   },
@@ -280,7 +280,7 @@
    "id": 5,
    "type": "Imprint",
    "name": "Valkyrie's Aegis",
-   "description": "When this hero's HP falls below 50%, place [Shield] 10%HP on them.",
+   "description": "When an ally's HP falls below 50%, grant [Shield] 20%HP to that ally.",
    "icon_url": "/godforge/abilities/brynhild/ICON_Brynhild_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

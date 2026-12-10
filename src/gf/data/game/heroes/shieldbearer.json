@@ -210,7 +210,8 @@
    "icon_url": null,
    "divinity_cost": null,
    "damage_formula": [
-    "215%DEF+170%ATK"
+    "215%DEF+170%ATK",
+    "175%ATK"
    ],
    "cooldown": 4,
    "effects": [
@@ -218,6 +219,15 @@
      "effect_name": "Block Debuff",
      "target": "RandomAllyAlive",
      "target_label": "RandomAllyAlive",
+     "chance": 100,
+     "hits": 1,
+     "duration": 2,
+     "visibility": "Displayed"
+    },
+    {
+     "effect_name": "FTH Up II",
+     "target": "Self",
+     "target_label": "Self",
      "chance": 100,
      "hits": 1,
      "duration": 2,

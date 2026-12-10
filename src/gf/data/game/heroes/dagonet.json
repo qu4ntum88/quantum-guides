@@ -172,7 +172,7 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "If an enemy has no Buff at the end of their turn has a 50% to attack the enemy with the Basic Ability.",
+   "description": "When an enemy gains an Extra Turn, steal 1 random Buff from that enemy.",
    "skill_type": "Passive"
   }
  ],
@@ -181,20 +181,30 @@
    "id": 0,
    "type": "Basic",
    "name": "Opportunity Knocks",
-   "description": "Attack 1 enemy 305%ATK with a 50% chance to place either [Lock Core] or [Lock Ultimate] on the target for 1 turn.",
+   "description": "Attack 1 enemy 340%ATK, then has a 50% chance to place [Lock Core] on the target for 1 turn. If [Lock Core] is not placed, decrease the target's Turn Meter by 10%.",
    "icon_url": "/godforge/abilities/dagonet/ICON_Dagonet_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "305%ATK"
+    "340%ATK"
    ],
-   "effects": [],
+   "effects": [
+    {
+     "effect_name": "Lock Core",
+     "target": "Single",
+     "target_label": "Target",
+     "chance": 50,
+     "hits": 1,
+     "duration": 1,
+     "visibility": "Displayed"
+    }
+   ],
    "awakening_bonuses": []
   },
   {
    "id": 1,
    "type": "Core",
    "name": "Disappearing Act",
-   "description": "Place [Vanish] on this hero for 2 turns, then has a 75% chance to place [DEF Down I] on all enemies for 2 turns.",
+   "description": "Place [Vanish] on this hero for 2 turns, then has a 75% chance to place [DEF Down II] on each enemy for 2 turns.",
    "icon_url": "/godforge/abilities/dagonet/ICON_Dagonet_Core.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -210,7 +220,7 @@
      "visibility": "Displayed"
     },
     {
-     "effect_name": "DEF Down I",
+     "effect_name": "DEF Down II",
      "target": "AllEnemy",
      "target_label": "All Enemies",
      "chance": 75,
@@ -224,30 +234,31 @@
   {
    "id": 2,
    "type": "Passive",
-   "name": "Fools Courage",
-   "description": "When an enemy Buff activates or is removed, decrease 10% of their Turn Meter. When an enemy Debuff expires or is removed, decrease 10% of their Divinity.",
+   "name": "Fool's Courage",
+   "description": "When an ally gains an Extra Turn, also gain an Instant Turn.",
    "icon_url": "/godforge/abilities/dagonet/ICON_Dagonet_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
+   "cooldown": 3,
    "effects": [],
    "awakening_bonuses": [
     {
      "level": 5,
-     "description": "If an enemy has no Buff at the end of their turn has a 50% to attack the enemy with the Basic Ability.",
-     "upgrade_description": "If an enemy has no Buff at the end of their turn has a 50% to attack the enemy with the Basic Ability."
+     "description": "When an enemy gains an Extra Turn, steal 1 random Buff from that enemy.",
+     "upgrade_description": "When an enemy gains an Extra Turn, steal 1 random Buff from that enemy."
     }
    ]
   },
   {
    "id": 3,
    "type": "Ultimate",
-   "name": "Jester Dance",
-   "description": "Attack 1 enemy 435%ATK, then attack 435%ATK each enemy under DEF Down. Each hit has a 50% chance to steal 1 random Buff from the target.",
+   "name": "Jester's Dance",
+   "description": "Attack 1 enemy 200%ATK, then attack 165% ATK each enemy under DEF Down. Each hit has a 50% chance to remove 1 random Buff from that target.",
    "icon_url": "/godforge/abilities/dagonet/ICON_Dagonet_Ultimate.webp",
    "divinity_cost": 2375,
    "damage_formula": [
-    "435%ATK",
-    "435%ATK"
+    "200%ATK",
+    "165%ATK"
    ],
    "effects": [],
    "awakening_bonuses": []
@@ -255,11 +266,12 @@
   {
    "id": 4,
    "type": "Imprint",
-   "name": "Fools Courage",
-   "description": "When an enemy Buff expires or is removed, decrease 5% of their Turn Meter. When an enemy Debuff expires or is removed, decrease 5% of their Divinity.",
+   "name": "Fool's Courage",
+   "description": "When an ally gains an Extra Turn, also gain an Instant Turn.",
    "icon_url": "/godforge/abilities/dagonet/ICON_Dagonet_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
+   "cooldown": 3,
    "effects": [],
    "awakening_bonuses": []
   }

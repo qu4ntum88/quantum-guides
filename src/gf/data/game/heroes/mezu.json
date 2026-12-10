@@ -163,11 +163,11 @@
    "id": 0,
    "type": "Basic",
    "name": "Punishing Lash",
-   "description": "Attack all enemies 5%HP+70%ATK with a 50% to place [Curse II] on each target for 2 turns.",
+   "description": "Attack all enemies 7%HP+70%ATK with a 50% to place [Curse II] on each target for 2 turns.",
    "icon_url": "/godforge/abilities/mezu/ICON_Mezu_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "5%HP+70%ATK"
+    "7%HP+70%ATK"
    ],
    "effects": [
     {
@@ -192,13 +192,13 @@
    "id": 1,
    "type": "Core",
    "name": "Strip Flesh",
-   "description": "Attack 1 enemy 5%HP+70%ATK 3 times. Before attacking, has a 50% chance to place [Drain II] on the target for 2 turns. If Gozu is an ally, he joins in the attack with his Core Ability.",
+   "description": "Attack 1 enemy 7%HP+70%ATK 3 times. Before attacking, has a 50% chance to place [Drain II] on the target for 2 turns. If Gozu is an ally, he joins in the attack with his Core Ability.",
    "icon_url": "/godforge/abilities/mezu/ICON_Mezu_Core.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "5%HP+70%ATK",
-    "5%HP+70%ATK",
-    "5%HP+70%ATK"
+    "7%HP+70%ATK",
+    "7%HP+70%ATK",
+    "7%HP+70%ATK"
    ],
    "cooldown": 4,
    "effects": [
@@ -218,7 +218,7 @@
    "id": 2,
    "type": "Passive",
    "name": "Gate Guardian",
-   "description": "When an enemy under Drain is defeated, increase the DEF of all allies by 8% (up to 3 times). The stat gains carry over waves.",
+   "description": "When an enemy under Drain is defeated, increase the DEF of all allies by 4% (up to 3 times). The stat gains carry over waves.",
    "icon_url": "/godforge/abilities/mezu/ICON_Mezu_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -229,47 +229,17 @@
    "id": 3,
    "type": "Ultimate",
    "name": "Execute Sentencing",
-   "description": "Attack 5%HP+55%ATK 4 times at random. Each hit has an 80% chance to place [Taunt] on the target for 2 turns and decrease the target’s ATK by 3% (stacking up to 10 times). If Gozu is an ally, each hit also increases their ACC by 10 (stacking up to 10 times).",
+   "description": "Attack all enemies 10%HP+100%ATK, then has a 80% chance to place [Taunt] on the target for 1 turn. Also decrease the target's ATK by 3% (stacking up to 5 times). If Gozu is an ally, each hit also increases Gozu's ACC by 10 (stacking up to 5 times).",
    "icon_url": "/godforge/abilities/mezu/ICON_Mezu_Ultimate.webp",
    "divinity_cost": 3725,
    "damage_formula": [
-    "5%HP+55%ATK",
-    "5%HP+55%ATK",
-    "5%HP+55%ATK",
-    "5%HP+55%ATK"
+    "10%HP+100%ATK"
    ],
    "effects": [
     {
      "effect_name": "Taunt",
-     "target": "Single",
-     "target_label": "Target",
-     "chance": 80,
-     "hits": 1,
-     "duration": 2,
-     "visibility": "Displayed"
-    },
-    {
-     "effect_name": "Taunt",
-     "target": "Single",
-     "target_label": "Target",
-     "chance": 80,
-     "hits": 1,
-     "duration": 2,
-     "visibility": "Displayed"
-    },
-    {
-     "effect_name": "Taunt",
-     "target": "Single",
-     "target_label": "Target",
-     "chance": 80,
-     "hits": 1,
-     "duration": 2,
-     "visibility": "Displayed"
-    },
-    {
-     "effect_name": "Taunt",
-     "target": "Single",
-     "target_label": "Target",
+     "target": "AllEnemy",
+     "target_label": "All Enemies",
      "chance": 80,
      "hits": 1,
      "duration": 2,
@@ -288,7 +258,7 @@
    "id": 4,
    "type": "Imprint",
    "name": "Gate Guardian",
-   "description": "When an enemy under Drain is defeated, increase the DEF of this hero by 4% (up to 3 times). The stat gains carry over waves.",
+   "description": "When an enemy under Drain is defeated, increase the DEF of all allies by 4% (up to 3 times). The stat gains carry over waves.",
    "icon_url": "/godforge/abilities/mezu/ICON_Mezu_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

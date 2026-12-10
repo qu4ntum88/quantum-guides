@@ -172,7 +172,7 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "If the target is under Blaze, place [Curse I] on all enemies instead.",
+   "description": "Also, if the target is under Blaze, place [Hex I] on all enemies instead.",
    "skill_type": "Basic"
   }
  ],
@@ -181,15 +181,15 @@
    "id": 0,
    "type": "Basic",
    "name": "Blade Kick",
-   "description": "Attack 1 enemy 380%ATK with a 50% chance to place [Curse I] on the target for 2 turns. If the target is under Blaze, also increase the duration of Blaze by 1 turn.",
+   "description": "Attack 1 enemy 355%ATK, then has a 50% chance to place [Hex I] on the target for 2 turns. Also increase the duration of Blaze by 1 turn if the target is under Blaze.",
    "icon_url": "/godforge/abilities/akuma/ICON_Akuma_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "380%ATK"
+    "355%ATK"
    ],
    "effects": [
     {
-     "effect_name": "Curse I",
+     "effect_name": "Hex I",
      "target": "Single",
      "target_label": "Target",
      "chance": 50,
@@ -198,7 +198,7 @@
      "visibility": "Displayed"
     },
     {
-     "effect_name": "Curse I",
+     "effect_name": "Hex I",
      "target": "AllEnemy",
      "target_label": "All Enemies",
      "chance": 50,
@@ -210,8 +210,8 @@
    "awakening_bonuses": [
     {
      "level": 5,
-     "description": "If the target is under Blaze, place Curse I on all enemies instead.",
-     "upgrade_description": "If the target is under Blaze, place [Curse I] on all enemies instead."
+     "description": "Also, if the target is under Blaze, place Hex I on all enemies instead.",
+     "upgrade_description": "Also, if the target is under Blaze, place [Hex I] on all enemies instead."
     }
    ]
   },
@@ -219,11 +219,11 @@
    "id": 1,
    "type": "Core",
    "name": "Adamant Flame",
-   "description": "Attack all enemies 310%ATK with a 75% chance to place [Blaze I] on each target for 2 turns. If the target is under Vulnerable, place [Blaze II] instead.",
+   "description": "Attack all enemies 290%ATK, then has a 75% chance to place [Blaze I] on each target for 2 turns. Place [Blaze II] on each target instead if that target is under Vulnerable.",
    "icon_url": "/godforge/abilities/akuma/ICON_Akuma_Core.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "310%ATK"
+    "290%ATK"
    ],
    "cooldown": 5,
    "effects": [
@@ -252,7 +252,7 @@
    "id": 2,
    "type": "Passive",
    "name": "Sip of Calamity",
-   "description": "Whenever an enemy is inflicted with Blaze damage, this hero steals 5% of the target’s Current HP. Can occur once per hero turn.",
+   "description": "Whenever an enemy is inflicted with Blaze damage, steal 5% of the target's Current HP. Can only occur once per turn.",
    "icon_url": "/godforge/abilities/akuma/ICON_Akuma_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -262,12 +262,12 @@
   {
    "id": 3,
    "type": "Ultimate",
-   "name": "Empyrean’s End",
-   "description": "Attack 1 enemy 545%ATK. Ignore 2% of the target’s DEF for each Debuff the target is under.",
+   "name": "Empyrean's End",
+   "description": "Attack 1 enemy 510%ATK. Ignore 2% of the target's DEF for each Debuff the target is under.",
    "icon_url": "/godforge/abilities/akuma/ICON_Akuma_Ultimate.webp",
    "divinity_cost": 1800,
    "damage_formula": [
-    "545%ATK"
+    "510%ATK"
    ],
    "effects": [],
    "awakening_bonuses": []
@@ -276,7 +276,7 @@
    "id": 4,
    "type": "Imprint",
    "name": "Sip of Calamity",
-   "description": "Whenever an enemy is inflicted with Blaze damage, this hero steals 2.5% of the target’s Current HP. Can occur once per hero turn.",
+   "description": "Whenever an enemy is inflicted with Blaze damage, steal 5% of the target's Current HP. Can only occur once per turn.",
    "icon_url": "/godforge/abilities/akuma/ICON_Akuma_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

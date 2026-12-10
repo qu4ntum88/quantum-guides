@@ -108,7 +108,7 @@
   {
    "level": 1,
    "type": "Ability",
-   "description": "Place [ACC Up II] and [Immortal] for 2 turns on this hero before attacking.",
+   "description": "Before attacking, place [ACC Up II] and [Immortal] on this hero for 2 turns.",
    "skill_type": "Core"
   },
   {
@@ -138,7 +138,7 @@
   {
    "level": 3,
    "type": "Ability",
-   "description": "Also increase this hero’s ATK 2% (Max 25 Stacks) for successful [Ricochet].",
+   "description": "Also increase this hero's ATK by 1% (stacking up to 25 times) for each successful [Ricochet].",
    "skill_type": "Ultimate"
   },
   {
@@ -168,7 +168,7 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "Enemies under Hex will always receive the extra damage.",
+   "description": "Each hit now has a 100% chance to inflict additional damage.",
    "skill_type": "Passive"
   }
  ],
@@ -177,7 +177,7 @@
    "id": 0,
    "type": "Basic",
    "name": "Ceremonial Spear",
-   "description": "Attack 1 enemy 175%ATK 3 times. Each hit ignores 5% of the target’s DEF, which is doubled if the target is under [Hex II].",
+   "description": "Attack 1 enemy 175%ATK 3 times. Each hit ignores 5% of the target's DEF, which is doubled if the target is under Hex.",
    "icon_url": "/godforge/abilities/tlaloc/ICON_Tlaloc_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
@@ -192,11 +192,11 @@
    "id": 1,
    "type": "Core",
    "name": "Typhoon Cycle",
-   "description": "Attack all enemies 360%ATK. Has an 80% chance to place [Hex II] on each target for 2 turns. Also place 2 stacks of [Banish] on enemies defeated by this ability.",
+   "description": "Attack all enemies 370%ATK, then has an 80% chance to place [Hex II] on each target for 2 turns. Increase this hero's Divinity by 5% for each [Hex II] placed by this ability for 2 turns.",
    "icon_url": "/godforge/abilities/tlaloc/ICON_Tlaloc_Core.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "360%ATK"
+    "370%ATK"
    ],
    "cooldown": 4,
    "effects": [
@@ -226,40 +226,21 @@
      "hits": 1,
      "duration": 2,
      "visibility": "Displayed"
-    },
-    {
-     "effect_name": "Banish",
-     "target": "AllEnemy",
-     "target_label": "All Enemies",
-     "chance": 100,
-     "hits": 1,
-     "duration": 2,
-     "visibility": "Displayed"
     }
    ],
    "awakening_bonuses": [
     {
      "level": 1,
-     "description": "Place ACC Up II and Immortal for 2 turns on this hero before attacking.",
-     "upgrade_description": "Place [ACC Up II] and [Immortal] for 2 turns on this hero before attacking."
+     "description": "Before attacking, place ACC Up II and Immortal on this hero for 2 turns.",
+     "upgrade_description": "Before attacking, place [ACC Up II] and [Immortal] on this hero for 2 turns."
     }
    ]
   },
   {
    "id": 2,
-   "type": "Leader Bonus",
-   "description": "33% ATK in All Battles",
-   "icon_url": "/godforge/abilities/tlaloc/ICON_Leader_Attack.webp",
-   "divinity_cost": null,
-   "damage_formula": [],
-   "effects": [],
-   "awakening_bonuses": []
-  },
-  {
-   "id": 3,
    "type": "Passive",
    "name": "Static Torrent",
-   "description": "Each hit from this hero has a 50% chance to inflict additional damage 100%ATK to a random enemy.",
+   "description": "Each hit from this hero on an enemy under Hex has a 50% chance to inflict additional damage 200% ATK to a random enemy.",
    "icon_url": "/godforge/abilities/tlaloc/ICON_Tlaloc_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -267,35 +248,35 @@
    "awakening_bonuses": [
     {
      "level": 5,
-     "description": "Enemies under Hex will always receive the extra damage.",
-     "upgrade_description": "Enemies under Hex will always receive the extra damage."
+     "description": "Each hit now has a 100% chance to inflict additional damage.",
+     "upgrade_description": "Each hit now has a 100% chance to inflict additional damage."
     }
    ]
   },
   {
-   "id": 4,
+   "id": 3,
    "type": "Ultimate",
    "name": "Revered Harbinger",
-   "description": "Attack all enemies 360%ATK. Each enemy hit will also [Ricochet] to a random enemy inflicting damage 360%ATK and increasing the target’s Divinity Cost by 3%.",
+   "description": "Attack all enemies 230%ATK, then [Ricochet] from each enemy hit to a random enemy, inflicting damage 70% ATK and increasing that enemy's Divinity Cost by 3%.",
    "icon_url": "/godforge/abilities/tlaloc/ICON_Tlaloc_Ultimate.webp",
-   "divinity_cost": 3500,
+   "divinity_cost": 3800,
    "damage_formula": [
-    "360%ATK"
+    "230%ATK"
    ],
    "effects": [],
    "awakening_bonuses": [
     {
      "level": 3,
-     "description": "Also increase this hero’s ATK 2% (Max 25 Stacks) for successful Ricochet.",
-     "upgrade_description": "Also increase this hero’s ATK 2% (Max 25 Stacks) for successful [Ricochet]."
+     "description": "Also increase this hero's ATK by 1% (stacking up to 25 times) for each successful Ricochet.",
+     "upgrade_description": "Also increase this hero's ATK by 1% (stacking up to 25 times) for each successful [Ricochet]."
     }
    ]
   },
   {
-   "id": 5,
+   "id": 4,
    "type": "Imprint",
    "name": "Static Torrent",
-   "description": "Each hit from this hero has a 25% chance to inflict extra damage to a random enemy for 10% of the damage inflicted.",
+   "description": "Each hit from this hero on an enemy under Hex has a 50% chance to inflict additional damage 200% ATK to a random enemy.",
    "icon_url": "/godforge/abilities/tlaloc/ICON_Tlaloc_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

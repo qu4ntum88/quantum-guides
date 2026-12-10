@@ -109,7 +109,7 @@
    "level": 1,
    "type": "Stat",
    "description": null,
-   "stat": "ignore_res",
+   "stat": "strong_hit_chance_mult",
    "multiplier": 0.025,
    "flat_bonus": 0
   },
@@ -141,7 +141,7 @@
    "level": 3,
    "type": "Stat",
    "description": null,
-   "stat": "ignore_res",
+   "stat": "strong_hit_chance_mult",
    "multiplier": 0.025,
    "flat_bonus": 0
   },
@@ -172,7 +172,7 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "Place [Vanish] on this hero for 1 turn at the start of this hero’s turn instead.",
+   "description": "Also, place [Vanish] on this hero for 1 turn at the start of this hero's turn.",
    "skill_type": "Passive"
   }
  ],
@@ -181,7 +181,7 @@
    "id": 0,
    "type": "Basic",
    "name": "Furious Claws",
-   "description": "Attack 1 enemy 120%ATK 3 times. Each hit has a 75% chance to place [ACC Down I] on the target for 1 turn.",
+   "description": "Attack 1 enemy 120%ATK 3 times. Each hit has a 75% chance to decrease the target's Turn Meter by 10%.",
    "icon_url": "/godforge/abilities/cait_sith/ICON_CaitSith_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
@@ -189,56 +189,38 @@
     "120%ATK",
     "120%ATK"
    ],
-   "effects": [
-    {
-     "effect_name": "ACC Down I",
-     "target": "Single",
-     "target_label": "Target",
-     "chance": 75,
-     "hits": 1,
-     "duration": 1,
-     "visibility": "Displayed"
-    },
-    {
-     "effect_name": "ACC Down I",
-     "target": "Single",
-     "target_label": "Target",
-     "chance": 75,
-     "hits": 1,
-     "duration": 1,
-     "visibility": "Displayed"
-    },
-    {
-     "effect_name": "ACC Down I",
-     "target": "Single",
-     "target_label": "Target",
-     "chance": 75,
-     "hits": 1,
-     "duration": 1,
-     "visibility": "Displayed"
-    }
-   ],
+   "effects": [],
    "awakening_bonuses": []
   },
   {
    "id": 1,
    "type": "Core",
    "name": "Lurking Menace",
-   "description": "Attack 1 enemy 445%ATK with a 75% chance to decrease the target's Turn Meter by 20%.",
+   "description": "Attack 1 enemy 400%ATK, then has an 80% chance to place [DEF Down I] on the target for 2 turns.",
    "icon_url": "/godforge/abilities/cait_sith/ICON_CaitSith_Core.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "445%ATK"
+    "400%ATK"
    ],
    "cooldown": 5,
-   "effects": [],
+   "effects": [
+    {
+     "effect_name": "DEF Down I",
+     "target": "Single",
+     "target_label": "Target",
+     "chance": 80,
+     "hits": 1,
+     "duration": 2,
+     "visibility": "Displayed"
+    }
+   ],
    "awakening_bonuses": []
   },
   {
    "id": 2,
    "type": "Passive",
    "name": "Shadow Prowess",
-   "description": "At the start of the round, Place [Vanish] on this hero for 2 turns. While under [Vanish], this hero has 20% increased ACC.",
+   "description": "At the start of the round, place [Vanish] on this hero for 2 turns. Gain a 20% additional chance to Crushing Hit while under [Vanish].",
    "icon_url": "/godforge/abilities/cait_sith/ICON_CaitSith_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -265,8 +247,8 @@
    "awakening_bonuses": [
     {
      "level": 5,
-     "description": "Place Vanish on this hero for 1 turn at the start of this hero’s turn instead.",
-     "upgrade_description": "Place [Vanish] on this hero for 1 turn at the start of this hero’s turn instead."
+     "description": "Also, place Vanish on this hero for 1 turn at the start of this hero's turn.",
+     "upgrade_description": "Also, place [Vanish] on this hero for 1 turn at the start of this hero's turn."
     }
    ]
   },
@@ -274,9 +256,9 @@
    "id": 3,
    "type": "Ultimate",
    "name": "Ominous Gnaw",
-   "description": "Attack 1 enemy 245%ATK 2 times. Each hit has a 40% chance to place [SPD Down I] and [FTH Down I] on the target for 2 turns.",
+   "description": "Attack 1 enemy 245%ATK 2 times. Each hit has a 50% chance to place [SPD Down I] and [ACC Down I] on the target for 2 turns.",
    "icon_url": "/godforge/abilities/cait_sith/ICON_CaitSith_Ultimate.webp",
-   "divinity_cost": 2375,
+   "divinity_cost": 2550,
    "damage_formula": [
     "245%ATK",
     "245%ATK"
@@ -286,16 +268,16 @@
      "effect_name": "SPD Down I",
      "target": "Single",
      "target_label": "Target",
-     "chance": 40,
+     "chance": 50,
      "hits": 1,
      "duration": 2,
      "visibility": "Displayed"
     },
     {
-     "effect_name": "FTH Down I",
+     "effect_name": "ACC Down I",
      "target": "Single",
      "target_label": "Target",
-     "chance": 40,
+     "chance": 50,
      "hits": 1,
      "duration": 2,
      "visibility": "Displayed"
@@ -310,10 +292,10 @@
      "visibility": "Displayed"
     },
     {
-     "effect_name": "FTH Down I",
+     "effect_name": "ACC Down I",
      "target": "Single",
      "target_label": "Target",
-     "chance": 40,
+     "chance": 50,
      "hits": 1,
      "duration": 2,
      "visibility": "Displayed"
@@ -325,7 +307,7 @@
    "id": 4,
    "type": "Imprint",
    "name": "Shadow Prowess",
-   "description": "At the start of the round, Place [Vanish] on this hero for 2 turns. While under [Vanish], this hero has 10% increased ACC.",
+   "description": "At the start of the round, place [Vanish] on this hero for 2 turns. Gain a 20% additional chance to Crushing Hit while under [Vanish].",
    "icon_url": "/godforge/abilities/cait_sith/ICON_CaitSith_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

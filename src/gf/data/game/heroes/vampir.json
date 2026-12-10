@@ -183,11 +183,11 @@
    "id": 0,
    "type": "Basic",
    "name": "Open Veins",
-   "description": "Attack 1 enemy 315%ATK and place [Drain I] on the target for 1 turn.",
+   "description": "Attack 1 enemy 11%HP+110%ATK, then place [Drain I] on the target for 1 turn.",
    "icon_url": "/godforge/abilities/vampir/ICON_Vampir_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "315%ATK"
+    "11%HP+110%ATK"
    ],
    "effects": [
     {
@@ -206,12 +206,12 @@
    "id": 1,
    "type": "Core",
    "name": "Nocturnal Lament",
-   "description": "Attack 1 enemy 10%HP+90%ATK 2 times. Each hit has a 30% chance to place [Despair] on the target for 1 turn.",
+   "description": "Attack 1 enemy 8%HP+90%ATK 2 times. Each hit has a 30% chance to place [Taunt] on the target for 2 turns.",
    "icon_url": "/godforge/abilities/vampir/ICON_Vampir_Core.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "10%HP+90%ATK",
-    "10%HP+90%ATK"
+    "8%HP+90%ATK",
+    "8%HP+90%ATK"
    ],
    "cooldown": 5,
    "effects": [
@@ -240,7 +240,7 @@
    "id": 2,
    "type": "Ultimate",
    "name": "Insatiable Thirst",
-   "description": "Attack 1 enemy 15%HP+160%ATK and place [Curse I] on the target for 1 turn. If the attack is Critical also steal 10% of the target's Divinity and Turn Meter.",
+   "description": "Attack 1 enemy 15%HP+160%ATK, then place [Curse I] on the target for 1 turn. Also steal 10% of the target's Divinity and Turn Meter if the attack is Critical.",
    "icon_url": "/godforge/abilities/vampir/ICON_Vampir_Ultimate.webp",
    "divinity_cost": 2650,
    "damage_formula": [

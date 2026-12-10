@@ -124,7 +124,7 @@
   {
    "level": 3,
    "type": "Ability",
-   "description": "Also place [Shield] on all allies equal to 50% of the damage inflicted.",
+   "description": "Also Grant [Shield] on all allies equal to 50% of the damage inflicted.",
    "skill_type": "Ultimate"
   },
   {
@@ -163,7 +163,7 @@
    "id": 0,
    "type": "Basic",
    "name": "Razor-Sharp Claws",
-   "description": "Attack 1 enemy 165%DEF+160%ATK with a 50% chance to place [ATK Down II] on the target for 2 turns. If Freki is an ally, also has a 50% chance to place [Blunt II] on the target for 2 turns. If Odin is an ally, place [Barrier] on him for 50% of damage inflicted.",
+   "description": "Attack 1 enemy 165%DEF+160%ATK with a 50% chance to place [ATK Down II] on the target for 2 turns. If Freki is an ally, also has a 50% chance to place [Blunt II] on the target for 2 turns. If Odin is an ally, gain [Barrier] on him for 50% of damage inflicted.",
    "icon_url": "/godforge/abilities/geri/ICON_Geri_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
@@ -255,7 +255,7 @@
    "id": 3,
    "type": "Ultimate",
    "name": "Guardian Howl",
-   "description": "Attack all enemies 135%DEF+130%ATK with a 60% chance to place [Taunt] for 2 turns. If Freki and Odin are on the ally team, also 75% chance to place [Terrify] for 2 turns.",
+   "description": "Attack all enemies 135%DEF+130%ATK with a 60% chance to place [Taunt] for 2 turns. If Freki and Odin are on the ally team, also place [Terrify] for 2 turns.",
    "icon_url": "/godforge/abilities/geri/ICON_Geri_Ultimate.webp",
    "divinity_cost": 3725,
    "damage_formula": [
@@ -284,8 +284,8 @@
    "awakening_bonuses": [
     {
      "level": 3,
-     "description": "Also place Shield on all allies equal to 50% of the damage inflicted.",
-     "upgrade_description": "Also place [Shield] on all allies equal to 50% of the damage inflicted."
+     "description": "Also Grant Shield on all allies equal to 50% of the damage inflicted.",
+     "upgrade_description": "Also Grant [Shield] on all allies equal to 50% of the damage inflicted."
     }
    ]
   },
@@ -293,7 +293,7 @@
    "id": 4,
    "type": "Imprint",
    "name": "Pack Tactics",
-   "description": "When an ally’s HP falls below 50%, place [Taunt] on the attacker for 1 turn.",
+   "description": "When an ally’s HP falls below 50%, place [Taunt] on the attacker for 2 turns. If Freki or Odin is the target, prevent their death and fill this hero’s Turn Meter by 50%.",
    "icon_url": "/godforge/abilities/geri/ICON_Geri_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -304,7 +304,7 @@
      "target_label": "AttackerAsTarget",
      "chance": 100,
      "hits": 1,
-     "duration": 1,
+     "duration": 2,
      "visibility": "Displayed"
     }
    ],

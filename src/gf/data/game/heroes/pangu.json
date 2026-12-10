@@ -26,7 +26,7 @@
   "init": 96,
   "acc": 30,
   "res": 55,
-  "initial_divinity": 675,
+  "initial_divinity": 700,
   "crate": 10,
   "cdmg": 50
  },
@@ -108,7 +108,7 @@
   {
    "level": 1,
    "type": "Ability",
-   "description": "Also, Increase ACC by 1% when FTH is more than SPD and increase ATK by 1% when SPD is more than FTH.",
+   "description": "[DEF Down II] cannot be removed or resisted.",
    "skill_type": "Basic"
   },
   {
@@ -138,7 +138,7 @@
   {
    "level": 3,
    "type": "Ability",
-   "description": "If this hero has more FTH than SPD, place [ATK Down II] otherwise place a random Lock on each target for 2 turns.",
+   "description": "[Curse II] cannot be removed or resisted.",
    "skill_type": "Core"
   },
   {
@@ -168,7 +168,7 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "Also Increase this hero’s HP by 10% (stacking up to 5 times).",
+   "description": "Enemies defeated by this ability cannot be revived instead of [Banish].",
    "skill_type": "Ultimate"
   }
  ],
@@ -177,18 +177,46 @@
    "id": 0,
    "type": "Basic",
    "name": "World Splitter",
-   "description": "Attack 1 enemy 10%HP+135%ATK. If this hero has more FTH than SPD, increase their RES by 1%. Otherwise, increase DEF by 1%.",
+   "description": "Sacrifice 10% of this hero's Current HP, then attack 1 enemy 12%HP+115%ATK. Before attacking, has a 60% chance to place [DEF Down II] on the target for 2 turns, then remove 25% of the target's [Shield].",
    "icon_url": "/godforge/abilities/pangu/ICON_Pangu_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "10%HP+135%ATK"
+    "12%HP+115%ATK"
    ],
-   "effects": [],
+   "effects": [
+    {
+     "effect_name": "Sacrifice Health",
+     "target": "Self",
+     "target_label": "Self",
+     "chance": 100,
+     "hits": 1,
+     "duration": 0,
+     "visibility": "Displayed"
+    },
+    {
+     "effect_name": "DEF Down II",
+     "target": "Single",
+     "target_label": "Target",
+     "chance": 60,
+     "hits": 1,
+     "duration": 2,
+     "visibility": "Displayed"
+    },
+    {
+     "effect_name": "DEF Down II",
+     "target": "Single",
+     "target_label": "Target",
+     "chance": 60,
+     "hits": 1,
+     "duration": 2,
+     "visibility": "Displayed"
+    }
+   ],
    "awakening_bonuses": [
     {
      "level": 1,
-     "description": "Also, Increase ACC by 1% when FTH is more than SPD and increase ATK by 1% when SPD is more than FTH.",
-     "upgrade_description": "Also, Increase ACC by 1% when FTH is more than SPD and increase ATK by 1% when SPD is more than FTH."
+     "description": "DEF Down II cannot be removed or resisted.",
+     "upgrade_description": "[DEF Down II] cannot be removed or resisted."
     }
    ]
   },
@@ -196,16 +224,74 @@
    "id": 1,
    "type": "Core",
    "name": "Heaven and Earth",
-   "description": "Place [ACC Up II] on this hero for 2 turns then attack all enemies 10%HP+110%ATK.\n\nIf this hero has more FTH than SPD, place [DEF Down II] on each target for 2 turns and increase this hero’s SPD by 50. Otherwise, place [FTH Down II] on each target hit for 2 turns and decrease this hero’s SPD by 50.",
+   "description": "Attack all enemies 10%HP+95%ATK. Before attacking, has an 80% chance to place [Curse II] on each target for 3 turns. Also remove 50% of each target's [Shield] before attacking if this hero is below 50% HP. If this hero has less than 25% HP, place [Immortal] on this hero for 2 turns.",
    "icon_url": "/godforge/abilities/pangu/ICON_Pangu_Core.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "10%HP+110%ATK"
+    "10%HP+95%ATK"
    ],
    "cooldown": 4,
    "effects": [
     {
-     "effect_name": "ACC Up II",
+     "effect_name": "Curse II",
+     "target": "AllEnemy",
+     "target_label": "All Enemies",
+     "chance": 80,
+     "hits": 1,
+     "duration": 3,
+     "visibility": "Displayed"
+    },
+    {
+     "effect_name": "Curse II",
+     "target": "AllEnemy",
+     "target_label": "All Enemies",
+     "chance": 80,
+     "hits": 1,
+     "duration": 3,
+     "visibility": "Displayed"
+    },
+    {
+     "effect_name": "Immortal",
+     "target": "Self",
+     "target_label": "Self",
+     "chance": 100,
+     "hits": 1,
+     "duration": 2,
+     "visibility": "Displayed"
+    }
+   ],
+   "awakening_bonuses": [
+    {
+     "level": 3,
+     "description": "Curse II cannot be removed or resisted.",
+     "upgrade_description": "[Curse II] cannot be removed or resisted."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "type": "Passive",
+   "name": "Primordial Reclamation",
+   "description": "When this hero defeats an enemy, increase this hero's MAX HP by 4% (stacking up to 5 times), then heal this hero for 10% of the defeated enemy's MAX HP.",
+   "icon_url": "/godforge/abilities/pangu/ICON_Pangu_Passive.webp",
+   "divinity_cost": null,
+   "damage_formula": [],
+   "effects": [],
+   "awakening_bonuses": []
+  },
+  {
+   "id": 3,
+   "type": "Ultimate",
+   "name": "Yin and Yang",
+   "description": "Attack all enemies 10%HP+95%ATK. Before attacking, place [ATK Up II] on this hero for 2 turns, then has an 80% chance to place [ATK Down II] on each target for 2 turns. Increase the damage inflicted by 2% for each 1% of missing HP on this hero. If an enemy is defeated by this ability, place 2 stacks of [Banish] on that enemy.",
+   "icon_url": "/godforge/abilities/pangu/ICON_Pangu_Ultimate.webp",
+   "divinity_cost": 3600,
+   "damage_formula": [
+    "10%HP+95%ATK"
+   ],
+   "effects": [
+    {
+     "effect_name": "ATK Up II",
      "target": "Self",
      "target_label": "Self",
      "chance": 100,
@@ -217,111 +303,43 @@
      "effect_name": "ATK Down II",
      "target": "AllEnemy",
      "target_label": "All Enemies",
+     "chance": 80,
+     "hits": 1,
+     "duration": 2,
+     "visibility": "Displayed"
+    },
+    {
+     "effect_name": "Banish",
+     "target": "AllEnemyDead",
+     "target_label": "AllEnemyDead",
      "chance": 100,
      "hits": 1,
      "duration": 2,
      "visibility": "Displayed"
     },
     {
-     "effect_name": "DEF Down II",
-     "target": "AllEnemy",
-     "target_label": "All Enemies",
+     "effect_name": "Block Revive",
+     "target": "AllEnemyDead",
+     "target_label": "AllEnemyDead",
      "chance": 100,
      "hits": 1,
-     "duration": 2,
-     "visibility": "Displayed"
-    },
-    {
-     "effect_name": "FTH Down II",
-     "target": "AllEnemy",
-     "target_label": "All Enemies",
-     "chance": 100,
-     "hits": 1,
-     "duration": 2,
-     "visibility": "Displayed"
-    }
-   ],
-   "awakening_bonuses": [
-    {
-     "level": 3,
-     "description": "If this hero has more FTH than SPD, place ATK Down II otherwise place a random Lock on each target for 2 turns.",
-     "upgrade_description": "If this hero has more FTH than SPD, place [ATK Down II] otherwise place a random Lock on each target for 2 turns."
-    }
-   ]
-  },
-  {
-   "id": 2,
-   "type": "Leader Bonus",
-   "description": "35% HP in Dungeon Battles",
-   "icon_url": "/godforge/abilities/pangu/ICON_Leader_Health.webp",
-   "divinity_cost": 500,
-   "damage_formula": [],
-   "effects": [],
-   "awakening_bonuses": []
-  },
-  {
-   "id": 3,
-   "type": "Passive",
-   "name": "Balance of Force",
-   "description": "If this hero has more FTH than SPD, attacks steal 10% Turn Meter from the target. Otherwise, they steal 10% Divinity from the target.",
-   "icon_url": "/godforge/abilities/pangu/ICON_Pangu_Passive.webp",
-   "divinity_cost": null,
-   "damage_formula": [],
-   "effects": [],
-   "awakening_bonuses": []
-  },
-  {
-   "id": 4,
-   "type": "Ultimate",
-   "name": "Yin and Yang",
-   "description": "Place [RES Up II] on this hero for 2 turns then attack all enemies 10%HP+110%ATK.\n\nIf this hero has more SPD than FTH, then place [Drain II] on each target for 2 turns and increase this hero’s FTH by 50. Otherwise, place [SPD Down II] on each target hit for 2 turns and decrease this hero’s FTH by 50.",
-   "icon_url": "/godforge/abilities/pangu/ICON_Pangu_Ultimate.webp",
-   "divinity_cost": 2600,
-   "damage_formula": [
-    "10%HP+110%ATK"
-   ],
-   "effects": [
-    {
-     "effect_name": "RES Up II",
-     "target": "Self",
-     "target_label": "Self",
-     "chance": 100,
-     "hits": 1,
-     "duration": 2,
-     "visibility": "Displayed"
-    },
-    {
-     "effect_name": "Drain II",
-     "target": "AllEnemy",
-     "target_label": "All Enemies",
-     "chance": 100,
-     "hits": 1,
-     "duration": 2,
-     "visibility": "Displayed"
-    },
-    {
-     "effect_name": "SPD Down II",
-     "target": "AllEnemy",
-     "target_label": "All Enemies",
-     "chance": 100,
-     "hits": 1,
-     "duration": 2,
+     "duration": 1,
      "visibility": "Displayed"
     }
    ],
    "awakening_bonuses": [
     {
      "level": 5,
-     "description": "Also Increase this hero’s HP by 10% (stacking up to 5 times).",
-     "upgrade_description": "Also Increase this hero’s HP by 10% (stacking up to 5 times)."
+     "description": "Enemies defeated by this ability cannot be revived instead of Banish.",
+     "upgrade_description": "Enemies defeated by this ability cannot be revived instead of [Banish]."
     }
    ]
   },
   {
-   "id": 5,
+   "id": 4,
    "type": "Imprint",
-   "name": "Balance of Force",
-   "description": "If this hero has more FTH than SPD, attacks steal 5% Turn Meter from the target. Otherwise, they steal 5% Divinity from the target.",
+   "name": "Primordial Reclamation",
+   "description": "When this hero defeats an enemy, increase this hero's MAX HP by 4% (stacking up to 5 times), then heal this hero for 10% of the defeated enemy's MAX HP.",
    "icon_url": "/godforge/abilities/pangu/ICON_Pangu_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

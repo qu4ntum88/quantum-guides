@@ -26,7 +26,7 @@
   "init": 102,
   "acc": 45,
   "res": 30,
-  "initial_divinity": 725,
+  "initial_divinity": 800,
   "crate": 10,
   "cdmg": 50
  },
@@ -93,9 +93,9 @@
   },
   {
    "rank": 5,
-   "stat": "init",
+   "stat": "res",
    "multiplier": 0,
-   "flat_bonus": 10
+   "flat_bonus": 15
   },
   {
    "rank": 6,
@@ -108,8 +108,8 @@
   {
    "level": 1,
    "type": "Ability",
-   "description": "At max stacks, will place [Freeze] on each target for 1 turn which cannot be blocked or resisted.",
-   "skill_type": "Core"
+   "description": "Each time an enemy receives [Freeze] increase this hero's RES by 20 and this hero's HP by 2% (stacking up to 15 times). Stacks do not reset between waves",
+   "skill_type": "Passive"
   },
   {
    "level": 2,
@@ -123,8 +123,8 @@
    "level": 2,
    "type": "Stat",
    "description": null,
-   "stat": "barrier_mult",
-   "multiplier": 0.3,
+   "stat": "damage_reduction_mult",
+   "multiplier": 0.2,
    "flat_bonus": 0
   },
   {
@@ -138,8 +138,8 @@
   {
    "level": 3,
    "type": "Ability",
-   "description": "Also has a 50% chance to place [Freeze] if any Disable or Debuff",
-   "skill_type": "Passive"
+   "description": "Will place [DEF Down II] on all enemies instead. Debuff spread by this ability cannot be removed.",
+   "skill_type": "Basic"
   },
   {
    "level": 4,
@@ -168,7 +168,7 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "Each time this hero places [Freeze], reduce this hero's Divinity Cost by 10 (stacking up to 30 times) and increase the damage this hero inflicts on their next Ultimate Ability by 3%.",
+   "description": "If an enemy is under [Freeze], increase the target's Divinity Cost by 10% (stacking up to 10 times).",
    "skill_type": "Ultimate"
   }
  ],
@@ -177,11 +177,11 @@
    "id": 0,
    "type": "Basic",
    "name": "Chilling Breach",
-   "description": "Attack 1 enemy ,340%ATK+50%ACC with a 75% chance to place [DEF Down II] for 2 turns. If the target is under [Freeze], place [Barrier] on this hero equal to 5% of the damage inflicted.",
+   "description": "Attack 1 enemy 290%ATK+50%RES, then has a 75% chance to place [DEF Down II] on the target for 2 turns. If the target is under [Freeze], spread 1 random Debuff from the target to all enemies.",
    "icon_url": "/godforge/abilities/ymir/ICON_Ymir_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "340%ATK"
+    "290%ATK"
    ],
    "effects": [
     {
@@ -192,39 +192,57 @@
      "hits": 1,
      "duration": 2,
      "visibility": "Displayed"
-    }
-   ],
-   "awakening_bonuses": []
-  },
-  {
-   "id": 1,
-   "type": "Core",
-   "name": "Avalanche",
-   "description": "Attack all enemies 280%ATK+50%ACC. Reduce each target’s SPD by 10 (Stacking up to 3 times).",
-   "icon_url": "/godforge/abilities/ymir/ICON_Ymir_Core.webp",
-   "divinity_cost": null,
-   "damage_formula": [
-    "280%ATK"
-   ],
-   "cooldown": 4,
-   "effects": [
+    },
     {
-     "effect_name": "Freeze",
+     "effect_name": "DEF Down II",
      "target": "AllEnemy",
      "target_label": "All Enemies",
-     "chance": 100,
+     "chance": 75,
      "hits": 1,
-     "duration": 1,
+     "duration": 2,
      "visibility": "Displayed"
     }
    ],
    "awakening_bonuses": [
     {
-     "level": 1,
-     "description": "At max stacks, will place Freeze on each target for 1 turn which cannot be blocked or resisted.",
-     "upgrade_description": "At max stacks, will place [Freeze] on each target for 1 turn which cannot be blocked or resisted."
+     "level": 3,
+     "description": "Will place DEF Down II on all enemies instead. Debuff spread by this ability cannot be removed.",
+     "upgrade_description": "Will place [DEF Down II] on all enemies instead. Debuff spread by this ability cannot be removed."
     }
    ]
+  },
+  {
+   "id": 1,
+   "type": "Core",
+   "name": "Mountainfall",
+   "description": "Attack all enemies 240%ATK+50%RES, then has an 80% chance to place [SPD Down II] and [Taunt] on each target for 2 turns.",
+   "icon_url": "/godforge/abilities/ymir/ICON_Ymir_Core.webp",
+   "divinity_cost": null,
+   "damage_formula": [
+    "240%ATK"
+   ],
+   "cooldown": 4,
+   "effects": [
+    {
+     "effect_name": "SPD Down II",
+     "target": "AllEnemy",
+     "target_label": "All Enemies",
+     "chance": 80,
+     "hits": 1,
+     "duration": 2,
+     "visibility": "Displayed"
+    },
+    {
+     "effect_name": "Taunt",
+     "target": "AllEnemy",
+     "target_label": "All Enemies",
+     "chance": 80,
+     "hits": 1,
+     "duration": 2,
+     "visibility": "Displayed"
+    }
+   ],
+   "awakening_bonuses": []
   },
   {
    "id": 2,
@@ -240,7 +258,7 @@
    "id": 3,
    "type": "Passive",
    "name": "Frozen Blood",
-   "description": "When this hero is attacked, has a 50% chance to placeFreeze on the enemy for 1 turn.",
+   "description": "When this hero is attacked, has a 50% chance to place [Freeze] on the enemy for 1 turn. Gain a 50% additional chance if that enemy is under [Taunt].",
    "icon_url": "/godforge/abilities/ymir/ICON_Ymir_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -258,7 +276,7 @@
      "effect_name": "Freeze",
      "target": "AttackerAsTarget",
      "target_label": "AttackerAsTarget",
-     "chance": 50,
+     "chance": 100,
      "hits": 1,
      "duration": 1,
      "visibility": "Displayed"
@@ -266,48 +284,28 @@
    ],
    "awakening_bonuses": [
     {
-     "level": 3,
-     "description": "Also has a 50% chance to place Freeze if any Disable or Debuff",
-     "upgrade_description": "Also has a 50% chance to place [Freeze] if any Disable or Debuff"
+     "level": 1,
+     "description": "Each time an enemy receives Freeze increase this hero's RES by 20 and this hero's HP by 2% (stacking up to 15 times). Stacks do not reset between waves",
+     "upgrade_description": "Each time an enemy receives [Freeze] increase this hero's RES by 20 and this hero's HP by 2% (stacking up to 15 times). Stacks do not reset between waves"
     }
    ]
   },
   {
    "id": 4,
    "type": "Ultimate",
-   "name": "Mountainfall",
-   "description": "Attack all enemies 155%ATK+50%ACC with an 80% chance to place [SPD Down II] on each target for 2 turns. Then attack all enemies 155%ATK+50%ACC with an 80% chance to place [Freeze] on enemies under [SPD Down II] for 1 turn.",
+   "name": "The First Being",
+   "description": "Attack all enemies 130%ATK+50%RES, then equalize the Turn Meter of all enemies to the enemy with the lowest Turn Meter. If a target is under [Freeze], also equalize the Divinity of that target to the enemy with the lowest Divinity.",
    "icon_url": "/godforge/abilities/ymir/ICON_Ymir_Ultimate.webp",
-   "divinity_cost": 2825,
+   "divinity_cost": 4100,
    "damage_formula": [
-    "155%ATK",
-    "155%ATK"
+    "130%ATK"
    ],
-   "effects": [
-    {
-     "effect_name": "SPD Down II",
-     "target": "Single",
-     "target_label": "Target",
-     "chance": 80,
-     "hits": 1,
-     "duration": 2,
-     "visibility": "Displayed"
-    },
-    {
-     "effect_name": "Freeze",
-     "target": "Single",
-     "target_label": "Target",
-     "chance": 80,
-     "hits": 1,
-     "duration": 1,
-     "visibility": "Displayed"
-    }
-   ],
+   "effects": [],
    "awakening_bonuses": [
     {
      "level": 5,
-     "description": "Each time this hero places Freeze, reduce this hero's Divinity Cost by 10 (stacking up to 30 times) and increase the damage this hero inflicts on their next Ultimate Ability by 3%.",
-     "upgrade_description": "Each time this hero places [Freeze], reduce this hero's Divinity Cost by 10 (stacking up to 30 times) and increase the damage this hero inflicts on their next Ultimate Ability by 3%."
+     "description": "If an enemy is under Freeze, increase the target's Divinity Cost by 10% (stacking up to 10 times).",
+     "upgrade_description": "If an enemy is under [Freeze], increase the target's Divinity Cost by 10% (stacking up to 10 times)."
     }
    ]
   },
@@ -315,7 +313,7 @@
    "id": 5,
    "type": "Imprint",
    "name": "Frozen Blood",
-   "description": "When this hero is attacked, has a 25% chance to place [Freeze] on the enemy for 1 turn.",
+   "description": "When this hero is attacked, has a 50% chance to place [Freeze] on the enemy for 1 turn. Gain a 50% additional chance if that enemy is under [Taunt].",
    "icon_url": "/godforge/abilities/ymir/ICON_Ymir_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -324,7 +322,16 @@
      "effect_name": "Freeze",
      "target": "AttackerAsTarget",
      "target_label": "AttackerAsTarget",
-     "chance": 25,
+     "chance": 50,
+     "hits": 1,
+     "duration": 1,
+     "visibility": "Displayed"
+    },
+    {
+     "effect_name": "Freeze",
+     "target": "AttackerAsTarget",
+     "target_label": "AttackerAsTarget",
+     "chance": 100,
      "hits": 1,
      "duration": 1,
      "visibility": "Displayed"

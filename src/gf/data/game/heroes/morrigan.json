@@ -108,7 +108,7 @@
   {
    "level": 1,
    "type": "Ability",
-   "description": "If all 3 Debuffs are placed on the target, also decrease the target’s Turn Meter by 30%.",
+   "description": "If all 3 Debuff are placed on the target, also decrease the target's Turn Meter by 30%.",
    "skill_type": "Ultimate"
   },
   {
@@ -138,7 +138,7 @@
   {
    "level": 3,
    "type": "Ability",
-   "description": "Decrease the target’s RES and ACC by 5 (up to 100) each time they receive a stack of [Dark Tidings].",
+   "description": "Decrease the target's RES and ACC by 5 (up to 100) each time they receive a stack of [Dark Tidings].",
    "skill_type": "Passive"
   },
   {
@@ -168,7 +168,7 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "Place [Dark Tidings] 5 stacks instead.",
+   "description": "Place 5 Stacks of [Dark Tidings] instead.",
    "skill_type": "Core"
   }
  ],
@@ -177,18 +177,18 @@
    "id": 0,
    "type": "Basic",
    "name": "Fate Foretold",
-   "description": "Attack 1 enemy 330%ATK+50%FTH with a 75% chance to place [FTH Down II] on the target for 1 turn. Then place [Dark Tidings] on the target.",
+   "description": "Attack 1 enemy 310%ATK+50%FTH with a 80% chance to place [FTH Down II] on the target for 1 turn. Also place 1 stack [Dark Tidings] on the target.",
    "icon_url": "/godforge/abilities/morrigan/ICON_Morrigan_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "330%ATK"
+    "310%ATK"
    ],
    "effects": [
     {
      "effect_name": "FTH Down II",
      "target": "Single",
      "target_label": "Target",
-     "chance": 75,
+     "chance": 80,
      "hits": 1,
      "duration": 1,
      "visibility": "Displayed"
@@ -209,11 +209,11 @@
    "id": 1,
    "type": "Core",
    "name": "Dark Tidings",
-   "description": "Place 2 stacks of [Dark Tidings] on all enemies, then attack all enemies 270%ATK+50%FTH with a 75% chance to place [Despair] on each target for 1 turn. If the target is a Boss, place [SPD Down II] on the target for 2 turns instead.",
+   "description": "Place 2 stacks [Dark Tidings] on all enemies, then attack all enemies 255%ATK+50%FTH with a 80% chance to place [Despair] on each target for 1 turn. If the target is a Boss, place [SPD Down II] on the target for 2 turns instead.",
    "icon_url": "/godforge/abilities/morrigan/ICON_Morrigan_Core.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "270%ATK"
+    "255%ATK"
    ],
    "cooldown": 4,
    "effects": [
@@ -239,7 +239,7 @@
      "effect_name": "Despair",
      "target": "AllEnemy",
      "target_label": "All Enemies",
-     "chance": 75,
+     "chance": 80,
      "hits": 1,
      "duration": 1,
      "visibility": "Displayed"
@@ -248,7 +248,7 @@
      "effect_name": "SPD Down II",
      "target": "AllEnemy",
      "target_label": "All Enemies",
-     "chance": 75,
+     "chance": 80,
      "hits": 1,
      "duration": 2,
      "visibility": "Displayed"
@@ -257,15 +257,15 @@
    "awakening_bonuses": [
     {
      "level": 5,
-     "description": "Place Dark Tidings 5 stacks instead.",
-     "upgrade_description": "Place [Dark Tidings] 5 stacks instead."
+     "description": "Place 5 Stacks of Dark Tidings instead.",
+     "upgrade_description": "Place 5 Stacks of [Dark Tidings] instead."
     }
    ]
   },
   {
    "id": 2,
    "type": "Leader Bonus",
-   "description": "30% FTH in Arena Battles",
+   "description": "30% FTH in Dungeon Battles",
    "icon_url": "/godforge/abilities/morrigan/ICON_Leader_Faith.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -276,7 +276,7 @@
    "id": 3,
    "type": "Passive",
    "name": "Futuresight",
-   "description": "When an enemy receives a Buff, reduce its duration by 1 turn. When an enemy receives a Debuff, increase its duration by 1 turn.",
+   "description": "When an enemy receives a Buff, decrease the duration of that Buff by 1 turn. When an enemy receives a Debuff, increase the duration of that Debuff by 1 turn.",
    "icon_url": "/godforge/abilities/morrigan/ICON_Morrigan_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -284,8 +284,8 @@
    "awakening_bonuses": [
     {
      "level": 3,
-     "description": "Decrease the target’s RES and ACC by 5 (up to 100) each time they receive a stack of Dark Tidings.",
-     "upgrade_description": "Decrease the target’s RES and ACC by 5 (up to 100) each time they receive a stack of [Dark Tidings]."
+     "description": "Decrease the target's RES and ACC by 5 (up to 100) each time they receive a stack of Dark Tidings.",
+     "upgrade_description": "Decrease the target's RES and ACC by 5 (up to 100) each time they receive a stack of [Dark Tidings]."
     }
    ]
   },
@@ -293,14 +293,13 @@
    "id": 4,
    "type": "Ultimate",
    "name": "Omen of the Raven",
-   "description": "Remove all Buffs from all enemies, then attack all enemies 105%ATK+50%FTH 3 times. The first hit has an 80% chance to place [Drain II] on each target for 2 turns. The second hit has an 80% chance to place [DEF Down II] on each target for 2 turns. The third hit has an 80% chance to place [ATK Down II] on each target for 2 turns.",
+   "description": "Remove all Buffs from all enemies, then attack all enemies 85%ATK+50%FTH 3 times.  The first hit has an 80% chance to place [Drain II] on each target for 2 turns. The second hit has an 80% chance to place [DEF Down II] on each target for 2 turns. The third hit has an 80% chance to place [ATK Down II] on each target for 2 turns.",
    "icon_url": "/godforge/abilities/morrigan/ICON_Morrigan_Ultimate.webp",
    "divinity_cost": 3150,
    "damage_formula": [
+    "85%ATK",
     "105%ATK",
-    "105%ATK",
-    "105%ATK",
-    "100%ATK"
+    "105%ATK"
    ],
    "effects": [
     {
@@ -334,8 +333,8 @@
    "awakening_bonuses": [
     {
      "level": 1,
-     "description": "If all 3 Debuffs are placed on the target, also decrease the target’s Turn Meter by 30%.",
-     "upgrade_description": "If all 3 Debuffs are placed on the target, also decrease the target’s Turn Meter by 30%."
+     "description": "If all 3 Debuff are placed on the target, also decrease the target's Turn Meter by 30%.",
+     "upgrade_description": "If all 3 Debuff are placed on the target, also decrease the target's Turn Meter by 30%."
     }
    ]
   },
@@ -343,7 +342,7 @@
    "id": 5,
    "type": "Imprint",
    "name": "Futuresight",
-   "description": "When an enemy receives a Buff, has a 50% chance to reduce its duration by 1 turn. When an enemy receives a Debuff, has a 50% chance to increase its duration by 1 turn.",
+   "description": "When an enemy receives a Buff, decrease the duration of that Buff by 1 turn. When an enemy receives a Debuff, increase the duration of that Debuff by 1 turn.",
    "icon_url": "/godforge/abilities/morrigan/ICON_Morrigan_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

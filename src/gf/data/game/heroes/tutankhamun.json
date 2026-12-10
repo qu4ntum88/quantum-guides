@@ -172,7 +172,7 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "Also, has a 50% chance to place [Acid] on all targets under Curse for 1 turn.",
+   "description": "Also, has a 50% chance to place [Acid] on all targets under Vulnerable for 2 turns.",
    "skill_type": "Core"
   }
  ],
@@ -181,12 +181,12 @@
    "id": 0,
    "type": "Basic",
    "name": "Blighted Strike",
-   "description": "Attack 1 enemy 215%ATK 2 times with a 30% chance to place [Acid] on the target for 1 turn. If the target is under Curse, will place [Acid] for 2 turns.",
+   "description": "Attack 1 enemy 220%ATK 2 times. Each hit has a 30% chance to place [Acid] on the target for 1 turn. Place [Acid] on the target for 2 turns instead if that target is under Vulnerable.",
    "icon_url": "/godforge/abilities/tutankhamun/ICON_Tutankhamun_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "215%ATK",
-    "215%ATK"
+    "220%ATK",
+    "220%ATK"
    ],
    "effects": [
     {
@@ -208,12 +208,21 @@
      "visibility": "Displayed"
     },
     {
-     "effect_name": "Vulnerable I",
+     "effect_name": "Acid",
      "target": "Single",
      "target_label": "Target",
      "chance": 30,
      "hits": 1,
      "duration": 1,
+     "visibility": "Displayed"
+    },
+    {
+     "effect_name": "Acid",
+     "target": "Single",
+     "target_label": "Target",
+     "chance": 30,
+     "hits": 1,
+     "duration": 2,
      "visibility": "Displayed"
     }
    ],
@@ -223,14 +232,23 @@
    "id": 1,
    "type": "Core",
    "name": "Eternal Curse",
-   "description": "Attack all enemies 320%ATK with a 50% chance to extend the duration of Curse and [Acid] on each target by 1 turn.",
+   "description": "Attack all enemies 325%ATK, then has a 75% chance to place [DEF Down I] on each target for 2 turns.",
    "icon_url": "/godforge/abilities/tutankhamun/ICON_Tutankhamun_Core.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "320%ATK"
+    "325%ATK"
    ],
-   "cooldown": 5,
+   "cooldown": 4,
    "effects": [
+    {
+     "effect_name": "DEF Down I",
+     "target": "AllEnemy",
+     "target_label": "All Enemies",
+     "chance": 75,
+     "hits": 1,
+     "duration": 2,
+     "visibility": "Displayed"
+    },
     {
      "effect_name": "Acid",
      "target": "AllEnemy",
@@ -244,8 +262,8 @@
    "awakening_bonuses": [
     {
      "level": 5,
-     "description": "Also, has a 50% chance to place Acid on all targets under Curse for 1 turn.",
-     "upgrade_description": "Also, has a 50% chance to place [Acid] on all targets under Curse for 1 turn."
+     "description": "Also, has a 50% chance to place Acid on all targets under Vulnerable for 2 turns.",
+     "upgrade_description": "Also, has a 50% chance to place [Acid] on all targets under Vulnerable for 2 turns."
     }
    ]
   },
@@ -263,13 +281,13 @@
    "id": 3,
    "type": "Passive",
    "name": "Curse of the Pharaoh",
-   "description": "Attacks have a 100% chance to place [Curse I] on the target for 1 turn.",
+   "description": "When attacking, place [Vulnerable I] on the target for 1 turn.",
    "icon_url": "/godforge/abilities/tutankhamun/ICON_Tutankhamun_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
    "effects": [
     {
-     "effect_name": "Curse I",
+     "effect_name": "Vulnerable I",
      "target": "Single",
      "target_label": "Target",
      "chance": 100,
@@ -284,9 +302,9 @@
    "id": 4,
    "type": "Ultimate",
    "name": "All Things Must Perish",
-   "description": "Attack 1 enemy 220%ATK 3 times. The first hit has a 70% chance to place [Drain I] on the target for 2turns. The second hit has 70% chance to place [Vulnerable I] on the target for 2 turns.\n\nIf the target is under Vulnerable and Curse, activate [Acid] on the target.",
+   "description": "Attack 1 enemy 220%ATK 3 times. Each hit has a 50% chance to place [Drain I] on the target for 2 turns. Activate [Acid] on the target if the target is under Vulnerable.",
    "icon_url": "/godforge/abilities/tutankhamun/ICON_Tutankhamun_Ultimate.webp",
-   "divinity_cost": 1800,
+   "divinity_cost": 2350,
    "damage_formula": [
     "220%ATK",
     "220%ATK",
@@ -297,16 +315,25 @@
      "effect_name": "Drain I",
      "target": "Single",
      "target_label": "Target",
-     "chance": 70,
+     "chance": 50,
      "hits": 1,
      "duration": 2,
      "visibility": "Displayed"
     },
     {
-     "effect_name": "Vulnerable I",
+     "effect_name": "Drain I",
      "target": "Single",
      "target_label": "Target",
-     "chance": 75,
+     "chance": 50,
+     "hits": 1,
+     "duration": 2,
+     "visibility": "Displayed"
+    },
+    {
+     "effect_name": "Drain I",
+     "target": "Single",
+     "target_label": "Target",
+     "chance": 50,
      "hits": 1,
      "duration": 2,
      "visibility": "Displayed"
@@ -318,16 +345,16 @@
    "id": 5,
    "type": "Imprint",
    "name": "Curse of the Pharaoh",
-   "description": "Attacks have a 50% chance to place [Curse I] on the target for 1 turn.",
+   "description": "When attacking, place [Vulnerable I] on the target for 1 turn.",
    "icon_url": "/godforge/abilities/tutankhamun/ICON_Tutankhamun_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
    "effects": [
     {
-     "effect_name": "Curse I",
+     "effect_name": "Vulnerable I",
      "target": "Single",
      "target_label": "Target",
-     "chance": 50,
+     "chance": 100,
      "hits": 1,
      "duration": 1,
      "visibility": "Displayed"

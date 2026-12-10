@@ -124,7 +124,7 @@
   {
    "level": 3,
    "type": "Ability",
-   "description": "Place [Barrier] on all allies instead.",
+   "description": "Grant the [Barrier] to all allies instead.",
    "skill_type": "Basic"
   },
   {
@@ -154,7 +154,7 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "After redirecting an attack, retaliate against the enemy using this hero’s Basic Ability.",
+   "description": "After redirecting an attack, retaliate against the enemy using this hero's Basic Ability.",
    "skill_type": "Passive"
   }
  ],
@@ -163,19 +163,19 @@
    "id": 0,
    "type": "Basic",
    "name": "Restoring Order",
-   "description": "Attack 1 enemy 170%DEF+145%ATK and place [Barrier] on this hero equal to 10% of the damage inflicted. When retaliating, attack all enemies 170%DEF+145%ATK instead.",
+   "description": "Attack 1 enemy 165%DEF+140%ATK, then gain a [Barrier] equal to 10% of the damage inflicted. When retaliating, attack all enemies 165%DEF+140%ATK instead.",
    "icon_url": "/godforge/abilities/ninurta/ICON_Ninurta_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "170%DEF+145%ATK",
-    "95%DEF+85%ATK"
+    "165%DEF+140%ATK",
+    "95%DEF+80%ATK"
    ],
    "effects": [],
    "awakening_bonuses": [
     {
      "level": 3,
-     "description": "Place Barrier on all allies instead.",
-     "upgrade_description": "Place [Barrier] on all allies instead."
+     "description": "Grant the Barrier to all allies instead.",
+     "upgrade_description": "Grant the [Barrier] to all allies instead."
     }
    ]
   },
@@ -183,13 +183,13 @@
    "id": 1,
    "type": "Core",
    "name": "Thunderous Echo",
-   "description": "Attack 95%DEF+80%ATK 3 random enemies. Each hit has a 40% chance to place [Taunt] on the target for 1 turn.",
+   "description": "Attack a random enemy 80%DEF+65%ATK 3 times. Each hit has a 50% chance to place [Taunt] on the target for 1 turn.",
    "icon_url": "/godforge/abilities/ninurta/ICON_Ninurta_Core.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "95%DEF+80%ATK",
-    "95%DEF+80%ATK",
-    "95%DEF+80%ATK"
+    "80%DEF+65%ATK",
+    "80%DEF+65%ATK",
+    "80%DEF+65%ATK"
    ],
    "cooldown": 5,
    "effects": [
@@ -197,7 +197,7 @@
      "effect_name": "Taunt",
      "target": "Single",
      "target_label": "Target",
-     "chance": 40,
+     "chance": 50,
      "hits": 1,
      "duration": 1,
      "visibility": "Displayed"
@@ -206,7 +206,7 @@
      "effect_name": "Taunt",
      "target": "Single",
      "target_label": "Target",
-     "chance": 40,
+     "chance": 50,
      "hits": 1,
      "duration": 1,
      "visibility": "Displayed"
@@ -215,7 +215,7 @@
      "effect_name": "Taunt",
      "target": "Single",
      "target_label": "Target",
-     "chance": 40,
+     "chance": 50,
      "hits": 1,
      "duration": 1,
      "visibility": "Displayed"
@@ -237,15 +237,15 @@
    "id": 3,
    "type": "Passive",
    "name": "Sharur's Foresight",
-   "description": "Has a 20% chance to redirect an enemy’s attack from an ally to this hero and increase this hero’s Turn Meter by 20%. The chance increases by 10% against enemies under Aetherburn.",
+   "description": "Has a 20% chance to redirect an enemy's attack from an ally to this hero and increase this hero's Turn Meter by 20%. Gain a 10% additional chance against enemies under Aetherburn.",
    "icon_url": "/godforge/abilities/ninurta/ICON_Ninurta_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
    "effects": [
     {
      "effect_name": "Intercept",
-     "target": "Single",
-     "target_label": "Target",
+     "target": "SingleExceptSelf",
+     "target_label": "SingleExceptSelf",
      "chance": 100,
      "hits": 1,
      "duration": 0,
@@ -253,8 +253,8 @@
     },
     {
      "effect_name": "Intercept",
-     "target": "Self",
-     "target_label": "Self",
+     "target": "SingleExceptSelf",
+     "target_label": "SingleExceptSelf",
      "chance": 100,
      "hits": 1,
      "duration": 0,
@@ -264,16 +264,16 @@
    "awakening_bonuses": [
     {
      "level": 5,
-     "description": "After redirecting an attack, retaliate against the enemy using this hero’s Basic Ability.",
-     "upgrade_description": "After redirecting an attack, retaliate against the enemy using this hero’s Basic Ability."
+     "description": "After redirecting an attack, retaliate against the enemy using this hero's Basic Ability.",
+     "upgrade_description": "After redirecting an attack, retaliate against the enemy using this hero's Basic Ability."
     }
    ]
   },
   {
    "id": 4,
    "type": "Ultimate",
-   "name": "Sharur’s Judgement",
-   "description": "Attack all enemies 140%DEF+120%ATK and place [Aetherburn II] on each target for 2 turns. If the target is a Boss, place [ATK Down II] instead.",
+   "name": "Sharur's Judgement",
+   "description": "Attack all enemies 140%DEF+120%ATK, then place [Aetherburn II] on each target for 2 turns. If the target is a Boss, place [ATK Down II] on the target for 2 turns instead.",
    "icon_url": "/godforge/abilities/ninurta/ICON_Ninurta_Ultimate.webp",
    "divinity_cost": 2150,
    "damage_formula": [
@@ -305,15 +305,24 @@
    "id": 5,
    "type": "Imprint",
    "name": "Sharur's Foresight",
-   "description": "Has a 20% chance to redirect an enemy’s attack from an ally to this hero and increase this hero’s Turn Meter by 10%.",
+   "description": "Has a 20% chance to redirect an enemy's attack from an ally to this hero and increase this hero's Turn Meter by 20%. Gain a 10% additional chance against enemies under Aetherburn.",
    "icon_url": "/godforge/abilities/ninurta/ICON_Ninurta_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
    "effects": [
     {
      "effect_name": "Intercept",
-     "target": "Self",
-     "target_label": "Self",
+     "target": "SingleExceptSelf",
+     "target_label": "SingleExceptSelf",
+     "chance": 100,
+     "hits": 1,
+     "duration": 0,
+     "visibility": "Displayed"
+    },
+    {
+     "effect_name": "Intercept",
+     "target": "SingleExceptSelf",
+     "target_label": "SingleExceptSelf",
      "chance": 100,
      "hits": 1,
      "duration": 0,

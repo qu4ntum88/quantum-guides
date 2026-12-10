@@ -172,7 +172,7 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "Strong Hits against the same target increase the damage of this hero’s Ultimate Ability by 2% (stacking up to 15 times). Stacks reset when attacking a different target.",
+   "description": "Crushing Hits against the same target increase the damage of this hero's Ultimate Ability by 2% (stacking up to 15 times). Stacks reset when attacking a different target.",
    "skill_type": "Passive"
   }
  ],
@@ -181,11 +181,11 @@
    "id": 0,
    "type": "Basic",
    "name": "Unrelenting Aim",
-   "description": "Attack 1 enemy 10%HP+120%ATK with a 35% chance to inflict additional damage equal to 1% of the target’s MAX HP. If this attack is a Strong Hit, has a 40% chance to gain an Extra Turn.",
+   "description": "Attack 1 enemy 11%HP+105%ATK with a 35% chance to inflict additional damage equal to 1% of the target's MAX HP.\n\nHas a 40% chance to gain an Extra Turn, if this attack is a Crushing Hit.",
    "icon_url": "/godforge/abilities/tomoe_gozen/ICON_TomoeGozen_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "10%HP+120%ATK"
+    "11%HP+105%ATK"
    ],
    "effects": [],
    "awakening_bonuses": []
@@ -194,13 +194,13 @@
    "id": 1,
    "type": "Core",
    "name": "Yabusame Barrage",
-   "description": "Place [Sharpen I] on this hero for 2 turns then attack 1 enemy 5%HP+65%ATK 3 times. Each hit has a 35% chance to reduce the target’s ATK by 2% (stacking up to 10 times). If a hit is a Strong Hit, destroy the target’s MAX HP equal to 30% of the damage inflicted (cannot destroy more than 50% of the target’s MAX HP).",
+   "description": "Place [Sharpen I] on this hero for 2 turns, then attack 1 enemy 6%HP+60%ATK 3 times. Each hit has a 35% chance to decrease the target's ATK by 2% (stacking up to 10 times).\n\nDestroy the target's MAX HP equal to 30% of the damage inflicted, if a hit is a Crushing Hit (cannot destroy more than 50% of the target's MAX HP).",
    "icon_url": "/godforge/abilities/tomoe_gozen/ICON_TomoeGozen_Core.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "5%HP+65%ATK",
-    "5%HP+65%ATK",
-    "5%HP+65%ATK"
+    "6%HP+60%ATK",
+    "6%HP+60%ATK",
+    "6%HP+60%ATK"
    ],
    "cooldown": 5,
    "effects": [
@@ -230,7 +230,7 @@
    "id": 3,
    "type": "Passive",
    "name": "Unyielding Onna-Musha",
-   "description": "Increase this hero’s CDMG% by 5% each time they attack the same target (stacking up to 6 times). Stacks reset when attacking a different target. At max stacks, increase the chance to Strong Hit by 10% and heal 5%MAXHP this hero when inflicting a Strong Hit.",
+   "description": "Increase this hero's CDMG by 5% each time this hero attacks the same target (stacking up to 6 times). Stacks reset when attacking a different target.\n\nAt max stacks, gain a 10% additional chance to Crushing Hit, then heal 5%MAXHP this hero when inflicting a Crushing Hit.",
    "icon_url": "/godforge/abilities/tomoe_gozen/ICON_TomoeGozen_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -238,8 +238,8 @@
    "awakening_bonuses": [
     {
      "level": 5,
-     "description": "Strong Hits against the same target increase the damage of this hero’s Ultimate Ability by 2% (stacking up to 15 times). Stacks reset when attacking a different target.",
-     "upgrade_description": "Strong Hits against the same target increase the damage of this hero’s Ultimate Ability by 2% (stacking up to 15 times). Stacks reset when attacking a different target."
+     "description": "Crushing Hits against the same target increase the damage of this hero's Ultimate Ability by 2% (stacking up to 15 times). Stacks reset when attacking a different target.",
+     "upgrade_description": "Crushing Hits against the same target increase the damage of this hero's Ultimate Ability by 2% (stacking up to 15 times). Stacks reset when attacking a different target."
     }
    ]
   },
@@ -247,11 +247,11 @@
    "id": 4,
    "type": "Ultimate",
    "name": "Last Arrow of Awazu",
-   "description": "Attack 1 enemy 15%HP+170%ATK. Before attacking remove 50% of the target’s [Shield]. If the target is not under a [Shield], increase this attack’s Strong Hit chance by 10%. If this attack is a Strong Hit, increase this hero’s Divinity by 20%.",
+   "description": "Attack 1 enemy 15%HP+150%ATK. Before attacking, remove 50% of the target's [Shield]. Gain a 15% additional chance to Crushing Hit with this attack, if the target does not have a [Shield]. Increase the damage inflicted by 1% for each 1% of this hero's missing HP. Increase this hero's Divinity by 20%, if this attack is a Crushing Hit.",
    "icon_url": "/godforge/abilities/tomoe_gozen/ICON_TomoeGozen_Ultimate.webp",
    "divinity_cost": 1700,
    "damage_formula": [
-    "15%HP+170%ATK"
+    "15%HP+150%ATK"
    ],
    "effects": [],
    "awakening_bonuses": []
@@ -260,7 +260,7 @@
    "id": 5,
    "type": "Imprint",
    "name": "Unyielding Onna-Musha",
-   "description": "Increase this hero’s CDMG% by 5% each time they attack the same target (stacking up to 3 times). Stacks reset when attacking a different target. At max stacks, increase the chance to Strong Hit by 5% and heal 5%MAXHP this hero when inflicting a Strong Hit.",
+   "description": "Increase this hero's CDMG by 5% each time this hero attacks the same target (stacking up to 6 times). Stacks reset when attacking a different target.\n\nAt max stacks, gain a 10% additional chance to Crushing Hit, then heal 5%MAXHP this hero when inflicting a Crushing Hit.",
    "icon_url": "/godforge/abilities/tomoe_gozen/ICON_TomoeGozen_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

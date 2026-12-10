@@ -108,7 +108,7 @@
   {
    "level": 1,
    "type": "Ability",
-   "description": "If the target is under 10 Stacks of [Bleed], each hit also increase this hero’s CDMG by 5% (stacking up to 10 times).",
+   "description": "If the target is under 10 Stacks of [Bleed], each hit also increase this hero's CDMG by 5% (stacking up to 10 times).",
    "skill_type": "Basic"
   },
   {
@@ -168,7 +168,7 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "Increase the damage of this hero’s Ultimate Ability by 5% (stacking up to 100%).",
+   "description": "Increase the damage of this hero's Ultimate Ability by 5% (stacking up to 100%).",
    "skill_type": "Ultimate"
   }
  ],
@@ -177,12 +177,12 @@
    "id": 0,
    "type": "Basic",
    "name": "Bloodlust",
-   "description": "Attack 1 enemy 2 times 240%ATK with a chance 80% to place 2 stacks of [Bleed]. Heal 2%HP this hero for each stack of [Bleed] on the target.\n\nIf the target is under 5 or more [Bleed] stacks, this attack cannot Weak Hit.",
+   "description": "Attack 1 enemy 205%ATK 2 times, then has an 80% chance to place 2 stacks of [Bleed] on the target. Also, heal 2%HP this hero for each stack of [Bleed] on the target.\n\nIf the target is under 5 or more stacks of [Bleed], this attack cannot be a Glancing Hit.",
    "icon_url": "/godforge/abilities/fenrir/ICON_Fenrir_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "240%ATK",
-    "240%ATK"
+    "205%ATK",
+    "205%ATK"
    ],
    "effects": [
     {
@@ -191,15 +191,15 @@
      "target_label": "Target",
      "chance": 80,
      "hits": 1,
-     "duration": 0,
+     "duration": 1,
      "visibility": "Displayed"
     }
    ],
    "awakening_bonuses": [
     {
      "level": 1,
-     "description": "If the target is under 10 Stacks of Bleed, each hit also increase this hero’s CDMG by 5% (stacking up to 10 times).",
-     "upgrade_description": "If the target is under 10 Stacks of [Bleed], each hit also increase this hero’s CDMG by 5% (stacking up to 10 times)."
+     "description": "If the target is under 10 Stacks of Bleed, each hit also increase this hero's CDMG by 5% (stacking up to 10 times).",
+     "upgrade_description": "If the target is under 10 Stacks of [Bleed], each hit also increase this hero's CDMG by 5% (stacking up to 10 times)."
     }
    ]
   },
@@ -207,11 +207,11 @@
    "id": 1,
    "type": "Core",
    "name": "Untamed Fury",
-   "description": "Attack 1 enemy 620%ATK with a 75% to activate 3 stacks of [Bleed] on the target.\n\nIf the target is under 10 Stacks of [Bleed], gain an Extra Turn.",
+   "description": "Attack 1 enemy 590%ATK, then has a 75% chance to activate 3 stacks of [Bleed] on the target. If the target is under 10 stacks of [Bleed], gain an Extra Turn.",
    "icon_url": "/godforge/abilities/fenrir/ICON_Fenrir_Core.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "620%ATK"
+    "590%ATK"
    ],
    "cooldown": 5,
    "effects": [],
@@ -227,7 +227,7 @@
    "id": 2,
    "type": "Passive",
    "name": "Scent of Blood",
-   "description": "If an enemy under [Bleed] attempts to decrease this hero's Turn Meter, its effectiveness is reduced by 100%",
+   "description": "If an enemy under [Bleed] attempts to decrease this hero's Turn Meter, decrease the effectiveness of that attempt by 100%.",
    "icon_url": "/godforge/abilities/fenrir/ICON_Fenrir_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -238,12 +238,12 @@
    "id": 3,
    "type": "Ultimate",
    "name": "Omen of Ragnarok",
-   "description": "Attack 1 enemy 345%ATK 2 times. Before attacking, place 3 stacks of [Bleed] on the target. Also place [Barrier] on this hero equal to 5% of the damage inflicted.\n\nIf the target is under 10 stacks of [Bleed], increase this hero’s Turn Meter by 20%.",
+   "description": "Attack 1 enemy 295%ATK 2 times. Before attacking, place 3 stacks of [Bleed] on the target. Also gain a [Barrier] equal to 5% of the damage inflicted. If the target is under 10 stacks of [Bleed], increase this hero's Turn Meter by 20%.",
    "icon_url": "/godforge/abilities/fenrir/ICON_Fenrir_Ultimate.webp",
    "divinity_cost": 1700,
    "damage_formula": [
-    "345%ATK",
-    "345%ATK"
+    "295%ATK",
+    "295%ATK"
    ],
    "effects": [
     {
@@ -259,8 +259,8 @@
    "awakening_bonuses": [
     {
      "level": 5,
-     "description": "Increase the damage of this hero’s Ultimate Ability by 5% (stacking up to 100%).",
-     "upgrade_description": "Increase the damage of this hero’s Ultimate Ability by 5% (stacking up to 100%)."
+     "description": "Increase the damage of this hero's Ultimate Ability by 5% (stacking up to 100%).",
+     "upgrade_description": "Increase the damage of this hero's Ultimate Ability by 5% (stacking up to 100%)."
     }
    ]
   },
@@ -268,7 +268,7 @@
    "id": 4,
    "type": "Imprint",
    "name": "Scent of Blood",
-   "description": "If an enemy under [Bleed] attempts to decrease this hero's Turn Meter, its effectiveness is reduced by 50%",
+   "description": "If an enemy under [Bleed] attempts to decrease this hero's Turn Meter, decrease the effectiveness of that attempt by 100%.",
    "icon_url": "/godforge/abilities/fenrir/ICON_Fenrir_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

@@ -254,7 +254,7 @@
    "id": 3,
    "type": "Ultimate",
    "name": "Surviving Regent",
-   "description": "Place [Shield] 20%HP on all allies and increase the duration of 1 random buff on each ally by 1 turn.",
+   "description": "Grant [Shield] 20%HP on all allies and increase the duration of 1 random buff on each ally by 1 turn.",
    "icon_url": "/godforge/abilities/ankhesenamun/ICON_Ankhesenamun_Ultimate.webp",
    "divinity_cost": 2475,
    "damage_formula": [],
@@ -265,7 +265,7 @@
    "id": 4,
    "type": "Imprint",
    "name": "Praise the Sun",
-   "description": "Place [Phoenix] on this hero for 1 turn when they fall below 50% HP.",
+   "description": "Place [Phoenix] on an ally for 1 turn when they fall below 50% HP.",
    "icon_url": "/godforge/abilities/ankhesenamun/ICON_Ankhesenamun_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -273,8 +273,8 @@
    "effects": [
     {
      "effect_name": "Phoenix",
-     "target": "Self",
-     "target_label": "Self",
+     "target": "Single",
+     "target_label": "Target",
      "chance": 100,
      "hits": 1,
      "duration": 1,

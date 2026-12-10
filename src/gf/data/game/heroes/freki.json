@@ -124,7 +124,7 @@
   {
    "level": 3,
    "type": "Ability",
-   "description": "If the target is under 10 stacks of [Bleed], place [Barrier] on this hero equal to 30% of the damage inflicted.",
+   "description": "Gain a [Barrier] equal to 30% of the damage inflicted, if that target is under 10 stacks of [Bleed].",
    "skill_type": "Core"
   },
   {
@@ -154,7 +154,7 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "Also, increase the damage inflicted by 3% for each stack of [Bleed] on the target.",
+   "description": "Increase the damage inflicted by 3% for each stack of [Bleed] on that target.",
    "skill_type": "Ultimate"
   }
  ],
@@ -163,11 +163,11 @@
    "id": 0,
    "type": "Basic",
    "name": "Sharp Fangs",
-   "description": "Attack 1 enemy 15%HP+130%ATK with a 50% chance to place 3 stacks of [Bleed] on the target. If Geri is an ally, increase the chance to place [Bleed] by 25%. If Odin is an ally, activate [Bleed] after attacking.",
+   "description": "Attack 1 enemy 12%HP+115%ATK, then has a 50% chance to place 3 stacks of [Bleed] on the target. Gain a 25% additional chance to place [Bleed], if Geri is an ally. Activate 1 stack of [Bleed] on the target, if Odin is an ally.",
    "icon_url": "/godforge/abilities/freki/ICON_Freki_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "15%HP+130%ATK"
+    "12%HP+115%ATK"
    ],
    "effects": [
     {
@@ -186,23 +186,14 @@
    "id": 1,
    "type": "Core",
    "name": "Feral Leap",
-   "description": "Attack 1 enemy 20%HP+185%ATK with a 75% chance to place [Vulnerable II] on the target for 2 turns. If the target is under 5 stacks or more of [Bleed], also place [Curse II] on the target for 2 turns.",
+   "description": "Attack 1 enemy 16%HP+165%ATK, then has a 75% chance to place [Curse II] and [Acid] on the target for 2 turns.",
    "icon_url": "/godforge/abilities/freki/ICON_Freki_Core.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "20%HP+185%ATK"
+    "16%HP+165%ATK"
    ],
    "cooldown": 4,
    "effects": [
-    {
-     "effect_name": "Curse II",
-     "target": "Single",
-     "target_label": "Target",
-     "chance": 75,
-     "hits": 1,
-     "duration": 2,
-     "visibility": "Displayed"
-    },
     {
      "effect_name": "Curse II",
      "target": "Single",
@@ -225,8 +216,8 @@
    "awakening_bonuses": [
     {
      "level": 3,
-     "description": "If the target is under 10 stacks of Bleed, place Barrier on this hero equal to 30% of the damage inflicted.",
-     "upgrade_description": "If the target is under 10 stacks of [Bleed], place [Barrier] on this hero equal to 30% of the damage inflicted."
+     "description": "Gain a Barrier equal to 30% of the damage inflicted, if that target is under 10 stacks of Bleed.",
+     "upgrade_description": "Gain a [Barrier] equal to 30% of the damage inflicted, if that target is under 10 stacks of [Bleed]."
     }
    ]
   },
@@ -234,7 +225,7 @@
    "id": 2,
    "type": "Passive",
    "name": "Pack Retribution",
-   "description": "When an ally is attacked, has a 50% chance to activate all stacks of [Bleed] on the attacker.",
+   "description": "When an ally is attacked, has a 50% chance to activate all stacks of [Bleed] on the attacker.  Can only occur once per turn.",
    "icon_url": "/godforge/abilities/freki/ICON_Freki_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -245,18 +236,18 @@
    "id": 3,
    "type": "Ultimate",
    "name": "Chill of the Hunt",
-   "description": "Attack 1 enemy 20%HP+185%ATK with a 75% chance to place [Freeze] on the target for 1 turn. If Geri and Odin are on the ally team, also increase their Divinity and Turn Meter by 30%.",
+   "description": "Attack 1 enemy 16%HP+165%ATK. Before attacking, remove 50% of the target's [Shield]. Remove 75% of the target's [Shield] instead if Geri and Odin are on the ally team.",
    "icon_url": "/godforge/abilities/freki/ICON_Freki_Ultimate.webp",
    "divinity_cost": 2875,
    "damage_formula": [
-    "20%HP+185%ATK"
+    "16%HP+165%ATK"
    ],
    "effects": [],
    "awakening_bonuses": [
     {
      "level": 5,
-     "description": "Also, increase the damage inflicted by 3% for each stack of Bleed on the target.",
-     "upgrade_description": "Also, increase the damage inflicted by 3% for each stack of [Bleed] on the target."
+     "description": "Increase the damage inflicted by 3% for each stack of Bleed on that target.",
+     "upgrade_description": "Increase the damage inflicted by 3% for each stack of [Bleed] on that target."
     }
    ]
   },
@@ -264,7 +255,7 @@
    "id": 4,
    "type": "Imprint",
    "name": "Pack Retribution",
-   "description": "When this hero is attacked, has a 50% chance to activate all stacks of [Bleed] on the attacker.",
+   "description": "When an ally is attacked, has a 50% chance to activate all stacks of [Bleed] on the attacker.  Can only occur once per turn.",
    "icon_url": "/godforge/abilities/freki/ICON_Freki_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

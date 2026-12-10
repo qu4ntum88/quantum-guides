@@ -117,7 +117,7 @@
    "level": 2,
    "type": "Stat",
    "description": null,
-   "stat": "turnmeter_mult",
+   "stat": "strong_hit_chance_mult",
    "multiplier": 0.1,
    "flat_bonus": 0
   },
@@ -154,8 +154,8 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "If an enemy is under SPD Down after attacking, will activate the Cold Depths on the target.",
-   "skill_type": "Core"
+   "description": "Increase the Turn Meter of all allies instead.",
+   "skill_type": "Passive"
   }
  ],
  "skills": [
@@ -163,11 +163,11 @@
    "id": 0,
    "type": "Basic",
    "name": "Drowned Vigour",
-   "description": "Attack 1 enemy 370%ATK with a 35% chance to place [Lock Ultimate] for 2 turns.",
+   "description": "Attack 1 enemy 350%ATK, then has a 35% chance to place [Lock Ultimate] on the target for 2 turns.",
    "icon_url": "/godforge/abilities/ran/ICON_Ran_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "370%ATK"
+    "350%ATK"
    ],
    "effects": [
     {
@@ -186,11 +186,11 @@
    "id": 1,
    "type": "Core",
    "name": "Whirling Riptide",
-   "description": "Attack all enemies 305%ATK with a 75% chance to place [SPD Down II] on each target for 2 turns.",
+   "description": "Attack all enemies 290%ATK, then has a 75% chance to place [SPD Down II] on each target for 2 turns.",
    "icon_url": "/godforge/abilities/ran/ICON_Ran_Core.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "305%ATK"
+    "290%ATK"
    ],
    "cooldown": 5,
    "effects": [
@@ -204,34 +204,34 @@
      "visibility": "Displayed"
     }
    ],
-   "awakening_bonuses": [
-    {
-     "level": 5,
-     "description": "If an enemy is under SPD Down after attacking, will activate the Cold Depths on the target.",
-     "upgrade_description": "If an enemy is under SPD Down after attacking, will activate the Cold Depths on the target."
-    }
-   ]
+   "awakening_bonuses": []
   },
   {
    "id": 2,
    "type": "Passive",
    "name": "Cold Depths",
-   "description": "Attacks decrease 10% of the target’s Turn Meter. If the target is below 50% HP, steal 10% Turn Meter instead and increase the Turn Meter of all allies by the same amount. Allies can only gain Turn Meter once per attack.",
+   "description": "When attacking, decrease 10% of the target's Turn Meter, then increase the Turn Meter of this hero by 10%. If the target is below 50% HP, steal 10% Turn Meter instead.\n\nCan only occur once per turn.",
    "icon_url": "/godforge/abilities/ran/ICON_Ran_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
    "effects": [],
-   "awakening_bonuses": []
+   "awakening_bonuses": [
+    {
+     "level": 5,
+     "description": "Increase the Turn Meter of all allies instead.",
+     "upgrade_description": "Increase the Turn Meter of all allies instead."
+    }
+   ]
   },
   {
    "id": 3,
    "type": "Ultimate",
    "name": "Frozen Waves",
-   "description": "Attack all enemies 305%ATK with a 50% chance to place [Freeze] on each target for 1 turn. If an enemy is below 50% HP, [Freeze] cannot be resisted. If [Freeze] is not placed, place [FTH Down II] on the target for 2 turns instead.",
+   "description": "Attack all enemies 290%ATK, then has a 50% chance to place [Freeze] on each target for 1 turn. If an enemy is below 50% HP, [Freeze] cannot be resisted. If [Freeze] is not placed, place [FTH Down II] on that target for 2 turns instead.",
    "icon_url": "/godforge/abilities/ran/ICON_Ran_Ultimate.webp",
    "divinity_cost": 3375,
    "damage_formula": [
-    "305%ATK"
+    "290%ATK"
    ],
    "effects": [
     {
@@ -292,7 +292,7 @@
    "id": 4,
    "type": "Imprint",
    "name": "Cold Depths",
-   "description": "Attack decreases 5% of the target’s Turn Meter. If the target is below 50% HP, steal 5% Turn Meter instead.",
+   "description": "When attacking, decrease 10% of the target's Turn Meter, then increase the Turn Meter of this hero by 10%. If the target is below 50% HP, steal 10% Turn Meter instead.\n\nCan only occur once per turn.",
    "icon_url": "/godforge/abilities/ran/ICON_Ran_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

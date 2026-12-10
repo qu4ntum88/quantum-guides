@@ -124,7 +124,7 @@
   {
    "level": 3,
    "type": "Ability",
-   "description": "Also reduce the target’s Turn Meter by 5% when attacking enemies under Disable.",
+   "description": "Also decrease the Divinity of each target under Disable by 20% when attacking.",
    "skill_type": "Passive"
   },
   {
@@ -154,7 +154,7 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "After placing, [Despair] has a 75% chance to spread the [Despair] to 1 other enemy.",
+   "description": "If the [Taunt] is placed, has a 75% chance to spread the [Taunt] to 1 random enemy except the target.",
    "skill_type": "Basic"
   }
  ],
@@ -163,11 +163,11 @@
    "id": 0,
    "type": "Basic",
    "name": "Titan Power",
-   "description": "Attack 1 enemy 10%HP+110%ATK with a 75% chance to place [Despair] for 1 turn.",
+   "description": "Attack 1 enemy 11%HP+110%ATK, then has a 75% chance to place [Taunt] on the target for 1 turn. Increase the damage inflicted by 1% for each 5% of missing HP on this hero.",
    "icon_url": "/godforge/abilities/polyphemus/ICON_Polyphemus_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "10%HP+110%ATK"
+    "11%HP+110%ATK"
    ],
    "effects": [
     {
@@ -178,13 +178,22 @@
      "hits": 1,
      "duration": 1,
      "visibility": "Displayed"
+    },
+    {
+     "effect_name": "Taunt",
+     "target": "RandomEnemyAliveExceptMainTarget",
+     "target_label": "RandomEnemyAliveExceptMainTarget",
+     "chance": 75,
+     "hits": 1,
+     "duration": 1,
+     "visibility": "Displayed"
     }
    ],
    "awakening_bonuses": [
     {
      "level": 5,
-     "description": "After placing, Despair has a 75% chance to spread the Despair to 1 other enemy.",
-     "upgrade_description": "After placing, [Despair] has a 75% chance to spread the [Despair] to 1 other enemy."
+     "description": "If the Taunt is placed, has a 75% chance to spread the Taunt to 1 random enemy except the target.",
+     "upgrade_description": "If the [Taunt] is placed, has a 75% chance to spread the [Taunt] to 1 random enemy except the target."
     }
    ]
   },
@@ -192,11 +201,11 @@
    "id": 1,
    "type": "Core",
    "name": "Unstoppable Brute",
-   "description": "Remove any Debuff from this hero then attack all enemies 10%HP+90%ATK. If an enemy is under Disable, place [Barrier] 3%HP on this hero. Also, inflict 25% increased damage to Disruptors.",
+   "description": "Remove all Debuff from this hero, then attack all enemies 9%HP+90%ATK. Inflict 25% increased damage to Disruptors. Gain [Barrier] 3%HP, if an enemy is under Disable.",
    "icon_url": "/godforge/abilities/polyphemus/ICON_Polyphemus_Core.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "10%HP+90%ATK"
+    "9%HP+90%ATK"
    ],
    "cooldown": 5,
    "effects": [],
@@ -206,7 +215,7 @@
    "id": 2,
    "type": "Passive",
    "name": "Captured Victims",
-   "description": "When attacking enemies under Disable, destroy 5% of their MAX HP. Cannot destroy more than 60% of the target’s MAX HP.",
+   "description": "When attacking, destroy 5% of the MAX HP of each target under Disable. Cannot destroy more than 60% of the MAX HP of each target.",
    "icon_url": "/godforge/abilities/polyphemus/ICON_Polyphemus_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -214,8 +223,8 @@
    "awakening_bonuses": [
     {
      "level": 3,
-     "description": "Also reduce the target’s Turn Meter by 5% when attacking enemies under Disable.",
-     "upgrade_description": "Also reduce the target’s Turn Meter by 5% when attacking enemies under Disable."
+     "description": "Also decrease the Divinity of each target under Disable by 20% when attacking.",
+     "upgrade_description": "Also decrease the Divinity of each target under Disable by 20% when attacking."
     }
    ]
   },
@@ -223,11 +232,11 @@
    "id": 3,
    "type": "Ultimate",
    "name": "Wrathful Hurl",
-   "description": "Attack 1 enemy 15%HP+155%ATK with a 50% chance to place [SPD Down II] for 2 turns. If the target is a Disruptor, has an additional 25% chance to place [SPD Down II] and inflicts 25% increased damage.",
+   "description": "Attack 1 enemy 16%HP+155%ATK, then has a 50% chance to place [SPD Down II] on the target for 2 turns. Inflict 25% increased damage and gain a 25% additional chance to place [SPD Down II] on the target for 2 turns if the target is a Disruptor.",
    "icon_url": "/godforge/abilities/polyphemus/ICON_Polyphemus_Ultimate.webp",
    "divinity_cost": 1925,
    "damage_formula": [
-    "15%HP+155%ATK"
+    "16%HP+155%ATK"
    ],
    "effects": [
     {
@@ -255,7 +264,7 @@
    "id": 4,
    "type": "Imprint",
    "name": "Captured Victims",
-   "description": "When attacking enemies under Disable, destroy 5% of their MAX HP. Cannot destroy more than 30% of the target’s MAX HP.",
+   "description": "When attacking, destroy 5% of the MAX HP of each target under Disable. Cannot destroy more than 60% of the MAX HP of each target.",
    "icon_url": "/godforge/abilities/polyphemus/ICON_Polyphemus_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

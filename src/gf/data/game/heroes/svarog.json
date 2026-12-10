@@ -108,7 +108,7 @@
   {
    "level": 1,
    "type": "Ability",
-   "description": "Each Ultimate also increases the strength of [Shield]'s placed by this hero by 3% (up to 10 times)",
+   "description": "Each Ultimate Ability also increases the [Shield] Potency of this hero by 3% (stacking up to 10 times).",
    "skill_type": "Passive"
   },
   {
@@ -138,7 +138,7 @@
   {
    "level": 3,
    "type": "Ability",
-   "description": "Each time an ally is attacked under [Protect II] increases the damage of this hero’s next ability by 3%. Resets on next ability.",
+   "description": "Each time an ally is attacked under Protect placed by this hero, increase the damage of this hero's next ability by 3%.",
    "skill_type": "Core"
   },
   {
@@ -177,18 +177,18 @@
    "id": 0,
    "type": "Basic",
    "name": "Seared Strike",
-   "description": "Attack 1 enemy 160%DEF+155%ATK with a 75% chance to place [Blunt II] on the target for 2 turns.",
+   "description": "Attack 1 enemy 190%DEF+135%ATK with a 50% chance to place [Blunt II] on the target for 2 turns.",
    "icon_url": "/godforge/abilities/svarog/ICON_Svarog_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "160%DEF+155%ATK"
+    "190%DEF+135%ATK"
    ],
    "effects": [
     {
      "effect_name": "Blunt II",
      "target": "Single",
      "target_label": "Target",
-     "chance": 75,
+     "chance": 50,
      "hits": 1,
      "duration": 2,
      "visibility": "Displayed"
@@ -200,11 +200,11 @@
    "id": 1,
    "type": "Core",
    "name": "Celestial Hammer",
-   "description": "Attack all enemies 135%DEF+130%ATK with a 75% chance to place [ATK Down II] on each target for 2 turns. Also place [Protect II] on all allies for 2 turns.",
+   "description": "Attack all enemies 155%DEF+110%ATK with a 75% chance to place [ATK Down II] on each target for 2 turns. Also place [Protect II] on all allies except this hero for 2 turns.",
    "icon_url": "/godforge/abilities/svarog/ICON_Svarog_Core.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "135%DEF+130%ATK"
+    "155%DEF+110%ATK"
    ],
    "cooldown": 4,
    "effects": [
@@ -230,26 +230,16 @@
    "awakening_bonuses": [
     {
      "level": 3,
-     "description": "Each time an ally is attacked under Protect II increases the damage of this hero’s next ability by 3%. Resets on next ability.",
-     "upgrade_description": "Each time an ally is attacked under [Protect II] increases the damage of this hero’s next ability by 3%. Resets on next ability."
+     "description": "Each time an ally is attacked under Protect placed by this hero, increase the damage of this hero's next ability by 3%.",
+     "upgrade_description": "Each time an ally is attacked under Protect placed by this hero, increase the damage of this hero's next ability by 3%."
     }
    ]
   },
   {
    "id": 2,
-   "type": "Leader Bonus",
-   "description": "30% DEF in Dungeon Battles",
-   "icon_url": "/godforge/abilities/svarog/ICON_Leader_Defence.webp",
-   "divinity_cost": null,
-   "damage_formula": [],
-   "effects": [],
-   "awakening_bonuses": []
-  },
-  {
-   "id": 3,
    "type": "Passive",
    "name": "Forgefire Protection",
-   "description": "Each time an ally uses an Ultimate, decrease the damage received by all allies by 3% (up to 10 times).",
+   "description": "Each time an ally casts an Ultimate Ability, decrease incoming damage to all allies by 3% (stacking up to 10 times).",
    "icon_url": "/godforge/abilities/svarog/ICON_Svarog_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -257,16 +247,16 @@
    "awakening_bonuses": [
     {
      "level": 1,
-     "description": "Each Ultimate also increases the strength of Shield's placed by this hero by 3% (up to 10 times)",
-     "upgrade_description": "Each Ultimate also increases the strength of [Shield]'s placed by this hero by 3% (up to 10 times)"
+     "description": "Each Ultimate Ability also increases the Shield Potency of this hero by 3% (stacking up to 10 times).",
+     "upgrade_description": "Each Ultimate Ability also increases the [Shield] Potency of this hero by 3% (stacking up to 10 times)."
     }
    ]
   },
   {
-   "id": 4,
+   "id": 3,
    "type": "Ultimate",
    "name": "Anvil Sparks",
-   "description": "Place [RES Up II] and [DEF Up II] on all allies for 3 turns. Then place [Shield] 250% DEF on all allies.",
+   "description": "Place [RES Up II] and [DEF Up II] on all allies for 3 turns, then grant [Shield] 300%DEF to all allies.",
    "icon_url": "/godforge/abilities/svarog/ICON_Svarog_Ultimate.webp",
    "divinity_cost": 3050,
    "damage_formula": [],
@@ -299,10 +289,10 @@
    ]
   },
   {
-   "id": 5,
+   "id": 4,
    "type": "Imprint",
    "name": "Forgefire Protection",
-   "description": "Each time an ally uses an Ultimate, decrease the damage received by this hero by 3% (up to 5 times).",
+   "description": "Each time an ally casts an Ultimate Ability, decrease incoming damage to all allies by 3% (stacking up to 10 times).",
    "icon_url": "/godforge/abilities/svarog/ICON_Svarog_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

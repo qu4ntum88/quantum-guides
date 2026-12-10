@@ -124,7 +124,7 @@
   {
    "level": 3,
    "type": "Ability",
-   "description": "Also place [Phoenix] on this hero for 2 turns.",
+   "description": "Also place [Immortal] on this hero for 2 turns.",
    "skill_type": "Core"
   },
   {
@@ -154,7 +154,7 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "Heal this hero to full HP if this ability defeats the target.",
+   "description": "Also heal this hero to full HP, if this ability defeats the target.",
    "skill_type": "Ultimate"
   }
  ],
@@ -163,13 +163,22 @@
    "id": 0,
    "type": "Basic",
    "name": "Pharaoh's Grasp",
-   "description": "Attack 1 enemy 10%HP+130%ATK with a 50% chance to place [Drain II] on the target for 2 turns.",
+   "description": "Sacrifice 20% of this hero's Current HP, then attack 1 enemy 12%HP+110%ATK. Also has a 50% chance to place [Drain II] on the target for 2 turns.",
    "icon_url": "/godforge/abilities/osirus/ICON_Osiris_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "10%HP+130%ATK"
+    "12%HP+110%ATK"
    ],
    "effects": [
+    {
+     "effect_name": "Sacrifice Health",
+     "target": "Self",
+     "target_label": "Self",
+     "chance": 100,
+     "hits": 1,
+     "duration": 0,
+     "visibility": "Displayed"
+    },
     {
      "effect_name": "Drain II",
      "target": "Single",
@@ -186,11 +195,11 @@
    "id": 1,
    "type": "Core",
    "name": "Cycle of Life",
-   "description": "Attack 1 enemy 15%HP+185%ATK with a 50% chance to place [Curse II] on the target for 2 turns. Then heal this hero for 20% of the damage inflicted.",
+   "description": "Attack 1 enemy 17%HP+155%ATK, then has a 75% chance to place [Curse II] on the target for 2 turns. The [Curse II] cannot be resisted or removed, if this hero's HP is below 50%. Also heal this hero for 20% of the damage inflicted.",
    "icon_url": "/godforge/abilities/osirus/ICON_Osiris_Core.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "15%HP+185%ATK"
+    "17%HP+155%ATK"
    ],
    "cooldown": 5,
    "effects": [
@@ -225,26 +234,16 @@
    "awakening_bonuses": [
     {
      "level": 3,
-     "description": "Also place Phoenix on this hero for 2 turns.",
-     "upgrade_description": "Also place [Phoenix] on this hero for 2 turns."
+     "description": "Also place Immortal on this hero for 2 turns.",
+     "upgrade_description": "Also place [Immortal] on this hero for 2 turns."
     }
    ]
   },
   {
    "id": 2,
-   "type": "Leader Bonus",
-   "description": "24% HP in Arena Battles",
-   "icon_url": "/godforge/abilities/osirus/ICON_Leader_Health.webp",
-   "divinity_cost": null,
-   "damage_formula": [],
-   "effects": [],
-   "awakening_bonuses": []
-  },
-  {
-   "id": 3,
    "type": "Passive",
    "name": "Balance of Ma'at",
-   "description": "When above 50% HP, increase damage this hero inflicts by 20%. Otherwise decrease damage inflicted on this hero by 20%.",
+   "description": "When below 50% HP, increase the damage inflicted by this hero by 20%. Otherwise decrease incoming damage to this hero by 20%.",
    "icon_url": "/godforge/abilities/osirus/ICON_Osiris_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -252,29 +251,29 @@
    "awakening_bonuses": []
   },
   {
-   "id": 4,
+   "id": 3,
    "type": "Ultimate",
    "name": "Underworld Judgement",
-   "description": "Attack 1 enemy 15%HP+185%ATK. If the target is aligned with Order place [Barrier] on this hero equal to 50% of damage dealt, otherwise destroy their max HP equal to 10% of damage dealt.",
+   "description": "Attack 1 enemy 17%HP+155%ATK. Before attacking, remove 25% of the target's [Shield]. Also gain a [Barrier] equal to 50% of the damage inflicted, then destroy an amount of the MAX HP of the target equal to 30% of the damage inflicted. Cannot destroy more than 50% of the MAX HP of the target.",
    "icon_url": "/godforge/abilities/osirus/ICON_Osiris_Ultimate.webp",
    "divinity_cost": 1700,
    "damage_formula": [
-    "15%HP+185%ATK"
+    "17%HP+155%ATK"
    ],
    "effects": [],
    "awakening_bonuses": [
     {
      "level": 5,
-     "description": "Heal this hero to full HP if this ability defeats the target.",
-     "upgrade_description": "Heal this hero to full HP if this ability defeats the target."
+     "description": "Also heal this hero to full HP, if this ability defeats the target.",
+     "upgrade_description": "Also heal this hero to full HP, if this ability defeats the target."
     }
    ]
   },
   {
-   "id": 5,
+   "id": 4,
    "type": "Imprint",
    "name": "Balance of Ma'at",
-   "description": "When above 50% HP, increase damage this hero inflicts by 10%. Otherwise decrease damage inflicted on this hero by 10%.",
+   "description": "When below 50% HP, increase the damage inflicted by this hero by 20%. Otherwise decrease incoming damage to this hero by 20%.",
    "icon_url": "/godforge/abilities/osirus/ICON_Osiris_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

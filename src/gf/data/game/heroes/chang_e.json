@@ -172,7 +172,7 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "Also restore 20% of the target's destroyed HP.",
+   "description": "Restores additional HP when any ally is healed.",
    "skill_type": "Passive"
   }
  ],
@@ -181,7 +181,7 @@
    "id": 0,
    "type": "Basic",
    "name": "Lunar Blessing",
-   "description": "Attack 1 enemy 320%ATK, then heal 5%HP all allies. If an ally is under [Vanish], double the heal for that ally instead.",
+   "description": "Attack 1 enemy 320%ATK, then heal 5%HP all allies. If an ally is under [Vanish], double the heal for that ally instead. If Hou Yi is an ally, Hou Yi will join the attack.",
    "icon_url": "/godforge/abilities/chang_e/ICON_Change_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
@@ -253,7 +253,7 @@
    "id": 3,
    "type": "Passive",
    "name": "Spirit Elixir",
-   "description": "When an ally is healed, restore an additional 20% of the target's Missing HP.",
+   "description": "When this hero is healed, restore an additional 20% of the target's Missing HP.",
    "icon_url": "/godforge/abilities/chang_e/ICON_Change_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -261,8 +261,8 @@
    "awakening_bonuses": [
     {
      "level": 5,
-     "description": "Also restore 20% of the target's destroyed HP.",
-     "upgrade_description": "Also restore 20% of the target's destroyed HP."
+     "description": "Restores additional HP when any ally is healed.",
+     "upgrade_description": "Restores additional HP when any ally is healed."
     }
    ]
   },
@@ -300,7 +300,7 @@
    "id": 5,
    "type": "Imprint",
    "name": "Spirit Elixir",
-   "description": "When this hero is healed, restore an additional 10% of the target's Missing HP.",
+   "description": "When this hero is healed, restore an additional 20% of the target's Missing HP.",
    "icon_url": "/godforge/abilities/chang_e/ICON_Change_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

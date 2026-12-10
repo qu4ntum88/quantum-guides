@@ -172,8 +172,8 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "Attacks increase this hero’s [Barrier] by 5% of the damage inflicted.",
-   "skill_type": "Passive"
+   "description": "Grant [Barrier] 50%DEF to all allies instead.",
+   "skill_type": "Basic"
   }
  ],
  "skills": [
@@ -181,20 +181,26 @@
    "id": 0,
    "type": "Basic",
    "name": "Martial Power",
-   "description": "Attack 1 enemy 150%DEF+120%ATK. Place [Barrier] 2%HP on this hero.",
+   "description": "Attack 1 enemy 150%DEF+120%ATK, then gain [Barrier] 50%DEF.",
    "icon_url": "/godforge/abilities/lubu/ICON_Lubu_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
     "150%DEF+120%ATK"
    ],
    "effects": [],
-   "awakening_bonuses": []
+   "awakening_bonuses": [
+    {
+     "level": 5,
+     "description": "Grant Barrier 50%DEF to all allies instead.",
+     "upgrade_description": "Grant [Barrier] 50%DEF to all allies instead."
+    }
+   ]
   },
   {
    "id": 1,
    "type": "Core",
    "name": "Battle Cry",
-   "description": "Attack 1 enemy 210%DEF+175%ATK. If this hero has [Barrier], has 50% chance to place [Despair] on the target for 1 turn.",
+   "description": "Attack 1 enemy 210%DEF+175%ATK, then has a 50% chance to place [Despair] on the target for 1 turn. Has a 50% chance to place [Despair] on each enemy for 1 turn instead if this hero has a [Barrier].",
    "icon_url": "/godforge/abilities/lubu/ICON_Lubu_Core.webp",
    "divinity_cost": null,
    "damage_formula": [
@@ -206,6 +212,15 @@
      "effect_name": "Despair",
      "target": "Single",
      "target_label": "Target",
+     "chance": 50,
+     "hits": 1,
+     "duration": 1,
+     "visibility": "Displayed"
+    },
+    {
+     "effect_name": "Despair",
+     "target": "AllEnemy",
+     "target_label": "All Enemies",
      "chance": 50,
      "hits": 1,
      "duration": 1,
@@ -228,24 +243,18 @@
    "id": 3,
    "type": "Passive",
    "name": "Battle Hardened",
-   "description": "When this hero has [Barrier], inflict 20% increased damage and reduce the damage received by 20%.",
+   "description": "Inflict 20% increased damage and decrease incoming damage to this hero by 20% when this hero has a [Barrier].",
    "icon_url": "/godforge/abilities/lubu/ICON_Lubu_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
    "effects": [],
-   "awakening_bonuses": [
-    {
-     "level": 5,
-     "description": "Attacks increase this hero’s Barrier by 5% of the damage inflicted.",
-     "upgrade_description": "Attacks increase this hero’s [Barrier] by 5% of the damage inflicted."
-    }
-   ]
+   "awakening_bonuses": []
   },
   {
    "id": 4,
    "type": "Ultimate",
    "name": "Impenetrable Fury",
-   "description": "Attack all enemies 120%DEF+100%ATK with an 80% chance to place [Blunt I] for 2 turns. If the hero is under [Barrier] the attack is always Strong.",
+   "description": "Attack all enemies 120%DEF+100%ATK, then has an 80% chance to place [Blunt I] on each target for 2 turns. The attack is always a Crushing Hit if this hero has a [Barrier].",
    "icon_url": "/godforge/abilities/lubu/ICON_Lubu_Ultimate.webp",
    "divinity_cost": 3275,
    "damage_formula": [
@@ -268,7 +277,7 @@
    "id": 5,
    "type": "Imprint",
    "name": "Battle Hardened",
-   "description": "When this hero has [Barrier], inflict 10% increased damage and reduce the damage received by 10%.",
+   "description": "Inflict 20% increased damage and decrease incoming damage to this hero by 20% when this hero has a [Barrier].",
    "icon_url": "/godforge/abilities/lubu/ICON_Lubu_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

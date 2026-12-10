@@ -181,11 +181,11 @@
    "id": 0,
    "type": "Basic",
    "name": "Melody Infusion",
-   "description": "Attack 1 enemy 300%ATK and increase the Turn Meter of all allies by 5%.",
+   "description": "Attack 1 enemy 295%ATK, then increase the Turn Meter of all allies by 5%.",
    "icon_url": "/godforge/abilities/muse/ICON_Muse_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "300%ATK"
+    "295%ATK"
    ],
    "effects": [],
    "awakening_bonuses": []
@@ -194,14 +194,14 @@
    "id": 1,
    "type": "Core",
    "name": "Ethereal Amplification",
-   "description": "Revive 1 dead ally with 40% HP then place FTH Up Ion all allies for 2 turns and increase the Divinity of all allies by 200. If no allies are revived, this hero gains an Extra Turn.",
+   "description": "Revive 1 defeated ally with 40% HP, then place [FTH Up I] on all allies for 2 turns. Also increase the Divinity of all allies by 10%. If no allies are revived, gain an Extra Turn.",
    "icon_url": "/godforge/abilities/muse/ICON_Muse_Core.webp",
    "divinity_cost": null,
    "damage_formula": [],
    "cooldown": 5,
    "effects": [
     {
-     "effect_name": "FTH Up II",
+     "effect_name": "FTH Up I",
      "target": "AllAlly",
      "target_label": "All Allies",
      "chance": 100,
@@ -232,7 +232,7 @@
    "id": 3,
    "type": "Passive",
    "name": "Poetic Resonance",
-   "description": "When an ally reaches full Divinity, their next Ultimate will refund 10% of their Divinity Cost.",
+   "description": "When an ally reaches full Divinity, refund 10% of the Divinity Cost of that ally's next Ultimate Ability.",
    "icon_url": "/godforge/abilities/muse/ICON_Muse_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -258,7 +258,7 @@
      "visibility": "Displayed"
     },
     {
-     "effect_name": "ATK Down I",
+     "effect_name": "ATK Up I",
      "target": "AllAlly",
      "target_label": "All Allies",
      "chance": 100,
@@ -273,7 +273,7 @@
    "id": 5,
    "type": "Imprint",
    "name": "Poetic Resonance",
-   "description": "When an ally reaches full Divinity, their next Ultimate will refund 5% of their Divinity Cost.",
+   "description": "When an ally reaches full Divinity, refund 10% of the Divinity Cost of that ally's next Ultimate Ability.",
    "icon_url": "/godforge/abilities/muse/ICON_Muse_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

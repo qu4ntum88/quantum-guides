@@ -172,8 +172,8 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "Increases the duration of [Banish] by 1 turn and cannot be removed.",
-   "skill_type": "Ultimate"
+   "description": "Will place [Hex II] instead.",
+   "skill_type": "Core"
   }
  ],
  "skills": [
@@ -181,19 +181,19 @@
    "id": 0,
    "type": "Basic",
    "name": "Primal Surge",
-   "description": "Attack 1 enemy 2 times 190%ATK. Each hit has a 15% chance to place [Despair] on the target for 1 turn.",
+   "description": "Attack 1 enemy 180%ATK 2 times. Each hit has a 30% chance to place [Despair] on the target for 1 turn.",
    "icon_url": "/godforge/abilities/babi/ICON_Babi_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "190%ATK",
-    "190%ATK"
+    "180%ATK",
+    "180%ATK"
    ],
    "effects": [
     {
      "effect_name": "Despair",
      "target": "Single",
      "target_label": "Target",
-     "chance": 15,
+     "chance": 30,
      "hits": 1,
      "duration": 2,
      "visibility": "Displayed"
@@ -202,7 +202,7 @@
      "effect_name": "Despair",
      "target": "Single",
      "target_label": "Target",
-     "chance": 15,
+     "chance": 30,
      "hits": 1,
      "duration": 2,
      "visibility": "Displayed"
@@ -213,12 +213,12 @@
   {
    "id": 1,
    "type": "Core",
-   "name": "Baboon’s Call",
-   "description": "Attack all enemies 285%ATK with a 50% chance to place [RES Down I] and [Hex I] for 2 turns.",
+   "name": "Baboon's Call",
+   "description": "Attack all enemies 270%ATK, then has a 75% chance to place [RES Down I] and [Hex I] on each target for 2 turns.",
    "icon_url": "/godforge/abilities/babi/ICON_Babi_Core.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "285%ATK"
+    "270%ATK"
    ],
    "cooldown": 5,
    "effects": [
@@ -226,7 +226,7 @@
      "effect_name": "RES Down I",
      "target": "AllEnemy",
      "target_label": "All Enemies",
-     "chance": 50,
+     "chance": 75,
      "hits": 1,
      "duration": 2,
      "visibility": "Displayed"
@@ -235,19 +235,34 @@
      "effect_name": "Hex I",
      "target": "AllEnemy",
      "target_label": "All Enemies",
-     "chance": 50,
+     "chance": 75,
+     "hits": 1,
+     "duration": 2,
+     "visibility": "Displayed"
+    },
+    {
+     "effect_name": "Hex II",
+     "target": "AllEnemy",
+     "target_label": "All Enemies",
+     "chance": 75,
      "hits": 1,
      "duration": 2,
      "visibility": "Displayed"
     }
    ],
-   "awakening_bonuses": []
+   "awakening_bonuses": [
+    {
+     "level": 5,
+     "description": "Will place Hex II instead.",
+     "upgrade_description": "Will place [Hex II] instead."
+    }
+   ]
   },
   {
    "id": 2,
    "type": "Passive",
    "name": "Territorial Wrath",
-   "description": "Enemies under [Banish] receive 20% increased attack damage.",
+   "description": "At the start of battle, if this hero is the first to take a turn, increase this hero's Divinity by 100%.",
    "icon_url": "/godforge/abilities/babi/ICON_Babi_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -258,45 +273,39 @@
    "id": 3,
    "type": "Ultimate",
    "name": "Feral Dominion",
-   "description": "Attack all enemies 285%ATK with a 35% chance to place [Banish] on each target for 1 turn.",
+   "description": "Attack all enemies 270%ATK, then has a 50% chance to place [Stun] on each target for 1 turn. Place [ACC Down I] on each target under Hex for 2 turns.",
    "icon_url": "/godforge/abilities/babi/ICON_Babi_Ultimate.webp",
-   "divinity_cost": 3375,
+   "divinity_cost": 2900,
    "damage_formula": [
-    "285%ATK"
+    "270%ATK"
    ],
    "effects": [
     {
-     "effect_name": "Banish",
+     "effect_name": "Stun",
      "target": "AllEnemy",
      "target_label": "All Enemies",
-     "chance": 35,
+     "chance": 50,
      "hits": 1,
      "duration": 1,
      "visibility": "Displayed"
     },
     {
-     "effect_name": "Banish",
+     "effect_name": "ACC Down I",
      "target": "AllEnemy",
      "target_label": "All Enemies",
-     "chance": 35,
+     "chance": 100,
      "hits": 1,
      "duration": 2,
      "visibility": "Displayed"
     }
    ],
-   "awakening_bonuses": [
-    {
-     "level": 5,
-     "description": "Increases the duration of Banish by 1 turn and cannot be removed.",
-     "upgrade_description": "Increases the duration of [Banish] by 1 turn and cannot be removed."
-    }
-   ]
+   "awakening_bonuses": []
   },
   {
    "id": 4,
    "type": "Imprint",
    "name": "Territorial Wrath",
-   "description": "Enemies under [Banish] receive 10% increased attack damage.",
+   "description": "At the start of battle, if this hero is the first to take a turn, increase this hero's Divinity by 100%.",
    "icon_url": "/godforge/abilities/babi/ICON_Babi_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

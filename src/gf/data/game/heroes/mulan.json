@@ -93,9 +93,9 @@
   },
   {
    "rank": 5,
-   "stat": "spd",
+   "stat": "init",
    "multiplier": 0,
-   "flat_bonus": 7
+   "flat_bonus": 8
   },
   {
    "rank": 6,
@@ -108,8 +108,8 @@
   {
    "level": 1,
    "type": "Ability",
-   "description": "If this hero is under [Vanish], ignore 30% of the target's RES.",
-   "skill_type": "Ultimate"
+   "description": "Increase the damage inflicted by 10% for each living ally on the team.",
+   "skill_type": "Core"
   },
   {
    "level": 2,
@@ -131,15 +131,15 @@
    "level": 2,
    "type": "Stat",
    "description": null,
-   "stat": "ignore_res",
-   "multiplier": 0.2,
+   "stat": "strong_hit_chance_mult",
+   "multiplier": 0.15,
    "flat_bonus": 0
   },
   {
    "level": 3,
    "type": "Ability",
-   "description": "Also increase this Hero’s CDMG by 3% (stacking up to 10 times)",
-   "skill_type": "Basic"
+   "description": "At the start of this hero's turn, remove all Disable from this hero and place [Vanish] on this hero for 1 turn.",
+   "skill_type": "Passive"
   },
   {
    "level": 4,
@@ -168,8 +168,8 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "If this Hero is under [Vanish] and would be defeated, prevents this hero’s death and gain an Extra Turn.",
-   "skill_type": "Passive"
+   "description": "Each time this hero gains an Extra Turn, increase the damage of this hero's next Ultimate Ability by 15% (stacking up to 4 times).",
+   "skill_type": "Ultimate"
   }
  ],
  "skills": [
@@ -177,31 +177,26 @@
    "id": 0,
    "type": "Basic",
    "name": "Swift River",
-   "description": "Attack 1 enemy 2 times 240%ATK. Critical attacks ignore 20% of the target's DEF.",
+   "description": "Attack 1 enemy 235%ATK 2 times, then has a 30% chance to repeat the attack if this hero is under [Vanish].",
    "icon_url": "/godforge/abilities/mulan/ICON_Mulan_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "240%ATK",
-    "240%ATK"
+    "235%ATK",
+    "235%ATK",
+    "235%ATK"
    ],
    "effects": [],
-   "awakening_bonuses": [
-    {
-     "level": 3,
-     "description": "Also increase this Hero’s CDMG by 3% (stacking up to 10 times)",
-     "upgrade_description": "Also increase this Hero’s CDMG by 3% (stacking up to 10 times)"
-    }
-   ]
+   "awakening_bonuses": []
   },
   {
    "id": 1,
    "type": "Core",
    "name": "Typhoon Force",
-   "description": "Attack 1 enemy 620%ATK. Increases the damage inflicted by 10% for each living enemy. Place [Vanish] on this hero for 2 turns.",
+   "description": "Attack all enemies 345%ATK, then place [Vanish] on this hero for 2 turns. Ignore each target's [Shield] and [Barrier]. Gain an Extra Turn if this hero defeats a target.",
    "icon_url": "/godforge/abilities/mulan/ICON_Mulan_Core.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "620%ATK"
+    "345%ATK"
    ],
    "cooldown": 4,
    "effects": [
@@ -215,119 +210,72 @@
      "visibility": "Displayed"
     }
    ],
-   "awakening_bonuses": []
+   "awakening_bonuses": [
+    {
+     "level": 1,
+     "description": "Increase the damage inflicted by 10% for each living ally on the team.",
+     "upgrade_description": "Increase the damage inflicted by 10% for each living ally on the team."
+    }
+   ]
   },
   {
    "id": 2,
-   "type": "Leader Bonus",
-   "description": "28% CDMG% in Dungeon Battles",
-   "icon_url": "/godforge/abilities/mulan/ICON_Leader_CriticalDamage.webp",
-   "divinity_cost": null,
-   "damage_formula": [],
-   "effects": [],
-   "awakening_bonuses": []
-  },
-  {
-   "id": 3,
    "type": "Passive",
    "name": "Raging Fire Within",
-   "description": "Increases the chance to Strong Hit by 20% when inflicting damage under [Vanish].",
+   "description": "If this hero is under [Vanish] and would be defeated, prevent the defeat and gain an Extra Turn.",
    "icon_url": "/godforge/abilities/mulan/ICON_Mulan_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
+   "cooldown": 3,
    "effects": [],
    "awakening_bonuses": [
     {
+     "level": 3,
+     "description": "At the start of this hero's turn, remove all Disable from this hero and place Vanish on this hero for 1 turn.",
+     "upgrade_description": "At the start of this hero's turn, remove all Disable from this hero and place [Vanish] on this hero for 1 turn."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "type": "Ultimate",
+   "name": "Sword of the Ancestors",
+   "description": "Attack 1 enemy 235%ATK 3 times, then place [Backfire] on this hero for 2 turns. Each Crushing Hit refunds 15% of this ability's Divinity Cost.\n\nIgnore 20% of the target's DEF if this hero is under [Vanish].",
+   "icon_url": "/godforge/abilities/mulan/ICON_Mulan_Ultimate.webp",
+   "divinity_cost": 2800,
+   "damage_formula": [
+    "235%ATK",
+    "235%ATK",
+    "235%ATK"
+   ],
+   "effects": [
+    {
+     "effect_name": "Backfire",
+     "target": "Self",
+     "target_label": "Self",
+     "chance": 100,
+     "hits": 1,
+     "duration": 2,
+     "visibility": "Displayed"
+    }
+   ],
+   "awakening_bonuses": [
+    {
      "level": 5,
-     "description": "If this Hero is under Vanish and would be defeated, prevents this hero’s death and gain an Extra Turn.",
-     "upgrade_description": "If this Hero is under [Vanish] and would be defeated, prevents this hero’s death and gain an Extra Turn."
+     "description": "Each time this hero gains an Extra Turn, increase the damage of this hero's next Ultimate Ability by 15% (stacking up to 4 times).",
+     "upgrade_description": "Each time this hero gains an Extra Turn, increase the damage of this hero's next Ultimate Ability by 15% (stacking up to 4 times)."
     }
    ]
   },
   {
    "id": 4,
-   "type": "Ultimate",
-   "name": "Dark Moon",
-   "description": "Attack 1 enemy 3 times 245%ATK. Each hit has a 40% chance to place [Drain II] and [Hex II] on the target for 2 turns.\n\nIf the target is defeated, decrease this hero’s Divinity cost by 10% (stacking up to 3 times).",
-   "icon_url": "/godforge/abilities/mulan/ICON_Mulan_Ultimate.webp",
-   "divinity_cost": 2700,
-   "damage_formula": [
-    "245%ATK",
-    "245%ATK",
-    "245%ATK"
-   ],
-   "effects": [
-    {
-     "effect_name": "Drain II",
-     "target": "Single",
-     "target_label": "Target",
-     "chance": 40,
-     "hits": 1,
-     "duration": 2,
-     "visibility": "Displayed"
-    },
-    {
-     "effect_name": "Hex II",
-     "target": "Single",
-     "target_label": "Target",
-     "chance": 40,
-     "hits": 1,
-     "duration": 2,
-     "visibility": "Displayed"
-    },
-    {
-     "effect_name": "Drain II",
-     "target": "Single",
-     "target_label": "Target",
-     "chance": 40,
-     "hits": 1,
-     "duration": 2,
-     "visibility": "Displayed"
-    },
-    {
-     "effect_name": "Hex II",
-     "target": "Single",
-     "target_label": "Target",
-     "chance": 40,
-     "hits": 1,
-     "duration": 2,
-     "visibility": "Displayed"
-    },
-    {
-     "effect_name": "Drain II",
-     "target": "Single",
-     "target_label": "Target",
-     "chance": 40,
-     "hits": 1,
-     "duration": 2,
-     "visibility": "Displayed"
-    },
-    {
-     "effect_name": "Hex II",
-     "target": "Single",
-     "target_label": "Target",
-     "chance": 40,
-     "hits": 1,
-     "duration": 2,
-     "visibility": "Displayed"
-    }
-   ],
-   "awakening_bonuses": [
-    {
-     "level": 1,
-     "description": "If this hero is under Vanish, ignore 30% of the target's RES.",
-     "upgrade_description": "If this hero is under [Vanish], ignore 30% of the target's RES."
-    }
-   ]
-  },
-  {
-   "id": 5,
    "type": "Imprint",
    "name": "Raging Fire Within",
-   "description": "Increases the chance to Strong Hit by 10% when inflicting damage under [Vanish].",
+   "description": "If this hero is under [Vanish] and would be defeated, prevent the defeat and gain an Extra Turn.",
    "icon_url": "/godforge/abilities/mulan/ICON_Mulan_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
+   "cooldown": 3,
    "effects": [],
    "awakening_bonuses": []
   }

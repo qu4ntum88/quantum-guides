@@ -181,11 +181,11 @@
    "id": 0,
    "type": "Basic",
    "name": "Titan Cleave",
-   "description": "Attack all enemies 5%HP+75%ATK and heal for 10% of the damage inflicted.",
+   "description": "Attack all enemies 6%HP+65%ATK. Heal this hero for 10% of the damage inflicted.",
    "icon_url": "/godforge/abilities/cyclops/ICON_Cyclops_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "5%HP+75%ATK"
+    "6%HP+65%ATK"
    ],
    "effects": [],
    "awakening_bonuses": []
@@ -194,11 +194,11 @@
    "id": 1,
    "type": "Core",
    "name": "Titanic Stomp",
-   "description": "Attack all enemies 10%HP+105%ATK then decrease each target's ATK and DEF of each target by 3% (stacking up to 5 times).",
+   "description": "Attack all enemies 9%HP+90%ATK, then decrease each target's ATK and DEF by 3% (stacking up to 5 times).",
    "icon_url": "/godforge/abilities/cyclops/ICON_Cyclops_Core.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "10%HP+105%ATK"
+    "9%HP+90%ATK"
    ],
    "cooldown": 5,
    "effects": [],
@@ -208,7 +208,7 @@
    "id": 2,
    "type": "Passive",
    "name": "Feast of Strength",
-   "description": "Before attacking, this hero will increase their ATK by 5% of this hero's team combined ATK.",
+   "description": "Before attacking, increase this hero's ATK by 5% of the combined ATK of all allies.",
    "icon_url": "/godforge/abilities/cyclops/ICON_Cyclops_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -219,11 +219,11 @@
    "id": 3,
    "type": "Ultimate",
    "name": "Anvil of the Gods",
-   "description": "Attack 1 enemy 15%HP+185%ATK then steal 1 random Buff from the target and destroy 10% of the target's MAX HP.\n\nIf the target is under a Buff after attacking, also has an 80% chance to place [RES Down I] on the target for 2 turns.",
+   "description": "Attack 1 enemy 16%HP+160%ATK. Steal 1 random buff from the target. Also, destroy 10% of the target’s MAX HP. Destroy an additional 5% of the target’s MAX HP, if this Hero’s HP is below 50%. Then, if the target is under a buff after attacking, has a 80% chance to place [RES Down I] on the target for 2 turns.",
    "icon_url": "/godforge/abilities/cyclops/ICON_Cyclops_Ultimate.webp",
    "divinity_cost": 2825,
    "damage_formula": [
-    "15%HP+185%ATK"
+    "16%HP+160%ATK"
    ],
    "effects": [
     {
@@ -237,8 +237,8 @@
     },
     {
      "effect_name": "RES Down I",
-     "target": "Single",
-     "target_label": "Target",
+     "target": "AllEnemy",
+     "target_label": "All Enemies",
      "chance": 80,
      "hits": 1,
      "duration": 2,
@@ -257,7 +257,7 @@
    "id": 4,
    "type": "Imprint",
    "name": "Feast of Strength",
-   "description": "Before attacking, this hero will increase their ATK by 2.5% of this hero's team combined ATK.",
+   "description": "Before attacking, increase this hero's ATK by 5% of the combined ATK of all allies.",
    "icon_url": "/godforge/abilities/cyclops/ICON_Cyclops_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

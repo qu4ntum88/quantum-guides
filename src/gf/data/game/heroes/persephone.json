@@ -117,8 +117,8 @@
    "level": 2,
    "type": "Stat",
    "description": null,
-   "stat": "turnmeter_mult",
-   "multiplier": 0.1,
+   "stat": "dmg_mult",
+   "multiplier": 0.2,
    "flat_bonus": 0
   },
   {
@@ -154,7 +154,7 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "Also increase this hero’s Turn Meter by 5% when an enemy gains a Debuff. If Hades is an ally he receives the same amount of Turn Meter.",
+   "description": "Steal 10% of the target's Turn Meter instead. If Hades is an ally, also increase the Turn Meter of Hades by the amount stolen.",
    "skill_type": "Passive"
   }
  ],
@@ -163,7 +163,7 @@
    "id": 0,
    "type": "Basic",
    "name": "Temptation Binding",
-   "description": "Attack 1 enemy 335%ATK with a 75% chance to increase the duration of 1 random Debuff on the target by 1 turn.",
+   "description": "Attack 1 enemy 335%ATK, then has a 75% chance to increase the duration of 1 random Debuff on the target by 1 turn.",
    "icon_url": "/godforge/abilities/persephone/ICON_Persephone_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
@@ -176,7 +176,7 @@
    "id": 1,
    "type": "Core",
    "name": "Growth Entangle",
-   "description": "Attack all enemies 275%ATK with a 75% chance to decrease each target’s Turn Meter by 10% Decrease the Turn Meter by a further 3% for each Debuff on the target.",
+   "description": "Attack all enemies 275%ATK, then has a 75% chance to decrease each target's Turn Meter by 20%. Decrease each target's Turn Meter by an additional 3% for each Debuff on that target.",
    "icon_url": "/godforge/abilities/persephone/ICON_Persephone_Core.webp",
    "divinity_cost": null,
    "damage_formula": [
@@ -200,7 +200,7 @@
    "id": 3,
    "type": "Passive",
    "name": "Realm Shift",
-   "description": "When an enemy gains a Debuff decrease their Divinity by 5%.",
+   "description": "When this hero increases the duration of a Debuff on an enemy, decrease that enemy's Turn Meter by 10%. Can only occur once per turn.",
    "icon_url": "/godforge/abilities/persephone/ICON_Persephone_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -208,8 +208,8 @@
    "awakening_bonuses": [
     {
      "level": 5,
-     "description": "Also increase this hero’s Turn Meter by 5% when an enemy gains a Debuff. If Hades is an ally he receives the same amount of Turn Meter.",
-     "upgrade_description": "Also increase this hero’s Turn Meter by 5% when an enemy gains a Debuff. If Hades is an ally he receives the same amount of Turn Meter."
+     "description": "Steal 10% of the target's Turn Meter instead. If Hades is an ally, also increase the Turn Meter of Hades by the amount stolen.",
+     "upgrade_description": "Steal 10% of the target's Turn Meter instead. If Hades is an ally, also increase the Turn Meter of Hades by the amount stolen."
     }
    ]
   },
@@ -217,7 +217,7 @@
    "id": 4,
    "type": "Ultimate",
    "name": "Abyssal Summons",
-   "description": "Attack 1 enemy 480%ATK with a 75% chance to remove 2 Buffs from the target then place Aetherburn IIfor 2 turns. If Hades is an ally also has a 75% chance to place [RES Down II] on the target for 2 Turns.",
+   "description": "Attack 1 enemy 480%ATK, then has a 75% chance to remove 2 Buffs from the target and place [Aetherburn II] on that target for 2 turns.\n\nIf Hades is an ally, also has a 75% chance to place [RES Down II] on that target for 2 turns.",
    "icon_url": "/godforge/abilities/persephone/ICON_Persephone_Ultimate.webp",
    "divinity_cost": 2600,
    "damage_formula": [
@@ -226,8 +226,8 @@
    "effects": [
     {
      "effect_name": "Aetherburn II",
-     "target": "AllEnemy",
-     "target_label": "All Enemies",
+     "target": "Single",
+     "target_label": "Target",
      "chance": 75,
      "hits": 1,
      "duration": 2,
@@ -255,7 +255,7 @@
    "id": 5,
    "type": "Imprint",
    "name": "Realm Shift",
-   "description": "When an enemy gains a Debuff decrease their Divinity by 2.5%.",
+   "description": "When this hero increases the duration of a Debuff on an enemy, decrease that enemy's Turn Meter by 10%. Can only occur once per turn.",
    "icon_url": "/godforge/abilities/persephone/ICON_Persephone_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],

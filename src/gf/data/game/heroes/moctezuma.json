@@ -4,7 +4,7 @@
  "name": "Moctezuma",
  "title": "The Conqueror",
  "summary": "This hero story is yet to be revealed.",
- "lore": "The greatest Aztec Emperor who expanded his kingdom and made Tenochtitlan the jewel of his world. Empowered by the divine aether released after the Shattering, Moctezuma has become akin to a god. He is one of Omeyocan’s staunchest defenders, wary of other Realms and determined to protect his people against invasion.",
+ "lore": "The greatest Aztec Emperor who expanded his empire and made Tenochtitlan the jewel of his world. Empowered by the divine aether released after the Shattering, Moctezuma has become akin to a god. He is one of Omeyocan’s staunchest defenders, wary of other Realms and determined to protect his people against invasion.",
  "rarity": "Legendary",
  "affinity": "Strength",
  "affinity_icon": "/godforge/gf_heroes/affinity/Strength.png",
@@ -177,12 +177,12 @@
    "id": 0,
    "type": "Basic",
    "name": "Obsidian Judgement",
-   "description": "Attack 1 enemy 10%HP+70%ATK 2 times. Each hit inflicts 50% increased damage to [Barrier] and [Shield]. If the target is not under [Barrier] and [Shield] increase this hero’s Turn Meter by 10% instead.",
+   "description": "Attack 1 enemy 8%HP+70%ATK 2 times. Each hit inflicts 50% increased damage to [Barrier] and [Shield]. If the target is not under [Barrier] and [Shield] increase this hero’s Turn Meter by 10% instead.",
    "icon_url": "/godforge/abilities/moctezuma/ICON_Moctezuma_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "10%HP+70%ATK",
-    "10%HP+70%ATK"
+    "8%HP+70%ATK",
+    "8%HP+70%ATK"
    ],
    "effects": [],
    "awakening_bonuses": []
@@ -191,12 +191,12 @@
    "id": 1,
    "type": "Core",
    "name": "Moctezuma’s Revenge",
-   "description": "Attack all enemies 5%HP+55%ATK 2 times. Before each hit, has a 75% chance to remove [Barrier] and [Shield] from each target.\n\nIf the target is not under [Barrier] or [Shield] after attacking, has a 75% chance to place [Curse II] on each target for 2 turns otherwise place [Acid] on each target for 2 turns.\n\nAlso place [Taunt] on each target for 1 turn.",
+   "description": "Attack all enemies 6%HP+55%ATK 2 times. Before each hit, has a 75% chance to remove [Barrier] and [Shield] from each target.\n\nIf the target is not under [Barrier] or [Shield] after attacking, has a 75% chance to place [Curse II] on each target for 2 turns otherwise place [Acid] on each target for 2 turns.\n\nAlso place [Taunt] on each target for 1 turn.",
    "icon_url": "/godforge/abilities/moctezuma/ICON_Moctezuma_Core.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "5%HP+55%ATK",
-    "5%HP+55%ATK"
+    "6%HP+55%ATK",
+    "6%HP+55%ATK"
    ],
    "cooldown": 4,
    "effects": [
@@ -276,11 +276,11 @@
    "id": 4,
    "type": "Ultimate",
    "name": "Dance of Tenochtitlan",
-   "description": "Place [Ward] on all allies for 2 turns, then attack all enemies 10%HP+100%ATK. Also place [Shield] on all allies equal to 30% of the damage inflicted. The [Shield] cannot exceed 25,000.",
+   "description": "Place [Ward] on all allies for 2 turns, then attack all enemies 11%HP+100%ATK. Also place [Shield] on all allies equal to 30% of the damage inflicted. The [Shield] cannot exceed 25,000.",
    "icon_url": "/godforge/abilities/moctezuma/ICON_Moctezuma_Ultimate.webp",
    "divinity_cost": 3375,
    "damage_formula": [
-    "10%HP+100%ATK"
+    "11%HP+100%ATK"
    ],
    "effects": [
     {

@@ -109,8 +109,8 @@
    "level": 1,
    "type": "Stat",
    "description": null,
-   "stat": "dmg_mult",
-   "multiplier": 0.2,
+   "stat": "ignore_res",
+   "multiplier": 0.1,
    "flat_bonus": 0
   },
   {
@@ -124,7 +124,7 @@
   {
    "level": 3,
    "type": "Ability",
-   "description": "Receives 20% reduced damage from critical attacks.",
+   "description": "Receives 20% decreased damage from critical attacks.",
    "skill_type": "Passive"
   },
   {
@@ -154,7 +154,7 @@
   {
    "level": 5,
    "type": "Ability",
-   "description": "This attack is always Strong.",
+   "description": "This attack is guaranteed to inflict a Crushing Hit.",
    "skill_type": "Ultimate"
   }
  ],
@@ -163,11 +163,11 @@
    "id": 0,
    "type": "Basic",
    "name": "Moon Javelin",
-   "description": "Attack 1 enemy 10%HP+120%ATK with a 50% chance to place [DEF Down II] on the target for 1 turn. If Hunahpu is an ally, he joins the attack.",
+   "description": "Attack 1 enemy 12%HP+120%ATK with a 50% chance to place [DEF Down II] on the target for 1 turn. If Hunahpu is an ally, he joins the attack.",
    "icon_url": "/godforge/abilities/xbalanque/ICON_Xbalanque_Basic.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "10%HP+120%ATK"
+    "12%HP+120%ATK"
    ],
    "effects": [
     {
@@ -186,11 +186,11 @@
    "id": 1,
    "type": "Core",
    "name": "Jaguar Strike",
-   "description": "Attack 1 enemy 15%HP+170%ATK. If the target has higher MAX HP than this hero, inflict an additional 1% Enemy Max HP. If Hunahpu is an ally, place [Sharpen II] on this hero for 2 turns before attacking.",
+   "description": "Attack 1 enemy 17%HP+170%ATK. Before attacking, place [Sharpen II] on this hero for 2 turns, if Hunahpu is an ally. Inflict an additional 2% of the target's MAX HP, if the target has higher MAX HP than this hero.",
    "icon_url": "/godforge/abilities/xbalanque/ICON_Xbalanque_Core.webp",
    "divinity_cost": null,
    "damage_formula": [
-    "15%HP+170%ATK"
+    "17%HP+170%ATK"
    ],
    "cooldown": 5,
    "effects": [
@@ -210,7 +210,7 @@
    "id": 2,
    "type": "Passive",
    "name": "Twin Duelist",
-   "description": "When this hero inflicts a critical attack, the next attack will inflict 20% increased damage. If Hunahpu is an ally, will inflict 40% instead.",
+   "description": "When this hero inflicts a Critical Hit, this hero's next attack inflicts 20% increased damage. That attack inflicts 40% increased damage instead, if Hunahpu is an ally.",
    "icon_url": "/godforge/abilities/xbalanque/ICON_Xbalanque_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
@@ -218,8 +218,8 @@
    "awakening_bonuses": [
     {
      "level": 3,
-     "description": "Receives 20% reduced damage from critical attacks.",
-     "upgrade_description": "Receives 20% reduced damage from critical attacks."
+     "description": "Receives 20% decreased damage from critical attacks.",
+     "upgrade_description": "Receives 20% decreased damage from critical attacks."
     }
    ]
   },
@@ -227,7 +227,7 @@
    "id": 3,
    "type": "Ultimate",
    "name": "Xibalba Trickery",
-   "description": "Attack all enemies 10%HP+95%ATK. If the attack is a Strong hit, has a 50% chance to place [Stun] on the target for 1 turn. If Hunahpu is an ally, increase his Divinity by 20%.",
+   "description": "Attack all enemies 10%HP+95%ATK. Steal 20% of each target's Divinity, if this attack is a Crushing Hit. If Hunahpu is an ally, also increase Hunahpu's Divinity by 20%.",
    "icon_url": "/godforge/abilities/xbalanque/ICON_Xbalanque_Ultimate.webp",
    "divinity_cost": 2200,
    "damage_formula": [
@@ -237,8 +237,8 @@
    "awakening_bonuses": [
     {
      "level": 5,
-     "description": "This attack is always Strong.",
-     "upgrade_description": "This attack is always Strong."
+     "description": "This attack is guaranteed to inflict a Crushing Hit.",
+     "upgrade_description": "This attack is guaranteed to inflict a Crushing Hit."
     }
    ]
   },
@@ -246,7 +246,7 @@
    "id": 4,
    "type": "Imprint",
    "name": "Twin Duelist",
-   "description": "When this hero inflicts a critical attack, the next attack will inflict 10% increased damage.",
+   "description": "When this hero inflicts a Critical Hit, this hero's next attack inflicts 20% increased damage. That attack inflicts 40% increased damage instead, if Hunahpu is an ally.",
    "icon_url": "/godforge/abilities/xbalanque/ICON_Xbalanque_Passive.webp",
    "divinity_cost": null,
    "damage_formula": [],
