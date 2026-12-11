@@ -155,6 +155,16 @@ const JOBS: Record<string, JobDef> = {
     cwd: REPO, args: [path.join(REPO, 'scripts', 'sync-gf-dungeons.mjs'), '--write'],
     note: 'Rewrites src/gf/data/dungeons.json, dungeon-stages.json and the art in public/godforge/dungeons. Never touches dungeon-notes.json (video ids) or the Dungeon Recs. Commit afterwards.',
   },
+  'gf-chronos-preview': {
+    group: 'Godforge', label: 'Update the Chronos page — preview',
+    cwd: REPO, args: [path.join(REPO, 'scripts', 'sync-gf-chronos.mjs')],
+    note: 'Reads the Chronos export (Exports\\godforge\\pantheon, built by build-chronos.mjs from a memory snapshot): rotation, the five versions\' kits, Time Seals, rewards. Writes nothing.',
+  },
+  'gf-chronos-apply': {
+    group: 'Godforge', label: 'Update the Chronos page — apply',
+    cwd: REPO, args: [path.join(REPO, 'scripts', 'sync-gf-chronos.mjs'), '--write'],
+    note: 'Rewrites src/gf/data/chronos.json and the art in public/godforge/chronos. Commit afterwards.',
+  },
 }
 
 type Run = { id: string; job: string; startedAt: number; endedAt?: number; code?: number | null; log: string }

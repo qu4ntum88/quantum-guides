@@ -1,0 +1,1324 @@
+{
+ "built_from": "2026-12-10",
+ "story": "The Shattering broke not merely the physical world, but time itself—and so Chronos, time made manifest as a primordial titan, broke with it. A fragment of him coalesced as a mad and violent being, and though he currently remains within his caverns, he must eventually emerge and cause reality to crumble further still. It is only… a matter of time.",
+ "rotation": {
+  "order": [
+   "Cunning",
+   "Wisdom",
+   "Strength",
+   "Wrath",
+   "Valor"
+  ],
+  "cycle_days": 5
+ },
+ "stats": {
+  "hp": 0,
+  "atk": 1400,
+  "def": 600,
+  "spd": 100,
+  "acc": 30,
+  "res": 10,
+  "critRate": 0,
+  "critDamage": 50
+ },
+ "keeper": {
+  "name": "Keeper of Time",
+  "icon_url": "/godforge/chronos/abilities/ICON_Chronos_KeeperPassive.webp",
+  "description": "Chronos does not have HP. Damage inflicted to Chronos fills the Time Seal. Each epoch has an Epoch Target, and each time the target is reached, the Time Seal strengthens by 1 level, up to Time Seal IV. Damage inflicted after Time Seal IV still counts toward the final score.\n\nWhen Time Seal IV is reached, fill the Divinity of Chronos to maximum. The Time Seal decreases the strength of the Ultimate Ability, and at Time Seal IV the Ultimate Ability places Chronos Break on Chronos for 1 turn. After the Ultimate Ability is cast, the Time Seal resets and a new epoch begins.\n\nChronos is immune to Turn Meter reduction, Divinity reduction, Disable, SPD Down and [Terrify]. The Divinity Cost of Chronos cannot be increased or decreased. Increase incoming damage to Chronos by 10% while Chronos is under [FTH Down I], by 20% under [FTH Down II] or by 30% under [FTH Down III].\n\nDamage that scales on MAX HP is capped:\n[Bleed] inflicts 10K per Stack\n[Acid] inflicts 75K\nBlaze I/II/III inflicts 20K/40K/60K\nAll other MAX HP damage is capped to 100K",
+  "epoch_targets": [
+   50000,
+   100000,
+   225000,
+   350000,
+   550000,
+   700000,
+   800000,
+   900000,
+   1000000,
+   1100000,
+   1200000,
+   1300000,
+   1400000,
+   1500000,
+   1600000,
+   1700000,
+   1800000,
+   1900000,
+   2000000,
+   4000000,
+   10000000,
+   50000000,
+   100000000,
+   400000000
+  ]
+ },
+ "chronos_break": {
+  "name": "Chronos Break",
+  "description": "This boss takes 30% increased incoming damage, plus an additional 5% for each epoch cleared.",
+  "icon_url": "/godforge/chronos/ICON_ChronosBreak.webp"
+ },
+ "time_seal_jewel": {
+  "name": "Time Seal Jewel",
+  "description": "Inflict increased damage to Chronos for each Epoch reached."
+ },
+ "shared_skills": [
+  "Basic"
+ ],
+ "versions": [
+  {
+   "affinity": "Cunning",
+   "art_url": "/godforge/chronos/chronos-cunning.webp",
+   "background_url": "/godforge/chronos/backgrounds/SP_PantheonBG_Cunning.webp",
+   "guide": "Chronos decreases incoming damage from heroes without a Buff, and a Cataclysm below Time Seal IV will reduce the duration of active buffs. ACC Down placed before his turn keeps his strikes from inflicting Crushing Hits.",
+   "strategies": [
+    {
+     "name": "ACC Down I",
+     "description": "Decrease ACC by 30%.",
+     "icon_url": "/godforge/chronos/strategies/ICON_AccDown1.webp"
+    },
+    {
+     "name": "Increase Buff Duration",
+     "description": null,
+     "icon_url": null
+    },
+    {
+     "name": "Intercept",
+     "description": "Redirects attacks to the Hero who placed [Intercept]. Redirected damage cannot be Critical. Duration is reduced once per attack, regardless of the number of hits.",
+     "icon_url": "/godforge/chronos/strategies/ICON_Intercept.webp"
+    },
+    {
+     "name": "FTH Down I",
+     "description": "Decrease FTH by 10%.",
+     "icon_url": "/godforge/chronos/strategies/ICON_FTHDown1.webp"
+    }
+   ],
+   "time_seals": [
+    {
+     "seal": 1,
+     "text": "Each hit decreases the duration of 1 random Buff on each target by 3 turns."
+    },
+    {
+     "seal": 2,
+     "text": "Each hit decreases the duration of 1 random Buff on each target by 2 turns."
+    },
+    {
+     "seal": 3,
+     "text": "Each hit decreases the duration of 1 random Buff on each target by 1 turn."
+    },
+    {
+     "seal": 4,
+     "text": "Consume Chronos turn and place Chronos Break on Chronos for 1 turn when entering a new Epoch"
+    }
+   ],
+   "skills": [
+    {
+     "type": "Basic",
+     "name": "Pendulum Loop",
+     "icon_url": "/godforge/chronos/abilities/ICON_Chronos_Basic.webp",
+     "description": "Attack the enemy with the highest ATK 300% ATK, then place [DEF Down III] on the target for 2 turns.\nIf the target is not under [Intercept], repeat this attack against the enemy with the next highest ATK.",
+     "cooldown": null,
+     "divinity_cost": null,
+     "hits": 5
+    },
+    {
+     "type": "Core",
+     "name": "Stasis Burn",
+     "icon_url": "/godforge/chronos/abilities/ICON_Chronos_Core.webp",
+     "description": "Attack all enemies 250% ATK, then place [SPD Down III] on each target for 2 turns.\n\nAlso remove 1 Buff from each target, then place [Freeze] on each target not under a Buff for 1 turn.",
+     "cooldown": 2,
+     "divinity_cost": null,
+     "hits": 1
+    },
+    {
+     "type": "Passive",
+     "name": "Epoch of Guile",
+     "icon_url": "/godforge/chronos/abilities/ICON_Chronos_EpochPassive.webp",
+     "description": "Gain 100 Divinity at the end of Chronos's turn. At the start of Chronos's turn, place [Precision] on Chronos for 1 turn unless Chronos is under ACC Down.\nDecrease incoming damage to Chronos by 50% from enemies not under a Buff.",
+     "cooldown": null,
+     "divinity_cost": null,
+     "hits": null
+    },
+    {
+     "type": "Ultimate",
+     "name": "Cataclysm",
+     "icon_url": "/godforge/chronos/abilities/ICON_Chronos_Ultimate.webp",
+     "description": "Attack all enemies 150% ATK 3 times. Each hit inflicts 25% increased damage for each enemy beyond the first whose Archetype matches that of any other enemy, up to a maximum of 100%.\n\nEach hit also decreases the duration of 1 random Buff on each target, based on the Time Seal:\nTime Seal I: 3 turns\nTime Seal II: 2 turns\nTime Seal III: 1 turn",
+     "cooldown": null,
+     "divinity_cost": 600,
+     "hits": 3
+    }
+   ]
+  },
+  {
+   "affinity": "Wisdom",
+   "art_url": "/godforge/chronos/chronos-wisdom.webp",
+   "background_url": "/godforge/chronos/backgrounds/SP_PantheonBG_Wisdom.webp",
+   "guide": "Chronos decreases incoming damage from heroes under a Debuff, so a Debuff-free team hits hardest. Reaching Time Seal IV before the Cataclysm stops it draining your Divinity",
+   "strategies": [
+    {
+     "name": "Block Debuff",
+     "description": "Blocks the next incoming Debuff placed on this hero. Duration is reduced when activated.",
+     "icon_url": "/godforge/chronos/strategies/ICON_BlockDebuffs.webp"
+    },
+    {
+     "name": "Remove Debuff",
+     "description": null,
+     "icon_url": null
+    },
+    {
+     "name": "Intercept",
+     "description": "Redirects attacks to the Hero who placed [Intercept]. Redirected damage cannot be Critical. Duration is reduced once per attack, regardless of the number of hits.",
+     "icon_url": "/godforge/chronos/strategies/ICON_Intercept.webp"
+    },
+    {
+     "name": "FTH Down I",
+     "description": "Decrease FTH by 10%.",
+     "icon_url": "/godforge/chronos/strategies/ICON_FTHDown1.webp"
+    }
+   ],
+   "time_seals": [
+    {
+     "seal": 1,
+     "text": "Each hit decreases each target's Divinity by 20%"
+    },
+    {
+     "seal": 2,
+     "text": "Each hit decreases each target's Divinity by 10%"
+    },
+    {
+     "seal": 3,
+     "text": "Each hit decreases each target's Divinity by 5%"
+    },
+    {
+     "seal": 4,
+     "text": "Consume Chronos turn and place Chronos Break on Chronos for 1 turn when entering a new Epoch"
+    }
+   ],
+   "skills": [
+    {
+     "type": "Basic",
+     "name": "Pendulum Loop",
+     "icon_url": "/godforge/chronos/abilities/ICON_Chronos_Basic.webp",
+     "description": "Attack the enemy with the highest ATK 300% ATK, then place [DEF Down III] on the target for 2 turns.\nIf the target is not under [Intercept], repeat this attack against the enemy with the next highest ATK.",
+     "cooldown": null,
+     "divinity_cost": null,
+     "hits": 5
+    },
+    {
+     "type": "Core",
+     "name": "Stasis Burn",
+     "icon_url": "/godforge/chronos/abilities/ICON_Chronos_Core.webp",
+     "description": "Attack all enemies 250% ATK, then place [Terrify] and [SPD Down III] on each target for 2 turns. If [Terrify] is placed on a target, decrease the target's Turn Meter by 30%.",
+     "cooldown": 2,
+     "divinity_cost": null,
+     "hits": 1
+    },
+    {
+     "type": "Passive",
+     "name": "Epoch of Insight",
+     "icon_url": "/godforge/chronos/abilities/ICON_Chronos_EpochPassive.webp",
+     "description": "Gain 100 Divinity at the end of Chronos's turn. Decrease incoming damage to Chronos by 50% from enemies under a Debuff.",
+     "cooldown": null,
+     "divinity_cost": null,
+     "hits": null
+    },
+    {
+     "type": "Ultimate",
+     "name": "Cataclysm",
+     "icon_url": "/godforge/chronos/abilities/ICON_Chronos_Ultimate.webp",
+     "description": "Attack all enemies 150% ATK 3 times. Each hit inflicts 25% increased damage for each enemy beyond the first whose Archetype matches that of any other enemy, up to a maximum of 100%.\n\nEach hit also decreases the Divinity of each target, based on the Time Seal:\nTime Seal I: 20%\nTime Seal II: 10%\nTime Seal III: 5%",
+     "cooldown": null,
+     "divinity_cost": 600,
+     "hits": 3
+    }
+   ]
+  },
+  {
+   "affinity": "Strength",
+   "art_url": "/godforge/chronos/chronos-strength.webp",
+   "background_url": "/godforge/chronos/backgrounds/SP_PantheonBG_Strength.webp",
+   "guide": "Chronos decreases incoming damage from heroes without a [Shield] or [Barrier], and a Cataclysm below Time Seal IV ignores all DEF.",
+   "strategies": [
+    {
+     "name": "Shield",
+     "description": "Absorbs incoming damage equal to the strength of the shield before depleting HP. Shields cannot stack or be increased.",
+     "icon_url": null
+    },
+    {
+     "name": "Barrier",
+     "description": "Absorbs incoming damage. [Barrier] can be increased when additional [Barrier] are placed on the hero.",
+     "icon_url": null
+    },
+    {
+     "name": "Intercept",
+     "description": "Redirects attacks to the Hero who placed [Intercept]. Redirected damage cannot be Critical. Duration is reduced once per attack, regardless of the number of hits.",
+     "icon_url": "/godforge/chronos/strategies/ICON_Intercept.webp"
+    },
+    {
+     "name": "Remove Debuff",
+     "description": null,
+     "icon_url": null
+    }
+   ],
+   "time_seals": [
+    {
+     "seal": 1,
+     "text": "Ignores 100% of each target's DEF."
+    },
+    {
+     "seal": 2,
+     "text": "Ignores 50% of each target's DEF."
+    },
+    {
+     "seal": 3,
+     "text": "Ignores 25% of each target's DEF."
+    },
+    {
+     "seal": 4,
+     "text": "Consume Chronos turn and place Chronos Break on Chronos for 1 turn when entering a new Epoch"
+    }
+   ],
+   "skills": [
+    {
+     "type": "Basic",
+     "name": "Pendulum Loop",
+     "icon_url": "/godforge/chronos/abilities/ICON_Chronos_Basic.webp",
+     "description": "Attack the enemy with the highest ATK 300% ATK, then place [DEF Down III] on the target for 2 turns.\nIf the target is not under [Intercept], repeat this attack against the enemy with the next highest ATK.",
+     "cooldown": null,
+     "divinity_cost": null,
+     "hits": 5
+    },
+    {
+     "type": "Core",
+     "name": "Stasis Burn",
+     "icon_url": "/godforge/chronos/abilities/ICON_Chronos_Core.webp",
+     "description": "Attack all enemies 250% ATK, then place [SPD Down III], [ATK Down III] and [Blunt III] on each target for 2 turns.\n\nAlso inflict damage equal to 10% of the MAX HP of each target below 30% HP.",
+     "cooldown": 2,
+     "divinity_cost": null,
+     "hits": 1
+    },
+    {
+     "type": "Passive",
+     "name": "Epoch of Might",
+     "icon_url": "/godforge/chronos/abilities/ICON_Chronos_EpochPassive.webp",
+     "description": "Gain 100 Divinity at the end of Chronos's turn. Decrease incoming damage to Chronos by 50% from enemies not under [Shield] or [Barrier].",
+     "cooldown": null,
+     "divinity_cost": null,
+     "hits": null
+    },
+    {
+     "type": "Ultimate",
+     "name": "Cataclysm",
+     "icon_url": "/godforge/chronos/abilities/ICON_Chronos_Ultimate.webp",
+     "description": "Attack all enemies 150% ATK 3 times. Each hit inflicts 25% increased damage for each enemy beyond the first whose Archetype matches that of any other enemy, up to a maximum of 100%.\n\nEach hit also ignores the DEF of each target, based on the Time Seal:\nTime Seal I: 100%\nTime Seal II: 50%\nTime Seal III: 25%",
+     "cooldown": null,
+     "divinity_cost": 600,
+     "hits": 3
+    }
+   ]
+  },
+  {
+   "affinity": "Wrath",
+   "art_url": "/godforge/chronos/chronos-wrath.webp",
+   "background_url": "/godforge/chronos/backgrounds/SP_PantheonBG_Wrath.webp",
+   "guide": "Chronos decreases incoming damage until [Acid], Blaze and [Bleed] all burn on him. Below Time Seal IV, each Cataclysm washes them away and destroys a share of MAX HP.",
+   "strategies": [
+    {
+     "name": "Acid",
+     "description": "When taking a turn, inflict 5% Max HP Damage to this hero. Damage is doubled to [Shield] and Barriers. Also Disables Armor Set Bonus.",
+     "icon_url": "/godforge/chronos/strategies/ICON_Acid.webp"
+    },
+    {
+     "name": "Blaze I",
+     "description": "When taking a turn, Inflict damage 2% MAX HP to each hero on this hero's team. This is doubled for the hero taking the turn.",
+     "icon_url": "/godforge/chronos/strategies/ICON_Blaze1.webp"
+    },
+    {
+     "name": "Bleed",
+     "description": "When taking a turn, inflict 1.5% of MAX HP Damage. Stacks up to 10. Cannot be removed or reduced by abilities.",
+     "icon_url": "/godforge/chronos/strategies/ICON_Bleed.webp"
+    },
+    {
+     "name": "Restore Destroyed Health",
+     "description": null,
+     "icon_url": null
+    }
+   ],
+   "time_seals": [
+    {
+     "seal": 1,
+     "text": "Each hit destroy's the target's MAX HP by 15% and removes all [Acid], Blaze and [Bleed] from Chronos."
+    },
+    {
+     "seal": 2,
+     "text": "Each hit destroy's the target's MAX HP by 10% and removes all [Acid], Blaze and [Bleed] from Chronos."
+    },
+    {
+     "seal": 3,
+     "text": "Each hit destroy's the target's MAX HP by 5% and removes all [Acid], Blaze and [Bleed] from Chronos."
+    },
+    {
+     "seal": 4,
+     "text": "Consume Chronos turn and place Chronos Break on Chronos for 1 turn when entering a new Epoch"
+    }
+   ],
+   "skills": [
+    {
+     "type": "Basic",
+     "name": "Pendulum Loop",
+     "icon_url": "/godforge/chronos/abilities/ICON_Chronos_Basic.webp",
+     "description": "Attack the enemy with the highest ATK 300% ATK, then place [DEF Down III] on the target for 2 turns.\nIf the target is not under [Intercept], repeat this attack against the enemy with the next highest ATK.",
+     "cooldown": null,
+     "divinity_cost": null,
+     "hits": 5
+    },
+    {
+     "type": "Core",
+     "name": "Stasis Burn",
+     "icon_url": "/godforge/chronos/abilities/ICON_Chronos_Core.webp",
+     "description": "Attack all enemies 250% ATK, then place [SPD Down III] on each target for 2 turns.\n\nIf Chronos is not under [Acid], Blaze or [Bleed], also destroy 10% of the MAX HP of each target, up to a maximum of 60% of each target's MAX HP.",
+     "cooldown": 2,
+     "divinity_cost": null,
+     "hits": 1
+    },
+    {
+     "type": "Passive",
+     "name": "Epoch of Decay",
+     "icon_url": "/godforge/chronos/abilities/ICON_Chronos_EpochPassive.webp",
+     "description": "Gain 100 Divinity at the end of Chronos's turn. Decrease incoming damage to Chronos by 75%, decreased by 25% for each of these effects on Chronos: [Acid], Blaze and [Bleed].",
+     "cooldown": null,
+     "divinity_cost": null,
+     "hits": null
+    },
+    {
+     "type": "Ultimate",
+     "name": "Cataclysm",
+     "icon_url": "/godforge/chronos/abilities/ICON_Chronos_Ultimate.webp",
+     "description": "Attack all enemies 150% ATK 3 times. Each hit inflicts 25% increased damage for each enemy beyond the first whose Archetype matches that of any other enemy, up to a maximum of 100%.\n\nEach hit also destroys the MAX HP of each target, up to a maximum of 60% of each target's MAX HP, based on the Time Seal:\nTime Seal I: 15%\nTime Seal II: 10%\nTime Seal III: 5%\n\nBelow Time Seal IV, remove all [Acid], Blaze and [Bleed] from Chronos.",
+     "cooldown": null,
+     "divinity_cost": 600,
+     "hits": 3
+    }
+   ]
+  },
+  {
+   "affinity": "Valor",
+   "art_url": null,
+   "background_url": "/godforge/chronos/backgrounds/SP_PantheonBG_Valor.webp",
+   "guide": "Chronos decreases incoming damage with every hero he defeats, and a Cataclysm below Time Seal IV places a Curse that cannot be removed.",
+   "strategies": [
+    {
+     "name": "Revive",
+     "description": null,
+     "icon_url": null
+    },
+    {
+     "name": "Immortal",
+     "description": "Prevents a Hero from being defeated, keeping them on 1 HP. Duration is reduced on activation.",
+     "icon_url": "/godforge/chronos/strategies/ICON_Immortal.webp"
+    },
+    {
+     "name": "Stalwart",
+     "description": "This hero is Immune to Disable. The duration is reduced when an enemy attempts to Disable the hero. Will remove Disable when placed on this Hero.",
+     "icon_url": "/godforge/chronos/strategies/ICON_Stalwart.webp"
+    },
+    {
+     "name": "Remove Debuff",
+     "description": null,
+     "icon_url": null
+    }
+   ],
+   "time_seals": [
+    {
+     "seal": 1,
+     "text": "Each hit inflicts additional damage equal to 15% of the target's MAX HP.\nAlso, place [Curse III] on each target for 2 turns. The [Curse III] cannot be removed."
+    },
+    {
+     "seal": 2,
+     "text": "Each hit inflicts additional damage equal to 10% of the target's MAX HP.\nAlso, place [Curse III] on each target for 2 turns. The [Curse III] cannot be removed."
+    },
+    {
+     "seal": 3,
+     "text": "Each hit inflicts additional damage equal to 5% of the target's MAX HP.\nAlso, place [Curse III] on each target for 2 turns. The [Curse III] cannot be removed."
+    },
+    {
+     "seal": 4,
+     "text": "Consume Chronos turn and place Chronos Break on Chronos for 1 turn when entering a new Epoch"
+    }
+   ],
+   "skills": [
+    {
+     "type": "Basic",
+     "name": "Pendulum Loop",
+     "icon_url": "/godforge/chronos/abilities/ICON_Chronos_Basic.webp",
+     "description": "Attack the enemy with the highest ATK 300% ATK, then place [DEF Down III] on the target for 2 turns.\nIf the target is not under [Intercept], repeat this attack against the enemy with the next highest ATK.",
+     "cooldown": null,
+     "divinity_cost": null,
+     "hits": 5
+    },
+    {
+     "type": "Core",
+     "name": "Stasis Burn",
+     "icon_url": "/godforge/chronos/abilities/ICON_Chronos_Core.webp",
+     "description": "Attack all enemies 250% ATK, then place [SPD Down III] and [Hex III] on each target for 2 turns. If an enemy is defeated, place [Stun] on all enemies for 1 turn.",
+     "cooldown": 2,
+     "divinity_cost": null,
+     "hits": 1
+    },
+    {
+     "type": "Passive",
+     "name": "Epoch of Glory",
+     "icon_url": "/godforge/chronos/abilities/ICON_Chronos_EpochPassive.webp",
+     "description": "Gain 100 Divinity at the end of Chronos's turn. Decrease incoming damage to Chronos by 10% for each enemy defeated by Chronos (stacking up to 5 times).",
+     "cooldown": null,
+     "divinity_cost": null,
+     "hits": null
+    },
+    {
+     "type": "Ultimate",
+     "name": "Cataclysm",
+     "icon_url": "/godforge/chronos/abilities/ICON_Chronos_Ultimate.webp",
+     "description": "Attack all enemies 150% ATK 3 times. Each hit inflicts 25% increased damage for each enemy beyond the first whose Archetype matches that of any other enemy, up to a maximum of 100%.\n\nEach hit also inflicts damage equal to a percentage of the MAX HP of each target, based on the Time Seal:\nTime Seal I: 15%\nTime Seal II: 10%\nTime Seal III: 5%\n\nBelow Time Seal IV, also place [Curse III] on each target for 2 turns. The [Curse III] cannot be removed.",
+     "cooldown": null,
+     "divinity_cost": 600,
+     "hits": 3
+    }
+   ]
+  }
+ ],
+ "rewards": {
+  "personal_tiers": [
+   {
+    "tier": 1,
+    "damage_needed": 0,
+    "items": [
+     {
+      "name": "Hero EXP",
+      "amount": "12500–30000"
+     },
+     {
+      "name": "Gold",
+      "amount": "6000–25000"
+     },
+     {
+      "name": "Rubies",
+      "amount": "10–15"
+     },
+     {
+      "name": "Uncommon Spirit",
+      "amount": "1–4"
+     },
+     {
+      "name": "Crude Rare Armor",
+      "amount": "1"
+     },
+     {
+      "name": "Superior Rare Armor",
+      "amount": "1"
+     },
+     {
+      "name": "Ancestral Aetherstone",
+      "amount": "1"
+     },
+     {
+      "name": "Polished Strength Alchemy Stone",
+      "amount": "6"
+     },
+     {
+      "name": "Polished Cunning Alchemy Stone",
+      "amount": "6"
+     },
+     {
+      "name": "Polished Wisdom Alchemy Stone",
+      "amount": "6"
+     },
+     {
+      "name": "Polished Wrath Alchemy Stone",
+      "amount": "6"
+     },
+     {
+      "name": "Polished Valor Alchemy Stone",
+      "amount": "6"
+     }
+    ]
+   },
+   {
+    "tier": 2,
+    "damage_needed": 1500000,
+    "items": [
+     {
+      "name": "Hero EXP",
+      "amount": "12500–60000"
+     },
+     {
+      "name": "Gold",
+      "amount": "6000–25000"
+     },
+     {
+      "name": "Rubies",
+      "amount": "10–15"
+     },
+     {
+      "name": "Uncommon Spirit",
+      "amount": "1–2"
+     },
+     {
+      "name": "Rare Spirit",
+      "amount": "1–2"
+     },
+     {
+      "name": "Epic Spirit",
+      "amount": "1–2"
+     },
+     {
+      "name": "Crude Rare Armor",
+      "amount": "1"
+     },
+     {
+      "name": "Superior Rare Armor",
+      "amount": "1"
+     },
+     {
+      "name": "Superior Epic Armor",
+      "amount": "1"
+     },
+     {
+      "name": "Ancestral Aetherstone",
+      "amount": "1"
+     },
+     {
+      "name": "Polished Strength Alchemy Stone",
+      "amount": "6"
+     },
+     {
+      "name": "Polished Cunning Alchemy Stone",
+      "amount": "6"
+     },
+     {
+      "name": "Polished Wisdom Alchemy Stone",
+      "amount": "6"
+     },
+     {
+      "name": "Polished Wrath Alchemy Stone",
+      "amount": "6"
+     },
+     {
+      "name": "Polished Valor Alchemy Stone",
+      "amount": "6"
+     }
+    ]
+   },
+   {
+    "tier": 3,
+    "damage_needed": 5000000,
+    "items": [
+     {
+      "name": "Hero EXP",
+      "amount": "12500–60000"
+     },
+     {
+      "name": "Gold",
+      "amount": "6000–25000"
+     },
+     {
+      "name": "Rubies",
+      "amount": "10–15"
+     },
+     {
+      "name": "Uncommon Spirit",
+      "amount": "1–2"
+     },
+     {
+      "name": "Rare Spirit",
+      "amount": "1–2"
+     },
+     {
+      "name": "Epic Spirit",
+      "amount": "1–2"
+     },
+     {
+      "name": "Superior Rare Armor",
+      "amount": "1"
+     },
+     {
+      "name": "Superior Epic Armor",
+      "amount": "1–2"
+     },
+     {
+      "name": "Flawless Epic Armor",
+      "amount": "1"
+     },
+     {
+      "name": "Ancestral Aetherstone",
+      "amount": "1"
+     },
+     {
+      "name": "Polished Strength Alchemy Stone",
+      "amount": "6"
+     },
+     {
+      "name": "Polished Cunning Alchemy Stone",
+      "amount": "6"
+     },
+     {
+      "name": "Polished Wisdom Alchemy Stone",
+      "amount": "6"
+     },
+     {
+      "name": "Polished Wrath Alchemy Stone",
+      "amount": "6"
+     },
+     {
+      "name": "Polished Valor Alchemy Stone",
+      "amount": "6"
+     }
+    ]
+   },
+   {
+    "tier": 4,
+    "damage_needed": 10000000,
+    "items": [
+     {
+      "name": "Hero EXP",
+      "amount": "12500–480000"
+     },
+     {
+      "name": "Gold",
+      "amount": "8000–51000"
+     },
+     {
+      "name": "Rubies",
+      "amount": "10–35"
+     },
+     {
+      "name": "Uncommon Spirit",
+      "amount": "1–2"
+     },
+     {
+      "name": "Rare Spirit",
+      "amount": "1–2"
+     },
+     {
+      "name": "Epic Spirit",
+      "amount": "1–2"
+     },
+     {
+      "name": "Superior Rare Armor",
+      "amount": "1"
+     },
+     {
+      "name": "Superior Epic Armor",
+      "amount": "1–2"
+     },
+     {
+      "name": "Flawless Epic Armor",
+      "amount": "1"
+     },
+     {
+      "name": "Ancestral Aetherstone",
+      "amount": "1"
+     },
+     {
+      "name": "Perfect Strength Alchemy Stone",
+      "amount": "2"
+     },
+     {
+      "name": "Perfect Cunning Alchemy Stone",
+      "amount": "2"
+     },
+     {
+      "name": "Perfect Wisdom Alchemy Stone",
+      "amount": "2"
+     },
+     {
+      "name": "Perfect Wrath Alchemy Stone",
+      "amount": "2"
+     },
+     {
+      "name": "Perfect Valor Alchemy Stone",
+      "amount": "2"
+     }
+    ]
+   },
+   {
+    "tier": 5,
+    "damage_needed": 30000000,
+    "items": [
+     {
+      "name": "Hero EXP",
+      "amount": "20000–480000"
+     },
+     {
+      "name": "Gold",
+      "amount": "8000–51000"
+     },
+     {
+      "name": "Rubies",
+      "amount": "10–35"
+     },
+     {
+      "name": "Rare Spirit",
+      "amount": "1–2"
+     },
+     {
+      "name": "Epic Spirit",
+      "amount": "1–2"
+     },
+     {
+      "name": "Superior Rare Armor",
+      "amount": "1"
+     },
+     {
+      "name": "Superior Epic Armor",
+      "amount": "1–2"
+     },
+     {
+      "name": "Flawless Epic Armor",
+      "amount": "1"
+     },
+     {
+      "name": "Ancestral Aetherstone",
+      "amount": "1–3"
+     },
+     {
+      "name": "Eternal Aetherstone",
+      "amount": "1"
+     },
+     {
+      "name": "Flawless Aetherstone",
+      "amount": "1"
+     },
+     {
+      "name": "Perfect Strength Alchemy Stone",
+      "amount": "2"
+     },
+     {
+      "name": "Perfect Cunning Alchemy Stone",
+      "amount": "2"
+     },
+     {
+      "name": "Perfect Wisdom Alchemy Stone",
+      "amount": "2"
+     },
+     {
+      "name": "Perfect Wrath Alchemy Stone",
+      "amount": "2"
+     },
+     {
+      "name": "Perfect Valor Alchemy Stone",
+      "amount": "2"
+     }
+    ]
+   },
+   {
+    "tier": 6,
+    "damage_needed": 60000000,
+    "items": [
+     {
+      "name": "Hero EXP",
+      "amount": "20000–480000"
+     },
+     {
+      "name": "Gold",
+      "amount": "19000–32000"
+     },
+     {
+      "name": "Rubies",
+      "amount": "20"
+     },
+     {
+      "name": "Rare Spirit",
+      "amount": "1–4"
+     },
+     {
+      "name": "Epic Spirit",
+      "amount": "1–4"
+     },
+     {
+      "name": "Legendary Spirit",
+      "amount": "1"
+     },
+     {
+      "name": "Superior Epic Armor",
+      "amount": "1"
+     },
+     {
+      "name": "Flawless Epic Armor",
+      "amount": "1–2"
+     },
+     {
+      "name": "Flawless Legendary Armor",
+      "amount": "1–2"
+     },
+     {
+      "name": "Masterwork Legendary Armor",
+      "amount": "1"
+     },
+     {
+      "name": "Ancestral Aetherstone",
+      "amount": "1–4"
+     },
+     {
+      "name": "Eternal Aetherstone",
+      "amount": "1–3"
+     },
+     {
+      "name": "Flawless Aetherstone",
+      "amount": "1–2"
+     },
+     {
+      "name": "Perfect Strength Alchemy Stone",
+      "amount": "2"
+     },
+     {
+      "name": "Perfect Cunning Alchemy Stone",
+      "amount": "2"
+     },
+     {
+      "name": "Perfect Wisdom Alchemy Stone",
+      "amount": "2"
+     },
+     {
+      "name": "Perfect Wrath Alchemy Stone",
+      "amount": "2"
+     },
+     {
+      "name": "Perfect Valor Alchemy Stone",
+      "amount": "2"
+     }
+    ]
+   }
+  ],
+  "daily": {
+   "text": "Claim this reward Daily. You will receive 1 random reward plus 1 additional random reward for each Daily Gate achieved by your pantheon from the possible rewards:",
+   "gates": [
+    {
+     "members": 1,
+     "items": [
+      {
+       "name": "Crude Rare Armor",
+       "amount": "1"
+      },
+      {
+       "name": "Crude Epic Armor",
+       "amount": "1"
+      },
+      {
+       "name": "Crude Legendary Armor",
+       "amount": "1"
+      },
+      {
+       "name": "Superior Rare Armor",
+       "amount": "1"
+      },
+      {
+       "name": "Superior Epic Armor",
+       "amount": "1"
+      },
+      {
+       "name": "Superior Legendary Armor",
+       "amount": "1"
+      }
+     ]
+    },
+    {
+     "members": 5,
+     "items": [
+      {
+       "name": "Crude Rare Armor",
+       "amount": "1"
+      },
+      {
+       "name": "Crude Epic Armor",
+       "amount": "1"
+      },
+      {
+       "name": "Crude Legendary Armor",
+       "amount": "1"
+      },
+      {
+       "name": "Superior Rare Armor",
+       "amount": "1"
+      },
+      {
+       "name": "Superior Epic Armor",
+       "amount": "1"
+      },
+      {
+       "name": "Superior Legendary Armor",
+       "amount": "1"
+      }
+     ]
+    },
+    {
+     "members": 10,
+     "items": [
+      {
+       "name": "Crude Rare Armor",
+       "amount": "1"
+      },
+      {
+       "name": "Crude Epic Armor",
+       "amount": "1"
+      },
+      {
+       "name": "Crude Legendary Armor",
+       "amount": "1"
+      },
+      {
+       "name": "Superior Rare Armor",
+       "amount": "1"
+      },
+      {
+       "name": "Superior Epic Armor",
+       "amount": "1"
+      },
+      {
+       "name": "Superior Legendary Armor",
+       "amount": "1"
+      },
+      {
+       "name": "Flawless Rare Armor",
+       "amount": "1"
+      },
+      {
+       "name": "Flawless Epic Armor",
+       "amount": "1"
+      },
+      {
+       "name": "Flawless Legendary Armor",
+       "amount": "1"
+      }
+     ]
+    },
+    {
+     "members": 15,
+     "items": [
+      {
+       "name": "Superior Rare Armor",
+       "amount": "1"
+      },
+      {
+       "name": "Superior Epic Armor",
+       "amount": "1"
+      },
+      {
+       "name": "Superior Legendary Armor",
+       "amount": "1"
+      },
+      {
+       "name": "Flawless Rare Armor",
+       "amount": "1"
+      },
+      {
+       "name": "Flawless Epic Armor",
+       "amount": "1"
+      },
+      {
+       "name": "Flawless Legendary Armor",
+       "amount": "1"
+      },
+      {
+       "name": "Masterwork Rare Armor",
+       "amount": "1"
+      },
+      {
+       "name": "Masterwork Epic Armor",
+       "amount": "1"
+      },
+      {
+       "name": "Masterwork Legendary Armor",
+       "amount": "1"
+      }
+     ]
+    },
+    {
+     "members": 20,
+     "items": [
+      {
+       "name": "Superior Rare Armor",
+       "amount": "1"
+      },
+      {
+       "name": "Superior Epic Armor",
+       "amount": "1"
+      },
+      {
+       "name": "Superior Legendary Armor",
+       "amount": "1"
+      },
+      {
+       "name": "Flawless Rare Armor",
+       "amount": "1"
+      },
+      {
+       "name": "Flawless Epic Armor",
+       "amount": "1"
+      },
+      {
+       "name": "Flawless Legendary Armor",
+       "amount": "1"
+      },
+      {
+       "name": "Masterwork Rare Armor",
+       "amount": "1"
+      },
+      {
+       "name": "Masterwork Epic Armor",
+       "amount": "1"
+      },
+      {
+       "name": "Masterwork Legendary Armor",
+       "amount": "1"
+      }
+     ]
+    },
+    {
+     "members": 25,
+     "items": [
+      {
+       "name": "Superior Rare Armor",
+       "amount": "1"
+      },
+      {
+       "name": "Superior Epic Armor",
+       "amount": "1"
+      },
+      {
+       "name": "Superior Legendary Armor",
+       "amount": "1"
+      },
+      {
+       "name": "Flawless Rare Armor",
+       "amount": "1"
+      },
+      {
+       "name": "Flawless Epic Armor",
+       "amount": "1"
+      },
+      {
+       "name": "Flawless Legendary Armor",
+       "amount": "1"
+      },
+      {
+       "name": "Masterwork Rare Armor",
+       "amount": "1"
+      },
+      {
+       "name": "Masterwork Epic Armor",
+       "amount": "1"
+      },
+      {
+       "name": "Masterwork Legendary Armor",
+       "amount": "1"
+      }
+     ]
+    },
+    {
+     "members": 30,
+     "items": [
+      {
+       "name": "Flawless Rare Armor",
+       "amount": "1"
+      },
+      {
+       "name": "Flawless Epic Armor",
+       "amount": "1"
+      },
+      {
+       "name": "Flawless Legendary Armor",
+       "amount": "1"
+      },
+      {
+       "name": "Masterwork Rare Armor",
+       "amount": "1"
+      },
+      {
+       "name": "Masterwork Epic Armor",
+       "amount": "1"
+      },
+      {
+       "name": "Masterwork Legendary Armor",
+       "amount": "1"
+      }
+     ]
+    }
+   ]
+  },
+  "trial_chests": {
+   "text": "Claim this reward at the end of the Pantheon Trial. You will receive up to 4 random rewards from the possible rewards:",
+   "chests": [
+    {
+     "chest": 1,
+     "items": [
+      {
+       "name": "Ancestral Aetherstone",
+       "amount": "3–7"
+      },
+      {
+       "name": "Eternal Aetherstone",
+       "amount": "1"
+      },
+      {
+       "name": "Flawless Aetherstone",
+       "amount": "1"
+      }
+     ]
+    },
+    {
+     "chest": 2,
+     "items": [
+      {
+       "name": "Ancestral Aetherstone",
+       "amount": "4–8"
+      },
+      {
+       "name": "Eternal Aetherstone",
+       "amount": "1"
+      },
+      {
+       "name": "Flawless Aetherstone",
+       "amount": "1"
+      }
+     ]
+    },
+    {
+     "chest": 3,
+     "items": [
+      {
+       "name": "Ancestral Aetherstone",
+       "amount": "5–9"
+      },
+      {
+       "name": "Eternal Aetherstone",
+       "amount": "1"
+      },
+      {
+       "name": "Flawless Aetherstone",
+       "amount": "1"
+      }
+     ]
+    },
+    {
+     "chest": 4,
+     "items": [
+      {
+       "name": "Ancestral Aetherstone",
+       "amount": "6–10"
+      },
+      {
+       "name": "Eternal Aetherstone",
+       "amount": "1"
+      },
+      {
+       "name": "Flawless Aetherstone",
+       "amount": "1"
+      }
+     ]
+    },
+    {
+     "chest": 5,
+     "items": [
+      {
+       "name": "Ancestral Aetherstone",
+       "amount": "7–11"
+      },
+      {
+       "name": "Eternal Aetherstone",
+       "amount": "1"
+      },
+      {
+       "name": "Flawless Aetherstone",
+       "amount": "1"
+      }
+     ]
+    },
+    {
+     "chest": 6,
+     "items": [
+      {
+       "name": "Ancestral Aetherstone",
+       "amount": "8–12"
+      },
+      {
+       "name": "Eternal Aetherstone",
+       "amount": "1"
+      },
+      {
+       "name": "Flawless Aetherstone",
+       "amount": "1"
+      }
+     ]
+    },
+    {
+     "chest": 7,
+     "items": [
+      {
+       "name": "Ancestral Aetherstone",
+       "amount": "9–13"
+      },
+      {
+       "name": "Eternal Aetherstone",
+       "amount": "1"
+      },
+      {
+       "name": "Flawless Aetherstone",
+       "amount": "1"
+      }
+     ]
+    },
+    {
+     "chest": 8,
+     "items": [
+      {
+       "name": "Ancestral Aetherstone",
+       "amount": "10–14"
+      },
+      {
+       "name": "Eternal Aetherstone",
+       "amount": "1"
+      },
+      {
+       "name": "Flawless Aetherstone",
+       "amount": "1"
+      }
+     ]
+    },
+    {
+     "chest": 9,
+     "items": [
+      {
+       "name": "Ancestral Aetherstone",
+       "amount": "11–15"
+      },
+      {
+       "name": "Eternal Aetherstone",
+       "amount": "1"
+      },
+      {
+       "name": "Flawless Aetherstone",
+       "amount": "1"
+      }
+     ]
+    },
+    {
+     "chest": 10,
+     "items": [
+      {
+       "name": "Ancestral Aetherstone",
+       "amount": "12–16"
+      },
+      {
+       "name": "Eternal Aetherstone",
+       "amount": "1"
+      },
+      {
+       "name": "Flawless Aetherstone",
+       "amount": "1"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

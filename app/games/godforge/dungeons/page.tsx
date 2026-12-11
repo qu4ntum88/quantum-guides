@@ -2,52 +2,68 @@ import fs from 'fs'
 import path from 'path'
 import { pageMeta } from '@/src/lib/seo'
 import WorldHero from '@/src/qgg/components/WorldHero'
+import DungeonBrowser, { type DungeonCard } from '@/src/gf/components/DungeonBrowser'
 import '../game.css'
+import './dungeons.css'
 
 export const metadata = pageMeta({
   title: 'Godforge Dungeons: Every Dungeon & Boss Guide',
-  description: 'Every Godforge ascension and equipment dungeon: the boss, stage count, rewards and recommended heroes for each.',
+  description: 'Every Godforge dungeon: Ascension, Weapon, Armor and Gold. The boss, its kit, the game\'s boss guide, stage count and rewards for each.',
   path: '/games/godforge/dungeons',
   // Boss kits, stages and rewards are built from our own game-file export (scripts/sync-gf-dungeons.mjs),
-  // but there's no strategy on them yet, so these pages stay out of search until Quantum adds it.
+  // but there's no strategy of Quantum's on them yet, so these pages stay out of search until he adds it.
   noindex: true,
 })
 
 type Dungeon = {
-  id: string | number
   name: string
   slug: string
-  type: 'ascension_dungeon' | 'equipment_dungeon'
+  category: DungeonCard['category']
   affinity: string | null
   stage_count: number
-  image_url: string
+  image_url: string | null
   boss: { name: string }
 }
 
-function getDungeons(): Dungeon[] {
-  try {
-    return JSON.parse(fs.readFileSync(path.join(process.cwd(), 'src/gf/data/dungeons.json'), 'utf8'))
-  } catch { return [] }
+type StageFile = {
+  dungeons: Record<string, {
+    stages: { reward_summary: { drops: { type: string }[]; guaranteed: { type: string }[] } }[]
+    reward_icons: Record<string, { name: string; icon_url: string | null }>
+  }>
 }
 
-const AFFINITY_COLORS: Record<string, string> = {
-  strength: '#ef4444',
-  cunning: '#22c55e',
-  wisdom: '#3b82f6',
-  eternal: '#a855f7',
+const readJson = <T,>(file: string, fallback: T): T => {
+  try { return JSON.parse(fs.readFileSync(path.join(process.cwd(), 'src/gf/data', file), 'utf8')) } catch { return fallback }
 }
 
-const AFFINITY_LABELS: Record<string, string> = {
-  strength: 'Strength',
-  cunning: 'Cunning',
-  wisdom: 'Wisdom',
-  eternal: 'Eternal',
+// Every dungeon drops Account XP, Hero EXP and Gold, and Aetherstones are a side drop: the card shows
+// what the dungeon is farmed for (alchemy stones, Ryvenite, Godsteel …), as the in-game card does.
+const SIDE = new Set(['account_xp', 'heroxp', 'gold', 'mortalaetherstone', 'ancestralaetherstone'])
+
+function headlineRewards(d: Dungeon, stages: StageFile['dungeons'][string] | undefined) {
+  if (!stages) return []
+  const last = stages.stages[stages.stages.length - 1]
+  const types = [...new Set([...last.reward_summary.guaranteed, ...last.reward_summary.drops].map((r) => r.type))]
+  const picked = d.category === 'Gold' ? ['gold'] : types.filter((t) => !SIDE.has(t))
+  return picked
+    .map((t) => stages.reward_icons[t])
+    .filter((r): r is { name: string; icon_url: string } => !!r?.icon_url)
+    .slice(0, 3)
 }
 
-export default function GodorgeDungeonsPage() {
-  const dungeons = getDungeons()
-  const ascension = dungeons.filter(d => d.type === 'ascension_dungeon')
-  const equipment = dungeons.filter(d => d.type === 'equipment_dungeon')
+export default function GodforgeDungeonsPage() {
+  const dungeons = readJson<Dungeon[]>('dungeons.json', [])
+  const stageFile = readJson<StageFile>('dungeon-stages.json', { dungeons: {} })
+  const cards: DungeonCard[] = dungeons.map((d) => ({
+    slug: d.slug,
+    name: d.name,
+    bossName: d.boss.name,
+    category: d.category,
+    affinity: d.affinity,
+    stageCount: d.stage_count,
+    imageUrl: d.image_url,
+    rewards: headlineRewards(d, stageFile.dungeons[d.slug]),
+  }))
 
   return (
     <main>
@@ -55,113 +71,24 @@ export default function GodorgeDungeonsPage() {
         world="godforge"
         overline="Dungeon Guides"
         title="Godforge Dungeons"
-        sub="Boss guides, stage breakdowns, wave compositions and reward information for every Ascension and Equipment dungeon."
+        sub="Every dungeon boss: its kit, the game's own boss guide, wave compositions and the rewards at every stage."
       />
 
       <section style={{ padding: '2.5rem 0 3rem' }}>
         <div className="container">
+          <a href="/games/godforge/chronos" className="gfd-feature">
+            <img src="/godforge/chronos/key-art.webp" alt="" />
+            <div>
+              <div className="gfd-label" style={{ color: '#f3d77a' }}>Pantheon Boss</div>
+              <h2>Chronos</h2>
+              <p>The Pantheon boss changes every day: five versions on a five-day cycle. See today&apos;s, the full calendar and every kit.</p>
+            </div>
+            <span className="gfd-go">Chronos guide →</span>
+          </a>
 
-          {/* Ascension Dungeons */}
-          <div style={{ marginBottom: '3rem' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem' }}>
-              <h2 style={{ margin: 0, fontSize: '1.3rem', fontWeight: 700, color: '#fff' }}>Ascension Dungeons</h2>
-              <div style={{ flex: 1, height: '1px', background: 'rgba(168,85,247,0.3)' }} />
-            </div>
-            <p style={{ color: '#999', fontSize: '0.88rem', marginTop: '-0.75rem', marginBottom: '1.5rem' }}>
-              Earn Ascension Stones to level up your heroes. Each dungeon is tied to a specific affinity.
-            </p>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '1.25rem' }}>
-              {ascension.map(d => (
-                <DungeonCard key={d.slug} dungeon={d} />
-              ))}
-            </div>
-          </div>
-
-          {/* Equipment Dungeons */}
-          <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem' }}>
-              <h2 style={{ margin: 0, fontSize: '1.3rem', fontWeight: 700, color: '#fff' }}>Equipment Dungeons</h2>
-              <div style={{ flex: 1, height: '1px', background: 'rgba(168,85,247,0.3)' }} />
-            </div>
-            <p style={{ color: '#999', fontSize: '0.88rem', marginTop: '-0.75rem', marginBottom: '1.5rem' }}>
-              Farm gear and crafting materials to build out your heroes&apos; equipment sets.
-            </p>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '1.25rem' }}>
-              {equipment.map(d => (
-                <DungeonCard key={d.slug} dungeon={d} />
-              ))}
-            </div>
-          </div>
-
+          <DungeonBrowser dungeons={cards} />
         </div>
       </section>
     </main>
-  )
-}
-
-function DungeonCard({ dungeon }: { dungeon: Dungeon }) {
-  const accentColor = dungeon.affinity ? AFFINITY_COLORS[dungeon.affinity] : '#a855f7'
-  const affinityLabel = dungeon.affinity ? AFFINITY_LABELS[dungeon.affinity] : null
-
-  return (
-    <a
-      href={`/games/godforge/dungeons/${dungeon.slug}`}
-      style={{
-        display: 'block',
-        borderRadius: '10px',
-        overflow: 'hidden',
-        border: `1px solid rgba(255,255,255,0.08)`,
-        background: '#111',
-        textDecoration: 'none',
-        transition: 'border-color 0.2s, transform 0.2s',
-      }}
-      className="dungeon-card"
-    >
-      <div style={{ position: 'relative', aspectRatio: '16/9', overflow: 'hidden' }}>
-        <img
-          src={dungeon.image_url}
-          alt={dungeon.name}
-          style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-        />
-        <div style={{
-          position: 'absolute',
-          inset: 0,
-          background: 'linear-gradient(to bottom, transparent 40%, rgba(0,0,0,0.85) 100%)',
-        }} />
-        {affinityLabel && (
-          <div style={{
-            position: 'absolute',
-            top: '0.6rem',
-            right: '0.6rem',
-            background: accentColor,
-            color: '#fff',
-            fontSize: '0.68rem',
-            fontWeight: 700,
-            letterSpacing: '0.08em',
-            textTransform: 'uppercase',
-            padding: '0.2rem 0.5rem',
-            borderRadius: '4px',
-            fontFamily: 'Unbounded, sans-serif',
-          }}>
-            {affinityLabel}
-          </div>
-        )}
-        <div style={{
-          position: 'absolute',
-          bottom: '0.75rem',
-          left: '0.75rem',
-          right: '0.75rem',
-        }}>
-          <div style={{ fontSize: '1rem', fontWeight: 700, color: '#fff', lineHeight: 1.3 }}>{dungeon.name}</div>
-          <div style={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.6)', marginTop: '0.2rem' }}>
-            Boss: {dungeon.boss.name}
-          </div>
-        </div>
-      </div>
-      <div style={{ padding: '0.75rem 1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <span style={{ fontSize: '0.78rem', color: '#888' }}>{dungeon.stage_count} stages</span>
-        <span style={{ fontSize: '0.78rem', color: accentColor, fontWeight: 600 }}>View Guide →</span>
-      </div>
-    </a>
   )
 }

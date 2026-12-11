@@ -2,6 +2,7 @@ import fs from 'fs'
 import path from 'path'
 import { notFound } from 'next/navigation'
 import '../../game.css'
+import '../dungeons.css'
 import DungeonDetail from '@/src/gf/components/DungeonDetail'
 import { pageMeta } from '@/src/lib/seo'
 

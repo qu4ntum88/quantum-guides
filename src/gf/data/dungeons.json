@@ -4,45 +4,81 @@
   "name": "Shrine of Hercules",
   "slug": "shrine-of-hercules",
   "type": "ascension_dungeon",
+  "category": "Ascension",
+  "guide": "The Dark Tempest shrugs off half your damage while free of Debuffs and hits your heroes under a Debuff harder. Eternal Darkness removes every Debuff, so place them again.",
+  "blurb": "The storm god Perun has become the Dark Tempest, a Forsaken who strikes with lightning black as night. He now lays siege to the Shrine of Hercules. Break his storm to earn the materials your heroes need to ascend.",
+  "strategies": [
+   {
+    "name": "Curse I",
+    "description": "Decrease healing received and the strength of [Shield] and [Barrier] by 25%.",
+    "icon_url": "/godforge/dungeons/strategies/ICON_Curse1.webp"
+   },
+   {
+    "name": "DEF Down I",
+    "description": "Decrease DEF by 30%.",
+    "icon_url": "/godforge/dungeons/strategies/ICON_DefDown1.webp"
+   },
+   {
+    "name": "Remove Debuff",
+    "description": null,
+    "icon_url": null
+   },
+   {
+    "name": "Block Debuff",
+    "description": "Blocks the next incoming Debuff placed on this hero. Duration is reduced when activated.",
+    "icon_url": "/godforge/dungeons/strategies/ICON_BlockDebuffs.webp"
+   }
+  ],
   "affinity": "strength",
-  "stage_count": 12,
+  "stage_count": 20,
   "youtube_id": "mhazCXAW-ps",
   "image_url": "/godforge/dungeons/key-art/shrine-of-hercules.webp",
   "boss": {
    "id": "CO_Character_TheDarkTempest",
    "name": "The Dark Tempest",
    "portrait_url": "/godforge/dungeons/portraits/Portrait_TheDarkTempest_HUD.webp",
+   "story": "Like an afterimage left by blinding lightning, the Dark Tempest is a negative echo of Perun and his fearsome storms. Twisted by Chaos, his origin unknown, he scourges the land with bolts of crackling corruption. Already struggling to unite his brethren, Perun dreads to learn what sort of sign or omen this vile version of him conveys.",
+   "stats": {
+    "hp": 15000,
+    "atk": 135,
+    "def": 230,
+    "spd": 90,
+    "acc": 10,
+    "res": 30,
+    "critRate": 10,
+    "critDamage": 50
+   },
    "skills": [
     {
      "type": "Basic",
-     "name": null,
+     "name": "Unrelenting Darkness",
      "icon_url": "/godforge/dungeons/abilities/TheDarkTempest/ICON_TheDarkTempest_Basic.webp",
-     "description": null,
+     "description": "Attack all enemies 125% DEF + 110% ATK, then decrease the Turn Meter of each target under ACC Down by 10%.",
      "cooldown": null,
      "divinity_cost": null,
      "damage": "125%DEF+110%ATK"
     },
     {
      "type": "Core",
-     "name": null,
+     "name": "Blinded by Darkness",
      "icon_url": "/godforge/dungeons/abilities/TheDarkTempest/ICON_TheDarkTempest_Core.webp",
-     "description": null,
+     "description": "Attack all enemies 125% DEF + 110% ATK, then place [ACC Down III] on each target for 2 turns.",
      "cooldown": 3,
      "divinity_cost": null,
      "damage": "125%DEF+110%ATK"
     },
     {
      "type": "Passive",
-     "name": null,
+     "name": "Strength of Corruption",
      "icon_url": null,
-     "description": null,
+     "description": "Decrease incoming damage to this boss by 50% and increase the Divinity of this boss by 50 when this boss is attacked while not under a Debuff. This boss is immune to Disable.",
      "cooldown": null,
      "divinity_cost": null,
      "damage": null
     },
     {
      "type": "Passive",
-     "name": null,
+     "name": "Exposed Weakness",
      "icon_url": null,
      "description": null,
      "cooldown": null,
@@ -51,11 +87,11 @@
     },
     {
      "type": "Ultimate",
-     "name": null,
+     "name": "Eternal Darkness",
      "icon_url": "/godforge/dungeons/abilities/TheDarkTempest/ICON_TheDarkTempest_Ultimate.webp",
-     "description": null,
+     "description": "Heal 50%HP this boss, then remove all Debuff from this boss. Also place [DEF Up III] on this boss for 3 turns.",
      "cooldown": null,
-     "divinity_cost": 3000,
+     "divinity_cost": 1125,
      "damage": null
     }
    ],
@@ -65,18 +101,18 @@
      "skills": [
       {
        "type": "Basic",
-       "name": null,
+       "name": "Dark Purge",
        "icon_url": "/godforge/dungeons/abilities/DarkProtector/ICON_DarkProtector_Basic.webp",
-       "description": null,
+       "description": "Attack 1 enemy 400% ATK, then remove all Debuff from The Dark Tempest.",
        "cooldown": null,
        "divinity_cost": null,
        "damage": "400%ATK"
       },
       {
        "type": "Passive",
-       "name": null,
+       "name": "Fallen Guardian",
        "icon_url": null,
-       "description": null,
+       "description": "When the Dark Protector is defeated, place [DEF Down III] on The Dark Tempest for 4 turns. The [DEF Down III] cannot be resisted.",
        "cooldown": null,
        "divinity_cost": null,
        "damage": null
@@ -88,128 +124,18 @@
      "skills": [
       {
        "type": "Basic",
-       "name": null,
+       "name": "Dark Spiral",
        "icon_url": "/godforge/dungeons/abilities/DarkTemptress/ICON_DarkTemptress_Basic.webp",
-       "description": null,
-       "cooldown": null,
-       "divinity_cost": null,
-       "damage": "200%ATK"
-      },
-      {
-       "type": "Passive",
-       "name": null,
-       "icon_url": null,
-       "description": null,
-       "cooldown": null,
-       "divinity_cost": null,
-       "damage": null
-      }
-     ]
-    }
-   ]
-  }
- },
- {
-  "id": "GuanYinLotusTemple",
-  "name": "Guan Yin's Lotus Temple",
-  "slug": "guan-yins-lotus-temple",
-  "type": "ascension_dungeon",
-  "affinity": "cunning",
-  "stage_count": 12,
-  "youtube_id": "hf24jcUhG_Y",
-  "image_url": "/godforge/dungeons/key-art/guan-yins-lotus-temple.webp",
-  "boss": {
-   "id": "CO_Character_ThePlagueOfLuxor",
-   "name": "The Plague of Luxor",
-   "portrait_url": "/godforge/dungeons/portraits/Portrait_ThePlagueOfLuxor_HUD.webp",
-   "skills": [
-    {
-     "type": "Basic",
-     "name": null,
-     "icon_url": "/godforge/dungeons/abilities/ThePlagueOfLuxor/ICON_ThePlagueOfLuxor_Basic.webp",
-     "description": null,
-     "cooldown": null,
-     "divinity_cost": null,
-     "damage": "300%ATK"
-    },
-    {
-     "type": "Core",
-     "name": null,
-     "icon_url": "/godforge/dungeons/abilities/ThePlagueOfLuxor/ICON_ThePlagueOfLuxor_Core.webp",
-     "description": null,
-     "cooldown": 3,
-     "divinity_cost": 1000,
-     "damage": "300%ATK"
-    },
-    {
-     "type": "Passive",
-     "name": null,
-     "icon_url": null,
-     "description": null,
-     "cooldown": null,
-     "divinity_cost": null,
-     "damage": null
-    },
-    {
-     "type": "Passive",
-     "name": null,
-     "icon_url": null,
-     "description": null,
-     "cooldown": null,
-     "divinity_cost": null,
-     "damage": null
-    },
-    {
-     "type": "Ultimate",
-     "name": null,
-     "icon_url": "/godforge/dungeons/abilities/ThePlagueOfLuxor/ICON_ThePlagueOfLuxor_Ultimate.webp",
-     "description": null,
-     "cooldown": null,
-     "divinity_cost": 3500,
-     "damage": "300%ATK"
-    }
-   ],
-   "minions": [
-    {
-     "name": "Plague Siren",
-     "skills": [
-      {
-       "type": "Basic",
-       "name": null,
-       "icon_url": "/godforge/dungeons/abilities/PlagueSiren/ICON_PlagueSiren_Basic.webp",
-       "description": null,
+       "description": "Attack 1 enemy 400% ATK, then heal The Dark Tempest for 25% of the MAX HP of The Dark Tempest.",
        "cooldown": null,
        "divinity_cost": null,
        "damage": "400%ATK"
       },
       {
        "type": "Passive",
-       "name": null,
+       "name": "Fallen Guardian",
        "icon_url": null,
-       "description": null,
-       "cooldown": null,
-       "divinity_cost": null,
-       "damage": null
-      }
-     ]
-    },
-    {
-     "name": "Plague Bearer",
-     "skills": [
-      {
-       "type": "Basic",
-       "name": null,
-       "icon_url": "/godforge/dungeons/abilities/PlagueBearer/ICON_PlagueBearer_Basic.webp",
-       "description": null,
-       "cooldown": null,
-       "divinity_cost": null,
-       "damage": "400%ATK"
-      },
-      {
-       "type": "Passive",
-       "name": null,
-       "icon_url": null,
-       "description": null,
+       "description": "When the Dark Temptress is defeated, place [ATK Down III] on The Dark Tempest for 4 turns. The [ATK Down III] cannot be resisted.",
        "cooldown": null,
        "divinity_cost": null,
        "damage": null
@@ -224,36 +150,72 @@
   "name": "Forest Glade of Kitsune",
   "slug": "forest-glade-of-kitsune",
   "type": "ascension_dungeon",
+  "category": "Ascension",
+  "guide": "The Winged Reaper barely feels Basic and Core Abilities, but Ultimates inflict 75% increased damage. Build Divinity fast, as Shadow Siphon drains it away.",
+  "blurb": "Freya has fallen to Chaos as the Winged Reaper. Her corruption is spreading through the forests of Izumo. Cleanse the Glade to win ascension materials for your heroes.",
+  "strategies": [
+   {
+    "name": "FTH Up I",
+    "description": "Increase FTH by 10%.",
+    "icon_url": "/godforge/dungeons/strategies/ICON_FTHUp1.webp"
+   },
+   {
+    "name": "Increase Divinity",
+    "description": "Increases a target's Divinity by a set amount",
+    "icon_url": null
+   },
+   {
+    "name": "FTH Down I",
+    "description": "Decrease FTH by 10%.",
+    "icon_url": "/godforge/dungeons/strategies/ICON_FTHDown1.webp"
+   },
+   {
+    "name": "Remove Debuff",
+    "description": null,
+    "icon_url": null
+   }
+  ],
   "affinity": "wisdom",
-  "stage_count": 12,
+  "stage_count": 20,
   "youtube_id": "ZZ1DYp33NdI",
   "image_url": "/godforge/dungeons/key-art/forest-glade-of-kitsune.webp",
   "boss": {
    "id": "CO_Character_TheWingedReaper",
    "name": "The Winged Reaper",
    "portrait_url": "/godforge/dungeons/portraits/Portrait_TheWingedReaper_HUD.webp",
+   "story": "Crackling with twisted energies, warped physically and spiritually, the Winged Reaper appears nothing less than a reflection of Freya through a cursed looking glass. Where she comes from, how she exists, are terrifying mysteries to the gods of Asgard. But her intent, to spread the corruption of Chaos made manifest, is all too clear.",
+   "stats": {
+    "hp": 16500,
+    "atk": 175,
+    "def": 150,
+    "spd": 90,
+    "acc": 10,
+    "res": 30,
+    "critRate": 10,
+    "critDamage": 50
+   },
    "skills": [
     {
      "type": "Basic",
-     "name": null,
+     "name": "Umbral Weakening",
      "icon_url": "/godforge/dungeons/abilities/TheWingedReaper/ICON_TheWingedReaper_Basic.webp",
-     "description": null,
+     "description": "Attack all enemies 250% ATK, then place [ATK Down III] on each target for 2 turns. The [ATK Down III] cannot be removed if the target is under DEF Down.",
      "cooldown": null,
      "divinity_cost": null,
      "damage": "250%ATK"
     },
     {
      "type": "Core",
-     "name": null,
+     "name": "Wings of Corruption",
      "icon_url": "/godforge/dungeons/abilities/TheWingedReaper/ICON_TheWingedReaper_Core.webp",
-     "description": null,
+     "description": "Attack all enemies 250% ATK, then place [DEF Down III] on each target for 2 turns.",
      "cooldown": 3,
      "divinity_cost": null,
      "damage": "250%ATK"
     },
     {
      "type": "Passive",
-     "name": null,
+     "name": "Shadow Corruption",
      "icon_url": null,
      "description": null,
      "cooldown": null,
@@ -262,7 +224,7 @@
     },
     {
      "type": "Passive",
-     "name": null,
+     "name": "Shadow Escalation",
      "icon_url": null,
      "description": null,
      "cooldown": null,
@@ -271,11 +233,11 @@
     },
     {
      "type": "Ultimate",
-     "name": null,
+     "name": "Shadow Siphon",
      "icon_url": "/godforge/dungeons/abilities/TheWingedReaper/ICON_TheWingedReaper_Ultimate.webp",
-     "description": null,
+     "description": "Attack all enemies 250% ATK, then decrease the Divinity of each target by 30%. Also increase the Divinity Cost of each target by 20%.",
      "cooldown": null,
-     "divinity_cost": 4000,
+     "divinity_cost": 1000,
      "damage": "250%ATK"
     }
    ],
@@ -285,18 +247,18 @@
      "skills": [
       {
        "type": "Basic",
-       "name": null,
+       "name": "Fall to the Shadows",
        "icon_url": "/godforge/dungeons/abilities/ShadowSorceress/ICON_ShadowSorceress_Basic.webp",
-       "description": null,
+       "description": "Attack 1 enemy 400% ATK, then increase the Divinity of The Winged Reaper by 25%.",
        "cooldown": null,
        "divinity_cost": null,
        "damage": "400%ATK"
       },
       {
        "type": "Passive",
-       "name": null,
+       "name": "Fallen Guardian",
        "icon_url": null,
-       "description": null,
+       "description": "When the Shadow Sorceress is defeated, decrease the Divinity Cost of each enemy by 30%.",
        "cooldown": null,
        "divinity_cost": null,
        "damage": null
@@ -308,18 +270,164 @@
      "skills": [
       {
        "type": "Basic",
-       "name": null,
+       "name": "Veiled Strike",
        "icon_url": "/godforge/dungeons/abilities/ShadowVanguard/ICON_ShadowVanguard_Basic.webp",
-       "description": null,
+       "description": "Attack 1 enemy 400% ATK, then place [FTH Up III] on The Winged Reaper for 3 turns.",
        "cooldown": null,
        "divinity_cost": null,
        "damage": "400%ATK"
       },
       {
        "type": "Passive",
-       "name": null,
+       "name": "Fallen Guardian",
        "icon_url": null,
-       "description": null,
+       "description": "When the Shadow Vanguard is defeated, place [FTH Down III] on The Winged Reaper for 4 turns. The [FTH Down III] cannot be resisted.",
+       "cooldown": null,
+       "divinity_cost": null,
+       "damage": null
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "GuanYinLotusTemple",
+  "name": "Guan Yin's Lotus Temple",
+  "slug": "guan-yins-lotus-temple",
+  "type": "ascension_dungeon",
+  "category": "Ascension",
+  "guide": "The Plague of Luxor opens by placing damaging Debuffs on your team, and Plaguebourne activates them all at once. Defeating the Plague Siren removes every Debuff.",
+  "blurb": null,
+  "strategies": [
+   {
+    "name": "Remove Debuff",
+    "description": null,
+    "icon_url": null
+   },
+   {
+    "name": "Block Debuff",
+    "description": "Blocks the next incoming Debuff placed on this hero. Duration is reduced when activated.",
+    "icon_url": "/godforge/dungeons/strategies/ICON_BlockDebuffs.webp"
+   },
+   {
+    "name": "RES Up I",
+    "description": "Increase RES by 30%.",
+    "icon_url": "/godforge/dungeons/strategies/ICON_ResUp1.webp"
+   },
+   {
+    "name": "Mend",
+    "description": "Reduce Bleed Stacks by 2 and Heal 10%HP at the start of the turn.",
+    "icon_url": "/godforge/dungeons/strategies/ICON_Mend.webp"
+   }
+  ],
+  "affinity": "cunning",
+  "stage_count": 20,
+  "youtube_id": "hf24jcUhG_Y",
+  "image_url": "/godforge/dungeons/key-art/guan-yins-lotus-temple.webp",
+  "boss": {
+   "id": "CO_Character_ThePlagueOfLuxor",
+   "name": "The Plague of Luxor",
+   "portrait_url": "/godforge/dungeons/portraits/Portrait_ThePlagueOfLuxor_HUD.webp",
+   "story": "To the horror of Aaru’s gods, but Isis most of all, the Plague of Luxor appears to be some twisted shadow version of that goddess. How it can exist alongside Isis herself is a mystery, but it appears to have corrupted her magic to the purpose of Chaos, inflicting aether-driven plagues upon the land and its inhabitants.",
+   "stats": {
+    "hp": 23250,
+    "atk": 140,
+    "def": 170,
+    "spd": 90,
+    "acc": 60,
+    "res": 30,
+    "critRate": 10,
+    "critDamage": 50
+   },
+   "skills": [
+    {
+     "type": "Basic",
+     "name": "Shared Corruption",
+     "icon_url": null,
+     "description": "Attack all enemies 250% ATK. Before attacking, place [Vulnerable III] on each target for 2 turns.",
+     "cooldown": null,
+     "divinity_cost": null,
+     "damage": "250%ATK"
+    },
+    {
+     "type": "Core",
+     "name": "Plagueborne",
+     "icon_url": null,
+     "description": "Attack all enemies 250% ATK, then activate all Debuff on each target without reducing the duration.",
+     "cooldown": 3,
+     "divinity_cost": null,
+     "damage": "250%ATK"
+    },
+    {
+     "type": "Passive",
+     "name": "Unstoppable Corruption",
+     "icon_url": null,
+     "description": null,
+     "cooldown": null,
+     "divinity_cost": null,
+     "damage": null
+    },
+    {
+     "type": "Passive",
+     "name": "Call the Plague",
+     "icon_url": null,
+     "description": null,
+     "cooldown": null,
+     "divinity_cost": null,
+     "damage": null
+    },
+    {
+     "type": "Ultimate",
+     "name": "Affliction of Aether",
+     "icon_url": null,
+     "description": "Attack all enemies 250% ATK, then place an effect on each target for 3 turns/stacks depending on the Affinity of that target:\n[Acid] on Cunning targets,\n[Bleed] on Strength targets,\n[Blaze III] on Wisdom targets,\n[Aetherburn III] on Wrath or Valor targets.",
+     "cooldown": null,
+     "divinity_cost": 800,
+     "damage": "250%ATK"
+    }
+   ],
+   "minions": [
+    {
+     "name": "Plague Siren",
+     "skills": [
+      {
+       "type": "Basic",
+       "name": "Plague Call",
+       "icon_url": null,
+       "description": "Attack 1 enemy 400% ATK, then increase the Turn Meter of The Plague of Luxor by 50%.",
+       "cooldown": null,
+       "divinity_cost": null,
+       "damage": "400%ATK"
+      },
+      {
+       "type": "Passive",
+       "name": "Fallen Guardian",
+       "icon_url": null,
+       "description": "When the Plague Siren is defeated, remove all Debuff from all enemies.",
+       "cooldown": null,
+       "divinity_cost": null,
+       "damage": null
+      }
+     ]
+    },
+    {
+     "name": "Plague Bearer",
+     "skills": [
+      {
+       "type": "Basic",
+       "name": "Poisoned Sweep",
+       "icon_url": null,
+       "description": "Attack 1 enemy 200% ATK, then place [ACC Up III] on The Plague of Luxor for 2 turns.",
+       "cooldown": null,
+       "divinity_cost": null,
+       "damage": "200%ATK"
+      },
+      {
+       "type": "Passive",
+       "name": "Fallen Guardian",
+       "icon_url": null,
+       "description": "When the Plague Bearer is defeated, reduce the Turn Meter of The Plague of Luxor to 0.",
        "cooldown": null,
        "divinity_cost": null,
        "damage": null
@@ -334,36 +442,72 @@
   "name": "Annwn",
   "slug": "annwn",
   "type": "ascension_dungeon",
-  "affinity": "eternal",
-  "stage_count": 12,
+  "category": "Ascension",
+  "guide": "While the Desecrated Daimyo's Barrier holds, every attack heals the Daimyo and fills Divinity. Breaking the Barrier fast and removing Buffs turns the tide.",
+  "blurb": "The warlord Oda Nobunaga has become the Desecrated Daimyo, a Forsaken without honor. His army has taken Annwn and threatens Avalon itself. Face him for the materials your heroes need to ascend.",
+  "strategies": [
+   {
+    "name": "Acid",
+    "description": "When taking a turn, inflict 5% Max HP Damage to this hero. Damage is doubled to [Shield] and Barriers. Also Disables Armor Set Bonus.",
+    "icon_url": "/godforge/dungeons/strategies/ICON_Acid.webp"
+   },
+   {
+    "name": "Curse I",
+    "description": "Decrease healing received and the strength of [Shield] and [Barrier] by 25%.",
+    "icon_url": "/godforge/dungeons/strategies/ICON_Curse1.webp"
+   },
+   {
+    "name": "Remove Buff",
+    "description": null,
+    "icon_url": null
+   },
+   {
+    "name": "Remove Debuff",
+    "description": null,
+    "icon_url": null
+   }
+  ],
+  "affinity": "valor",
+  "stage_count": 20,
   "youtube_id": "iNKtItWi9AU",
   "image_url": "/godforge/dungeons/key-art/annwn.webp",
   "boss": {
    "id": "CO_Character_TheDesecratedDaimyo",
    "name": "The Desecrated Daimyo",
    "portrait_url": "/godforge/dungeons/portraits/Portrait_TheDesecratedDaimyo_HUD.webp",
+   "story": "As he is already a fearsome warrior on a path of conquest, the leaders of Izumo fear Obu Nobunaga enough; the notion of a Chaos-corrupted variant of him, drawn from parts or planes unknown, is terrifying. Yet that is the Desecrated Daimyo, a maddened and honorless entity of hatred and death, protected from its enemies by twisted aether itself.",
+   "stats": {
+    "hp": 18750,
+    "atk": 175,
+    "def": 210,
+    "spd": 90,
+    "acc": 10,
+    "res": 30,
+    "critRate": 10,
+    "critDamage": 50
+   },
    "skills": [
     {
      "type": "Basic",
-     "name": null,
-     "icon_url": "/godforge/dungeons/abilities/TheDesecratedDaimyo/ICON_TheDesecratedDaimyo_Basic.webp",
-     "description": null,
+     "name": "Conqueror's Blade",
+     "icon_url": null,
+     "description": "Attack all enemies 250% ATK, then place [FTH Down III] on each target for 1 turn.",
      "cooldown": null,
      "divinity_cost": null,
      "damage": "250%ATK"
     },
     {
      "type": "Core",
-     "name": null,
-     "icon_url": "/godforge/dungeons/abilities/TheDesecratedDaimyo/ICON_TheDesecratedDaimyo_Core.webp",
-     "description": null,
+     "name": "Daimyo's Decree",
+     "icon_url": null,
+     "description": "Attack all enemies 250% ATK, then place [SPD Down III] on each target for 2 turns.",
      "cooldown": 3,
      "divinity_cost": null,
      "damage": "250%ATK"
     },
     {
      "type": "Passive",
-     "name": null,
+     "name": "Desecrated Divination",
      "icon_url": null,
      "description": null,
      "cooldown": null,
@@ -372,7 +516,7 @@
     },
     {
      "type": "Passive",
-     "name": null,
+     "name": "Relentless Strike",
      "icon_url": null,
      "description": null,
      "cooldown": null,
@@ -381,11 +525,11 @@
     },
     {
      "type": "Ultimate",
-     "name": null,
-     "icon_url": "/godforge/dungeons/abilities/TheDesecratedDaimyo/ICON_TheDesecratedDaimyo_Ultimate.webp",
-     "description": null,
+     "name": "Eternal Corruption",
+     "icon_url": null,
+     "description": "Remove all Debuff from this boss, then gain Barrier 30%HP. Also decrease the Divinity Cost of this boss by 225.",
      "cooldown": null,
-     "divinity_cost": 4000,
+     "divinity_cost": 900,
      "damage": null
     }
    ],
@@ -395,18 +539,18 @@
      "skills": [
       {
        "type": "Basic",
-       "name": null,
-       "icon_url": "/godforge/dungeons/abilities/DesecratedAcolyte/ICON_DesecratedAcolyte_Basic.webp",
-       "description": null,
+       "name": "Desecrated Sweep",
+       "icon_url": null,
+       "description": "Attack 1 enemy 400% ATK, then place [SPD Up III] on The Desecrated Daimyo for 2 turns.",
        "cooldown": null,
        "divinity_cost": null,
        "damage": "400%ATK"
       },
       {
        "type": "Passive",
-       "name": null,
+       "name": "Fallen Guardian",
        "icon_url": null,
-       "description": null,
+       "description": "When the Desecrated Acolyte is defeated, increase the Divinity Cost of The Desecrated Daimyo by 300.",
        "cooldown": null,
        "divinity_cost": null,
        "damage": null
@@ -418,18 +562,18 @@
      "skills": [
       {
        "type": "Basic",
-       "name": null,
-       "icon_url": "/godforge/dungeons/abilities/DesecratedGuard/ICON_DesecratedGuard_Basic.webp",
-       "description": null,
+       "name": "Aerial Strike",
+       "icon_url": null,
+       "description": "Attack 1 enemy 400% ATK, then place [FTH Up III] on The Desecrated Daimyo for 2 turns.",
        "cooldown": null,
        "divinity_cost": null,
        "damage": "400%ATK"
       },
       {
        "type": "Passive",
-       "name": null,
+       "name": "Fallen Guardian",
        "icon_url": null,
-       "description": null,
+       "description": "When the Desecrated Guard is defeated, reduce the Divinity of The Desecrated Daimyo to 0.",
        "cooldown": null,
        "divinity_cost": null,
        "damage": null
@@ -440,92 +584,142 @@
   }
  },
  {
-  "id": "HagHollow",
-  "name": "Hag's Hollow",
-  "slug": "hags-hollow",
-  "type": "equipment_dungeon",
-  "affinity": null,
-  "stage_count": 15,
-  "youtube_id": "VVZPVrlfykQ",
-  "image_url": "/godforge/dungeons/key-art/hags-hollow.webp",
+  "id": "GardensTamoanchan",
+  "name": "Gardens of Tamoanchan",
+  "slug": "gardens-of-tamoanchan",
+  "type": "ascension_dungeon",
+  "category": "Ascension",
+  "guide": "The Ravenous Hunger hunts the hero with the highest FTH, and every threat depends on Drain. Block or remove Drain fast. Valor heroes remove the CRIT the Hunger gains.",
+  "blurb": "Chaos has twisted Grendel into the Ravenous Hunger. He has crossed into Omeyocan, and the souls of Tamoanchan are his feast. Hunt him for ascension materials.",
+  "strategies": [
+   {
+    "name": "Block Debuff",
+    "description": "Blocks the next incoming Debuff placed on this hero. Duration is reduced when activated.",
+    "icon_url": "/godforge/dungeons/strategies/ICON_BlockDebuffs.webp"
+   },
+   {
+    "name": "RES Up I",
+    "description": "Increase RES by 30%.",
+    "icon_url": "/godforge/dungeons/strategies/ICON_ResUp1.webp"
+   },
+   {
+    "name": "Remove Debuff",
+    "description": null,
+    "icon_url": null
+   },
+   {
+    "name": "Restore Destroyed Health",
+    "description": null,
+    "icon_url": null
+   }
+  ],
+  "affinity": "wrath",
+  "stage_count": 21,
+  "youtube_id": null,
+  "image_url": "/godforge/dungeons/key-art/gardens-of-tamoanchan.webp",
   "boss": {
-   "id": "CO_Character_GwrachYRhibyn",
-   "name": "Gwrach Y Rhibyn",
-   "portrait_url": "/godforge/dungeons/portraits/Portrait_GwrachYRhibyn_HUD.webp",
+   "id": "CO_Character_TheRavenousHunger",
+   "name": "The Ravenous Hunger",
+   "portrait_url": null,
+   "story": null,
+   "stats": {
+    "hp": 25500,
+    "atk": 125,
+    "def": 110,
+    "spd": 90,
+    "acc": 60,
+    "res": 30,
+    "critRate": 10,
+    "critDamage": 50
+   },
    "skills": [
     {
      "type": "Basic",
-     "name": null,
-     "icon_url": "/godforge/dungeons/abilities/GwrachYRhibyn/ICON_GwrachYRhibyn_Basic.webp",
+     "name": "Ravening Blow",
+     "icon_url": "/godforge/dungeons/abilities/TheRavenousHunger/ICON_RavenousHunger_Basic.webp",
      "description": null,
      "cooldown": null,
      "divinity_cost": null,
-     "damage": "300%ATK"
+     "damage": "500%ATK"
     },
     {
      "type": "Core",
-     "name": null,
-     "icon_url": "/godforge/dungeons/abilities/GwrachYRhibyn/ICON_GwrachYRhibyn_Core.webp",
-     "description": null,
-     "cooldown": 4,
+     "name": "Thresh the Garden",
+     "icon_url": "/godforge/dungeons/abilities/TheRavenousHunger/ICON_RavenousHunger_Core.webp",
+     "description": "Attack the enemy with the highest FTH 500% ATK, then place [Drain III] on the target for 2 turns.",
+     "cooldown": 3,
      "divinity_cost": null,
-     "damage": "250%ATK"
+     "damage": "500%ATK"
     },
     {
      "type": "Passive",
-     "name": null,
-     "icon_url": "/godforge/dungeons/abilities/GwrachYRhibyn/ICON_GwrachYRhibyn_ImmortalPassive.webp",
-     "description": null,
+     "name": "A Taste for Godsflesh",
+     "icon_url": null,
+     "description": "Gain a 10% additional chance to Critical each time this boss inflicts damage on an enemy under Drain.\n\nIf this boss takes incoming damage from a Valor enemy, remove all CRIT stacks gained from this Passive. This boss is immune to Disable.",
      "cooldown": null,
      "divinity_cost": null,
      "damage": null
     },
     {
      "type": "Passive",
-     "name": null,
-     "icon_url": "/godforge/dungeons/abilities/GwrachYRhibyn/ICON_GwrachYRhibyn_TotemicPassive.webp",
-     "description": null,
+     "name": "The Devouring Feast",
+     "icon_url": null,
+     "description": "Increase the CDMG of this boss by 50% when this boss defeats an ally or an enemy. The CDMG increase cannot be removed.",
      "cooldown": null,
      "divinity_cost": null,
      "damage": null
     },
     {
      "type": "Ultimate",
-     "name": null,
-     "icon_url": "/godforge/dungeons/abilities/GwrachYRhibyn/ICON_GwrachYRhibyn_Ultimate.webp",
+     "name": "Devour the Divine",
+     "icon_url": "/godforge/dungeons/abilities/TheRavenousHunger/ICON_RavenousHunger_Ultimate.webp",
      "description": null,
      "cooldown": null,
-     "divinity_cost": 8000,
-     "damage": "250%ATK"
+     "divinity_cost": 450,
+     "damage": "600%ATK"
     }
    ],
    "minions": [
     {
-     "name": "Cursed Totem",
+     "name": "Ravenous Skinwalker",
      "skills": [
       {
        "type": "Basic",
-       "name": null,
-       "icon_url": "/godforge/dungeons/abilities/CursedTotem/ICON_CursedTotem_Basic.webp",
-       "description": null,
+       "name": "Blood Scent",
+       "icon_url": "/godforge/dungeons/abilities/RavenousSkinwalker/ICON_RavenousSkinwalker_Basic.webp",
+       "description": "Attack the enemy with the highest FTH 400% ATK, then place [FTH Down III] on the target for 2 turns.",
        "cooldown": null,
        "divinity_cost": null,
-       "damage": null
+       "damage": "400%ATK"
       },
       {
        "type": "Passive",
-       "name": null,
-       "icon_url": "/godforge/dungeons/abilities/CursedTotem/ICON_CursedTotem_DownfallPassive.webp",
-       "description": null,
+       "name": "Fallen Guardian",
+       "icon_url": null,
+       "description": "When the Ravenous Skinwalker is defeated, remove all CRIT stacks gained by The Ravenous Hunger. The Ravenous Hunger cannot gain further CRIT stacks.",
        "cooldown": null,
        "divinity_cost": null,
        "damage": null
+      }
+     ]
+    },
+    {
+     "name": "Ravenous Tidecaller",
+     "skills": [
+      {
+       "type": "Basic",
+       "name": "Drowning Net",
+       "icon_url": "/godforge/dungeons/abilities/RavenousTidecaller/ICON_RavenousTidecaller_Basic.webp",
+       "description": "Attack the enemy with the highest FTH 400% ATK, then remove 1 random Buff from the target. Remove all Buff from the target instead if the target is under Drain.",
+       "cooldown": null,
+       "divinity_cost": null,
+       "damage": "400%ATK"
       },
       {
        "type": "Passive",
-       "name": null,
-       "icon_url": "/godforge/dungeons/abilities/CursedTotem/ICON_CursedTotem_FrailtyPassive.webp",
-       "description": null,
+       "name": "Fallen Guardian",
+       "icon_url": null,
+       "description": "When the Ravenous Tidecaller is defeated, place [Curse III] on The Ravenous Hunger for 4 turns. The [Curse III] cannot be resisted, blocked or removed.",
        "cooldown": null,
        "divinity_cost": null,
        "damage": null
@@ -533,6 +727,114 @@
      ]
     }
    ]
+  }
+ },
+ {
+  "id": "TreasuryMidas",
+  "name": "Treasury of Midas",
+  "slug": "treasury-of-midas",
+  "type": "equipment_dungeon",
+  "category": "Gold",
+  "guide": "Plunder the Treasury for 50 turns: every Normal or Crushing Hit grows your Gold Bounty, so strike often. Mix Archetypes, as Midas Touch can place [Petrify] on heroes who share one.",
+  "blurb": "King Midas's palace still overflows with gold, watched over by the Golden Guardian. Best it and carry off what you can.",
+  "strategies": [
+   {
+    "name": "Precision",
+    "description": "Guarantees an attack inflicts a Crushing Hit.",
+    "icon_url": "/godforge/dungeons/strategies/ICON_Precision.webp"
+   },
+   {
+    "name": "Sharpen II",
+    "description": "Increase Crushing Hit Chance and Crushing Hit Bonus by 30%.",
+    "icon_url": "/godforge/dungeons/strategies/ICON_Sharpen2.webp"
+   },
+   {
+    "name": "Remove Debuff",
+    "description": null,
+    "icon_url": null
+   },
+   {
+    "name": "Block Debuff",
+    "description": "Blocks the next incoming Debuff placed on this hero. Duration is reduced when activated.",
+    "icon_url": "/godforge/dungeons/strategies/ICON_BlockDebuffs.webp"
+   }
+  ],
+  "affinity": null,
+  "stage_count": 30,
+  "youtube_id": null,
+  "image_url": "/godforge/dungeons/key-art/treasury-of-midas.webp",
+  "boss": {
+   "id": "CO_Character_GoldenGuardian",
+   "name": "Golden Guardian",
+   "portrait_url": "/godforge/dungeons/portraits/Portrait_GoldenGuardian_HUD.webp",
+   "story": "The Temple of King Midas has been unearthed, but its treasures are not free for the taking. A massive construct of golden hue stalks its halls, prepared to crush the life from intruders. It is a being of magic and mechanics, of indomitable will and the same rapacious, unrelenting greed that consumed its master.",
+   "stats": {
+    "hp": 41250,
+    "atk": 180,
+    "def": 130,
+    "spd": 90,
+    "acc": 10,
+    "res": 30,
+    "critRate": 10,
+    "critDamage": 50
+   },
+   "skills": [
+    {
+     "type": "Passive",
+     "name": "Ancient Guardian",
+     "icon_url": null,
+     "description": "This boss cannot be defeated. When this boss takes fatal damage, prevent the defeat, then set the Turn Meter of this boss to 0%. Also place [Stun] on this boss for 1 turn.\n\nWhile under [Stun], this boss is immune to Turn Meter reduction and cannot gain Divinity. When the [Stun] expires, increase the MAX HP of this boss by 50%, then fully heal this boss.\n\nDecrease incoming damage to this boss from the first hit of each attack by 50%. This boss is immune to Disable placed by enemies.",
+     "cooldown": null,
+     "divinity_cost": null,
+     "damage": null
+    },
+    {
+     "type": "Basic",
+     "name": "Midas Touch",
+     "icon_url": null,
+     "description": "Attack all enemies 300% ATK, then spread 1 random Debuff from the enemy with the highest SPD to all other enemies.\n\nAlso has a 25% chance to place [Petrify] on each target for 1 turn if that target's Archetype matches that of any other enemy.",
+     "cooldown": null,
+     "divinity_cost": null,
+     "damage": "300%ATK"
+    },
+    {
+     "type": "Core",
+     "name": "Shower of Gold",
+     "icon_url": null,
+     "description": "Attack all enemies 300% ATK, then place 1 Debuff on each target for 3 turns based on that target's Archetype:\n[Drain III] on Brawlers,\n[DEF Down III] on Defenders,\n[Hex III] on Invokers,\n[ACC Down III] on Disruptors,\n[ATK Down III] on Slayers.",
+     "cooldown": 3,
+     "divinity_cost": null,
+     "damage": "300%ATK"
+    },
+    {
+     "type": "Passive",
+     "name": "Hoard of Midas",
+     "icon_url": null,
+     "description": "When this boss is hit, award Gold Bounty based on the hit type. Crushing Hits award increased Gold Bounty. When this boss takes fatal damage, award bonus Gold Bounty. While this boss is under [Stun], increase the Gold Bounty awarded by Normal Hits and Crushing Hits by 50%.\n\nWhen the turn limit is reached, the accumulated Gold Bounty is claimed. If this boss defeats all enemies, all accumulated Gold Bounty is lost and returned to the Treasury.",
+     "cooldown": null,
+     "divinity_cost": null,
+     "damage": null
+    },
+    {
+     "type": "Ultimate",
+     "name": "Wrath of King Midas",
+     "icon_url": null,
+     "description": "Remove all Debuff from each enemy, then attack all enemies 400% ATK. Inflict 20% increased damage to each target for each Debuff removed from that target.\n\nAlso place [Stun] on each target for 1 turn if 2 or more Debuff are removed from that target.\n\nDecrease the current Gold Bounty by 1% for each Debuff removed.",
+     "cooldown": null,
+     "divinity_cost": 600,
+     "damage": "400%ATK"
+    },
+    {
+     "type": "Passive",
+     "name": "Wrath of King Midas",
+     "icon_url": null,
+     "description": "Remove all Debuff from each enemy, then attack all enemies damage. Inflict 20% increased damage to each target for each Debuff removed from that target.\n\nAlso place [Stun] on each target for 1 turn if 2 or more Debuff are removed from that target.\n\nDecrease the current Gold Bounty by 1% for each Debuff removed.",
+     "cooldown": null,
+     "divinity_cost": null,
+     "damage": null
+    }
+   ],
+   "minions": []
   }
  },
  {
@@ -540,39 +842,75 @@
   "name": "Fafnir's Lair",
   "slug": "fafnirs-lair",
   "type": "equipment_dungeon",
+  "category": "Armor",
+  "guide": "Hardened Scales empower Fafnir until repeated hits break the scales, and [Freeze] cracks half at once. Once Fafnir is Exposed, every hit increases the damage you inflict.",
+  "blurb": "Fafnir, Father of Dragons, guards his hoard beneath ancient ruins. Slay him, claim the heart of the Dragon and take the armor he hoards for your heroes.",
+  "strategies": [
+   {
+    "name": "Freeze",
+    "description": "Increase Turn Meter Fill Effects are reduced by 50%. Hero misses their next turn.",
+    "icon_url": "/godforge/dungeons/strategies/ICON_Freeze.webp"
+   },
+   {
+    "name": "Curse I",
+    "description": "Decrease healing received and the strength of [Shield] and [Barrier] by 25%.",
+    "icon_url": "/godforge/dungeons/strategies/ICON_Curse1.webp"
+   },
+   {
+    "name": "Remove Debuff",
+    "description": null,
+    "icon_url": null
+   },
+   {
+    "name": "Block Debuff",
+    "description": "Blocks the next incoming Debuff placed on this hero. Duration is reduced when activated.",
+    "icon_url": "/godforge/dungeons/strategies/ICON_BlockDebuffs.webp"
+   }
+  ],
   "affinity": null,
-  "stage_count": 15,
+  "stage_count": 30,
   "youtube_id": null,
   "image_url": "/godforge/dungeons/key-art/fafnirs-lair.webp",
   "boss": {
    "id": "CO_Character_Fafnir",
    "name": "Fafnir",
    "portrait_url": "/godforge/dungeons/portraits/Portrait_Fafnir_HUD.webp",
+   "story": "A terrible dragon stirring in the depths beneath Asgard, Fafnir is the epitome of unsatisfiable greed. He lurks in a lair of nigh endless levels and passages that twine between Realms and even realities. From across creation he has assembled a hoard of mystical artifacts, so many and so powerful that the pantheon that claims it might just reign supreme over all others.",
+   "stats": {
+    "hp": 30000,
+    "atk": 250,
+    "def": 100,
+    "spd": 90,
+    "acc": 10,
+    "res": 30,
+    "critRate": 10,
+    "critDamage": 50
+   },
    "phases": [
     {
      "label": "Phase 1",
      "skills": [
       {
        "type": "Basic",
-       "name": null,
+       "name": "Burned to the Core",
        "icon_url": "/godforge/dungeons/abilities/Fafnir/ICON_Fafnir_Basic_Phase1.webp",
-       "description": null,
+       "description": "Attack all enemies 150% ATK 2 times. Each hit activates 1 turn of Blaze on each target. Place [Blaze III] on each target for 2 turns instead if that target is not under Blaze.",
        "cooldown": null,
        "divinity_cost": null,
        "damage": "150%ATK ×2"
       },
       {
        "type": "Core",
-       "name": null,
+       "name": "Dragonfire",
        "icon_url": "/godforge/dungeons/abilities/Fafnir/ICON_Fafnir_Core_Phase1.webp",
-       "description": null,
+       "description": "Attack all enemies 300% ATK, then place [Blaze III] on each target for 3 turns.",
        "cooldown": 3,
        "divinity_cost": null,
        "damage": "300%ATK"
       },
       {
        "type": "Passive",
-       "name": null,
+       "name": "Hardened Scales",
        "icon_url": null,
        "description": null,
        "cooldown": null,
@@ -581,20 +919,20 @@
       },
       {
        "type": "Passive",
-       "name": null,
+       "name": "Burning Breath",
        "icon_url": null,
-       "description": null,
+       "description": "Before attacking, has a 50% chance to place [Vulnerable III] on each target for 2 turns. Inflict 50% increased damage to each enemy under Blaze.",
        "cooldown": null,
        "divinity_cost": null,
        "damage": null
       },
       {
        "type": "Ultimate",
-       "name": null,
+       "name": "Flames of Fafnir",
        "icon_url": "/godforge/dungeons/abilities/Fafnir/ICON_Fafnir_Ultimate_Phase1.webp",
-       "description": null,
+       "description": "Attack all enemies 400% ATK, then continuously activate all Blaze on all enemies. Heal 30%HP this boss, then become Exposed.",
        "cooldown": null,
-       "divinity_cost": 1000,
+       "divinity_cost": 1375,
        "damage": "400%ATK"
       }
      ]
@@ -604,48 +942,57 @@
      "skills": [
       {
        "type": "Basic",
-       "name": null,
+       "name": "Eternal Being",
        "icon_url": "/godforge/dungeons/abilities/Fafnir/ICON_Fafnir_Basic_Phase2.webp",
-       "description": null,
+       "description": "Attack all enemies 200% ATK, then increase the duration of all Debuff on each target by 1 turn.",
        "cooldown": null,
        "divinity_cost": null,
        "damage": "200%ATK"
       },
       {
        "type": "Core",
-       "name": null,
+       "name": "Burning Embers",
        "icon_url": "/godforge/dungeons/abilities/Fafnir/ICON_Fafnir_Core_Phase2.webp",
-       "description": null,
+       "description": "Attack all enemies 200% ATK, then transfer all Debuff from this boss onto each enemy.",
        "cooldown": 3,
        "divinity_cost": null,
        "damage": "200%ATK"
       },
       {
        "type": "Passive",
-       "name": null,
+       "name": "Weakened Scales",
        "icon_url": null,
-       "description": null,
+       "description": "When this boss is hit, place 1 stack of Weakened Scales on this boss (stacking up to 100 times). Each stack increases incoming damage to this boss by 1%. When this boss receives a [Freeze], increase the stack count by 5 instead. This boss is also immune to all other forms of Disable.",
        "cooldown": null,
        "divinity_cost": null,
        "damage": null
       },
       {
        "type": "Passive",
-       "name": null,
+       "name": "Venomous Breath",
        "icon_url": null,
-       "description": null,
+       "description": "Before attacking, has a 50% chance to place [Acid] and [Vulnerable III] on each target for 2 turns. Heal 5%HP this boss when attacking an enemy under a Debuff.",
        "cooldown": null,
        "divinity_cost": null,
        "damage": null
       },
       {
        "type": "Ultimate",
-       "name": null,
+       "name": "Tyrant's Hunger",
        "icon_url": "/godforge/dungeons/abilities/Fafnir/ICON_Fafnir_Ultimate_Phase2.webp",
        "description": null,
        "cooldown": null,
-       "divinity_cost": 1000,
+       "divinity_cost": 575,
        "damage": "300%ATK"
+      },
+      {
+       "type": "Passive",
+       "name": "Tyrant's Hunger",
+       "icon_url": "/godforge/dungeons/abilities/Fafnir/ICON_Fafnir_Ultimate_Phase1.webp",
+       "description": null,
+       "cooldown": null,
+       "divinity_cost": null,
+       "damage": null
       }
      ]
     }
@@ -658,28 +1005,64 @@
   "name": "Svarog's Hoard",
   "slug": "svarogs-hoard",
   "type": "equipment_dungeon",
+  "category": "Armor",
+  "guide": "Zmey grows stronger with every Buff, building Gluttony that decreases incoming damage. Stealing Buffs back and placing Debuffs or Disables chips Gluttony away.",
+  "blurb": "Zmey has made its nest in Svarog's lost forge. Slay the beast to claim the finest armor in all the realms.",
+  "strategies": [
+   {
+    "name": "Corrupt",
+    "description": "The hero that placed Corrupt will steal any Buff placed on the enemy. Duration is reduced when activated.",
+    "icon_url": "/godforge/dungeons/strategies/ICON_Corrupt.webp"
+   },
+   {
+    "name": "FTH Down I",
+    "description": "Decrease FTH by 10%.",
+    "icon_url": "/godforge/dungeons/strategies/ICON_FTHDown1.webp"
+   },
+   {
+    "name": "Stun",
+    "description": "Hero misses their next turn.",
+    "icon_url": "/godforge/dungeons/strategies/ICON_Stun.webp"
+   },
+   {
+    "name": "Restore Destroyed Health",
+    "description": null,
+    "icon_url": null
+   }
+  ],
   "affinity": null,
-  "stage_count": 15,
+  "stage_count": 30,
   "youtube_id": "5RnAYBVA7Ws",
   "image_url": "/godforge/dungeons/key-art/svarogs-hoard.webp",
   "boss": {
    "id": "CO_Character_Zmey",
    "name": "Zmey",
    "portrait_url": "/godforge/dungeons/portraits/Portrait_Zmey_HUD.webp",
+   "story": "Beneath the old forge of Svarog, currently abandoned as the god pursues larger concerns, a great beast of toxic greed and deadly wrath has made its lair. The Zmey is a dragon of fearsome mien, its multiple heads ever-coiling, each with its own desires—and its own means of slaughtering any who would try to retake what it has claimed.",
+   "stats": {
+    "hp": 25500,
+    "atk": 115,
+    "def": 90,
+    "spd": 90,
+    "acc": 10,
+    "res": 30,
+    "critRate": 10,
+    "critDamage": 50
+   },
    "skills": [
     {
      "type": "Basic",
-     "name": null,
-     "icon_url": "/godforge/dungeons/abilities/Zmey/ICON_Zmey_Basic.webp",
-     "description": null,
+     "name": "Mischievous Theft",
+     "icon_url": null,
+     "description": "Attack all enemies 150% ATK, then steal 1 Buff from each target.",
      "cooldown": null,
      "divinity_cost": null,
      "damage": "150%ATK"
     },
     {
      "type": "Core",
-     "name": null,
-     "icon_url": "/godforge/dungeons/abilities/Zmey/ICON_Zmey_Core.webp",
+     "name": "Relentless Hunger",
+     "icon_url": null,
      "description": null,
      "cooldown": 3,
      "divinity_cost": null,
@@ -687,8 +1070,8 @@
     },
     {
      "type": "Passive",
-     "name": null,
-     "icon_url": "/godforge/dungeons/abilities/Zmey/ICON_Zmey_GluttonyPassive.webp",
+     "name": "Gluttonous",
+     "icon_url": null,
      "description": null,
      "cooldown": null,
      "divinity_cost": null,
@@ -696,20 +1079,20 @@
     },
     {
      "type": "Passive",
-     "name": null,
-     "icon_url": "/godforge/dungeons/abilities/Zmey/ICON_Zmey_MultiHeadPassive.webp",
-     "description": null,
+     "name": "Multi-Headed Weakness",
+     "icon_url": null,
+     "description": "Remove 10 stacks of Gluttony from this boss for every 33% of MAX HP in damage this boss takes.\nRemove 6 stacks of Gluttony from this boss when a Buff is stolen from this boss.\nRemove 3 stacks of Gluttony from this boss when this boss receives a Debuff or Disable.",
      "cooldown": null,
      "divinity_cost": null,
      "damage": null
     },
     {
      "type": "Ultimate",
-     "name": null,
-     "icon_url": "/godforge/dungeons/abilities/Zmey/ICON_Zmey_Ultimate.webp",
-     "description": null,
+     "name": "Union of Greed",
+     "icon_url": null,
+     "description": "Double the stacks of Gluttony on this boss, then attack all enemies 50% ATK 3 times.\n\nOn the final hit, also destroy 5% of the MAX HP of each target, plus 5% for every 10 stacks of Gluttony on this boss.",
      "cooldown": null,
-     "divinity_cost": 6500,
+     "divinity_cost": 1075,
      "damage": "50%ATK ×3"
     }
    ],
@@ -721,40 +1104,76 @@
   "name": "Workshop of Ptah",
   "slug": "workshop-of-ptah",
   "type": "equipment_dungeon",
+  "category": "Armor",
+  "guide": "In Ma'at, Turn Meter reduction strips the High Priest's Might of Ptah. In Isfet, Turn Meter reduction or a Locked Core stops Extinguish Life from defeating everyone.",
+  "blurb": null,
+  "strategies": [
+   {
+    "name": "Decrease Turn Meter",
+    "description": "Decreases a Target's Turn Meter by a % amount",
+    "icon_url": null
+   },
+   {
+    "name": "Lock Core",
+    "description": "Prevents the use of the hero's Core Ability.",
+    "icon_url": "/godforge/dungeons/strategies/ICON_LockCore.webp"
+   },
+   {
+    "name": "Curse I",
+    "description": "Decrease healing received and the strength of [Shield] and [Barrier] by 25%.",
+    "icon_url": "/godforge/dungeons/strategies/ICON_Curse1.webp"
+   },
+   {
+    "name": "Remove Debuff",
+    "description": null,
+    "icon_url": null
+   }
+  ],
   "affinity": null,
-  "stage_count": 15,
+  "stage_count": 30,
   "youtube_id": "C3euRKXxwhY",
   "image_url": "/godforge/dungeons/key-art/workshop-of-ptah.webp",
   "boss": {
    "id": "CO_Character_HighPriestOfPtah",
    "name": "High Priest of Ptah",
    "portrait_url": "/godforge/dungeons/portraits/Portrait_HighPriestOfPtah_HUD.webp",
+   "story": "Ptah, Aaru’s god of crafting and creation, boasts a wide array of acolytes and followers, but none so obsessed as the man now known only as the High Priest. Determined to master the very secrets of creation on a cosmic scale, his monomania has corrupted the magics within him even as he seeks to claim every wonder of Ptah’s divine workshop.",
+   "stats": {
+    "hp": 21000,
+    "atk": 140,
+    "def": 85,
+    "spd": 90,
+    "acc": 10,
+    "res": 30,
+    "critRate": 10,
+    "critDamage": 50
+   },
    "phases": [
     {
      "label": "Phase 1",
      "skills": [
       {
        "type": "Basic",
-       "name": null,
-       "icon_url": "/godforge/dungeons/abilities/HighPriestOfPtah/ICON_HighPriestOfPtah_Basic_Phase1.webp",
-       "description": null,
+       "name": "Purge the Veil",
+       "icon_url": null,
+       "description": "Attack 1 enemy 400% ATK, then place [Acid] on the target for 2 turns.",
        "cooldown": null,
        "divinity_cost": null,
        "damage": "400%ATK"
       },
       {
        "type": "Core",
-       "name": null,
-       "icon_url": "/godforge/dungeons/abilities/HighPriestOfPtah/ICON_HighPriestOfPtah_Core_Phase1.webp",
-       "description": null,
+       "name": "Consume Knowledge",
+       "icon_url": null,
+       "description": "Attack all enemies 250% ATK, then increase the Divinity Cost of each target by 5%. Place [Aetherburn III] on each target for 2 turns instead if that target has a Shield or a Barrier.",
        "cooldown": 3,
        "divinity_cost": null,
        "damage": "250%ATK"
       },
       {
        "type": "Passive",
-       "name": null,
-       "icon_url": "/godforge/dungeons/abilities/HighPriestOfPtah/ICON_HighPriestOfPtah_ProtectionPassive.webp",
+       "name": "Protection of Ptah",
+       "icon_url": null,
        "description": null,
        "cooldown": null,
        "divinity_cost": null,
@@ -762,18 +1181,18 @@
       },
       {
        "type": "Ultimate",
-       "name": null,
-       "icon_url": "/godforge/dungeons/abilities/HighPriestOfPtah/ICON_HighPriestOfPtah_Ultimate_Phase1.webp",
-       "description": null,
+       "name": "Invoke Isfet",
+       "icon_url": null,
+       "description": "Sacrifice the Keeper of Scriptures to increase the damage inflicted by the High Priest of Ptah by 25%. Sacrifice the Oracle of Ma'at to decrease Turn Meter reduction on the High Priest of Ptah by 25%.\n\nAttack all enemies 250% ATK. Increase the damage inflicted by this attack by 50% for each ally sacrificed. Enter Isfet Form, then skip the next turn.",
        "cooldown": null,
-       "divinity_cost": 7000,
+       "divinity_cost": 1775,
        "damage": "250%ATK"
       },
       {
        "type": "Passive",
-       "name": null,
-       "icon_url": "/godforge/dungeons/abilities/HighPriestOfPtah/ICON_HighPriestOfPtah_UnionPassive.webp",
-       "description": null,
+       "name": "Union of Ptah",
+       "icon_url": null,
+       "description": "Convert 20% of incoming damage to the Keeper of Scriptures into a Barrier on the High Priest of Ptah. Heal the High Priest of Ptah for 20% of incoming damage to the Oracle of Ma'at.",
        "cooldown": null,
        "divinity_cost": null,
        "damage": null
@@ -785,26 +1204,26 @@
      "skills": [
       {
        "type": "Basic",
-       "name": null,
-       "icon_url": "/godforge/dungeons/abilities/HighPriestOfPtah/ICON_HighPriestOfPtah_Basic_Phase2.webp",
-       "description": null,
+       "name": "Purge All Things!",
+       "icon_url": null,
+       "description": "Attack all enemies 250% ATK, then place [Acid] on each target for 2 turns.",
        "cooldown": null,
        "divinity_cost": null,
        "damage": "250%ATK"
       },
       {
        "type": "Core",
-       "name": null,
-       "icon_url": "/godforge/dungeons/abilities/HighPriestOfPtah/ICON_HighPriestOfPtah_Core_Phase2.webp",
-       "description": null,
+       "name": "Extinguish Life",
+       "icon_url": null,
+       "description": "Defeat all allies and enemies. No Buff can block this defeat.",
        "cooldown": 3,
        "divinity_cost": null,
        "damage": null
       },
       {
        "type": "Passive",
-       "name": null,
-       "icon_url": "/godforge/dungeons/abilities/HighPriestOfPtah/ICON_HighPriestOfPtah_DerelictionPassive.webp",
+       "name": "Dereliction of Ma'at",
+       "icon_url": null,
        "description": null,
        "cooldown": null,
        "divinity_cost": null,
@@ -812,8 +1231,8 @@
       },
       {
        "type": "Passive",
-       "name": null,
-       "icon_url": "/godforge/dungeons/abilities/HighPriestOfPtah/ICON_HighPriestOfPtah_DivinationPassive.webp",
+       "name": "Divination of Duat",
+       "icon_url": null,
        "description": null,
        "cooldown": null,
        "divinity_cost": null,
@@ -821,9 +1240,9 @@
       },
       {
        "type": "Ultimate",
-       "name": null,
-       "icon_url": "/godforge/dungeons/abilities/HighPriestOfPtah/ICON_HighPriestOfPtah_Ultimate_Phase2.webp",
-       "description": null,
+       "name": "Restoration of Ma'at",
+       "icon_url": null,
+       "description": "Revive all allies with 100% HP and 50% Turn Meter, then enter Ma'at Form.",
        "cooldown": null,
        "divinity_cost": 200,
        "damage": null
@@ -833,33 +1252,33 @@
    ],
    "minions": [
     {
-     "name": "Oracle of Maat",
+     "name": "Oracle of Ma'at",
      "skills": [
       {
        "type": "Basic",
-       "name": null,
-       "icon_url": "/godforge/dungeons/abilities/OracleOfMaat/ICON_OracleOfMaat_Basic.webp",
-       "description": null,
+       "name": "Divine Command",
+       "icon_url": null,
+       "description": "Attack 1 enemy 400% ATK, then the Keeper of Scriptures and the High Priest of Ptah join the attack.",
        "cooldown": null,
        "divinity_cost": null,
        "damage": "400%ATK"
       },
       {
        "type": "Passive",
-       "name": null,
+       "name": "Kingdom Collapse",
        "icon_url": null,
-       "description": null,
+       "description": "When the Oracle of Ma'at is defeated, remove 15 stacks of Might of Ptah from the High Priest of Ptah.",
        "cooldown": null,
        "divinity_cost": null,
        "damage": null
       },
       {
        "type": "Ultimate",
-       "name": null,
-       "icon_url": "/godforge/dungeons/abilities/OracleOfMaat/ICON_OracleOfMaat_Ultimate.webp",
-       "description": null,
+       "name": "It Is Foreseen!",
+       "icon_url": null,
+       "description": "Increase the Turn Meter of all allies by 30%, then remove all Debuff from the High Priest of Ptah. Also place [SPD Up III] on the High Priest of Ptah for 2 turns.",
        "cooldown": null,
-       "divinity_cost": 5000,
+       "divinity_cost": 975,
        "damage": null
       }
      ]
@@ -869,36 +1288,36 @@
      "skills": [
       {
        "type": "Basic",
-       "name": null,
-       "icon_url": "/godforge/dungeons/abilities/KeeperOfScriptures/ICON_KeeperOfScriptures_Basic.webp",
-       "description": null,
+       "name": "Acid Reflex",
+       "icon_url": null,
+       "description": "Attack 1 enemy 400% ATK, prioritizing enemies under [Acid], then spread [Acid] from the target to 1 random enemy.\n\nAlso increase the duration of [Acid] on all enemies by 1 turn.",
        "cooldown": null,
        "divinity_cost": null,
        "damage": "400%ATK"
       },
       {
        "type": "Passive",
-       "name": null,
+       "name": "Kingdom Collapse",
        "icon_url": null,
-       "description": null,
+       "description": "When the Keeper of Scriptures is defeated, remove 15 stacks of Might of Ptah from the High Priest of Ptah.",
        "cooldown": null,
        "divinity_cost": null,
        "damage": null
       },
       {
        "type": "Ultimate",
-       "name": null,
-       "icon_url": "/godforge/dungeons/abilities/KeeperOfScriptures/ICON_KeeperOfScriptures_Ultimate.webp",
-       "description": null,
+       "name": "Curse of Ptah",
+       "icon_url": null,
+       "description": "Attack all enemies 250% ATK, then increase the Divinity of the High Priest of Ptah by 1% for each target, or by 2% for each target under [Acid] instead.",
        "cooldown": null,
-       "divinity_cost": 3500,
+       "divinity_cost": 475,
        "damage": "250%ATK"
       },
       {
        "type": "Passive",
-       "name": null,
-       "icon_url": "/godforge/dungeons/abilities/KeeperOfScriptures/ICON_KeeperOfScriptures_Ultimate.webp",
-       "description": null,
+       "name": "Curse of Ptah",
+       "icon_url": null,
+       "description": "Attack all enemies damage, then increase the Divinity of the High Priest of Ptah by 1% for each target, or by 2% for each target under [Acid] instead.",
        "cooldown": null,
        "divinity_cost": null,
        "damage": null
@@ -913,16 +1332,295 @@
   "name": "Forge of Brokkr",
   "slug": "forge-of-brokkr",
   "type": "equipment_dungeon",
+  "category": "Weapons",
+  "guide": "Cripple both Bellows of Brokkr to stop the Colossus of Asgard becoming empowered. Use direct damage, as Debuff damage and a Barrier both heal the Colossus.",
+  "blurb": "Brokkr's smiths are gone, but their weapons remain under the watch of the Colossus of Asgard. Bring it down to arm your heroes.",
+  "strategies": [
+   {
+    "name": "Curse I",
+    "description": "Decrease healing received and the strength of [Shield] and [Barrier] by 25%.",
+    "icon_url": "/godforge/dungeons/strategies/ICON_Curse1.webp"
+   },
+   {
+    "name": "Remove Buff",
+    "description": null,
+    "icon_url": null
+   },
+   {
+    "name": "Remove Debuff",
+    "description": null,
+    "icon_url": null
+   },
+   {
+    "name": "Block Debuff",
+    "description": "Blocks the next incoming Debuff placed on this hero. Duration is reduced when activated.",
+    "icon_url": "/godforge/dungeons/strategies/ICON_BlockDebuffs.webp"
+   }
+  ],
   "affinity": null,
-  "stage_count": 15,
+  "stage_count": 30,
   "youtube_id": null,
   "image_url": "/godforge/dungeons/key-art/forge-of-brokkr.webp",
   "boss": {
    "id": "CO_Character_ColossusOfAsgard",
    "name": "Colossus of Asgard",
    "portrait_url": "/godforge/dungeons/portraits/Portrait_ColossusOfAsgard_HUD.webp",
-   "skills": [],
-   "minions": []
+   "story": "Although the Forge of Brokkr stands abandoned, it is not empty. To protect its many treasures, the Asgardian dwarf left behind a massive construct of unbelievable power. Forged of mystic metals stronger than steel, this colossus stalks the echoing halls, prepared to crush any and every intruder beneath its implacable fists.",
+   "stats": {
+    "hp": 30000,
+    "atk": 250,
+    "def": 100,
+    "spd": 90,
+    "acc": 10,
+    "res": 30,
+    "critRate": 10,
+    "critDamage": 50
+   },
+   "skills": [
+    {
+     "type": "Basic",
+     "name": "Might of Brokkr",
+     "icon_url": null,
+     "description": "Attack all enemies 300% ATK, then place [DEF Down III] and [SPD Down III] on each target for 2 turns.",
+     "cooldown": null,
+     "divinity_cost": null,
+     "damage": "300%ATK"
+    },
+    {
+     "type": "Core",
+     "name": "Fury of the Forge",
+     "icon_url": null,
+     "description": "Attack all enemies 300% ATK, then place [Aetherburn III] on each target for 3 turns. Also activate all Aetherburn on all enemies. Increase the Divinity of this boss by 50% for each enemy defeated.",
+     "cooldown": 3,
+     "divinity_cost": null,
+     "damage": "300%ATK"
+    },
+    {
+     "type": "Passive",
+     "name": "Forge Malfunction",
+     "icon_url": null,
+     "description": "When both Bellows of Brokkr become Crippled, remove all stacks of Overburn from the Colossus of Asgard.",
+     "cooldown": null,
+     "divinity_cost": null,
+     "damage": null
+    },
+    {
+     "type": "Passive",
+     "name": "Dwarven Restoration",
+     "icon_url": null,
+     "description": null,
+     "cooldown": null,
+     "divinity_cost": null,
+     "damage": null
+    },
+    {
+     "type": "Ultimate",
+     "name": "Guardian of the Forge",
+     "icon_url": null,
+     "description": "Attack all enemies 300% ATK, then remove all Disable from all allies. Also place [Protect III] on each ally except this boss for 2 turns. For each stack of Overburn on this boss, gain Barrier 5%HP.",
+     "cooldown": null,
+     "divinity_cost": 1125,
+     "damage": "300%ATK"
+    }
+   ],
+   "minions": [
+    {
+     "name": "Bellow of Brokkr",
+     "skills": [
+      {
+       "type": "Basic",
+       "name": "Ignite the Forge",
+       "icon_url": null,
+       "description": null,
+       "cooldown": null,
+       "divinity_cost": null,
+       "damage": null
+      },
+      {
+       "type": "Passive",
+       "name": "Forge Protection",
+       "icon_url": null,
+       "description": "The Bellow of Brokkr cannot be defeated. Once the HP of the Bellow of Brokkr reaches 1, become Crippled until the next Ultimate Ability cast by the Colossus of Asgard.\n\nWhen under Crippled, the Bellow of Brokkr does not generate Turn Meter, cannot be targeted by enemies and is immune to damage.",
+       "cooldown": null,
+       "divinity_cost": null,
+       "damage": null
+      },
+      {
+       "type": "Passive",
+       "name": "Relentless Flames",
+       "icon_url": null,
+       "description": "When the Colossus of Asgard casts the Ultimate Ability, fully heal the Bellow of Brokkr, then place [SPD Up III] on the Bellow of Brokkr for 1 turn.",
+       "cooldown": null,
+       "divinity_cost": null,
+       "damage": null
+      }
+     ]
+    },
+    {
+     "name": "Bellow of Brokkr",
+     "skills": [
+      {
+       "type": "Basic",
+       "name": "Ignite the Forge",
+       "icon_url": null,
+       "description": null,
+       "cooldown": null,
+       "divinity_cost": null,
+       "damage": null
+      },
+      {
+       "type": "Passive",
+       "name": "Forge Protection",
+       "icon_url": null,
+       "description": "The Bellow of Brokkr cannot be defeated. Once the HP of the Bellow of Brokkr reaches 1, become Crippled until the next Ultimate Ability cast by the Colossus of Asgard.\n\nWhen under Crippled, the Bellow of Brokkr does not generate Turn Meter, cannot be targeted by enemies and is immune to damage.",
+       "cooldown": null,
+       "divinity_cost": null,
+       "damage": null
+      },
+      {
+       "type": "Passive",
+       "name": "Relentless Flames",
+       "icon_url": null,
+       "description": "When the Colossus of Asgard casts the Ultimate Ability, fully heal the Bellow of Brokkr, then place [SPD Up III] on the Bellow of Brokkr for 1 turn.",
+       "cooldown": null,
+       "divinity_cost": null,
+       "damage": null
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "HagHollow",
+  "name": "Hag's Hollow",
+  "slug": "hags-hollow",
+  "type": "equipment_dungeon",
+  "category": "Weapons",
+  "guide": "Gwrach y Rhibyn takes almost no damage while Cursed Totems stand. Totems under Blaze take double damage and revive each turn, so strike after the last one falls.",
+  "blurb": null,
+  "strategies": [
+   {
+    "name": "Blaze I",
+    "description": "When taking a turn, Inflict damage 2% MAX HP to each hero on this hero's team. This is doubled for the hero taking the turn.",
+    "icon_url": "/godforge/dungeons/strategies/ICON_Blaze1.webp"
+   },
+   {
+    "name": "Curse I",
+    "description": "Decrease healing received and the strength of [Shield] and [Barrier] by 25%.",
+    "icon_url": "/godforge/dungeons/strategies/ICON_Curse1.webp"
+   },
+   {
+    "name": "Intercept",
+    "description": "Redirects attacks to the Hero who placed [Intercept]. Redirected damage cannot be Critical. Duration is reduced once per attack, regardless of the number of hits.",
+    "icon_url": "/godforge/dungeons/strategies/ICON_Intercept.webp"
+   },
+   {
+    "name": "Stalwart",
+    "description": "This hero is Immune to Disable. The duration is reduced when an enemy attempts to Disable the hero. Will remove Disable when placed on this Hero.",
+    "icon_url": "/godforge/dungeons/strategies/ICON_Stalwart.webp"
+   }
+  ],
+  "affinity": null,
+  "stage_count": 30,
+  "youtube_id": "VVZPVrlfykQ",
+  "image_url": "/godforge/dungeons/key-art/hags-hollow.webp",
+  "boss": {
+   "id": "CO_Character_GwrachYRhibyn",
+   "name": "Gwrach y Rhibyn",
+   "portrait_url": "/godforge/dungeons/portraits/Portrait_GwrachYRhibyn_HUD.webp",
+   "story": "A terrible witch spirit, the Gwrach y Rhibyn is a death omen, appearing with a hideous shriek, terrifying those cursed to bear witness. Yet she is more than just a harbinger of misfortune. She hungers for blood, particularly that of the helpless—infants, children, the old and infirm. Her temper can drive her to slay even those she has no intention of consuming.",
+   "stats": {
+    "hp": 45000,
+    "atk": 125,
+    "def": 80,
+    "spd": 90,
+    "acc": 10,
+    "res": 30,
+    "critRate": 10,
+    "critDamage": 50
+   },
+   "skills": [
+    {
+     "type": "Basic",
+     "name": "Hag's Reap",
+     "icon_url": "/godforge/dungeons/abilities/GwrachYRhibyn/ICON_GwrachYRhibyn_Basic.webp",
+     "description": "Attack 1 enemy 400% ATK. If the attack is not redirected by [Intercept], this attack ignores 30% of the target's DEF. Also steal 30% of the target's Turn Meter.",
+     "cooldown": null,
+     "divinity_cost": null,
+     "damage": "400%ATK"
+    },
+    {
+     "type": "Core",
+     "name": "Dread Mist",
+     "icon_url": "/godforge/dungeons/abilities/GwrachYRhibyn/ICON_GwrachYRhibyn_Core.webp",
+     "description": "Attack all enemies 250% ATK, then place [Despair] on each target for 1 turn. Also grant a Shield to all allies equal to 10% of each ally's MAX HP.",
+     "cooldown": 3,
+     "divinity_cost": null,
+     "damage": "250%ATK"
+    },
+    {
+     "type": "Passive",
+     "name": "Immortal Powers",
+     "icon_url": "/godforge/dungeons/abilities/GwrachYRhibyn/ICON_GwrachYRhibyn_ImmortalPassive.webp",
+     "description": "Decrease incoming damage to Gwrach y Rhibyn from attacks by 90% while at least 1 Cursed Totem is alive.\n\nWhen Gwrach y Rhibyn receives a Disable, transfer the Disable to a random Cursed Totem. If no Cursed Totems are alive, remove the Disable from Gwrach y Rhibyn, then decrease the Divinity of Gwrach y Rhibyn by 5%.",
+     "cooldown": null,
+     "divinity_cost": null,
+     "damage": null
+    },
+    {
+     "type": "Passive",
+     "name": "Totemic Renewal",
+     "icon_url": "/godforge/dungeons/abilities/GwrachYRhibyn/ICON_GwrachYRhibyn_TotemicPassive.webp",
+     "description": null,
+     "cooldown": null,
+     "divinity_cost": null,
+     "damage": null
+    },
+    {
+     "type": "Ultimate",
+     "name": "Vengeance of the Exiled",
+     "icon_url": "/godforge/dungeons/abilities/GwrachYRhibyn/ICON_GwrachYRhibyn_Ultimate.webp",
+     "description": "Attack all enemies 250% ATK. Increase the damage inflicted by this attack by 20% for each living Cursed Totem.",
+     "cooldown": null,
+     "divinity_cost": 2650,
+     "damage": "250%ATK"
+    }
+   ],
+   "minions": [
+    {
+     "name": "Cursed Totem",
+     "skills": [
+      {
+       "type": "Basic",
+       "name": "Sanctuary of the Hollow",
+       "icon_url": "/godforge/dungeons/abilities/CursedTotem/ICON_CursedTotem_Basic.webp",
+       "description": null,
+       "cooldown": null,
+       "divinity_cost": null,
+       "damage": null
+      },
+      {
+       "type": "Passive",
+       "name": "Hag's Downfall",
+       "icon_url": "/godforge/dungeons/abilities/CursedTotem/ICON_CursedTotem_DownfallPassive.webp",
+       "description": null,
+       "cooldown": null,
+       "divinity_cost": null,
+       "damage": null
+      },
+      {
+       "type": "Passive",
+       "name": "Frailty to Fire",
+       "icon_url": "/godforge/dungeons/abilities/CursedTotem/ICON_CursedTotem_FrailtyPassive.webp",
+       "description": "If the Cursed Totem is under Blaze, increase incoming damage to the Cursed Totem by 100%.",
+       "cooldown": null,
+       "divinity_cost": null,
+       "damage": null
+      }
+     ]
+    }
+   ]
   }
  }
 ]

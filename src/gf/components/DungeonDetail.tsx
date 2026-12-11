@@ -6,10 +6,9 @@ import { lookupEffect } from '../lib/statusEffects'
 import { StatusEffectToken } from './StatusEffectToken'
 
 // ── Types ──────────────────────────────────────────────────────────────────────
-
-// Built by scripts/sync-gf-dungeons.mjs from our own game-file export. The current client has no
-// English ability text (the game downloads it from its server), so name/description can be null:
-// the card then shows the slot with its cooldown, Divinity cost and damage.
+// Built by scripts/sync-gf-dungeons.mjs from our own game-data export; the English text comes from a
+// memory snapshot of the running game. A few abilities have no description in the game itself, so
+// description can be null: the card then shows the slot with its cooldown, Divinity cost and damage.
 type Skill = {
   type: string
   name: string | null
@@ -34,13 +33,25 @@ type BossData = {
   skills?: Skill[]
   phases?: { label: string; skills: Skill[] }[]
   minions: Minion[]
+  story?: string | null
+  stats?: BossStats | null
 }
+
+// The boss's own level-1 stats from the game config; each stage scales them with its enemy level and stars.
+type BossStats = { hp: number; atk: number; def: number; spd: number; acc: number; res: number; critRate: number; critDamage: number }
+
+type Strategy = { name: string | null; description: string | null; icon_url: string | null }
 
 type DungeonMeta = {
   id: string | number
   name: string
   slug: string
   type: 'ascension_dungeon' | 'equipment_dungeon'
+  // the in-game Dungeons tab it sits under
+  category?: 'Ascension' | 'Weapons' | 'Armor' | 'Gold'
+  guide?: string | null
+  blurb?: string | null
+  strategies?: Strategy[]
   affinity: string | null
   stage_count: number
   image_url: string
@@ -120,7 +131,12 @@ const AFFINITY_COLORS: Record<string, string> = {
   strength: '#ef4444',
   cunning: '#22c55e',
   wisdom: '#3b82f6',
-  eternal: '#a855f7',
+  valor: '#f59e0b',
+  wrath: '#a855f7',
+}
+
+const CATEGORY_LABEL: Record<string, string> = {
+  Ascension: 'Ascension Dungeon', Weapons: 'Weapon Dungeon', Armor: 'Armor Dungeon', Gold: 'Gold Dungeon',
 }
 
 const SKILL_TYPE_COLORS: Record<string, { bg: string; text: string }> = {
@@ -169,7 +185,7 @@ export default function DungeonDetail({
         }} />
         <div className="container" style={{ position: 'relative', zIndex: 2 }}>
           <p className="gh-overline" style={{ color: accentColor }}>
-            {dungeon.type === 'ascension_dungeon' ? 'Ascension Dungeon' : 'Equipment Dungeon'}
+            {dungeon.category ? CATEGORY_LABEL[dungeon.category] : dungeon.type === 'ascension_dungeon' ? 'Ascension Dungeon' : 'Equipment Dungeon'}
             {dungeon.affinity ? ` · ${dungeon.affinity.charAt(0).toUpperCase() + dungeon.affinity.slice(1)}` : ''}
           </p>
           <h1 className="gh-hero-title">{dungeon.name}</h1>
@@ -215,7 +231,7 @@ export default function DungeonDetail({
       {/* Tab content */}
       <div className="container" style={{ padding: '2rem 1rem 3rem' }}>
         {tab === 'overview' ? (
-          <BossOverview boss={dungeon.boss} accentColor={accentColor} youtubeId={dungeon.youtube_id} />
+          <BossOverview boss={dungeon.boss} accentColor={accentColor} youtubeId={dungeon.youtube_id} guide={dungeon.guide} blurb={dungeon.blurb} strategies={dungeon.strategies} />
         ) : tab === 'stages' ? (
           <StagesView stages={stages} reward_icons={reward_icons} bossName={dungeon.boss.name} />
         ) : (
@@ -228,7 +244,9 @@ export default function DungeonDetail({
 
 // ── Boss Overview ──────────────────────────────────────────────────────────────
 
-function BossOverview({ boss, accentColor, youtubeId }: { boss: BossData; accentColor: string; youtubeId?: string | null }) {
+function BossOverview({ boss, accentColor, youtubeId, guide, blurb, strategies }: {
+  boss: BossData; accentColor: string; youtubeId?: string | null; guide?: string | null; blurb?: string | null; strategies?: Strategy[]
+}) {
   const hasData = (boss.skills && boss.skills.length > 0) || (boss.phases && boss.phases.length > 0)
 
   if (!hasData) {
@@ -259,9 +277,55 @@ function BossOverview({ boss, accentColor, youtubeId }: { boss: BossData; accent
         </div>
       )}
 
-      <h2 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#fff', marginBottom: '1.5rem', borderBottom: `1px solid ${accentColor}40`, paddingBottom: '0.6rem' }}>
+      {blurb && <p style={{ color: '#bbb', fontSize: '0.92rem', lineHeight: 1.6, margin: '0 0 1.5rem' }}>{blurb}</p>}
+
+      {(guide || (strategies && strategies.length > 0)) && (
+        <div className="gfd-guide" style={{ borderColor: `${accentColor}55` }}>
+          <div className="gfd-label" style={{ color: accentColor }}>Boss Guide</div>
+          {guide && <p className="gfd-guide-text"><RichSkillText text={guide} /></p>}
+          {strategies && strategies.length > 0 && (
+            <>
+              <div className="gfd-label" style={{ marginTop: '1rem' }}>Recommended</div>
+              <ul className="gfd-strats">
+                {strategies.map((st, i) => {
+                  const effect = st.name ? lookupEffect(st.name) : null
+                  return (
+                    <li key={i} className="gfd-strat">
+                      {st.icon_url
+                        ? <img src={st.icon_url} alt="" width={36} height={36} loading="lazy" />
+                        : effect ? <StatusEffectToken effect={effect} /> : <span className="gfd-strat-dot" />}
+                      <span>
+                        <strong>{st.name}</strong>
+                        {st.description && <small><RichSkillText text={st.description} /></small>}
+                      </span>
+                    </li>
+                  )
+                })}
+              </ul>
+            </>
+          )}
+        </div>
+      )}
+
+      <h2 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#fff', marginBottom: '1rem', borderBottom: `1px solid ${accentColor}40`, paddingBottom: '0.6rem' }}>
         {boss.name}
       </h2>
+
+      {boss.story && <p style={{ color: '#aaa', fontSize: '0.88rem', lineHeight: 1.65, fontStyle: 'italic', margin: '0 0 1.25rem' }}>{boss.story}</p>}
+
+      {boss.stats && (
+        <div style={{ marginBottom: '1.75rem' }}>
+          <div className="gfd-label">Base stats <span style={{ textTransform: 'none', letterSpacing: 0, color: '#666', fontWeight: 400 }}>(before stage level and stars)</span></div>
+          <dl className="gfd-stats">
+            {([
+              ['HP', boss.stats.hp], ['ATK', boss.stats.atk], ['DEF', boss.stats.def], ['SPD', boss.stats.spd],
+              ['ACC', boss.stats.acc], ['RES', boss.stats.res], ['C.RATE', `${boss.stats.critRate}%`], ['C.DMG', `${boss.stats.critDamage}%`],
+            ] as const).map(([k, v]) => (
+              <div key={k}><dt>{k}</dt><dd>{typeof v === 'number' ? v.toLocaleString('en-US') : v}</dd></div>
+            ))}
+          </dl>
+        </div>
+      )}
 
       {/* Flat skills (no phases) */}
       {boss.skills && boss.skills.length > 0 && (
@@ -401,7 +465,7 @@ function SkillList({ skills, compact = false }: { skills: Skill[]; compact?: boo
                 </p>
               ) : (
                 <p style={{ margin: 0, fontSize: '0.8rem', color: '#666', lineHeight: 1.6 }}>
-                  Skill text isn&apos;t in the current game files yet.
+                  The game has no description for this ability yet.
                 </p>
               )}
             </div>

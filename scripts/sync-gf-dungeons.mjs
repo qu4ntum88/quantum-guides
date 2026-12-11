@@ -10,10 +10,10 @@
 // Never touched: src/gf/data/dungeon-notes.json (Quantum's: per-dungeon youtube_id) and
 // dungeon-recommendations.json (the admin's Dungeon Recs tab).
 //
-// What the client can't give yet: ability names and descriptions. They are localization keys the
-// game downloads from its server, so skills are written with name/description null and the page
-// shows the slot, cooldown, Divinity cost, damage and icon. When a client ships the English text
-// (check the beta), fill KIT_TEXT below from it.
+// English text (ability names/descriptions, boss stories, the in-game Boss Guide line) comes from the
+// export, which reads it from a memory snapshot of the running game (the game downloads it from its
+// server at login and never writes it to disk; see _pipeline\godforge\memory\README.md). Without a
+// snapshot the export has null text and the page shows slot, cooldown, Divinity cost and damage only.
 //
 //   node scripts/sync-gf-dungeons.mjs          # dry run
 //   node scripts/sync-gf-dungeons.mjs --write
@@ -21,6 +21,7 @@ import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
 import sharp from 'sharp'
+import { gameText, realText } from './lib/gf-text.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const EXPORT = path.join(process.env.GF_EXPORT || 'E:\\GameAssets\\Exports\\godforge', 'dungeons')
@@ -29,16 +30,14 @@ const PUBLIC_DIR = path.join(ROOT, 'public', 'godforge', 'dungeons')
 const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'))
 const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z]/g, '')
 
-// Page order (ascension dungeons, then equipment). A dungeon missing here goes last.
-const ORDER = ['shrine-of-hercules', 'guan-yins-lotus-temple', 'forest-glade-of-kitsune', 'annwn',
-  'hags-hollow', 'fafnirs-lair', 'svarogs-hoard', 'workshop-of-ptah', 'forge-of-brokkr']
+// Page order = the game's own Dungeons screen (Beta 2, Quantum's screenshots 2026-12-10: every
+// dungeon there is live and public). A dungeon key not in ORDER is skipped until Quantum adds it.
+const ORDER = ['shrine-of-hercules', 'forest-glade-of-kitsune', 'guan-yins-lotus-temple', 'annwn',
+  'gardens-of-tamoanchan', 'treasury-of-midas', 'fafnirs-lair', 'svarogs-hoard', 'workshop-of-ptah',
+  'forge-of-brokkr', 'hags-hollow']
 // Released content only (creator-program NDA). A dungeon listed here keeps its page and stages but
-// shows "Boss data coming soon" instead of the kit: Forge of Brokkr is "coming soon" in
-// src/gf/lib/ranking-categories.ts too. A dungeon key not in ORDER is skipped until Quantum adds it.
-const KIT_HELD = new Set(['forge-of-brokkr'])
-// Hand-kept English text per ability key, for when we have it from an official source.
-// { 'ABILITY_NAME/BOSS/…/BASIC': { name, description } }
-const KIT_TEXT = {}
+// shows "Boss data coming soon" instead of the kit. Empty since Beta 2 (Forge of Brokkr is live).
+const KIT_HELD = new Set([])
 
 if (!fs.existsSync(path.join(EXPORT, 'dungeons.json'))) {
   console.error(`No export at ${EXPORT}. Run: node E:\\GameAssets\\Exports\\_pipeline\\godforge\\update.mjs`)
@@ -73,9 +72,9 @@ const charOf = (id) => {
 // ── Kits ───────────────────────────────────────────────────────────────────────
 const skillOf = (a) => ({
   type: a.slot,
-  name: KIT_TEXT[a.nameKey]?.name ?? null,
+  name: a.name ?? null,
   icon_url: artUrl(a.icon, 128),
-  description: KIT_TEXT[a.nameKey]?.description ?? null,
+  description: gameText(a.description, a.damageParts),
   cooldown: a.cooldown,
   divinity_cost: a.divinityCost,
   damage: a.damage,
@@ -131,6 +130,12 @@ for (const d of list) {
     name: d.name,
     slug: d.slug,
     type: d.type,
+    category: d.category,
+    // the game's one-line Boss Guide and the Dungeons screen blurb
+    guide: gameText(d.guide),
+    blurb: gameText(d.blurb),
+    // the game's recommended effects for this boss (the icons on its Boss Guide)
+    strategies: (d.strategies ?? []).map((t) => ({ name: t.name, description: realText(gameText(t.description), t.name), icon_url: artUrl(t.icon, 64) })),
     affinity: d.affinity,
     stage_count: d.stages.length,
     youtube_id: notes[d.slug]?.youtube_id ?? null,
@@ -139,6 +144,8 @@ for (const d of list) {
       id: d.boss,
       name: boss?.name ?? 'Unknown',
       portrait_url: boss?.portrait_url ?? null,
+      story: realText(gameText(ex.characters[d.boss]?.story)),
+      stats: ex.characters[d.boss]?.stats ?? null,
       ...(held ? { skills: [] } : kitOf(d.boss)),
       minions: held ? [] : d.minions.map((m) => ({ name: charOf(m).name, ...kitOf(m) }))
         .map((m) => ({ name: m.name, skills: m.skills ?? m.phases?.flatMap((p) => p.skills) ?? [] })),
