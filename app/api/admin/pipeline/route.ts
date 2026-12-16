@@ -165,6 +165,16 @@ const JOBS: Record<string, JobDef> = {
     cwd: REPO, args: [path.join(REPO, 'scripts', 'sync-gf-chronos.mjs'), '--write'],
     note: 'Rewrites src/gf/data/chronos.json and the art in public/godforge/chronos. Commit afterwards.',
   },
+  'gf-campaign-preview': {
+    group: 'Godforge', label: 'Update the campaign page — preview',
+    cwd: REPO, args: [path.join(REPO, 'scripts', 'sync-gf-campaign.mjs')],
+    note: 'Reads the campaign export (Exports\\godforge\\campaign and campaign-map, built by the extraction): nodes, star requirements, enemies, rewards, map positions. Writes nothing.',
+  },
+  'gf-campaign-apply': {
+    group: 'Godforge', label: 'Update the campaign page — apply',
+    cwd: REPO, args: [path.join(REPO, 'scripts', 'sync-gf-campaign.mjs'), '--write'],
+    note: 'Rewrites src/gf/data/campaign.json and public/godforge/campaign. Commit afterwards.',
+  },
 }
 
 type Run = { id: string; job: string; startedAt: number; endedAt?: number; code?: number | null; log: string }

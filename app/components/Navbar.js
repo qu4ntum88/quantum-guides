@@ -37,6 +37,7 @@ const ALL_NAV_ITEMS = [
       { label: 'Home', href: '/games/godforge' },
       { label: 'Hero Tier List', href: '/games/godforge/hero-tier-list' },
       { label: 'Status Effects', href: '/games/godforge/status-effects' },
+      { label: 'Campaign', href: '/games/godforge/campaign' },
       { label: 'Dungeons', href: '/games/godforge/dungeons' },
       { label: 'Chronos', href: '/games/godforge/chronos' },
     ],
