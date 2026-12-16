@@ -22,6 +22,7 @@ type Dungeon = {
   affinity: string | null
   stage_count: number
   image_url: string | null
+  new_in_beta2?: DungeonCard['newInBeta2']
   boss: { name: string }
 }
 
@@ -62,6 +63,7 @@ export default function GodforgeDungeonsPage() {
     affinity: d.affinity,
     stageCount: d.stage_count,
     imageUrl: d.image_url,
+    newInBeta2: d.new_in_beta2 ?? null,
     rewards: headlineRewards(d, stageFile.dungeons[d.slug]),
   }))
 
@@ -81,6 +83,7 @@ export default function GodforgeDungeonsPage() {
             <div>
               <div className="gfd-label" style={{ color: '#f3d77a' }}>Pantheon Boss</div>
               <h2>Chronos</h2>
+              <span className="gfd-new">New boss in Beta 2</span>
               <p>The Pantheon boss changes every day: five versions on a five-day cycle. See today&apos;s, the full calendar and every kit.</p>
             </div>
             <span className="gfd-go">Chronos guide →</span>

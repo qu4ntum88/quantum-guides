@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { lookupEffect } from '../lib/statusEffects'
 import { StatusEffectToken } from './StatusEffectToken'
+import DungeonChanges, { newBadgeText, type DungeonChangesData, type NewInBeta2 } from './DungeonChanges'
 
 // ── Types ──────────────────────────────────────────────────────────────────────
 // Built by scripts/sync-gf-dungeons.mjs from our own game-data export; the English text comes from a
@@ -14,6 +15,8 @@ type Skill = {
   name: string | null
   icon_url?: string | null
   description: string | null
+  // passives that change with the enemy's level: the text for each range of stages
+  by_stage?: { from: number; to: number; description: string | null }[] | null
   cooldown?: number | null
   divinity_cost?: number | null
   damage?: string | null
@@ -38,7 +41,7 @@ type BossData = {
 }
 
 // The boss's own level-1 stats from the game config; each stage scales them with its enemy level and stars.
-type BossStats = { hp: number; atk: number; def: number; spd: number; acc: number; res: number; critRate: number; critDamage: number }
+type BossStats = { hp: number; atk: number; def: number; spd: number; acc: number; res: number; critRate: number; critDamage: number; fth?: number }
 
 type Strategy = { name: string | null; description: string | null; icon_url: string | null }
 
@@ -56,6 +59,8 @@ type DungeonMeta = {
   stage_count: number
   image_url: string
   youtube_id?: string | null
+  new_in_beta2?: NewInBeta2 | null
+  changes?: DungeonChangesData | null
   boss: BossData
 }
 
@@ -168,7 +173,7 @@ export default function DungeonDetail({
   reward_icons: Record<string, RewardIcon>
   recommendations: DungeonRecEnriched[]
 }) {
-  const [tab, setTab] = useState<'overview' | 'stages' | 'champions'>('overview')
+  const [tab, setTab] = useState<'overview' | 'changes' | 'stages' | 'champions'>('overview')
   const accentColor = dungeon.affinity ? AFFINITY_COLORS[dungeon.affinity] : '#a855f7'
 
   return (
@@ -193,6 +198,12 @@ export default function DungeonDetail({
             Boss: <strong style={{ color: '#fff' }}>{dungeon.boss.name}</strong>
             &nbsp;·&nbsp;{dungeon.stage_count} stages
           </p>
+          {dungeon.new_in_beta2 && (
+            <p className="gfd-new-note">
+              <span className="gfd-new">{newBadgeText(dungeon.new_in_beta2)}</span>
+              {dungeon.new_in_beta2.boss === 'returning' && <>&nbsp; The boss returns from the Alpha.</>}
+            </p>
+          )}
           <div className="gh-hero-divider" />
           <div className="gh-hero-back">
             <Link prefetch={false} href="/games/godforge/dungeons" className="btn" style={{ fontSize: '0.78rem', padding: '0.45rem 1rem' }}>← All Dungeons</Link>
@@ -202,8 +213,8 @@ export default function DungeonDetail({
 
       {/* Tabs */}
       <div style={{ borderBottom: '1px solid rgba(255,255,255,0.08)', background: '#0f0f0f' }}>
-        <div className="container" style={{ display: 'flex', gap: 0 }}>
-          {(['overview', 'stages', 'champions'] as const).map(t => (
+        <div className="container" style={{ display: 'flex', gap: 0, overflowX: 'auto' }}>
+          {(['overview', 'changes', 'stages', 'champions'] as const).filter(t => t !== 'changes' || dungeon.changes).map(t => (
             <button
               key={t}
               onClick={() => setTab(t)}
@@ -219,10 +230,11 @@ export default function DungeonDetail({
                 letterSpacing: '0.08em',
                 textTransform: 'uppercase',
                 padding: '0.9rem 1.25rem',
+                whiteSpace: 'nowrap',
                 transition: 'color 0.15s',
               }}
             >
-              {t === 'overview' ? 'Boss Overview' : t === 'stages' ? 'Stages' : 'Champions'}
+              {t === 'overview' ? 'Boss Overview' : t === 'changes' ? 'Beta 2 Changes' : t === 'stages' ? 'Stages' : 'Champions'}
             </button>
           ))}
         </div>
@@ -232,6 +244,8 @@ export default function DungeonDetail({
       <div className="container" style={{ padding: '2rem 1rem 3rem' }}>
         {tab === 'overview' ? (
           <BossOverview boss={dungeon.boss} accentColor={accentColor} youtubeId={dungeon.youtube_id} guide={dungeon.guide} blurb={dungeon.blurb} strategies={dungeon.strategies} />
+        ) : tab === 'changes' && dungeon.changes ? (
+          <DungeonChanges changes={dungeon.changes} />
         ) : tab === 'stages' ? (
           <StagesView stages={stages} reward_icons={reward_icons} bossName={dungeon.boss.name} />
         ) : (
@@ -319,6 +333,7 @@ function BossOverview({ boss, accentColor, youtubeId, guide, blurb, strategies }
           <dl className="gfd-stats">
             {([
               ['HP', boss.stats.hp], ['ATK', boss.stats.atk], ['DEF', boss.stats.def], ['SPD', boss.stats.spd],
+              ...(boss.stats.fth != null ? [['FTH', boss.stats.fth] as const] : []),
               ['ACC', boss.stats.acc], ['RES', boss.stats.res], ['C.RATE', `${boss.stats.critRate}%`], ['C.DMG', `${boss.stats.critDamage}%`],
             ] as const).map(([k, v]) => (
               <div key={k}><dt>{k}</dt><dd>{typeof v === 'number' ? v.toLocaleString('en-US') : v}</dd></div>
@@ -357,6 +372,27 @@ function BossOverview({ boss, accentColor, youtubeId, guide, blurb, strategies }
         </div>
       )}
     </div>
+  )
+}
+
+// A passive with one text per range of stages: pick the stages, read that version.
+function StageText({ steps }: { steps: NonNullable<Skill['by_stage']> }) {
+  const [pick, setPick] = useState(0)
+  return (
+    <>
+      {steps.length > 1 && (
+        <div className="gfd-steps" role="group" aria-label="Stages">
+          {steps.map((s, i) => (
+            <button key={s.from} type="button" aria-pressed={i === pick} onClick={() => setPick(i)}>
+              {s.from === s.to ? `Stage ${s.from}` : `Stages ${s.from}–${s.to}`}
+            </button>
+          ))}
+        </div>
+      )}
+      <p style={{ margin: 0, fontSize: '0.85rem', color: '#9ca3af', lineHeight: 1.65, whiteSpace: 'pre-line' }}>
+        <RichSkillText text={steps[pick]?.description ?? ''} />
+      </p>
+    </>
   )
 }
 
@@ -459,7 +495,9 @@ function SkillList({ skills, compact = false }: { skills: Skill[]; compact?: boo
                   </span>
                 )}
               </div>
-              {skill.description ? (
+              {skill.by_stage && skill.by_stage.length > 0 ? (
+                <StageText steps={skill.by_stage} />
+              ) : skill.description ? (
                 <p style={{ margin: 0, fontSize: '0.85rem', color: '#9ca3af', lineHeight: 1.65 }}>
                   <RichSkillText text={skill.description} />
                 </p>

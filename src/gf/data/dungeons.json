@@ -31,6 +31,488 @@
   ],
   "affinity": "strength",
   "stage_count": 20,
+  "new_in_beta2": null,
+  "changes": {
+   "note": null,
+   "stage_count": {
+    "from": 12,
+    "to": 20
+   },
+   "characters": [
+    {
+     "name": "The Dark Tempest",
+     "stats": [
+      {
+       "label": "HP",
+       "from": 18750,
+       "to": 15000
+      },
+      {
+       "label": "ATK",
+       "from": 150,
+       "to": 135
+      },
+      {
+       "label": "SPD",
+       "from": 120,
+       "to": 90
+      },
+      {
+       "label": "FTH",
+       "from": 90,
+       "to": 175
+      }
+     ],
+     "abilities": [
+      {
+       "name": "Strength of Corruption",
+       "slot": "Passive",
+       "lines": [
+        {
+         "text": "Divinity gained when attacked without a Debuff: 50 (was 150)."
+        }
+       ]
+      },
+      {
+       "name": "Exposed Weakness",
+       "slot": "Passive",
+       "lines": [
+        {
+         "text": "Divinity gained when attacking a hero under a Debuff: 20 / 40 / 60 (was 50 / 100 / 150)."
+        }
+       ]
+      },
+      {
+       "name": "Eternal Darkness",
+       "slot": "Ultimate",
+       "lines": [
+        {
+         "label": "Divinity cost",
+         "from": 3000,
+         "to": 1125
+        }
+       ]
+      }
+     ],
+     "steps": [
+      {
+       "abilities": [
+        "Exposed Weakness"
+       ],
+       "from": [
+        5,
+        9
+       ],
+       "to": [
+        6,
+        11
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Dark Protector",
+     "stats": [
+      {
+       "label": "HP",
+       "from": 1500,
+       "to": 1200
+      },
+      {
+       "label": "DEF",
+       "from": 100,
+       "to": 130
+      },
+      {
+       "label": "SPD",
+       "from": 100,
+       "to": 95
+      }
+     ],
+     "abilities": [
+      {
+       "name": "Fallen Guardian",
+       "slot": "Passive",
+       "lines": [
+        {
+         "text": "Now immune to Lock Passives."
+        }
+       ]
+      }
+     ],
+     "steps": []
+    },
+    {
+     "name": "Dark Temptress",
+     "stats": [
+      {
+       "label": "HP",
+       "from": 1500,
+       "to": 1200
+      },
+      {
+       "label": "DEF",
+       "from": 100,
+       "to": 130
+      },
+      {
+       "label": "SPD",
+       "from": 100,
+       "to": 85
+      }
+     ],
+     "abilities": [
+      {
+       "name": "Dark Spiral",
+       "slot": "Basic",
+       "lines": [
+        {
+         "label": "Damage",
+         "from": "200% ATK",
+         "to": "400% ATK"
+        }
+       ]
+      },
+      {
+       "name": "Fallen Guardian",
+       "slot": "Passive",
+       "lines": [
+        {
+         "text": "Now immune to Lock Passives."
+        }
+       ]
+      }
+     ],
+     "steps": []
+    }
+   ],
+   "stages": [
+    {
+     "stage": 1,
+     "beta1": {
+      "level": 10,
+      "stars": 1,
+      "energy": 6,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 3,
+      "stars": 1,
+      "energy": 6,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 2,
+     "beta1": {
+      "level": 12,
+      "stars": 2,
+      "energy": 6,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 5,
+      "stars": 1,
+      "energy": 6,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 3,
+     "beta1": {
+      "level": 15,
+      "stars": 2,
+      "energy": 6,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 7,
+      "stars": 1,
+      "energy": 6,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 4,
+     "beta1": {
+      "level": 18,
+      "stars": 2,
+      "energy": 8,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 9,
+      "stars": 1,
+      "energy": 6,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 5,
+     "beta1": {
+      "level": 25,
+      "stars": 3,
+      "energy": 8,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 12,
+      "stars": 2,
+      "energy": 6,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 6,
+     "beta1": {
+      "level": 40,
+      "stars": 4,
+      "energy": 8,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 15,
+      "stars": 2,
+      "energy": 8,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 7,
+     "beta1": {
+      "level": 60,
+      "stars": 6,
+      "energy": 10,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 18,
+      "stars": 2,
+      "energy": 8,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 8,
+     "beta1": {
+      "level": 80,
+      "stars": 6,
+      "energy": 10,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 22,
+      "stars": 3,
+      "energy": 8,
+      "hpBonusPct": 25,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 9,
+     "beta1": {
+      "level": 100,
+      "stars": 6,
+      "energy": 10,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 27,
+      "stars": 3,
+      "energy": 8,
+      "hpBonusPct": 25,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 10,
+     "beta1": {
+      "level": 120,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 33,
+      "stars": 4,
+      "energy": 8,
+      "hpBonusPct": 25,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 11,
+     "beta1": {
+      "level": 150,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 40,
+      "stars": 4,
+      "energy": 10,
+      "hpBonusPct": 25,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 12,
+     "beta1": {
+      "level": 180,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 50,
+      "stars": 5,
+      "energy": 10,
+      "hpBonusPct": 25,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 13,
+     "beta1": null,
+     "beta2": {
+      "level": 62,
+      "stars": 6,
+      "energy": 10,
+      "hpBonusPct": 25,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 14,
+     "beta1": null,
+     "beta2": {
+      "level": 78,
+      "stars": 6,
+      "energy": 10,
+      "hpBonusPct": 25,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 15,
+     "beta1": null,
+     "beta2": {
+      "level": 98,
+      "stars": 6,
+      "energy": 10,
+      "hpBonusPct": 25,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 16,
+     "beta1": null,
+     "beta2": {
+      "level": 122,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 25,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 17,
+     "beta1": null,
+     "beta2": {
+      "level": 148,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 50,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 18,
+     "beta1": null,
+     "beta2": {
+      "level": 173,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 50,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 19,
+     "beta1": null,
+     "beta2": {
+      "level": 195,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 50,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 20,
+     "beta1": null,
+     "beta2": {
+      "level": 210,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 50,
+      "spd": 0,
+      "fth": 0
+     }
+    }
+   ]
+  },
   "youtube_id": "mhazCXAW-ps",
   "image_url": "/godforge/dungeons/key-art/shrine-of-hercules.webp",
   "boss": {
@@ -46,7 +528,8 @@
     "acc": 10,
     "res": 30,
     "critRate": 10,
-    "critDamage": 50
+    "critDamage": 50,
+    "fth": 175
    },
    "skills": [
     {
@@ -81,6 +564,23 @@
      "name": "Exposed Weakness",
      "icon_url": null,
      "description": null,
+     "by_stage": [
+      {
+       "from": 1,
+       "to": 5,
+       "description": "Increase the damage inflicted by this boss by 15% and increase the Divinity of this boss by 20 when attacking an enemy under a Debuff."
+      },
+      {
+       "from": 6,
+       "to": 10,
+       "description": "Increase the damage inflicted by this boss by 30% and increase the Divinity of this boss by 40 when attacking an enemy under a Debuff."
+      },
+      {
+       "from": 11,
+       "to": 20,
+       "description": "Increase the damage inflicted by this boss by 50% and increase the Divinity of this boss by 60 when attacking an enemy under a Debuff."
+      }
+     ],
      "cooldown": null,
      "divinity_cost": null,
      "damage": null
@@ -177,6 +677,493 @@
   ],
   "affinity": "wisdom",
   "stage_count": 20,
+  "new_in_beta2": null,
+  "changes": {
+   "note": null,
+   "stage_count": {
+    "from": 12,
+    "to": 20
+   },
+   "characters": [
+    {
+     "name": "The Winged Reaper",
+     "stats": [
+      {
+       "label": "HP",
+       "from": 18750,
+       "to": 16500
+      },
+      {
+       "label": "ATK",
+       "from": 150,
+       "to": 175
+      },
+      {
+       "label": "DEF",
+       "from": 200,
+       "to": 150
+      },
+      {
+       "label": "SPD",
+       "from": 120,
+       "to": 90
+      },
+      {
+       "label": "FTH",
+       "from": 120,
+       "to": 175
+      }
+     ],
+     "abilities": [
+      {
+       "name": "Shadow Escalation",
+       "slot": "Passive",
+       "lines": [
+        {
+         "text": "FTH gained each time you lower its Divinity: 5 / 15 / 30 (was 5 / 10 / 20)."
+        }
+       ]
+      },
+      {
+       "name": "Shadow Siphon",
+       "slot": "Ultimate",
+       "lines": [
+        {
+         "label": "Divinity cost",
+         "from": 4000,
+         "to": 1000
+        }
+       ]
+      }
+     ],
+     "steps": [
+      {
+       "abilities": [
+        "Shadow Corruption",
+        "Shadow Escalation"
+       ],
+       "from": [
+        5,
+        9
+       ],
+       "to": [
+        6,
+        11
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Shadow Sorceress",
+     "stats": [
+      {
+       "label": "HP",
+       "from": 1500,
+       "to": 1575
+      },
+      {
+       "label": "ATK",
+       "from": 100,
+       "to": 120
+      },
+      {
+       "label": "DEF",
+       "from": 100,
+       "to": 90
+      },
+      {
+       "label": "SPD",
+       "from": 100,
+       "to": 85
+      }
+     ],
+     "abilities": [
+      {
+       "name": "Fall to the Shadows",
+       "slot": "Basic",
+       "lines": [
+        {
+         "text": "Raises the boss's Divinity by 25% (was 50%)."
+        }
+       ]
+      },
+      {
+       "name": "Fallen Guardian",
+       "slot": "Passive",
+       "lines": [
+        {
+         "text": "Now immune to Lock Passives."
+        }
+       ]
+      }
+     ],
+     "steps": []
+    },
+    {
+     "name": "Shadow Vanguard",
+     "stats": [
+      {
+       "label": "HP",
+       "from": 1500,
+       "to": 1575
+      },
+      {
+       "label": "ATK",
+       "from": 100,
+       "to": 120
+      },
+      {
+       "label": "DEF",
+       "from": 100,
+       "to": 90
+      },
+      {
+       "label": "SPD",
+       "from": 100,
+       "to": 95
+      }
+     ],
+     "abilities": [
+      {
+       "name": "Fallen Guardian",
+       "slot": "Passive",
+       "lines": [
+        {
+         "text": "Now immune to Lock Passives."
+        }
+       ]
+      }
+     ],
+     "steps": []
+    }
+   ],
+   "stages": [
+    {
+     "stage": 1,
+     "beta1": {
+      "level": 10,
+      "stars": 1,
+      "energy": 6,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 3,
+      "stars": 1,
+      "energy": 6,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 2,
+     "beta1": {
+      "level": 12,
+      "stars": 2,
+      "energy": 6,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 5,
+      "stars": 1,
+      "energy": 6,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 3,
+     "beta1": {
+      "level": 15,
+      "stars": 2,
+      "energy": 6,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 7,
+      "stars": 1,
+      "energy": 6,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 4,
+     "beta1": {
+      "level": 18,
+      "stars": 2,
+      "energy": 8,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 9,
+      "stars": 1,
+      "energy": 6,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 5,
+     "beta1": {
+      "level": 25,
+      "stars": 3,
+      "energy": 8,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 12,
+      "stars": 2,
+      "energy": 6,
+      "hpBonusPct": 25,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 6,
+     "beta1": {
+      "level": 40,
+      "stars": 4,
+      "energy": 8,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 15,
+      "stars": 2,
+      "energy": 8,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 7,
+     "beta1": {
+      "level": 60,
+      "stars": 6,
+      "energy": 10,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 18,
+      "stars": 2,
+      "energy": 8,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 8,
+     "beta1": {
+      "level": 80,
+      "stars": 6,
+      "energy": 10,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 22,
+      "stars": 3,
+      "energy": 8,
+      "hpBonusPct": 25,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 9,
+     "beta1": {
+      "level": 100,
+      "stars": 6,
+      "energy": 10,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 27,
+      "stars": 3,
+      "energy": 8,
+      "hpBonusPct": 25,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 10,
+     "beta1": {
+      "level": 120,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 33,
+      "stars": 4,
+      "energy": 8,
+      "hpBonusPct": 25,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 11,
+     "beta1": {
+      "level": 150,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 40,
+      "stars": 4,
+      "energy": 10,
+      "hpBonusPct": 25,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 12,
+     "beta1": {
+      "level": 180,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 50,
+      "stars": 5,
+      "energy": 10,
+      "hpBonusPct": 25,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 13,
+     "beta1": null,
+     "beta2": {
+      "level": 62,
+      "stars": 6,
+      "energy": 10,
+      "hpBonusPct": 25,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 14,
+     "beta1": null,
+     "beta2": {
+      "level": 78,
+      "stars": 6,
+      "energy": 10,
+      "hpBonusPct": 25,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 15,
+     "beta1": null,
+     "beta2": {
+      "level": 98,
+      "stars": 6,
+      "energy": 10,
+      "hpBonusPct": 25,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 16,
+     "beta1": null,
+     "beta2": {
+      "level": 122,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 25,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 17,
+     "beta1": null,
+     "beta2": {
+      "level": 148,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 50,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 18,
+     "beta1": null,
+     "beta2": {
+      "level": 173,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 50,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 19,
+     "beta1": null,
+     "beta2": {
+      "level": 195,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 50,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 20,
+     "beta1": null,
+     "beta2": {
+      "level": 210,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 50,
+      "spd": 0,
+      "fth": 0
+     }
+    }
+   ]
+  },
   "youtube_id": "ZZ1DYp33NdI",
   "image_url": "/godforge/dungeons/key-art/forest-glade-of-kitsune.webp",
   "boss": {
@@ -192,7 +1179,8 @@
     "acc": 10,
     "res": 30,
     "critRate": 10,
-    "critDamage": 50
+    "critDamage": 50,
+    "fth": 175
    },
    "skills": [
     {
@@ -218,6 +1206,23 @@
      "name": "Shadow Corruption",
      "icon_url": null,
      "description": null,
+     "by_stage": [
+      {
+       "from": 1,
+       "to": 5,
+       "description": "Decrease incoming damage to this boss from enemy Basic Abilities and Core Abilities by 25% and increase incoming damage to this boss from enemy Ultimate Abilities by 25%.\n\nThis boss is immune to Disable."
+      },
+      {
+       "from": 6,
+       "to": 10,
+       "description": "Decrease incoming damage to this boss from enemy Basic Abilities and Core Abilities by 50% and increase incoming damage to this boss from enemy Ultimate Abilities by 50%.\n\nThis boss is immune to Disable."
+      },
+      {
+       "from": 11,
+       "to": 20,
+       "description": "Decrease incoming damage to this boss from enemy Basic Abilities and Core Abilities by 75% and increase incoming damage to this boss from enemy Ultimate Abilities by 75%.\n\nThis boss is immune to Disable."
+      }
+     ],
      "cooldown": null,
      "divinity_cost": null,
      "damage": null
@@ -227,6 +1232,23 @@
      "name": "Shadow Escalation",
      "icon_url": null,
      "description": null,
+     "by_stage": [
+      {
+       "from": 1,
+       "to": 5,
+       "description": "Increase the FTH of this boss by 5 when an enemy ability decreases the Divinity of this boss."
+      },
+      {
+       "from": 6,
+       "to": 10,
+       "description": "Increase the FTH of this boss by 15 when an enemy ability decreases the Divinity of this boss."
+      },
+      {
+       "from": 11,
+       "to": 20,
+       "description": "Increase the FTH of this boss by 30 when an enemy ability decreases the Divinity of this boss."
+      }
+     ],
      "cooldown": null,
      "divinity_cost": null,
      "damage": null
@@ -323,6 +1345,512 @@
   ],
   "affinity": "cunning",
   "stage_count": 20,
+  "new_in_beta2": null,
+  "changes": {
+   "note": null,
+   "stage_count": {
+    "from": 12,
+    "to": 20
+   },
+   "characters": [
+    {
+     "name": "The Plague of Luxor",
+     "stats": [
+      {
+       "label": "HP",
+       "from": 22500,
+       "to": 23250
+      },
+      {
+       "label": "ATK",
+       "from": 150,
+       "to": 140
+      },
+      {
+       "label": "DEF",
+       "from": 200,
+       "to": 170
+      },
+      {
+       "label": "SPD",
+       "from": 120,
+       "to": 90
+      },
+      {
+       "label": "FTH",
+       "from": 90,
+       "to": 175
+      }
+     ],
+     "abilities": [
+      {
+       "name": "Shared Corruption",
+       "slot": "Basic",
+       "lines": [
+        {
+         "label": "Damage",
+         "from": "300% ATK",
+         "to": "250% ATK"
+        }
+       ]
+      },
+      {
+       "name": "Plagueborne",
+       "slot": "Core",
+       "lines": [
+        {
+         "label": "Damage",
+         "from": "300% ATK",
+         "to": "250% ATK"
+        }
+       ]
+      },
+      {
+       "name": "Unstoppable Corruption",
+       "slot": "Passive",
+       "lines": [
+        {
+         "text": "Divinity gained when a Debuff damages one of your heroes: 5 / 10 / 15 (was 20 / 40 / 60)."
+        }
+       ]
+      },
+      {
+       "name": "Affliction of Aether",
+       "slot": "Ultimate",
+       "lines": [
+        {
+         "label": "Divinity cost",
+         "from": 3500,
+         "to": 800
+        },
+        {
+         "label": "Damage",
+         "from": "300% ATK",
+         "to": "250% ATK"
+        }
+       ]
+      }
+     ],
+     "steps": [
+      {
+       "abilities": [
+        "Unstoppable Corruption",
+        "Call the Plague"
+       ],
+       "from": [
+        5,
+        9
+       ],
+       "to": [
+        6,
+        11
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Plague Siren",
+     "stats": [
+      {
+       "label": "HP",
+       "from": 1500,
+       "to": 1800
+      },
+      {
+       "label": "DEF",
+       "from": 100,
+       "to": 90
+      },
+      {
+       "label": "SPD",
+       "from": 100,
+       "to": 85
+      }
+     ],
+     "abilities": [
+      {
+       "name": "Fallen Guardian",
+       "slot": "Passive",
+       "lines": [
+        {
+         "text": "Now immune to Lock Passives."
+        }
+       ]
+      }
+     ],
+     "steps": []
+    },
+    {
+     "name": "Plague Bearer",
+     "stats": [
+      {
+       "label": "HP",
+       "from": 1500,
+       "to": 1800
+      },
+      {
+       "label": "DEF",
+       "from": 100,
+       "to": 90
+      },
+      {
+       "label": "SPD",
+       "from": 100,
+       "to": 95
+      }
+     ],
+     "abilities": [
+      {
+       "name": "Poisoned Sweep",
+       "slot": "Basic",
+       "lines": [
+        {
+         "label": "Damage",
+         "from": "400% ATK",
+         "to": "200% ATK"
+        }
+       ]
+      },
+      {
+       "name": "Fallen Guardian",
+       "slot": "Passive",
+       "lines": [
+        {
+         "text": "Now immune to Lock Passives."
+        }
+       ]
+      }
+     ],
+     "steps": []
+    }
+   ],
+   "stages": [
+    {
+     "stage": 1,
+     "beta1": {
+      "level": 10,
+      "stars": 1,
+      "energy": 6,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 3,
+      "stars": 1,
+      "energy": 6,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 2,
+     "beta1": {
+      "level": 12,
+      "stars": 2,
+      "energy": 6,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 5,
+      "stars": 1,
+      "energy": 6,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 3,
+     "beta1": {
+      "level": 15,
+      "stars": 2,
+      "energy": 6,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 7,
+      "stars": 1,
+      "energy": 6,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 4,
+     "beta1": {
+      "level": 18,
+      "stars": 2,
+      "energy": 8,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 9,
+      "stars": 1,
+      "energy": 6,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 5,
+     "beta1": {
+      "level": 25,
+      "stars": 3,
+      "energy": 8,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 12,
+      "stars": 2,
+      "energy": 6,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 6,
+     "beta1": {
+      "level": 40,
+      "stars": 4,
+      "energy": 8,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 15,
+      "stars": 2,
+      "energy": 8,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 7,
+     "beta1": {
+      "level": 60,
+      "stars": 6,
+      "energy": 10,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 18,
+      "stars": 2,
+      "energy": 8,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 8,
+     "beta1": {
+      "level": 80,
+      "stars": 6,
+      "energy": 10,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 22,
+      "stars": 3,
+      "energy": 8,
+      "hpBonusPct": 25,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 9,
+     "beta1": {
+      "level": 100,
+      "stars": 6,
+      "energy": 10,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 27,
+      "stars": 3,
+      "energy": 8,
+      "hpBonusPct": 25,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 10,
+     "beta1": {
+      "level": 120,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 33,
+      "stars": 4,
+      "energy": 8,
+      "hpBonusPct": 25,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 11,
+     "beta1": {
+      "level": 150,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 40,
+      "stars": 4,
+      "energy": 10,
+      "hpBonusPct": 25,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 12,
+     "beta1": {
+      "level": 180,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 50,
+      "stars": 5,
+      "energy": 10,
+      "hpBonusPct": 25,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 13,
+     "beta1": null,
+     "beta2": {
+      "level": 62,
+      "stars": 6,
+      "energy": 10,
+      "hpBonusPct": 25,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 14,
+     "beta1": null,
+     "beta2": {
+      "level": 78,
+      "stars": 6,
+      "energy": 10,
+      "hpBonusPct": 25,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 15,
+     "beta1": null,
+     "beta2": {
+      "level": 98,
+      "stars": 6,
+      "energy": 10,
+      "hpBonusPct": 25,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 16,
+     "beta1": null,
+     "beta2": {
+      "level": 122,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 25,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 17,
+     "beta1": null,
+     "beta2": {
+      "level": 148,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 50,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 18,
+     "beta1": null,
+     "beta2": {
+      "level": 173,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 50,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 19,
+     "beta1": null,
+     "beta2": {
+      "level": 195,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 50,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 20,
+     "beta1": null,
+     "beta2": {
+      "level": 210,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 50,
+      "spd": 0,
+      "fth": 0
+     }
+    }
+   ]
+  },
   "youtube_id": "hf24jcUhG_Y",
   "image_url": "/godforge/dungeons/key-art/guan-yins-lotus-temple.webp",
   "boss": {
@@ -338,7 +1866,8 @@
     "acc": 60,
     "res": 30,
     "critRate": 10,
-    "critDamage": 50
+    "critDamage": 50,
+    "fth": 175
    },
    "skills": [
     {
@@ -364,6 +1893,23 @@
      "name": "Unstoppable Corruption",
      "icon_url": null,
      "description": null,
+     "by_stage": [
+      {
+       "from": 1,
+       "to": 5,
+       "description": "Increase the Divinity of this boss by 5 when an enemy takes incoming damage from a Debuff. This boss is immune to Disable."
+      },
+      {
+       "from": 6,
+       "to": 10,
+       "description": "Increase the Divinity of this boss by 10 when an enemy takes incoming damage from a Debuff. This boss is immune to Disable."
+      },
+      {
+       "from": 11,
+       "to": 20,
+       "description": "Increase the Divinity of this boss by 15 when an enemy takes incoming damage from a Debuff. This boss is immune to Disable."
+      }
+     ],
      "cooldown": null,
      "divinity_cost": null,
      "damage": null
@@ -373,6 +1919,23 @@
      "name": "Call the Plague",
      "icon_url": null,
      "description": null,
+     "by_stage": [
+      {
+       "from": 1,
+       "to": 5,
+       "description": "At the start of the wave, cast the Ultimate Ability, then increase the Turn Meter of this boss by 5% for each Debuff placed on enemies."
+      },
+      {
+       "from": 6,
+       "to": 10,
+       "description": "At the start of the wave, cast the Ultimate Ability, then increase the Turn Meter of this boss by 10% for each Debuff placed on enemies."
+      },
+      {
+       "from": 11,
+       "to": 20,
+       "description": "At the start of the wave, cast the Ultimate Ability, then increase the Turn Meter of this boss by 20% for each Debuff placed on enemies."
+      }
+     ],
      "cooldown": null,
      "divinity_cost": null,
      "damage": null
@@ -469,6 +2032,439 @@
   ],
   "affinity": "valor",
   "stage_count": 20,
+  "new_in_beta2": null,
+  "changes": {
+   "note": "Now the Valor Ascension Dungeon. In Beta 1 it was the Eternal one.",
+   "stage_count": {
+    "from": 12,
+    "to": 20
+   },
+   "characters": [
+    {
+     "name": "The Desecrated Daimyo",
+     "stats": [
+      {
+       "label": "SPD",
+       "from": 100,
+       "to": 90
+      },
+      {
+       "label": "FTH",
+       "from": 90,
+       "to": 150
+      }
+     ],
+     "abilities": [
+      {
+       "name": "Desecrated Divination",
+       "slot": "Passive",
+       "lines": [
+        {
+         "text": "Divinity gained when attacked behind a Barrier: 60 / 90 / 125 (was 200 / 300 / 400)."
+        }
+       ]
+      },
+      {
+       "name": "Eternal Corruption",
+       "slot": "Ultimate",
+       "lines": [
+        {
+         "label": "Divinity cost",
+         "from": 4000,
+         "to": 900
+        },
+        {
+         "text": "Each cast now lowers its own Divinity cost by 225 (was 500)."
+        }
+       ]
+      }
+     ],
+     "steps": [
+      {
+       "abilities": [
+        "Desecrated Divination",
+        "Relentless Strike"
+       ],
+       "from": [
+        5,
+        9
+       ],
+       "to": [
+        6,
+        11
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Desecrated Acolyte",
+     "stats": [],
+     "abilities": [
+      {
+       "name": "Fallen Guardian",
+       "slot": "Passive",
+       "lines": [
+        {
+         "text": "Defeating it now raises the boss's Divinity cost by 300 (was 1,000)."
+        },
+        {
+         "text": "Now immune to Lock Passives."
+        }
+       ]
+      }
+     ],
+     "steps": []
+    },
+    {
+     "name": "Desecrated Guard",
+     "stats": [
+      {
+       "label": "SPD",
+       "from": 100,
+       "to": 95
+      }
+     ],
+     "abilities": [
+      {
+       "name": "Fallen Guardian",
+       "slot": "Passive",
+       "lines": [
+        {
+         "text": "Now immune to Lock Passives."
+        }
+       ]
+      }
+     ],
+     "steps": []
+    }
+   ],
+   "stages": [
+    {
+     "stage": 1,
+     "beta1": {
+      "level": 10,
+      "stars": 1,
+      "energy": 6,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 3,
+      "stars": 1,
+      "energy": 6,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 2,
+     "beta1": {
+      "level": 12,
+      "stars": 2,
+      "energy": 6,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 5,
+      "stars": 1,
+      "energy": 6,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 3,
+     "beta1": {
+      "level": 15,
+      "stars": 2,
+      "energy": 6,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 7,
+      "stars": 1,
+      "energy": 6,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 4,
+     "beta1": {
+      "level": 18,
+      "stars": 2,
+      "energy": 8,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 9,
+      "stars": 1,
+      "energy": 6,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 5,
+     "beta1": {
+      "level": 25,
+      "stars": 3,
+      "energy": 8,
+      "hpBonusPct": 0,
+      "spd": 10,
+      "fth": 20
+     },
+     "beta2": {
+      "level": 12,
+      "stars": 2,
+      "energy": 6,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 6,
+     "beta1": {
+      "level": 40,
+      "stars": 4,
+      "energy": 8,
+      "hpBonusPct": 0,
+      "spd": 10,
+      "fth": 20
+     },
+     "beta2": {
+      "level": 15,
+      "stars": 2,
+      "energy": 8,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 7,
+     "beta1": {
+      "level": 60,
+      "stars": 6,
+      "energy": 10,
+      "hpBonusPct": 0,
+      "spd": 30,
+      "fth": 40
+     },
+     "beta2": {
+      "level": 18,
+      "stars": 2,
+      "energy": 8,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 8,
+     "beta1": {
+      "level": 80,
+      "stars": 6,
+      "energy": 10,
+      "hpBonusPct": 0,
+      "spd": 30,
+      "fth": 40
+     },
+     "beta2": {
+      "level": 22,
+      "stars": 3,
+      "energy": 8,
+      "hpBonusPct": 25,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 9,
+     "beta1": {
+      "level": 100,
+      "stars": 6,
+      "energy": 10,
+      "hpBonusPct": 0,
+      "spd": 50,
+      "fth": 60
+     },
+     "beta2": {
+      "level": 27,
+      "stars": 3,
+      "energy": 8,
+      "hpBonusPct": 25,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 10,
+     "beta1": {
+      "level": 120,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 0,
+      "spd": 50,
+      "fth": 60
+     },
+     "beta2": {
+      "level": 33,
+      "stars": 4,
+      "energy": 8,
+      "hpBonusPct": 25,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 11,
+     "beta1": {
+      "level": 150,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 0,
+      "spd": 60,
+      "fth": 80
+     },
+     "beta2": {
+      "level": 40,
+      "stars": 4,
+      "energy": 10,
+      "hpBonusPct": 25,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 12,
+     "beta1": {
+      "level": 180,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 0,
+      "spd": 60,
+      "fth": 100
+     },
+     "beta2": {
+      "level": 50,
+      "stars": 5,
+      "energy": 10,
+      "hpBonusPct": 25,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 13,
+     "beta1": null,
+     "beta2": {
+      "level": 62,
+      "stars": 6,
+      "energy": 10,
+      "hpBonusPct": 25,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 14,
+     "beta1": null,
+     "beta2": {
+      "level": 78,
+      "stars": 6,
+      "energy": 10,
+      "hpBonusPct": 25,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 15,
+     "beta1": null,
+     "beta2": {
+      "level": 98,
+      "stars": 6,
+      "energy": 10,
+      "hpBonusPct": 25,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 16,
+     "beta1": null,
+     "beta2": {
+      "level": 122,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 25,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 17,
+     "beta1": null,
+     "beta2": {
+      "level": 148,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 50,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 18,
+     "beta1": null,
+     "beta2": {
+      "level": 173,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 50,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 19,
+     "beta1": null,
+     "beta2": {
+      "level": 195,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 50,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 20,
+     "beta1": null,
+     "beta2": {
+      "level": 210,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 50,
+      "spd": 0,
+      "fth": 0
+     }
+    }
+   ]
+  },
   "youtube_id": "iNKtItWi9AU",
   "image_url": "/godforge/dungeons/key-art/annwn.webp",
   "boss": {
@@ -484,7 +2480,8 @@
     "acc": 10,
     "res": 30,
     "critRate": 10,
-    "critDamage": 50
+    "critDamage": 50,
+    "fth": 150
    },
    "skills": [
     {
@@ -510,6 +2507,23 @@
      "name": "Desecrated Divination",
      "icon_url": null,
      "description": null,
+     "by_stage": [
+      {
+       "from": 1,
+       "to": 5,
+       "description": "Increase the Divinity of this boss by 60 and heal 10%HP this boss when attacked while this boss has a Barrier. This boss is immune to Disable."
+      },
+      {
+       "from": 6,
+       "to": 10,
+       "description": "Increase the Divinity of this boss by 90 and heal 10%HP this boss when attacked while this boss has a Barrier. This boss is immune to Disable."
+      },
+      {
+       "from": 11,
+       "to": 20,
+       "description": "Increase the Divinity of this boss by 125 and heal 10%HP this boss when attacked while this boss has a Barrier. This boss is immune to Disable."
+      }
+     ],
      "cooldown": null,
      "divinity_cost": null,
      "damage": null
@@ -519,6 +2533,23 @@
      "name": "Relentless Strike",
      "icon_url": null,
      "description": null,
+     "by_stage": [
+      {
+       "from": 1,
+       "to": 5,
+       "description": "Retaliate using the Basic Ability when attacked while this boss has a Barrier and is under SPD Up or FTH Up.\n\nCannot retaliate while this boss is not under SPD Up or FTH Up."
+      },
+      {
+       "from": 6,
+       "to": 10,
+       "description": "Retaliate using the Basic Ability when attacked while this boss has a Barrier and is under SPD Up or FTH Up.\n\nHas a 25% chance to retaliate using the Basic Ability while this boss is not under SPD Up or FTH Up."
+      },
+      {
+       "from": 11,
+       "to": 20,
+       "description": "Retaliate using the Basic Ability when attacked while this boss has a Barrier and is under SPD Up or FTH Up.\n\nHas a 50% chance to retaliate using the Basic Ability while this boss is not under SPD Up or FTH Up."
+      }
+     ],
      "cooldown": null,
      "divinity_cost": null,
      "damage": null
@@ -614,7 +2645,11 @@
    }
   ],
   "affinity": "wrath",
-  "stage_count": 21,
+  "stage_count": 20,
+  "new_in_beta2": {
+   "boss": "new"
+  },
+  "changes": null,
   "youtube_id": null,
   "image_url": "/godforge/dungeons/key-art/gardens-of-tamoanchan.webp",
   "boss": {
@@ -630,7 +2665,8 @@
     "acc": 60,
     "res": 30,
     "critRate": 10,
-    "critDamage": 50
+    "critDamage": 50,
+    "fth": 175
    },
    "skills": [
     {
@@ -638,6 +2674,23 @@
      "name": "Ravening Blow",
      "icon_url": "/godforge/dungeons/abilities/TheRavenousHunger/ICON_RavenousHunger_Basic.webp",
      "description": null,
+     "by_stage": [
+      {
+       "from": 1,
+       "to": 5,
+       "description": "Attack the enemy with the highest FTH 500% ATK, then steal 5% of the target's Divinity. If the target is under Drain, also destroy 15% of the MAX HP of the target."
+      },
+      {
+       "from": 6,
+       "to": 10,
+       "description": "Attack the enemy with the highest FTH 500% ATK, then steal 10% of the target's Divinity. If the target is under Drain, also destroy 15% of the MAX HP of the target."
+      },
+      {
+       "from": 11,
+       "to": 20,
+       "description": "Attack the enemy with the highest FTH 500% ATK, then steal 15% of the target's Divinity. If the target is under Drain, also destroy 15% of the MAX HP of the target."
+      }
+     ],
      "cooldown": null,
      "divinity_cost": null,
      "damage": "500%ATK"
@@ -674,6 +2727,23 @@
      "name": "Devour the Divine",
      "icon_url": "/godforge/dungeons/abilities/TheRavenousHunger/ICON_RavenousHunger_Ultimate.webp",
      "description": null,
+     "by_stage": [
+      {
+       "from": 1,
+       "to": 5,
+       "description": "Devour and defeat an ally, then attack the enemy with the highest FTH damage.\n\nIf the target is under Drain, inflict an additional 10% of the target's MAX HP as damage which ignores 100% of the target's DEF.\n\nThis ability ignores all Passive Abilities of the target."
+      },
+      {
+       "from": 6,
+       "to": 10,
+       "description": "Devour and defeat an ally, then attack the enemy with the highest FTH damage.\n\nIf the target is under Drain, inflict an additional 25% of the target's MAX HP as damage which ignores 100% of the target's DEF.\n\nThis ability ignores all Passive Abilities of the target."
+      },
+      {
+       "from": 11,
+       "to": 20,
+       "description": "Devour and defeat an ally, then attack the enemy with the highest FTH damage.\n\nIf the target is under Drain, inflict an additional 50% of the target's MAX HP as damage which ignores 100% of the target's DEF.\n\nThis ability ignores all Passive Abilities of the target."
+      }
+     ],
      "cooldown": null,
      "divinity_cost": 450,
      "damage": "600%ATK"
@@ -761,6 +2831,10 @@
   ],
   "affinity": null,
   "stage_count": 30,
+  "new_in_beta2": {
+   "boss": "returning"
+  },
+  "changes": null,
   "youtube_id": null,
   "image_url": "/godforge/dungeons/key-art/treasury-of-midas.webp",
   "boss": {
@@ -776,7 +2850,8 @@
     "acc": 10,
     "res": 30,
     "critRate": 10,
-    "critDamage": 50
+    "critDamage": 50,
+    "fth": 200
    },
    "skills": [
     {
@@ -869,6 +2944,10 @@
   ],
   "affinity": null,
   "stage_count": 30,
+  "new_in_beta2": {
+   "boss": "returning"
+  },
+  "changes": null,
   "youtube_id": null,
   "image_url": "/godforge/dungeons/key-art/fafnirs-lair.webp",
   "boss": {
@@ -884,7 +2963,8 @@
     "acc": 10,
     "res": 30,
     "critRate": 10,
-    "critDamage": 50
+    "critDamage": 50,
+    "fth": 175
    },
    "phases": [
     {
@@ -913,6 +2993,33 @@
        "name": "Hardened Scales",
        "icon_url": null,
        "description": null,
+       "by_stage": [
+        {
+         "from": 1,
+         "to": 7,
+         "description": "At the start of the wave, place 5 stacks of Hardened Scales on this boss. Each stack increases the damage inflicted by 3%.\n\nWhen this boss is hit, decrease the stack count by 1. When this boss receives a [Freeze], decrease the stack count by 50% of the current stack count. This boss is also immune to all other forms of Disable.\n\nWhen this boss is not under Hardened Scales, inflict 50% decreased damage to enemies until the start of this boss's turn.\n\nAt the end of this boss's turn, if this boss is not under Hardened Scales, restore half of the stacks of Hardened Scales on this boss, otherwise restore all stacks of Hardened Scales on this boss."
+        },
+        {
+         "from": 8,
+         "to": 14,
+         "description": "At the start of the wave, place 10 stacks of Hardened Scales on this boss. Each stack increases the damage inflicted by 3%.\n\nWhen this boss is hit, decrease the stack count by 1. When this boss receives a [Freeze], decrease the stack count by 50% of the current stack count. This boss is also immune to all other forms of Disable.\n\nWhen this boss is not under Hardened Scales, inflict 50% decreased damage to enemies until the start of this boss's turn.\n\nAt the end of this boss's turn, if this boss is not under Hardened Scales, restore half of the stacks of Hardened Scales on this boss, otherwise restore all stacks of Hardened Scales on this boss."
+        },
+        {
+         "from": 15,
+         "to": 19,
+         "description": "At the start of the wave, place 15 stacks of Hardened Scales on this boss. Each stack increases the damage inflicted by 3%.\n\nWhen this boss is hit, decrease the stack count by 1. When this boss receives a [Freeze], decrease the stack count by 50% of the current stack count. This boss is also immune to all other forms of Disable.\n\nWhen this boss is not under Hardened Scales, inflict 50% decreased damage to enemies until the start of this boss's turn.\n\nAt the end of this boss's turn, if this boss is not under Hardened Scales, restore half of the stacks of Hardened Scales on this boss, otherwise restore all stacks of Hardened Scales on this boss."
+        },
+        {
+         "from": 20,
+         "to": 24,
+         "description": "At the start of the wave, place 20 stacks of Hardened Scales on this boss. Each stack increases the damage inflicted by 3%.\n\nWhen this boss is hit, decrease the stack count by 1. When this boss receives a [Freeze], decrease the stack count by 50% of the current stack count. This boss is also immune to all other forms of Disable.\n\nWhen this boss is not under Hardened Scales, inflict 50% decreased damage to enemies until the start of this boss's turn.\n\nAt the end of this boss's turn, if this boss is not under Hardened Scales, restore half of the stacks of Hardened Scales on this boss, otherwise restore all stacks of Hardened Scales on this boss."
+        },
+        {
+         "from": 25,
+         "to": 30,
+         "description": "At the start of the wave, place 25 stacks of Hardened Scales on this boss. Each stack increases the damage inflicted by 3%.\n\nWhen this boss is hit, decrease the stack count by 1. When this boss receives a [Freeze], decrease the stack count by 50% of the current stack count. This boss is also immune to all other forms of Disable.\n\nWhen this boss is not under Hardened Scales, inflict 50% decreased damage to enemies until the start of this boss's turn.\n\nAt the end of this boss's turn, if this boss is not under Hardened Scales, restore half of the stacks of Hardened Scales on this boss, otherwise restore all stacks of Hardened Scales on this boss."
+        }
+       ],
        "cooldown": null,
        "divinity_cost": null,
        "damage": null
@@ -981,6 +3088,28 @@
        "name": "Tyrant's Hunger",
        "icon_url": "/godforge/dungeons/abilities/Fafnir/ICON_Fafnir_Ultimate_Phase2.webp",
        "description": null,
+       "by_stage": [
+        {
+         "from": 1,
+         "to": 7,
+         "description": "Attack all enemies 300% ATK. Inflict 25% increased damage to each target under Vulnerable. Also increase the MAX HP, DEF and ATK of this boss by 5% for each target under a Debuff."
+        },
+        {
+         "from": 8,
+         "to": 14,
+         "description": "Attack all enemies 300% ATK. Inflict 50% increased damage to each target under Vulnerable. Also increase the MAX HP, DEF and ATK of this boss by 5% for each target under a Debuff."
+        },
+        {
+         "from": 15,
+         "to": 19,
+         "description": "Attack all enemies 300% ATK. Inflict 75% increased damage to each target under Vulnerable. Also increase the MAX HP, DEF and ATK of this boss by 5% for each target under a Debuff."
+        },
+        {
+         "from": 20,
+         "to": 30,
+         "description": "Attack all enemies 300% ATK. Inflict 100% increased damage to each target under Vulnerable. Also increase the MAX HP, DEF and ATK of this boss by 5% for each target under a Debuff."
+        }
+       ],
        "cooldown": null,
        "divinity_cost": 575,
        "damage": "300%ATK"
@@ -1032,6 +3161,538 @@
   ],
   "affinity": null,
   "stage_count": 30,
+  "new_in_beta2": null,
+  "changes": {
+   "note": null,
+   "stage_count": {
+    "from": 15,
+    "to": 30
+   },
+   "characters": [
+    {
+     "name": "Zmey",
+     "stats": [
+      {
+       "label": "FTH",
+       "from": 100,
+       "to": 150
+      }
+     ],
+     "abilities": [
+      {
+       "name": "Union of Greed",
+       "slot": "Ultimate",
+       "lines": [
+        {
+         "label": "Divinity cost",
+         "from": 6500,
+         "to": 1075
+        }
+       ]
+      }
+     ],
+     "steps": [
+      {
+       "abilities": [
+        "Relentless Hunger"
+       ],
+       "from": [
+        5,
+        9,
+        13
+       ],
+       "to": [
+        8,
+        15,
+        20
+       ]
+      },
+      {
+       "abilities": [
+        "Gluttonous"
+       ],
+       "from": [
+        5,
+        9,
+        14
+       ],
+       "to": [
+        8,
+        15,
+        20
+       ]
+      }
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "stage": 1,
+     "beta1": {
+      "level": 10,
+      "stars": 1,
+      "energy": 6,
+      "hpBonusPct": 0,
+      "spd": 20,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 3,
+      "stars": 1,
+      "energy": 6,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 2,
+     "beta1": {
+      "level": 15,
+      "stars": 2,
+      "energy": 6,
+      "hpBonusPct": 0,
+      "spd": 20,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 5,
+      "stars": 1,
+      "energy": 6,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 3,
+     "beta1": {
+      "level": 20,
+      "stars": 2,
+      "energy": 6,
+      "hpBonusPct": 0,
+      "spd": 20,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 8,
+      "stars": 1,
+      "energy": 6,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 4,
+     "beta1": {
+      "level": 25,
+      "stars": 3,
+      "energy": 8,
+      "hpBonusPct": 0,
+      "spd": 20,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 11,
+      "stars": 2,
+      "energy": 6,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 5,
+     "beta1": {
+      "level": 40,
+      "stars": 4,
+      "energy": 8,
+      "hpBonusPct": 0,
+      "spd": 40,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 15,
+      "stars": 2,
+      "energy": 6,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 6,
+     "beta1": {
+      "level": 60,
+      "stars": 6,
+      "energy": 8,
+      "hpBonusPct": 0,
+      "spd": 40,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 20,
+      "stars": 2,
+      "energy": 8,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 7,
+     "beta1": {
+      "level": 80,
+      "stars": 6,
+      "energy": 10,
+      "hpBonusPct": 0,
+      "spd": 50,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 26,
+      "stars": 3,
+      "energy": 8,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 8,
+     "beta1": {
+      "level": 100,
+      "stars": 6,
+      "energy": 10,
+      "hpBonusPct": 0,
+      "spd": 50,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 33,
+      "stars": 4,
+      "energy": 8,
+      "hpBonusPct": 25,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 9,
+     "beta1": {
+      "level": 130,
+      "stars": 6,
+      "energy": 10,
+      "hpBonusPct": 0,
+      "spd": 60,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 41,
+      "stars": 5,
+      "energy": 8,
+      "hpBonusPct": 25,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 10,
+     "beta1": {
+      "level": 150,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 0,
+      "spd": 60,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 50,
+      "stars": 5,
+      "energy": 8,
+      "hpBonusPct": 25,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 11,
+     "beta1": {
+      "level": 180,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 0,
+      "spd": 80,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 60,
+      "stars": 6,
+      "energy": 10,
+      "hpBonusPct": 25,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 12,
+     "beta1": {
+      "level": 210,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 0,
+      "spd": 80,
+      "fth": 10
+     },
+     "beta2": {
+      "level": 72,
+      "stars": 6,
+      "energy": 10,
+      "hpBonusPct": 25,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 13,
+     "beta1": {
+      "level": 240,
+      "stars": 6,
+      "energy": 14,
+      "hpBonusPct": 0,
+      "spd": 100,
+      "fth": 20
+     },
+     "beta2": {
+      "level": 85,
+      "stars": 6,
+      "energy": 10,
+      "hpBonusPct": 25,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 14,
+     "beta1": {
+      "level": 270,
+      "stars": 6,
+      "energy": 14,
+      "hpBonusPct": 0,
+      "spd": 100,
+      "fth": 30
+     },
+     "beta2": {
+      "level": 100,
+      "stars": 6,
+      "energy": 10,
+      "hpBonusPct": 25,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 15,
+     "beta1": {
+      "level": 285,
+      "stars": 6,
+      "energy": 14,
+      "hpBonusPct": 0,
+      "spd": 120,
+      "fth": 50
+     },
+     "beta2": {
+      "level": 116,
+      "stars": 6,
+      "energy": 10,
+      "hpBonusPct": 50,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 16,
+     "beta1": null,
+     "beta2": {
+      "level": 133,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 50,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 17,
+     "beta1": null,
+     "beta2": {
+      "level": 151,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 50,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 18,
+     "beta1": null,
+     "beta2": {
+      "level": 169,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 50,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 19,
+     "beta1": null,
+     "beta2": {
+      "level": 187,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 50,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 20,
+     "beta1": null,
+     "beta2": {
+      "level": 204,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 50,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 21,
+     "beta1": null,
+     "beta2": {
+      "level": 220,
+      "stars": 6,
+      "energy": 14,
+      "hpBonusPct": 50,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 22,
+     "beta1": null,
+     "beta2": {
+      "level": 235,
+      "stars": 6,
+      "energy": 14,
+      "hpBonusPct": 50,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 23,
+     "beta1": null,
+     "beta2": {
+      "level": 249,
+      "stars": 6,
+      "energy": 14,
+      "hpBonusPct": 50,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 24,
+     "beta1": null,
+     "beta2": {
+      "level": 261,
+      "stars": 6,
+      "energy": 14,
+      "hpBonusPct": 50,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 25,
+     "beta1": null,
+     "beta2": {
+      "level": 271,
+      "stars": 6,
+      "energy": 14,
+      "hpBonusPct": 75,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 26,
+     "beta1": null,
+     "beta2": {
+      "level": 279,
+      "stars": 6,
+      "energy": 16,
+      "hpBonusPct": 75,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 27,
+     "beta1": null,
+     "beta2": {
+      "level": 284,
+      "stars": 6,
+      "energy": 16,
+      "hpBonusPct": 75,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 28,
+     "beta1": null,
+     "beta2": {
+      "level": 285,
+      "stars": 6,
+      "energy": 16,
+      "hpBonusPct": 75,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 29,
+     "beta1": null,
+     "beta2": {
+      "level": 285,
+      "stars": 6,
+      "energy": 16,
+      "hpBonusPct": 75,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 30,
+     "beta1": null,
+     "beta2": {
+      "level": 285,
+      "stars": 6,
+      "energy": 16,
+      "hpBonusPct": 75,
+      "spd": 0,
+      "fth": 0
+     }
+    }
+   ]
+  },
   "youtube_id": "5RnAYBVA7Ws",
   "image_url": "/godforge/dungeons/key-art/svarogs-hoard.webp",
   "boss": {
@@ -1047,7 +3708,8 @@
     "acc": 10,
     "res": 30,
     "critRate": 10,
-    "critDamage": 50
+    "critDamage": 50,
+    "fth": 150
    },
    "skills": [
     {
@@ -1064,6 +3726,28 @@
      "name": "Relentless Hunger",
      "icon_url": null,
      "description": null,
+     "by_stage": [
+      {
+       "from": 1,
+       "to": 7,
+       "description": "Place 1 random Buff on this boss for 2 turns, then gain an Extra Turn.\n\nPlace 1 random Buff on this boss for 2 turns instead if this boss is under FTH Down."
+      },
+      {
+       "from": 8,
+       "to": 14,
+       "description": "Place 2 random Buff on this boss for 2 turns, then gain an Extra Turn.\n\nPlace 1 random Buff on this boss for 2 turns instead if this boss is under FTH Down."
+      },
+      {
+       "from": 15,
+       "to": 19,
+       "description": "Place 3 random Buff on this boss for 2 turns, then gain an Extra Turn.\n\nPlace 2 random Buff on this boss for 2 turns instead if this boss is under FTH Down."
+      },
+      {
+       "from": 20,
+       "to": 30,
+       "description": "Place 4 random Buff on this boss for 2 turns, then gain an Extra Turn.\n\nPlace 2 random Buff on this boss for 2 turns instead if this boss is under FTH Down."
+      }
+     ],
      "cooldown": 3,
      "divinity_cost": null,
      "damage": null
@@ -1073,6 +3757,28 @@
      "name": "Gluttonous",
      "icon_url": null,
      "description": null,
+     "by_stage": [
+      {
+       "from": 1,
+       "to": 7,
+       "description": "When this boss receives a Buff, place 1 stack of Gluttony on this boss. Gluttony stacks up to 50 times. The Gluttony cannot be removed by abilities.\n\n At the start of this boss's turn, remove all Disable from this boss."
+      },
+      {
+       "from": 8,
+       "to": 14,
+       "description": "When this boss receives a Buff, place 2 stack of Gluttony on this boss. Gluttony stacks up to 50 times. The Gluttony cannot be removed by abilities.\n\nAt the start of this boss's turn, remove all Disable from this boss."
+      },
+      {
+       "from": 15,
+       "to": 19,
+       "description": "When this boss receives a Buff, place 3 stack of Gluttony on this boss. Gluttony stacks up to 50 times. The Gluttony cannot be removed by abilities.\n\nAt the start of this boss's turn, remove all Disable from this boss."
+      },
+      {
+       "from": 20,
+       "to": 30,
+       "description": "When this boss receives a Buff, place 4 stack of Gluttony on this boss. Gluttony stacks up to 50 times. The Gluttony cannot be removed by abilities.\n\nAt the start of this boss's turn, remove all Disable from this boss."
+      }
+     ],
      "cooldown": null,
      "divinity_cost": null,
      "damage": null
@@ -1131,6 +3837,612 @@
   ],
   "affinity": null,
   "stage_count": 30,
+  "new_in_beta2": null,
+  "changes": {
+   "note": null,
+   "stage_count": {
+    "from": 15,
+    "to": 30
+   },
+   "characters": [
+    {
+     "name": "High Priest of Ptah",
+     "stats": [
+      {
+       "label": "SPD",
+       "from": 70,
+       "to": 90
+      },
+      {
+       "label": "FTH",
+       "from": 80,
+       "to": 175
+      }
+     ],
+     "abilities": [
+      {
+       "name": "Invoke Isfet",
+       "slot": "Ultimate",
+       "lines": [
+        {
+         "label": "Divinity cost",
+         "from": 7000,
+         "to": 1775
+        }
+       ]
+      }
+     ],
+     "steps": [
+      {
+       "abilities": [
+        "Protection of Ptah",
+        "Dereliction of Ma'at"
+       ],
+       "from": [
+        5,
+        9,
+        14,
+        15
+       ],
+       "to": [
+        8,
+        15,
+        20,
+        25
+       ]
+      },
+      {
+       "abilities": [
+        "Divination of Duat"
+       ],
+       "from": [
+        5,
+        9,
+        14
+       ],
+       "to": [
+        8,
+        15,
+        20
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Oracle of Ma'at",
+     "stats": [
+      {
+       "label": "SPD",
+       "from": 60,
+       "to": 95
+      }
+     ],
+     "abilities": [
+      {
+       "name": "Kingdom Collapse",
+       "slot": "Passive",
+       "lines": [
+        {
+         "text": "Now immune to Lock Passives."
+        }
+       ]
+      },
+      {
+       "name": "It Is Foreseen!",
+       "slot": "Ultimate",
+       "lines": [
+        {
+         "label": "Divinity cost",
+         "from": 5000,
+         "to": 975
+        }
+       ]
+      }
+     ],
+     "steps": []
+    },
+    {
+     "name": "Keeper of Scriptures",
+     "stats": [
+      {
+       "label": "SPD",
+       "from": 110,
+       "to": 100
+      }
+     ],
+     "abilities": [
+      {
+       "name": "Kingdom Collapse",
+       "slot": "Passive",
+       "lines": [
+        {
+         "text": "Now immune to Lock Passives."
+        }
+       ]
+      },
+      {
+       "name": "Curse of Ptah",
+       "slot": "Ultimate",
+       "lines": [
+        {
+         "label": "Divinity cost",
+         "from": 3500,
+         "to": 475
+        }
+       ]
+      }
+     ],
+     "steps": []
+    }
+   ],
+   "stages": [
+    {
+     "stage": 1,
+     "beta1": {
+      "level": 10,
+      "stars": 1,
+      "energy": 6,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 3,
+      "stars": 1,
+      "energy": 6,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 2,
+     "beta1": {
+      "level": 15,
+      "stars": 2,
+      "energy": 6,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 5,
+      "stars": 1,
+      "energy": 6,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 3,
+     "beta1": {
+      "level": 20,
+      "stars": 2,
+      "energy": 6,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 8,
+      "stars": 1,
+      "energy": 6,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 4,
+     "beta1": {
+      "level": 25,
+      "stars": 3,
+      "energy": 8,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 11,
+      "stars": 2,
+      "energy": 6,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 5,
+     "beta1": {
+      "level": 40,
+      "stars": 4,
+      "energy": 8,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 15,
+      "stars": 2,
+      "energy": 6,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 6,
+     "beta1": {
+      "level": 60,
+      "stars": 6,
+      "energy": 8,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 20,
+      "stars": 2,
+      "energy": 8,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 7,
+     "beta1": {
+      "level": 80,
+      "stars": 6,
+      "energy": 10,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 26,
+      "stars": 3,
+      "energy": 8,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 8,
+     "beta1": {
+      "level": 100,
+      "stars": 6,
+      "energy": 10,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 33,
+      "stars": 4,
+      "energy": 8,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 9,
+     "beta1": {
+      "level": 130,
+      "stars": 6,
+      "energy": 10,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 41,
+      "stars": 5,
+      "energy": 8,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 10,
+     "beta1": {
+      "level": 150,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 50,
+      "stars": 5,
+      "energy": 8,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 11,
+     "beta1": {
+      "level": 180,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 60,
+      "stars": 6,
+      "energy": 10,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 12,
+     "beta1": {
+      "level": 210,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 72,
+      "stars": 6,
+      "energy": 10,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 13,
+     "beta1": {
+      "level": 240,
+      "stars": 6,
+      "energy": 14,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 85,
+      "stars": 6,
+      "energy": 10,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 14,
+     "beta1": {
+      "level": 270,
+      "stars": 6,
+      "energy": 14,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 100,
+      "stars": 6,
+      "energy": 10,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 15,
+     "beta1": {
+      "level": 285,
+      "stars": 6,
+      "energy": 14,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 116,
+      "stars": 6,
+      "energy": 10,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 16,
+     "beta1": null,
+     "beta2": {
+      "level": 133,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 17,
+     "beta1": null,
+     "beta2": {
+      "level": 151,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 18,
+     "beta1": null,
+     "beta2": {
+      "level": 169,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 19,
+     "beta1": null,
+     "beta2": {
+      "level": 187,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 20,
+     "beta1": null,
+     "beta2": {
+      "level": 204,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 21,
+     "beta1": null,
+     "beta2": {
+      "level": 220,
+      "stars": 6,
+      "energy": 14,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 22,
+     "beta1": null,
+     "beta2": {
+      "level": 235,
+      "stars": 6,
+      "energy": 14,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 23,
+     "beta1": null,
+     "beta2": {
+      "level": 249,
+      "stars": 6,
+      "energy": 14,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 24,
+     "beta1": null,
+     "beta2": {
+      "level": 261,
+      "stars": 6,
+      "energy": 14,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 25,
+     "beta1": null,
+     "beta2": {
+      "level": 271,
+      "stars": 6,
+      "energy": 14,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 26,
+     "beta1": null,
+     "beta2": {
+      "level": 279,
+      "stars": 6,
+      "energy": 16,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 27,
+     "beta1": null,
+     "beta2": {
+      "level": 284,
+      "stars": 6,
+      "energy": 16,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 28,
+     "beta1": null,
+     "beta2": {
+      "level": 285,
+      "stars": 6,
+      "energy": 16,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 29,
+     "beta1": null,
+     "beta2": {
+      "level": 285,
+      "stars": 6,
+      "energy": 16,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 30,
+     "beta1": null,
+     "beta2": {
+      "level": 285,
+      "stars": 6,
+      "energy": 16,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    }
+   ]
+  },
   "youtube_id": "C3euRKXxwhY",
   "image_url": "/godforge/dungeons/key-art/workshop-of-ptah.webp",
   "boss": {
@@ -1146,7 +4458,8 @@
     "acc": 10,
     "res": 30,
     "critRate": 10,
-    "critDamage": 50
+    "critDamage": 50,
+    "fth": 175
    },
    "phases": [
     {
@@ -1175,6 +4488,33 @@
        "name": "Protection of Ptah",
        "icon_url": null,
        "description": null,
+       "by_stage": [
+        {
+         "from": 1,
+         "to": 7,
+         "description": "When this boss enters Ma'at Form, place 20 stacks of Might of Ptah on this boss. When the Divinity of this boss is full, instantly cast Invoke Isfet."
+        },
+        {
+         "from": 8,
+         "to": 14,
+         "description": "When this boss enters Ma'at Form, place 40 stacks of Might of Ptah on this boss. When the Divinity of this boss is full, instantly cast Invoke Isfet."
+        },
+        {
+         "from": 15,
+         "to": 19,
+         "description": "When this boss enters Ma'at Form, place 60 stacks of Might of Ptah on this boss. When the Divinity of this boss is full, instantly cast Invoke Isfet."
+        },
+        {
+         "from": 20,
+         "to": 24,
+         "description": "When this boss enters Ma'at Form, place 80 stacks of Might of Ptah on this boss. When the Divinity of this boss is full, instantly cast Invoke Isfet."
+        },
+        {
+         "from": 25,
+         "to": 30,
+         "description": "When this boss enters Ma'at Form, place 100 stacks of Might of Ptah on this boss. When the Divinity of this boss is full, instantly cast Invoke Isfet."
+        }
+       ],
        "cooldown": null,
        "divinity_cost": null,
        "damage": null
@@ -1225,6 +4565,33 @@
        "name": "Dereliction of Ma'at",
        "icon_url": null,
        "description": null,
+       "by_stage": [
+        {
+         "from": 1,
+         "to": 7,
+         "description": "Increase the damage inflicted by this boss by 50%. This boss does not generate Divinity in Isfet Form."
+        },
+        {
+         "from": 8,
+         "to": 14,
+         "description": "Increase the damage inflicted by this boss by 75%. This boss does not generate Divinity in Isfet Form."
+        },
+        {
+         "from": 15,
+         "to": 19,
+         "description": "Increase the damage inflicted by this boss by 100%. This boss does not generate Divinity in Isfet Form."
+        },
+        {
+         "from": 20,
+         "to": 24,
+         "description": "Increase the damage inflicted by this boss by 150%. This boss does not generate Divinity in Isfet Form."
+        },
+        {
+         "from": 25,
+         "to": 30,
+         "description": "Increase the damage inflicted by this boss by 200%. This boss does not generate Divinity in Isfet Form."
+        }
+       ],
        "cooldown": null,
        "divinity_cost": null,
        "damage": null
@@ -1234,6 +4601,28 @@
        "name": "Divination of Duat",
        "icon_url": null,
        "description": null,
+       "by_stage": [
+        {
+         "from": 1,
+         "to": 7,
+         "description": "Gain 5 Divinity for every 1% by which the Turn Meter of this boss is decreased.\n\nWhen this boss receives a Disable, instantly remove that Disable and gain 15 Divinity.\n\nWhen the Divinity of this boss is full, instantly cast Restoration of Ma'at."
+        },
+        {
+         "from": 8,
+         "to": 14,
+         "description": "Gain 4 Divinity for every 1% by which the Turn Meter of this boss is decreased.\n\nWhen this boss receives a Disable, instantly remove that Disable and gain 15 Divinity.\n\nWhen the Divinity of this boss is full, instantly cast Restoration of Ma'at."
+        },
+        {
+         "from": 15,
+         "to": 19,
+         "description": "Gain 3 Divinity for every 1% by which the Turn Meter of this boss is decreased.\n\nWhen this boss receives a Disable, instantly remove that Disable and gain 15 Divinity.\n\nWhen the Divinity of this boss is full, instantly cast Restoration of Ma'at."
+        },
+        {
+         "from": 20,
+         "to": 30,
+         "description": "Gain 2 Divinity for every 1% by which the Turn Meter of this boss is decreased.\n\nWhen this boss receives a Disable, instantly remove that Disable and gain 15 Divinity.\n\nWhen the Divinity of this boss is full, instantly cast Restoration of Ma'at."
+        }
+       ],
        "cooldown": null,
        "divinity_cost": null,
        "damage": null
@@ -1359,6 +4748,10 @@
   ],
   "affinity": null,
   "stage_count": 30,
+  "new_in_beta2": {
+   "boss": "new"
+  },
+  "changes": null,
   "youtube_id": null,
   "image_url": "/godforge/dungeons/key-art/forge-of-brokkr.webp",
   "boss": {
@@ -1374,7 +4767,8 @@
     "acc": 10,
     "res": 30,
     "critRate": 10,
-    "critDamage": 50
+    "critDamage": 50,
+    "fth": 175
    },
    "skills": [
     {
@@ -1409,6 +4803,23 @@
      "name": "Dwarven Restoration",
      "icon_url": null,
      "description": null,
+     "by_stage": [
+      {
+       "from": 1,
+       "to": 14,
+       "description": "Heal 3%HP this boss when taking incoming damage from a Debuff or from damage based on the MAX HP of this boss. Also heal 2%HP this boss when attacking an enemy while this boss has a Barrier."
+      },
+      {
+       "from": 15,
+       "to": 24,
+       "description": "Heal 3%HP this boss when taking incoming damage from a Debuff or from damage based on the MAX HP of this boss. Also heal 4%HP this boss when attacking an enemy while this boss has a Barrier."
+      },
+      {
+       "from": 25,
+       "to": 30,
+       "description": "Heal 3%HP this boss when taking incoming damage from a Debuff or from damage based on the MAX HP of this boss. Also heal 6%HP this boss when attacking an enemy while this boss has a Barrier."
+      }
+     ],
      "cooldown": null,
      "divinity_cost": null,
      "damage": null
@@ -1432,6 +4843,23 @@
        "name": "Ignite the Forge",
        "icon_url": null,
        "description": null,
+       "by_stage": [
+        {
+         "from": 1,
+         "to": 14,
+         "description": "Place [Sharpen III] on the Colossus of Asgard for 1 turn, then place 1 stack of Overburn on the Colossus of Asgard."
+        },
+        {
+         "from": 15,
+         "to": 24,
+         "description": "Place [Sharpen III] on the Colossus of Asgard for 1 turn, then place 2 stacks of Overburn on the Colossus of Asgard."
+        },
+        {
+         "from": 25,
+         "to": 30,
+         "description": "Place [Sharpen III] on the Colossus of Asgard for 1 turn, then place 3 stacks of Overburn on the Colossus of Asgard."
+        }
+       ],
        "cooldown": null,
        "divinity_cost": null,
        "damage": null
@@ -1464,6 +4892,23 @@
        "name": "Ignite the Forge",
        "icon_url": null,
        "description": null,
+       "by_stage": [
+        {
+         "from": 1,
+         "to": 14,
+         "description": "Place [ATK Up III] on the Colossus of Asgard for 1 turn, then place 1 stack of Overburn on the Colossus of Asgard."
+        },
+        {
+         "from": 15,
+         "to": 24,
+         "description": "Place [ATK Up III] on the Colossus of Asgard for 1 turn, then place 2 stacks of Overburn on the Colossus of Asgard."
+        },
+        {
+         "from": 25,
+         "to": 30,
+         "description": "Place [ATK Up III] on the Colossus of Asgard for 1 turn, then place 3 stacks of Overburn on the Colossus of Asgard."
+        }
+       ],
        "cooldown": null,
        "divinity_cost": null,
        "damage": null
@@ -1523,6 +4968,609 @@
   ],
   "affinity": null,
   "stage_count": 30,
+  "new_in_beta2": null,
+  "changes": {
+   "note": null,
+   "stage_count": {
+    "from": 15,
+    "to": 30
+   },
+   "characters": [
+    {
+     "name": "Gwrach y Rhibyn",
+     "stats": [
+      {
+       "label": "SPD",
+       "from": 100,
+       "to": 90
+      },
+      {
+       "label": "FTH",
+       "from": 90,
+       "to": 200
+      }
+     ],
+     "abilities": [
+      {
+       "name": "Hag's Reap",
+       "slot": "Basic",
+       "lines": [
+        {
+         "label": "Damage",
+         "from": "300% ATK",
+         "to": "400% ATK"
+        }
+       ]
+      },
+      {
+       "name": "Dread Mist",
+       "slot": "Core",
+       "lines": [
+        {
+         "label": "Cooldown",
+         "from": 4,
+         "to": 3,
+         "unit": "turns"
+        }
+       ]
+      },
+      {
+       "name": "Totemic Renewal",
+       "slot": "Passive",
+       "lines": [
+        {
+         "text": "Cursed Totems now revive at the end of the boss's turn (was the start)."
+        }
+       ]
+      },
+      {
+       "name": "Vengeance of the Exiled",
+       "slot": "Ultimate",
+       "lines": [
+        {
+         "label": "Divinity cost",
+         "from": 8000,
+         "to": 2650
+        }
+       ]
+      }
+     ],
+     "steps": [
+      {
+       "abilities": [
+        "Totemic Renewal"
+       ],
+       "from": [
+        5,
+        9,
+        14
+       ],
+       "to": [
+        8,
+        15,
+        20
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Cursed Totem",
+     "stats": [
+      {
+       "label": "SPD",
+       "from": 100,
+       "to": 95
+      }
+     ],
+     "abilities": [
+      {
+       "name": "Hag's Downfall",
+       "slot": "Passive",
+       "lines": [
+        {
+         "text": "Now immune to Lock Passives."
+        }
+       ]
+      }
+     ],
+     "steps": [
+      {
+       "abilities": [
+        "Sanctuary of the Hollow"
+       ],
+       "from": [
+        8,
+        12
+       ],
+       "to": [
+        8,
+        15
+       ]
+      },
+      {
+       "abilities": [
+        "Hag's Downfall"
+       ],
+       "from": [
+        5,
+        9
+       ],
+       "to": [
+        8,
+        15
+       ]
+      }
+     ]
+    }
+   ],
+   "stages": [
+    {
+     "stage": 1,
+     "beta1": {
+      "level": 10,
+      "stars": 1,
+      "energy": 6,
+      "hpBonusPct": 0,
+      "spd": 20,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 3,
+      "stars": 1,
+      "energy": 10,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 2,
+     "beta1": {
+      "level": 15,
+      "stars": 2,
+      "energy": 6,
+      "hpBonusPct": 0,
+      "spd": 20,
+      "fth": 0
+     },
+     "beta2": {
+      "level": 5,
+      "stars": 1,
+      "energy": 10,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 3,
+     "beta1": {
+      "level": 20,
+      "stars": 2,
+      "energy": 6,
+      "hpBonusPct": 0,
+      "spd": 20,
+      "fth": 20
+     },
+     "beta2": {
+      "level": 8,
+      "stars": 1,
+      "energy": 10,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 4,
+     "beta1": {
+      "level": 25,
+      "stars": 3,
+      "energy": 8,
+      "hpBonusPct": 0,
+      "spd": 20,
+      "fth": 20
+     },
+     "beta2": {
+      "level": 11,
+      "stars": 2,
+      "energy": 10,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 5,
+     "beta1": {
+      "level": 40,
+      "stars": 4,
+      "energy": 8,
+      "hpBonusPct": 0,
+      "spd": 40,
+      "fth": 50
+     },
+     "beta2": {
+      "level": 15,
+      "stars": 2,
+      "energy": 10,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 6,
+     "beta1": {
+      "level": 60,
+      "stars": 6,
+      "energy": 8,
+      "hpBonusPct": 0,
+      "spd": 40,
+      "fth": 50
+     },
+     "beta2": {
+      "level": 20,
+      "stars": 2,
+      "energy": 10,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 7,
+     "beta1": {
+      "level": 80,
+      "stars": 6,
+      "energy": 10,
+      "hpBonusPct": 0,
+      "spd": 50,
+      "fth": 60
+     },
+     "beta2": {
+      "level": 26,
+      "stars": 3,
+      "energy": 12,
+      "hpBonusPct": 0,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 8,
+     "beta1": {
+      "level": 100,
+      "stars": 6,
+      "energy": 10,
+      "hpBonusPct": 0,
+      "spd": 50,
+      "fth": 60
+     },
+     "beta2": {
+      "level": 33,
+      "stars": 4,
+      "energy": 12,
+      "hpBonusPct": 25,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 9,
+     "beta1": {
+      "level": 130,
+      "stars": 6,
+      "energy": 10,
+      "hpBonusPct": 0,
+      "spd": 60,
+      "fth": 90
+     },
+     "beta2": {
+      "level": 41,
+      "stars": 5,
+      "energy": 12,
+      "hpBonusPct": 25,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 10,
+     "beta1": {
+      "level": 150,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 0,
+      "spd": 60,
+      "fth": 90
+     },
+     "beta2": {
+      "level": 50,
+      "stars": 5,
+      "energy": 12,
+      "hpBonusPct": 25,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 11,
+     "beta1": {
+      "level": 180,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 0,
+      "spd": 80,
+      "fth": 100
+     },
+     "beta2": {
+      "level": 60,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 25,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 12,
+     "beta1": {
+      "level": 210,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 0,
+      "spd": 80,
+      "fth": 110
+     },
+     "beta2": {
+      "level": 72,
+      "stars": 6,
+      "energy": 12,
+      "hpBonusPct": 25,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 13,
+     "beta1": {
+      "level": 240,
+      "stars": 6,
+      "energy": 14,
+      "hpBonusPct": 0,
+      "spd": 100,
+      "fth": 120
+     },
+     "beta2": {
+      "level": 85,
+      "stars": 6,
+      "energy": 14,
+      "hpBonusPct": 25,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 14,
+     "beta1": {
+      "level": 270,
+      "stars": 6,
+      "energy": 14,
+      "hpBonusPct": 0,
+      "spd": 100,
+      "fth": 130
+     },
+     "beta2": {
+      "level": 100,
+      "stars": 6,
+      "energy": 14,
+      "hpBonusPct": 25,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 15,
+     "beta1": {
+      "level": 285,
+      "stars": 6,
+      "energy": 14,
+      "hpBonusPct": 0,
+      "spd": 120,
+      "fth": 150
+     },
+     "beta2": {
+      "level": 116,
+      "stars": 6,
+      "energy": 14,
+      "hpBonusPct": 50,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 16,
+     "beta1": null,
+     "beta2": {
+      "level": 133,
+      "stars": 6,
+      "energy": 14,
+      "hpBonusPct": 50,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 17,
+     "beta1": null,
+     "beta2": {
+      "level": 151,
+      "stars": 6,
+      "energy": 14,
+      "hpBonusPct": 50,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 18,
+     "beta1": null,
+     "beta2": {
+      "level": 169,
+      "stars": 6,
+      "energy": 14,
+      "hpBonusPct": 50,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 19,
+     "beta1": null,
+     "beta2": {
+      "level": 187,
+      "stars": 6,
+      "energy": 16,
+      "hpBonusPct": 50,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 20,
+     "beta1": null,
+     "beta2": {
+      "level": 204,
+      "stars": 6,
+      "energy": 16,
+      "hpBonusPct": 50,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 21,
+     "beta1": null,
+     "beta2": {
+      "level": 220,
+      "stars": 6,
+      "energy": 16,
+      "hpBonusPct": 50,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 22,
+     "beta1": null,
+     "beta2": {
+      "level": 235,
+      "stars": 6,
+      "energy": 16,
+      "hpBonusPct": 50,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 23,
+     "beta1": null,
+     "beta2": {
+      "level": 249,
+      "stars": 6,
+      "energy": 16,
+      "hpBonusPct": 50,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 24,
+     "beta1": null,
+     "beta2": {
+      "level": 261,
+      "stars": 6,
+      "energy": 16,
+      "hpBonusPct": 50,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 25,
+     "beta1": null,
+     "beta2": {
+      "level": 271,
+      "stars": 6,
+      "energy": 18,
+      "hpBonusPct": 75,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 26,
+     "beta1": null,
+     "beta2": {
+      "level": 279,
+      "stars": 6,
+      "energy": 18,
+      "hpBonusPct": 75,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 27,
+     "beta1": null,
+     "beta2": {
+      "level": 284,
+      "stars": 6,
+      "energy": 18,
+      "hpBonusPct": 75,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 28,
+     "beta1": null,
+     "beta2": {
+      "level": 285,
+      "stars": 6,
+      "energy": 18,
+      "hpBonusPct": 75,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 29,
+     "beta1": null,
+     "beta2": {
+      "level": 285,
+      "stars": 6,
+      "energy": 18,
+      "hpBonusPct": 75,
+      "spd": 0,
+      "fth": 0
+     }
+    },
+    {
+     "stage": 30,
+     "beta1": null,
+     "beta2": {
+      "level": 285,
+      "stars": 6,
+      "energy": 18,
+      "hpBonusPct": 75,
+      "spd": 0,
+      "fth": 0
+     }
+    }
+   ]
+  },
   "youtube_id": "VVZPVrlfykQ",
   "image_url": "/godforge/dungeons/key-art/hags-hollow.webp",
   "boss": {
@@ -1538,7 +5586,8 @@
     "acc": 10,
     "res": 30,
     "critRate": 10,
-    "critDamage": 50
+    "critDamage": 50,
+    "fth": 200
    },
    "skills": [
     {
@@ -1573,6 +5622,28 @@
      "name": "Totemic Renewal",
      "icon_url": "/godforge/dungeons/abilities/GwrachYRhibyn/ICON_GwrachYRhibyn_TotemicPassive.webp",
      "description": null,
+     "by_stage": [
+      {
+       "from": 1,
+       "to": 7,
+       "description": "At the end of Gwrach y Rhibyn's turn, revive all Cursed Totems. If no Cursed Totems are revived, increase the damage inflicted by the next attack of Gwrach y Rhibyn by 25%."
+      },
+      {
+       "from": 8,
+       "to": 14,
+       "description": "At the end of Gwrach y Rhibyn's turn, revive all Cursed Totems. If no Cursed Totems are revived, increase the damage inflicted by the next attack of Gwrach y Rhibyn by 50%."
+      },
+      {
+       "from": 15,
+       "to": 19,
+       "description": "At the end of Gwrach y Rhibyn's turn, revive all Cursed Totems. If no Cursed Totems are revived, increase the damage inflicted by the next attack of Gwrach y Rhibyn by 75%."
+      },
+      {
+       "from": 20,
+       "to": 30,
+       "description": "At the end of Gwrach y Rhibyn's turn, revive all Cursed Totems. If no Cursed Totems are revived, increase the damage inflicted by the next attack of Gwrach y Rhibyn by 100%."
+      }
+     ],
      "cooldown": null,
      "divinity_cost": null,
      "damage": null
@@ -1596,6 +5667,23 @@
        "name": "Sanctuary of the Hollow",
        "icon_url": "/godforge/dungeons/abilities/CursedTotem/ICON_CursedTotem_Basic.webp",
        "description": null,
+       "by_stage": [
+        {
+         "from": 1,
+         "to": 7,
+         "description": "Heal all allies for 3% of each ally's MAX HP, then place [SPD Up III] on the Cursed Totem for 1 turn."
+        },
+        {
+         "from": 8,
+         "to": 14,
+         "description": "Heal all allies for 6% of each ally's MAX HP, then place [SPD Up III] on the Cursed Totem for 1 turn."
+        },
+        {
+         "from": 15,
+         "to": 30,
+         "description": "Heal all allies for 9% of each ally's MAX HP, then place [SPD Up III] on the Cursed Totem for 1 turn."
+        }
+       ],
        "cooldown": null,
        "divinity_cost": null,
        "damage": null
@@ -1605,6 +5693,23 @@
        "name": "Hag's Downfall",
        "icon_url": "/godforge/dungeons/abilities/CursedTotem/ICON_CursedTotem_DownfallPassive.webp",
        "description": null,
+       "by_stage": [
+        {
+         "from": 1,
+         "to": 7,
+         "description": "When the Cursed Totem is defeated, inflict damage to Gwrach y Rhibyn equal to 10% of the MAX HP of Gwrach y Rhibyn."
+        },
+        {
+         "from": 8,
+         "to": 14,
+         "description": "When the Cursed Totem is defeated, inflict damage to Gwrach y Rhibyn equal to 8% of the MAX HP of Gwrach y Rhibyn."
+        },
+        {
+         "from": 15,
+         "to": 30,
+         "description": "When the Cursed Totem is defeated, inflict damage to Gwrach y Rhibyn equal to 6% of the MAX HP of Gwrach y Rhibyn."
+        }
+       ],
        "cooldown": null,
        "divinity_cost": null,
        "damage": null

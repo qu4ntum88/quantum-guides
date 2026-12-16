@@ -183,6 +183,32 @@
     ]
   },
   {
+    "id": "honkin_huge_hammer",
+    "name": "Honkin' Huge Hammer",
+    "image": "./legacy_images/Icon_sw_HonkinHugeHammer.png",
+    "rank": "Mythic +",
+    "unique": true,
+    "tier": "C",
+    "role": "Guardian | Warrior",
+    "gearEffects": [
+      "ATK",
+      "ATK%",
+      "Crit Rate"
+    ],
+    "legacySkills": [
+      {
+        "name": "Wake-Up Call",
+        "description": "When Harley Quinn is hit by an enemy basic attack, she gains 1 stack of [Frenzy] for 5s. [Frenzy]: Increases Attack by [1/1.8/2.8/4%] and Physical Defense by [2/3.6/5.6/8%], stacking up to 15 time(s).",
+        "image": "./legacy_images_skills/icon_hero_skill_HarleyQuinn_main_exclusive.png"
+      },
+      {
+        "name": "Whack-A-Loser",
+        "description": "At the start of battle, the wearer gains [20/35/50] Energy. Upon defeating an enemy, the wearer restores [8/16/24%] of their Max HP.",
+        "image": "./legacy_images_skills/icon_hero_skill_HarleyQuinn_general_skills.png"
+      }
+    ]
+  },
+  {
     "id": "dual_katanas",
     "name": "Dual Katanas",
     "image": "./legacy_images/Icon_sw_DualKatanas.png",
@@ -210,6 +236,21 @@
     ]
   },
   {
+    "id": "oracle_drone",
+    "name": "Oracle Drone",
+    "image": "./legacy_images/Oracle_Drone.png",
+    "rank": "Mythic +",
+    "unique": true,
+    "tier": "C",
+    "role": "Supporter | Intimidator",
+    "gearEffects": [
+      "HP",
+      "ATK%",
+      "HP%"
+    ],
+    "previousTier": "A+"
+  },
+  {
     "id": "supermans_cape",
     "name": "Superman's Cape",
     "image": "./legacy_images/Icon_sw_39.png",
@@ -232,32 +273,6 @@
         "name": "It Means Hope",
         "description": "At the start of battle, increases the wearer's Physical and Spiritual DEF by [1%/2%/4%] per second, stacking up to [30%/60%/120%].",
         "image": "./legacy_images_skills/icon_hero_skill_Superman_main_general.png"
-      }
-    ]
-  },
-  {
-    "id": "wand_of_the_magi",
-    "name": "Wand of the Magi",
-    "image": "./legacy_images/Icon_sw_38.png",
-    "rank": "Mythic +",
-    "unique": true,
-    "tier": "C",
-    "role": "Supporter | Intimidator",
-    "gearEffects": [
-      "ATK",
-      "ATK%",
-      "Spiritual AMP"
-    ],
-    "legacySkills": [
-      {
-        "name": "Tcetorp",
-        "description": "Increases Zatanna's Spiritual PEN by [20/35/55/80%]. At the start of battle, she applies [Escape Trick] to all allies. [Escape Trick]: When inflicted with a control effect, there is a fixed [30/50/70/100%] chance to immediately remove it. Can only be triggered once per battle.",
-        "image": "./legacy_images_skills/icon_hero_skill_ZatannaZatara_main_exclusive.png"
-      },
-      {
-        "name": "Big Finish",
-        "description": "Increases the wearer's Physical DEF by [10/30/50%]. After each basic attack, the wearer gains [2/3.5/6%] ATK Up, stacking up to [20/35/60%].",
-        "image": "./legacy_images_skills/icon_hero_skill_ZatannaZatara_general.png"
       }
     ]
   },
@@ -367,46 +382,6 @@
     ]
   },
   {
-    "id": "honkin_huge_hammer",
-    "name": "Honkin' Huge Hammer",
-    "image": "./legacy_images/Icon_sw_HonkinHugeHammer.png",
-    "rank": "Mythic +",
-    "unique": true,
-    "tier": "C",
-    "role": "Guardian | Warrior",
-    "gearEffects": [
-      "ATK",
-      "ATK%",
-      "Crit Rate"
-    ],
-    "legacySkills": [
-      {
-        "name": "Wake-Up Call",
-        "description": "When Harley Quinn is hit by an enemy basic attack, she gains 1 stack of [Frenzy] for 5s. [Frenzy]: Increases Attack by [1/1.8/2.8/4%] and Physical Defense by [2/3.6/5.6/8%], stacking up to 15 time(s).",
-        "image": "./legacy_images_skills/icon_hero_skill_HarleyQuinn_main_exclusive.png"
-      },
-      {
-        "name": "Whack-A-Loser",
-        "description": "At the start of battle, the wearer gains [20/35/50] Energy. Upon defeating an enemy, the wearer restores [8/16/24%] of their Max HP.",
-        "image": "./legacy_images_skills/icon_hero_skill_HarleyQuinn_general_skills.png"
-      }
-    ]
-  },
-  {
-    "id": "oracle_drone",
-    "name": "Oracle Drone",
-    "image": "./legacy_images/Oracle_Drone.png",
-    "rank": "Mythic +",
-    "unique": true,
-    "tier": "A+",
-    "role": "Supporter | Intimidator",
-    "gearEffects": [
-      "HP",
-      "ATK%",
-      "HP%"
-    ]
-  },
-  {
     "id": "solar_recovery_suit",
     "name": "Solar Recovery Suit",
     "image": "./legacy_images/SolarRecoverySuit.png",
@@ -432,6 +407,33 @@
         "image": "./legacy_images_skills/icon_hero_skill_Superman_general_02.png"
       }
     ]
+  },
+  {
+    "id": "kuru_pendant",
+    "name": "Kuru Pendant",
+    "image": "./legacy_images/Icon_sw_45.png",
+    "rank": "Mythic +",
+    "unique": true,
+    "tier": "B",
+    "role": "Guardian | Warrior",
+    "gearEffects": [
+      "HP",
+      "HP%",
+      "Spiritual AMP"
+    ],
+    "legacySkills": [
+      {
+        "name": "H'ronmeer's Vengeance",
+        "description": "After Martian Manhunter casts a skill, he immediately restores [8/12/16/20%] of his Max HP. Can trigger once every 5s. While Martian Manhunter has [Mind Ward], if he's hit by an enemy basic attack, the cooldown of his skills is reduced by 2s. Can trigger once every 1s.",
+        "image": "./legacy_images_skills/icon_hero_skill_MartianManhunter_main_exclusive.png"
+      },
+      {
+        "name": "Piercing Gaze",
+        "description": "After an ally casts a skill or their Ultimate, the wearer's Attack and Spiritual Defense are permanently increased by [10/25/45%], stacking up to 4 time(s).",
+        "image": "./legacy_images_skills/icon_hero_skill_MartianManhunter_general.png"
+      }
+    ],
+    "previousTier": "A"
   },
   {
     "id": "fear_reaper",
@@ -483,32 +485,6 @@
         "name": "Delirium Strike",
         "description": "Increases the wearer's Crit Rate by [10/20/30%]. Upon casting the Ultimate, Crit Damage is increased by [5/10/15%] for 35s, stacking up to 4 time(s).",
         "image": "./legacy_images_skills/icon_hero_skill_NurseHarley_general_skills.png"
-      }
-    ]
-  },
-  {
-    "id": "mistress",
-    "name": "Mistress",
-    "image": "./legacy_images/Icon_sw_57_Mistress.png",
-    "rank": "Mythic +",
-    "unique": true,
-    "tier": "B",
-    "role": "Guardian | Warrior",
-    "gearEffects": [
-      "ATK",
-      "ATK%",
-      "HP%"
-    ],
-    "legacySkills": [
-      {
-        "name": "Amazon Clash",
-        "description": "Increases Artemis's damage dealt during duels by [40/70/100/150%]. If she defeats her target in a duel, all [Amazons] allies' damage dealt is increased by [20/35/50/75%] for 15s.",
-        "image": "./legacy_images_skills/icon_hero_skill_artemis_main_exclusive.png"
-      },
-      {
-        "name": "Warborn Essence",
-        "description": "Increases the wearer's Physical Defense by [30/60/100%]. Upon casting a skill or the Ultimate, the wearer's Crit Rate is increased by [5/10/15%], stacking up to 3 time(s).",
-        "image": "./legacy_images_skills/icon_hero_skill_artemis_general_skills.png"
       }
     ]
   },
@@ -748,20 +724,6 @@
     ]
   },
   {
-    "id": "speedster_suit",
-    "name": "Speedster Suit",
-    "image": "./legacy_images/Speedster_Suit.png",
-    "rank": "Mythic +",
-    "unique": true,
-    "tier": "A+",
-    "role": "Supporter | Intimidator",
-    "gearEffects": [
-      "HP",
-      "ATK%",
-      "HP%"
-    ]
-  },
-  {
     "id": "knight_moonblade",
     "name": "Knight Moonblade",
     "image": "./legacy_images/Icon_sw_70.png",
@@ -790,26 +752,6 @@
         "name": "Toy Soldier",
         "description": "Increases the wearer's HP by [5/10/15/20/25/30%] and ATK of nearby allies by [5/7.5/10/12.5/15/17.5%].",
         "image": "./legacy_images_skills/icon_hero_skill_Robot_Duplicate_general.png"
-      }
-    ]
-  },
-  {
-    "name": "Purple Ray Radiation",
-    "id": "purple_ray_radiation",
-    "image": "./legacy_images/Icon_sw_PurpleRayRadiation.png",
-    "rank": "Mythic",
-    "unique": false,
-    "role": "Supporter | Intimidator",
-    "gearEffects": [
-      "HP",
-      "HP%",
-      "Energy Gain Bonus"
-    ],
-    "legacySkills": [
-      {
-        "name": "Panacea",
-        "description": "Increases the wearer's healing effect by [6/10/14/18/22/26%]. The effect is increased by an additional [9/15/21/27/33/39%] on targets with less than 50% HP.",
-        "image": "./legacy_images_skills/icon_hero_skill_Purple_ray_radiation_general.png"
       }
     ]
   },
@@ -1161,18 +1103,19 @@
     ]
   },
   {
-    "id": "batman_s_tactical_suit",
-    "name": "Batman's Tactical Suit",
-    "image": "./legacy_images/Batmans_Tactical_Suit.png",
+    "id": "speedster_suit",
+    "name": "Speedster Suit",
+    "image": "./legacy_images/Speedster_Suit.png",
     "rank": "Mythic +",
     "unique": true,
-    "tier": "B",
-    "role": "Guardian | Warrior",
+    "tier": "A",
+    "role": "Supporter | Intimidator",
     "gearEffects": [
-      "ATK",
+      "HP",
       "ATK%",
       "HP%"
-    ]
+    ],
+    "previousTier": "A+"
   },
   {
     "name": "Fangs of the Demon",
@@ -1223,32 +1166,6 @@
         "name": "Protection of El",
         "description": "Increases ATK by [10/20/30%]. After casting the Ultimate, gains a shield equal to [10/20/35%] of Max HP for 10s.",
         "image": "./legacy_images_skills/icon_hero_skill_supergirl_general_skills.png"
-      }
-    ]
-  },
-  {
-    "id": "kuru_pendant",
-    "name": "Kuru Pendant",
-    "image": "./legacy_images/Icon_sw_45.png",
-    "rank": "Mythic +",
-    "unique": true,
-    "tier": "A",
-    "role": "Guardian | Warrior",
-    "gearEffects": [
-      "HP",
-      "HP%",
-      "Spiritual AMP"
-    ],
-    "legacySkills": [
-      {
-        "name": "H'ronmeer's Vengeance",
-        "description": "After Martian Manhunter casts a skill, he immediately restores [8/12/16/20%] of his Max HP. Can trigger once every 5s. While Martian Manhunter has [Mind Ward], if he's hit by an enemy basic attack, the cooldown of his skills is reduced by 2s. Can trigger once every 1s.",
-        "image": "./legacy_images_skills/icon_hero_skill_MartianManhunter_main_exclusive.png"
-      },
-      {
-        "name": "Piercing Gaze",
-        "description": "After an ally casts a skill or their Ultimate, the wearer's Attack and Spiritual Defense are permanently increased by [10/25/45%], stacking up to 4 time(s).",
-        "image": "./legacy_images_skills/icon_hero_skill_MartianManhunter_general.png"
       }
     ]
   },
@@ -1463,6 +1380,27 @@
     ]
   },
   {
+    "name": "Purple Ray Radiation",
+    "id": "purple_ray_radiation",
+    "image": "./legacy_images/Icon_sw_PurpleRayRadiation.png",
+    "rank": "Mythic",
+    "unique": false,
+    "role": "Supporter | Intimidator",
+    "gearEffects": [
+      "HP",
+      "HP%",
+      "Energy Gain Bonus"
+    ],
+    "legacySkills": [
+      {
+        "name": "Panacea",
+        "description": "Increases the wearer's healing effect by [6/10/14/18/22/26%]. The effect is increased by an additional [9/15/21/27/33/39%] on targets with less than 50% HP.",
+        "image": "./legacy_images_skills/icon_hero_skill_Purple_ray_radiation_general.png"
+      }
+    ],
+    "tier": "D"
+  },
+  {
     "id": "silver_age_blazer",
     "name": "Silver Age Blazer",
     "image": "./legacy_images/Icon_sw_75.png",
@@ -1482,6 +1420,74 @@
       {
         "name": "No Letup",
         "description": "Increases the wearer's Physical Resistance by [15/30/50%]. Whenever the wearer casts a skill or the Ultimate, their Effect Accuracy is increased by [15/30/50%] for 10s."
+      }
+    ],
+    "tier": "A+"
+  },
+  {
+    "id": "batman_s_tactical_suit",
+    "name": "Batman's Tactical Suit",
+    "image": "./legacy_images/Batmans_Tactical_Suit.png",
+    "rank": "Mythic +",
+    "unique": true,
+    "tier": "C",
+    "role": "Guardian | Warrior",
+    "gearEffects": [
+      "ATK",
+      "ATK%",
+      "HP%"
+    ],
+    "previousTier": "B"
+  },
+  {
+    "id": "wand_of_the_magi",
+    "name": "Wand of the Magi",
+    "image": "./legacy_images/Icon_sw_38.png",
+    "rank": "Mythic +",
+    "unique": true,
+    "tier": "C",
+    "role": "Supporter | Intimidator",
+    "gearEffects": [
+      "ATK",
+      "ATK%",
+      "Spiritual AMP"
+    ],
+    "legacySkills": [
+      {
+        "name": "Tcetorp",
+        "description": "Increases Zatanna's Spiritual PEN by [20/35/55/80%]. At the start of battle, she applies [Escape Trick] to all allies. [Escape Trick]: When inflicted with a control effect, there is a fixed [30/50/70/100%] chance to immediately remove it. Can only be triggered once per battle.",
+        "image": "./legacy_images_skills/icon_hero_skill_ZatannaZatara_main_exclusive.png"
+      },
+      {
+        "name": "Big Finish",
+        "description": "Increases the wearer's Physical DEF by [10/30/50%]. After each basic attack, the wearer gains [2/3.5/6%] ATK Up, stacking up to [20/35/60%].",
+        "image": "./legacy_images_skills/icon_hero_skill_ZatannaZatara_general.png"
+      }
+    ]
+  },
+  {
+    "id": "mistress",
+    "name": "Mistress",
+    "image": "./legacy_images/Icon_sw_57_Mistress.png",
+    "rank": "Mythic +",
+    "unique": true,
+    "tier": "B",
+    "role": "Guardian | Warrior",
+    "gearEffects": [
+      "ATK",
+      "ATK%",
+      "HP%"
+    ],
+    "legacySkills": [
+      {
+        "name": "Amazon Clash",
+        "description": "Increases Artemis's damage dealt during duels by [40/70/100/150%]. If she defeats her target in a duel, all [Amazons] allies' damage dealt is increased by [20/35/50/75%] for 15s.",
+        "image": "./legacy_images_skills/icon_hero_skill_artemis_main_exclusive.png"
+      },
+      {
+        "name": "Warborn Essence",
+        "description": "Increases the wearer's Physical Defense by [30/60/100%]. Upon casting a skill or the Ultimate, the wearer's Crit Rate is increased by [5/10/15%], stacking up to 3 time(s).",
+        "image": "./legacy_images_skills/icon_hero_skill_artemis_general_skills.png"
       }
     ]
   }

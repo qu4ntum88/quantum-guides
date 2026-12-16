@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { newBadgeText, type NewInBeta2 } from './DungeonChanges'
 
 // The in-game Dungeons screen on the site: the same tabs and a boss card per dungeon
 // (category label, boss art, headline rewards, name plate).
@@ -13,6 +14,7 @@ export type DungeonCard = {
   affinity: string | null
   stageCount: number
   imageUrl: string | null
+  newInBeta2: NewInBeta2 | null
   rewards: { name: string; icon_url: string }[]
 }
 
@@ -47,6 +49,7 @@ export default function DungeonBrowser({ dungeons }: { dungeons: DungeonCard[] }
           <a key={d.slug} href={`/games/godforge/dungeons/${d.slug}`} className="gfd-card">
             {d.imageUrl && <img className="gfd-card-art" src={d.imageUrl} alt="" loading="lazy" />}
             <span className="gfd-card-cat">{CARD_LABEL[d.category]}</span>
+            {d.newInBeta2 && <span className="gfd-new">{newBadgeText(d.newInBeta2)}</span>}
             {d.affinity && (
               <img
                 className="gfd-card-aff"

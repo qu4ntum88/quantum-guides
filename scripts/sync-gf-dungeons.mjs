@@ -7,6 +7,9 @@
 //   src/gf/data/dungeon-stages.json    stages, waves, energy cost, rewards with drop chances
 //   public/godforge/dungeons/…         key art, ability icons, enemy portraits, reward icons (WebP)
 //
+// Beta 1 → Beta 2 changes and the "new in Beta 2" flags come from the same export (beta-changes.json, built by
+// _pipeline\godforge\build-dungeon-changes.mjs, which compares two builds of our own game files).
+//
 // Never touched: src/gf/data/dungeon-notes.json (Quantum's: per-dungeon youtube_id) and
 // dungeon-recommendations.json (the admin's Dungeon Recs tab).
 //
@@ -70,19 +73,31 @@ const charOf = (id) => {
 }
 
 // ── Kits ───────────────────────────────────────────────────────────────────────
-const skillOf = (a) => ({
+// Some passives change with the enemy's own level and the game has one text per step. Players pick a
+// stage, not a level, so each step becomes the stages it covers (steps no stage reaches are dropped).
+const levelTexts = (a, id, d) => {
+  const steps = a.levelDescriptions ?? []
+  if (!steps.length) return null
+  const levels = d.stages.map((s) => ({ stage: s.stage, level: s.waves.flatMap((w) => w.slots).find((x) => x.character === id)?.level })).filter((s) => s.level != null)
+  return steps.map((st, i) => {
+    const on = levels.filter((s) => s.level >= st.from && s.level < (steps[i + 1]?.from ?? Infinity)).map((s) => s.stage)
+    return on.length ? { from: on[0], to: on[on.length - 1], description: gameText(st.description, a.damageParts) } : null
+  }).filter(Boolean)
+}
+const skillOf = (a, id, d) => ({
   type: a.slot,
   name: a.name ?? null,
   icon_url: artUrl(a.icon, 128),
   description: gameText(a.description, a.damageParts),
+  ...(a.levelDescriptions?.length && { by_stage: levelTexts(a, id, d) }),
   cooldown: a.cooldown,
   divinity_cost: a.divinityCost,
   damage: a.damage,
 })
-const kitOf = (id) => {
+const kitOf = (id, d) => {
   const phases = ex.kits[id]?.phases ?? []
-  if (phases.length > 1) return { phases: phases.map((p) => ({ label: p.label, skills: p.abilities.map(skillOf) })) }
-  return { skills: (phases[0]?.abilities ?? []).map(skillOf) }
+  if (phases.length > 1) return { phases: phases.map((p) => ({ label: p.label, skills: p.abilities.map((a) => skillOf(a, id, d)) })) }
+  return { skills: (phases[0]?.abilities ?? []).map((a) => skillOf(a, id, d)) }
 }
 
 // ── Rewards ────────────────────────────────────────────────────────────────────
@@ -114,6 +129,28 @@ const dropOf = (r) => {
   return { type, ...(r.amount != null && { amount: r.amount }), chance_pct: r.chancePct }
 }
 
+// ── Beta 1 → Beta 2 ────────────────────────────────────────────────────────────
+// beta-changes.json (_pipeline\godforge\build-dungeon-changes.mjs): which dungeons and bosses are new in
+// Beta 2 and what changed on the returning ones. The levels where passives step up become stage numbers.
+const betaFile = path.join(EXPORT, 'beta-changes.json')
+const beta = fs.existsSync(betaFile) ? read(betaFile).dungeons : {}
+const changesOf = (slug) => {
+  const c = beta[slug]
+  if (!c || c.isNew) return null
+  const firstStage = (levels, side) => levels.map((l) => c.stages.find((s) => s[side] && s[side].level >= l)?.stage ?? null)
+  return {
+    note: c.note,
+    stage_count: c.stageCount,
+    characters: c.characters.map((x) => ({
+      name: x.name,
+      stats: x.stats,
+      abilities: x.abilities.map(({ name, slot, lines }) => ({ name, slot, lines })),
+      steps: x.levelSteps.map((s) => ({ abilities: s.abilities, from: firstStage(s.from, 'beta1'), to: firstStage(s.to, 'beta2') })),
+    })).filter((x) => x.stats.length || x.abilities.length || x.steps.length),
+    stages: c.stages,
+  }
+}
+
 // ── Build ──────────────────────────────────────────────────────────────────────
 const skipped = []
 const list = ex.dungeons
@@ -138,6 +175,9 @@ for (const d of list) {
     strategies: (d.strategies ?? []).map((t) => ({ name: t.name, description: realText(gameText(t.description), t.name), icon_url: artUrl(t.icon, 64) })),
     affinity: d.affinity,
     stage_count: d.stages.length,
+    // Beta 2: a dungeon that wasn't playable in Beta 1; its boss is 'new' or 'returning' (from the Alpha)
+    new_in_beta2: beta[d.slug]?.isNew ? { boss: beta[d.slug].boss } : null,
+    changes: changesOf(d.slug),
     youtube_id: notes[d.slug]?.youtube_id ?? null,
     image_url: artUrl(d.keyArt, 1600),
     boss: {
@@ -146,8 +186,8 @@ for (const d of list) {
       portrait_url: boss?.portrait_url ?? null,
       story: realText(gameText(ex.characters[d.boss]?.story)),
       stats: ex.characters[d.boss]?.stats ?? null,
-      ...(held ? { skills: [] } : kitOf(d.boss)),
-      minions: held ? [] : d.minions.map((m) => ({ name: charOf(m).name, ...kitOf(m) }))
+      ...(held ? { skills: [] } : kitOf(d.boss, d)),
+      minions: held ? [] : d.minions.map((m) => ({ name: charOf(m).name, ...kitOf(m, d) }))
         .map((m) => ({ name: m.name, skills: m.skills ?? m.phases?.flatMap((p) => p.skills) ?? [] })),
     },
   })
@@ -191,6 +231,8 @@ for (const k of Object.keys(stagesOut)) stagesOut[k].reward_icons = rewardIcons
 
 const kitCount = dungeons.filter((d) => (d.boss.skills?.length || d.boss.phases?.length)).length
 console.log(`${dungeons.length} dungeons (${kitCount} with a boss kit), ${Object.values(stagesOut).reduce((s, x) => s + x.stages.length, 0)} stages, ${art.size} images`)
+const textless = dungeons.flatMap((d) => [...(d.boss.skills ?? []), ...(d.boss.phases ?? []).flatMap((p) => p.skills), ...d.boss.minions.flatMap((m) => m.skills)].filter((s) => !s.description && !s.by_stage?.length).map((s) => `${d.name}: ${s.name}`))
+if (textless.length) console.log(`No game text: ${textless.join(', ')}`)
 if (skipped.length) console.log(`Skipped (not in ORDER, add once released): ${skipped.join(', ')}`)
 console.log(`Export built from: ${ex.builtFrom}`)
 

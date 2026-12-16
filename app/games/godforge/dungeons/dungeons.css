@@ -81,3 +81,38 @@
   .gfd-card-rewards img { width: 28px; height: 28px; }
   .gfd-feature { grid-template-columns: 1fr; padding: 1.2rem; }
 }
+
+/* ── New in Beta 2 badge ────────────────────────────────────────────────── */
+.gfd-new {
+  display: inline-block; padding: 0.22rem 0.6rem; border-radius: 3px; font-family: Unbounded, sans-serif; font-size: 0.58rem; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase; color: #1a1408; background: linear-gradient(#f3d77a, #c9a23e);
+}
+.gfd-card .gfd-new { position: relative; z-index: 2; align-self: center; margin-top: 0.4rem; }
+.gfd-new-note { margin: 0.75rem 0 0; color: #c7bea6; font-size: 0.88rem; }
+
+/* ── Passives that change by stage ──────────────────────────────────────── */
+.gfd-steps { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.15rem 0 0.5rem; }
+.gfd-steps button {
+  padding: 0.2rem 0.6rem; border-radius: 4px; cursor: pointer; font-size: 0.74rem; font-weight: 600;
+  color: #b8b0c4; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.gfd-steps button[aria-pressed='true'] { color: #fff; background: rgba(168, 85, 247, 0.25); border-color: #c084fc; }
+
+/* ── Beta 2 changes tab ─────────────────────────────────────────────────── */
+.gfd-chg-intro { margin: 0 0 1rem; color: #bbb; font-size: 0.9rem; line-height: 1.6; }
+.gfd-chg s { color: #9a7f7f; text-decoration-color: #c25b5b; font-weight: 500; }
+.gfd-chg b { color: #7ee2a0; }
+.gfd-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.gfd-chg-card { margin-bottom: 1.1rem; padding: 1rem 1.15rem; border-radius: 10px; background: #131210; border: 1px solid rgba(255, 255, 255, 0.08); }
+.gfd-chg-card h2 { margin: 0 0 0.75rem; font-size: 1.05rem; color: #fff; }
+.gfd-chg-card .gfd-stats { grid-template-columns: repeat(auto-fill, minmax(125px, 1fr)); margin-bottom: 0.85rem; }
+.gfd-chg-card .gfd-stats:last-child { margin-bottom: 0; }
+.gfd-chg-list, .gfd-chg-list ul { list-style: none; margin: 0; padding: 0; }
+.gfd-chg-list { display: grid; gap: 0.6rem; color: #b9b4a8; font-size: 0.88rem; line-height: 1.55; }
+.gfd-chg-list strong { color: #f0ead8; }
+.gfd-chg-list small { color: #888; font-size: 0.72rem; margin-left: 0.25rem; }
+.gfd-chg-scroll { overflow-x: auto; margin-top: 1rem; }
+.gfd-chg-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; color: #b9b4a8; }
+.gfd-chg-table th, .gfd-chg-table td { padding: 0.4rem 0.6rem; text-align: left; white-space: nowrap; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+.gfd-chg-table thead th { color: #888; font-size: 0.72rem; }
+.gfd-chg-table tbody th { color: #fff; }
