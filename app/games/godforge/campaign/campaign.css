@@ -6,8 +6,8 @@
 .gca :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .gca-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .gca small { color: #b9b9b9; }
-.gca-title { font-family: var(--font-world, serif); font-size: 1.7rem; font-weight: 600; color: #fff; margin: 0 0 1rem; }
-.gca-title--realm { font-size: 2rem; margin: 0; }
+.gca-title { font-family: Unbounded, sans-serif; font-size: 1.35rem; font-weight: 600; color: #fff; margin: 0 0 1rem; }
+.gca-title--realm { font-size: 1.6rem; margin: 0; }
 
 /* ── The book ── */
 .gca-book { display: grid; grid-template-columns: 1fr 1fr; background: #3a3a3a; border: 1px solid #555; box-shadow: 0 0 0 6px #2a2a2a, 0 0 0 7px #4a4a4a, 0 18px 50px rgba(0, 0, 0, 0.6); }
@@ -20,7 +20,7 @@
 .gca-realm:hover .gca-realm-art, .gca-realm[aria-pressed='true'] .gca-realm-art { opacity: 0.95; }
 .gca-realm[aria-pressed='true'] { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
 .gca-realm-text { position: relative; text-shadow: 0 1px 4px #000; }
-.gca-realm-text strong { display: block; font-family: var(--font-world, serif); font-size: 1.2rem; font-weight: 600; color: #fff; }
+.gca-realm-text strong { display: block; font-family: Unbounded, sans-serif; font-size: 1rem; font-weight: 600; color: #fff; }
 .gca-realm-text small { font-size: 0.78rem; color: #d6d6d6; }
 .gca-seal { position: relative; flex: none; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: #111; border: 3px solid #8a8a8a; }
 .gca-seal img { width: 100%; height: 100%; object-fit: contain; }
@@ -34,7 +34,7 @@
 .gca-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
 .gca-tile { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; padding: 0.7rem 0.8rem; min-height: 96px; text-align: left; cursor: pointer; background: #333; border: 1px solid #a0a0a0; }
 .gca-tile:hover { background: #454545; border-color: var(--gold); }
-.gca-tile strong { display: block; font-family: var(--font-world, serif); font-size: 1.05rem; font-weight: 600; color: #fff; }
+.gca-tile strong { display: block; font-family: Unbounded, sans-serif; font-size: 0.88rem; font-weight: 600; color: #fff; }
 .gca-tile small { font-size: 0.78rem; }
 .gca-tile img { width: 62px; height: 62px; object-fit: contain; flex: none; }
 .gca-ranks { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; border: 1px solid var(--line); background: #2d2d2d; }
@@ -54,7 +54,7 @@
 .gca-find input { width: 100%; padding: 0.5rem 0.75rem; background: #121212; border: 1px solid #5c5c5c; border-radius: 4px; }
 .gca-find input::placeholder { color: #9a9a9a; }
 .gca-bar-flag { width: 34px; height: 34px; object-fit: contain; }
-.gca-pick select { padding: 0.45rem 0.6rem; font-family: var(--font-world, serif); font-size: 1.1rem; background: #1c1c1c; border: 1px solid #5c5c5c; border-radius: 4px; }
+.gca-pick select { padding: 0.45rem 0.6rem; font-family: Unbounded, sans-serif; font-size: 0.95rem; background: #1c1c1c; border: 1px solid #5c5c5c; border-radius: 4px; }
 .gca .gca-btn { display: inline-block; padding: 0.5rem 0.85rem; font-size: 0.85rem; font-weight: 600; text-decoration: none; cursor: pointer; color: #fff; background: #444; border: 1px solid #8a8a8a; border-radius: 4px; }
 .gca .gca-btn:hover { border-color: var(--gold); background: #555; }
 .gca-tabs { display: flex; flex-wrap: wrap; gap: 0.35rem; }
@@ -81,7 +81,7 @@
 /* ── Hover card ── */
 .gca-tip { position: absolute; z-index: 5; width: 300px; translate: -50% -100%; padding: 0.75rem 0.85rem; font-size: 0.82rem; line-height: 1.45; pointer-events: none; background: #1b1b1bf5; border: 1px solid var(--gold); box-shadow: 0 10px 30px #000c; }
 .gca-tip.is-below { translate: -50% 0; }
-.gca-tip > strong { display: block; font-family: var(--font-world, serif); font-size: 1.1rem; color: #fff; }
+.gca-tip > strong { display: block; font-family: Unbounded, sans-serif; font-size: 0.95rem; color: #fff; }
 .gca-tip p, .gca-tip ul, .gca-tip ol { margin: 0.4rem 0 0; padding: 0; list-style: none; }
 .gca-starlist li { display: grid; grid-template-columns: 2.7rem 1fr; gap: 0.35rem; padding: 0.12rem 0; }
 .gca-stars { color: var(--gold); letter-spacing: -0.05em; margin-right: 0.35rem; }
@@ -95,14 +95,13 @@
 .gca-face b { position: absolute; right: 0; bottom: 0; padding: 0 0.2rem; font-size: 0.66rem; color: #fff; background: #000c; }
 
 /* ── Detail panel ── */
-.gca-panel { position: absolute; z-index: 6; top: 0; right: 0; bottom: 0; width: min(400px, 100%); padding: 0 1.1rem 1.4rem; overflow-y: auto; overscroll-behavior: contain; font-size: 0.88rem; line-height: 1.5; background: #222; border-left: 2px solid var(--gold); scrollbar-color: #777 #222; animation: gca-in 0.2s ease-out; }
+.gca-panel { position: absolute; z-index: 6; top: 0; right: 0; bottom: 0; width: min(400px, 100%); padding: 0 1.1rem 1.4rem; overflow-y: auto; overscroll-behavior: contain; font-size: 0.88rem; line-height: 1.5; background: #222; border-left: 2px solid var(--gold); scrollbar-color: #777 #222; }
 .gca .gca-panel:focus { outline: none; }
-@keyframes gca-in { from { opacity: 0; } }
 .gca-panel header { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 0.75rem; margin: 0 -1.1rem 0.75rem; padding: 0.8rem 1.1rem; background: #2c2c2c; border-bottom: 1px solid #4c4c4c; }
 .gca-panel header > img { width: 48px; height: 48px; object-fit: contain; }
 .gca-panel header > div { flex: 1; min-width: 0; }
-.gca-panel h3 { margin: 0; font-family: var(--font-world, serif); font-size: 1.25rem; line-height: 1.2; color: #fff; }
-.gca-panel h4 { margin: 1.2rem 0 0.45rem; padding-bottom: 0.25rem; font-family: var(--font-world, serif); font-size: 1rem; color: var(--gold); border-bottom: 1px solid #474747; }
+.gca-panel h3 { margin: 0; font-family: Unbounded, sans-serif; font-size: 1rem; line-height: 1.2; color: #fff; }
+.gca-panel h4 { margin: 1.2rem 0 0.45rem; padding-bottom: 0.25rem; font-family: Unbounded, sans-serif; font-size: 0.85rem; color: var(--gold); border-bottom: 1px solid #474747; }
 .gca-panel p { margin: 0.5rem 0; }
 .gca-flavour { font-style: italic; color: #c9c9c9; }
 .gca-meta { color: #d4d4d4; }
@@ -130,7 +129,7 @@
 .gca-note { font-size: 0.75rem; color: #b9b9b9; }
 
 /* ── Unlock table ── */
-.gca-h2 { margin: 3rem 0 0.5rem; font-family: var(--font-world, serif); font-size: 1.5rem; color: #fff; }
+.gca-h2 { margin: 3rem 0 0.5rem; font-family: Unbounded, sans-serif; font-size: 1.3rem; color: #fff; }
 .gca-lead { margin: 0 0 1rem; max-width: 62ch; color: var(--w-muted); }
 .gca-tablewrap { overflow-x: auto; border: 1px solid var(--w-line); }
 .gca-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: var(--w-panel); }
@@ -147,7 +146,7 @@
   .gca-realms { height: auto; grid-auto-flow: column; grid-auto-columns: 172px; overflow: auto hidden; padding: 3px 3px 0.5rem; }
   .gca-realm { min-height: 72px; padding: 0.4rem 0.6rem; gap: 0.6rem; }
   .gca-realm .gca-seal { width: 44px; height: 44px; }
-  .gca-realm-text strong { font-size: 1rem; }
+  .gca-realm-text strong { font-size: 0.85rem; }
   .gca-realm-text small { display: none; }
   .gca-head { margin: -1rem -1rem 0; padding: 1rem; min-height: 120px; }
   .gca-seal--big { width: 76px; height: 76px; }
@@ -163,4 +162,4 @@
   .gca-table td:nth-of-type(2)::before { content: 'Also clear: '; color: var(--w-muted); }
   .gca-table td:nth-of-type(3)::before { content: 'Unlocks: '; color: var(--w-muted); }
 }
-@media (prefers-reduced-motion: reduce) { .gca-panel { animation: none; } .gca-node { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .gca-node { transition: none; } }
