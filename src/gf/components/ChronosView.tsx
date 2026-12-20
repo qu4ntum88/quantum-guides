@@ -220,11 +220,12 @@ export default function ChronosView({ data }: { data: ChronosData }) {
             </div>
             <div className="gfd-label" style={{ marginTop: '1.25rem' }}>Chronos&apos;s stats</div>
             <dl className="gfd-stats">
-              {([['HP', 'none'], ['ATK', data.stats.atk], ['DEF', data.stats.def], ['SPD', data.stats.spd], ['ACC', data.stats.acc],
+              {([['HP', 'None*'], ['ATK', data.stats.atk], ['DEF', data.stats.def], ['SPD', data.stats.spd], ['ACC', data.stats.acc],
                 ['RES', data.stats.res], ['C.RATE', `${data.stats.critRate}%`], ['C.DMG', `${data.stats.critDamage}%`]] as const).map(([k, val]) => (
                 <div key={k}><dt>{k}</dt><dd>{typeof val === 'number' ? val.toLocaleString('en-US') : val}</dd></div>
               ))}
             </dl>
+            <p className="w-muted" style={{ fontSize: '0.8rem', marginTop: '0.6rem' }}>* Chronos has no HP, so he can&apos;t be killed. Your damage fills the Time Seal instead (see Keeper of Time above), and your score is the total damage you deal.</p>
           </div>
         </div>
       </section>
