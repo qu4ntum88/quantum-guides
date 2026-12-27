@@ -1,0 +1,496 @@
+{
+ "slug": "palago",
+ "kind": "Titan",
+ "name": "Palago",
+ "faction": "Freeborn",
+ "rarity": "Legendary",
+ "class": null,
+ "element": null,
+ "soulSign": null,
+ "gender": null,
+ "role": "Damage",
+ "portrait": "/invokers/units/titans/palago/portrait.webp",
+ "fullArt": "/invokers/units/titans/palago/full.webp",
+ "stats": {
+  "base": {
+   "Bound Invoker's ATK": "+50%",
+   "Bound Invoker's Crit Rate": "+15%",
+   "Bound Invoker's Crit DMG": "+30%",
+   "Bonus HP": "+600",
+   "Bonus ATK": "+92",
+   "Bonus DEF": "+58",
+   "Movement speed": "175"
+  },
+  "max": {
+   "Bound Invoker's ATK": "+450%",
+   "Bound Invoker's Crit Rate": "+21%",
+   "Bound Invoker's Crit DMG": "+70%",
+   "Bonus HP": "+3,606",
+   "Bonus ATK": "+553",
+   "Bonus DEF": "+349",
+   "Movement speed": "175"
+  }
+ },
+ "skills": [
+  {
+   "name": "Combo Attack",
+   "type": "Combo",
+   "label": "Combo Attack",
+   "aoe": false,
+   "icon": "/invokers/units/titans/palago/skills/0.webp",
+   "effects": [
+    {
+     "label": "Combo SPD Down",
+     "group": "Debuffs",
+     "description": "Decreases the recipient's Combo Speed stat by the indicated percentage."
+    }
+   ],
+   "manaGen": {
+    "ult": "+44",
+    "titan": "+24"
+   },
+   "levels": [
+    {
+     "level": 1,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy from a distance of 12m, dealing 124 damage.\nDamage: 135% ATK\n#2 Attacks 1 enemy from a distance of 12m, dealing 124 damage. Casts a [15% Combo SPD Down] debuff on the target, lasting 4s.\nAccuracy required for: Combo SPD Down\nDamage: 135% ATK"
+    },
+    {
+     "level": 2,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy from a distance of 12m, dealing 132 damage.\nDamage: 143.1% ATK\n#2 Attacks 1 enemy from a distance of 12m, dealing 132 damage. Casts a [17% Combo SPD Down] debuff on the target, lasting 4s.\nAccuracy required for: Combo SPD Down\nDamage: 143.1% ATK"
+    },
+    {
+     "level": 3,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy from a distance of 12m, dealing 139 damage.\nDamage: 151.2% ATK\n#2 Attacks 1 enemy from a distance of 12m, dealing 139 damage. Casts a [19% Combo SPD Down] debuff on the target, lasting 4s.\nAccuracy required for: Combo SPD Down\nDamage: 151.2% ATK"
+    },
+    {
+     "level": 4,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy from a distance of 12m, dealing 152 damage.\nDamage: 164.7% ATK\n#2 Attacks 1 enemy from a distance of 12m, dealing 152 damage. Casts a [21% Combo SPD Down] debuff on the target, lasting 4s.\nAccuracy required for: Combo SPD Down\nDamage: 164.7% ATK"
+    },
+    {
+     "level": 5,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy from a distance of 12m, dealing 166 damage.\nDamage: 180.9% ATK\n#2 Attacks 1 enemy from a distance of 12m, dealing 166 damage. Casts a [21% Combo SPD Down] debuff on the target, lasting 4.5s.\nAccuracy required for: Combo SPD Down\nDamage: 180.9% ATK"
+    },
+    {
+     "level": 6,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy from a distance of 12m, dealing 179 damage.\nDamage: 194.4% ATK\n#2 Attacks 1 enemy from a distance of 12m, dealing 179 damage. Casts a [23% Combo SPD Down] debuff on the target, lasting 4.5s.\nAccuracy required for: Combo SPD Down\nDamage: 194.4% ATK"
+    },
+    {
+     "level": 7,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy from a distance of 12m, dealing 194 damage.\nDamage: 210.6% ATK\n#2 Attacks 1 enemy from a distance of 12m, dealing 194 damage. Casts a [25% Combo SPD Down] debuff on the target, lasting 4.5s.\nAccuracy required for: Combo SPD Down\nDamage: 210.6% ATK"
+    },
+    {
+     "level": 8,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy from a distance of 12m, dealing 206 damage.\nDamage: 224.1% ATK\n#2 Attacks 1 enemy from a distance of 12m, dealing 206 damage. Casts a [25% Combo SPD Down] debuff on the target, lasting 5s.\nAccuracy required for: Combo SPD Down\nDamage: 224.1% ATK"
+    },
+    {
+     "level": 9,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy from a distance of 12m, dealing 221 damage.\nDamage: 240.3% ATK\n#2 Attacks 1 enemy from a distance of 12m, dealing 221 damage. Casts a [27% Combo SPD Down] debuff on the target, lasting 5s.\nAccuracy required for: Combo SPD Down\nDamage: 240.3% ATK"
+    },
+    {
+     "level": 10,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy from a distance of 12m, dealing 233 damage.\nDamage: 253.8% ATK\n#2 Attacks 1 enemy from a distance of 12m, dealing 233 damage. Casts a [27% Combo SPD Down] debuff on the target, lasting 6s.\nAccuracy required for: Combo SPD Down\nDamage: 253.8% ATK"
+    },
+    {
+     "level": 11,
+     "crown": true,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy from a distance of 12m, dealing 248 damage.\nDamage: 270% ATK\n#2 Attacks 1 enemy from a distance of 12m, dealing 248 damage. Casts a [30% Combo SPD Down] debuff on the target, lasting 7s.\nAccuracy required for: Combo SPD Down\nDamage: 270% ATK"
+    }
+   ]
+  },
+  {
+   "name": "Chain Spike",
+   "type": "Active Skill1",
+   "label": "Skill 1",
+   "aoe": false,
+   "icon": "/invokers/units/titans/palago/skills/1.webp",
+   "effects": [
+    {
+     "label": "Weaken",
+     "group": "Debuffs",
+     "description": "Increase the damage the recipient takes from all attacks by the indicated percentage."
+    }
+   ],
+   "manaGen": {
+    "ult": "+24",
+    "titan": "+13"
+   },
+   "levels": [
+    {
+     "level": 1,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 12m, dealing 253 damage. Casts a [20% Weaken] debuff on the target, lasting 8s, increasing all damage taken by 20%.\nAccuracy required for: Weaken\n#1 Damage: 275% ATK"
+    },
+    {
+     "level": 2,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 12m, dealing 268 damage. Casts a [23% Weaken] debuff on the target, lasting 8s, increasing all damage taken by 23%.\nAccuracy required for: Weaken\n#1 Damage: 291.5% ATK"
+    },
+    {
+     "level": 3,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 12m, dealing 283 damage. Casts a [26% Weaken] debuff on the target, lasting 8s, increasing all damage taken by 26%.\nAccuracy required for: Weaken\n#1 Damage: 308% ATK"
+    },
+    {
+     "level": 4,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 12m, dealing 309 damage. Casts a [26% Weaken] debuff on the target, lasting 10s, increasing all damage taken by 26%.\nAccuracy required for: Weaken\n#1 Damage: 335.5% ATK"
+    },
+    {
+     "level": 5,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 12m, dealing 339 damage. Casts a [29% Weaken] debuff on the target, lasting 10s, increasing all damage taken by 29%.\nAccuracy required for: Weaken\n#1 Damage: 368.5% ATK"
+    },
+    {
+     "level": 6,
+     "crown": false,
+     "cooldown": "14s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 12m, dealing 364 damage. Casts a [29% Weaken] debuff on the target, lasting 10s, increasing all damage taken by 29%.\nAccuracy required for: Weaken\n#1 Damage: 396% ATK"
+    },
+    {
+     "level": 7,
+     "crown": false,
+     "cooldown": "14s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 12m, dealing 395 damage. Casts a [32% Weaken] debuff on the target, lasting 10s, increasing all damage taken by 32%.\nAccuracy required for: Weaken\n#1 Damage: 429% ATK"
+    },
+    {
+     "level": 8,
+     "crown": false,
+     "cooldown": "14s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 12m, dealing 420 damage. Casts a [32% Weaken] debuff on the target, lasting 12s, increasing all damage taken by 32%.\nAccuracy required for: Weaken\n#1 Damage: 456.5% ATK"
+    },
+    {
+     "level": 9,
+     "crown": false,
+     "cooldown": "14s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 12m, dealing 450 damage. Casts a [35% Weaken] debuff on the target, lasting 12s, increasing all damage taken by 35%.\nAccuracy required for: Weaken\n#1 Damage: 489.5% ATK"
+    },
+    {
+     "level": 10,
+     "crown": false,
+     "cooldown": "14s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 12m, dealing 476 damage. Casts a [35% Weaken] debuff on the target, lasting 14s, increasing all damage taken by 35%.\nAccuracy required for: Weaken\n#1 Damage: 517% ATK"
+    },
+    {
+     "level": 11,
+     "crown": true,
+     "cooldown": "12s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 12m, dealing 506 damage. Casts a [40% Weaken] debuff on the target, lasting 14s, increasing all damage taken by 40%.\nAccuracy required for: Weaken\n#1 Damage: 550% ATK"
+    }
+   ]
+  },
+  {
+   "name": "Harpoon Driver",
+   "type": "Active Skill2",
+   "label": "Skill 2",
+   "aoe": false,
+   "icon": "/invokers/units/titans/palago/skills/2.webp",
+   "effects": [],
+   "manaGen": {
+    "ult": "+32",
+    "titan": "+17"
+   },
+   "levels": [
+    {
+     "level": 1,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 12m, 2 times, dealing 131 damage per hit. Damage increases by 10% per debuff on the target, limited up to +150% damage.\n#1 Damage: 142.5% ATK\n#2 Damage: 142.5% ATK"
+    },
+    {
+     "level": 2,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 12m, 2 times, dealing 139 damage per hit. Damage increases by 12% per debuff on the target, limited up to +150% damage.\n#1 Damage: 151% ATK\n#2 Damage: 151% ATK"
+    },
+    {
+     "level": 3,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 12m, 2 times, dealing 147 damage per hit. Damage increases by 12% per debuff on the target, limited up to +175% damage.\n#1 Damage: 159.6% ATK\n#2 Damage: 159.6% ATK"
+    },
+    {
+     "level": 4,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 12m, 2 times, dealing 160 damage per hit. Damage increases by 14% per debuff on the target, limited up to +175% damage.\n#1 Damage: 173.8% ATK\n#2 Damage: 173.8% ATK"
+    },
+    {
+     "level": 5,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 12m, 2 times, dealing 176 damage per hit. Damage increases by 14% per debuff on the target, limited up to +200% damage.\n#1 Damage: 190.9% ATK\n#2 Damage: 190.9% ATK"
+    },
+    {
+     "level": 6,
+     "crown": false,
+     "cooldown": "14s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 12m, 2 times, dealing 189 damage per hit. Damage increases by 16% per debuff on the target, limited up to +200% damage.\n#1 Damage: 205.2% ATK\n#2 Damage: 205.2% ATK"
+    },
+    {
+     "level": 7,
+     "crown": false,
+     "cooldown": "14s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 12m, 2 times, dealing 205 damage per hit. Damage increases by 16% per debuff on the target, limited up to +225% damage.\n#1 Damage: 222.3% ATK\n#2 Damage: 222.3% ATK"
+    },
+    {
+     "level": 8,
+     "crown": false,
+     "cooldown": "14s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 12m, 2 times, dealing 218 damage per hit. Damage increases by 18% per debuff on the target, limited up to +225% damage.\n#1 Damage: 236.5% ATK\n#2 Damage: 236.5% ATK"
+    },
+    {
+     "level": 9,
+     "crown": false,
+     "cooldown": "14s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 12m, 2 times, dealing 233 damage per hit. Damage increases by 18% per debuff on the target, limited up to +260% damage.\n#1 Damage: 253.6% ATK\n#2 Damage: 253.6% ATK"
+    },
+    {
+     "level": 10,
+     "crown": false,
+     "cooldown": "14s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 12m, 2 times, dealing 246 damage per hit. Damage increases by 20% per debuff on the target, limited up to +260% damage.\n#1 Damage: 267.9% ATK\n#2 Damage: 267.9% ATK"
+    },
+    {
+     "level": 11,
+     "crown": true,
+     "cooldown": "12s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 12m, 2 times, dealing 262 damage per hit. Damage increases by 20% per debuff on the target, limited up to +260% damage.\n#1 Damage: 285% ATK\n#2 Damage: 285% ATK"
+    }
+   ]
+  },
+  {
+   "name": "Invokation Effect",
+   "type": "Anima In",
+   "label": "Invokation",
+   "aoe": true,
+   "icon": "/invokers/units/titans/palago/skills/3.webp",
+   "effects": [],
+   "manaGen": null,
+   "levels": [
+    {
+     "level": 1,
+     "crown": false,
+     "cooldown": "0s",
+     "cost": "3,000 titan mana",
+     "text": "INVOKATION\nAttacks the 10 enemies with the lowest HP% in a 20m radius, dealing 212 damage, ignores 15% of the target's DEF.\n#1 Damage: 230% ATK\nINVOKATION END\nCasts a [50% Crit DMG Up] buff on Palago, lasting 12s."
+    },
+    {
+     "level": 2,
+     "crown": false,
+     "cooldown": "0s",
+     "cost": "3,000 titan mana",
+     "text": "INVOKATION\nAttacks the 10 enemies with the lowest HP% in a 20m radius, dealing 224 damage, ignores 16% of the target's DEF.\n#1 Damage: 243.8% ATK\nINVOKATION END\nCasts a [55% Crit DMG Up] buff on Palago, lasting 12s."
+    },
+    {
+     "level": 3,
+     "crown": false,
+     "cooldown": "0s",
+     "cost": "3,000 titan mana",
+     "text": "INVOKATION\nAttacks the 10 enemies with the lowest HP% in a 20m radius, dealing 237 damage, ignores 17% of the target's DEF.\n#1 Damage: 257.6% ATK\nINVOKATION END\nCasts a [60% Crit DMG Up] buff on Palago, lasting 12s."
+    },
+    {
+     "level": 4,
+     "crown": false,
+     "cooldown": "0s",
+     "cost": "3,000 titan mana",
+     "text": "INVOKATION\nAttacks the 10 enemies with the lowest HP% in a 20m radius, dealing 258 damage, ignores 18% of the target's DEF.\n#1 Damage: 280.6% ATK\nINVOKATION END\nCasts a [65% Crit DMG Up] buff on Palago, lasting 14s."
+    },
+    {
+     "level": 5,
+     "crown": false,
+     "cooldown": "0s",
+     "cost": "3,000 titan mana",
+     "text": "INVOKATION\nAttacks the 10 enemies with the lowest HP% in a 20m radius, dealing 284 damage, ignores 19% of the target's DEF.\n#1 Damage: 308.2% ATK\nINVOKATION END\nCasts a [70% Crit DMG Up] buff on Palago, lasting 14s."
+    },
+    {
+     "level": 6,
+     "crown": false,
+     "cooldown": "0s",
+     "cost": "3,000 titan mana",
+     "text": "INVOKATION\nAttacks the 10 enemies with the lowest HP% in a 20m radius, dealing 305 damage, ignores 20% of the target's DEF.\n#1 Damage: 331.2% ATK\nINVOKATION END\nCasts a [75% Crit DMG Up] buff on Palago, lasting 14s."
+    },
+    {
+     "level": 7,
+     "crown": false,
+     "cooldown": "0s",
+     "cost": "3,000 titan mana",
+     "text": "INVOKATION\nAttacks the 10 enemies with the lowest HP% in a 20m radius, dealing 330 damage, ignores 21% of the target's DEF.\n#1 Damage: 358.8% ATK\nINVOKATION END\nCasts a [80% Crit DMG Up] buff on Palago, lasting 14s."
+    },
+    {
+     "level": 8,
+     "crown": false,
+     "cooldown": "0s",
+     "cost": "3,000 titan mana",
+     "text": "INVOKATION\nAttacks the 10 enemies with the lowest HP% in a 20m radius, dealing 351 damage, ignores 22% of the target's DEF.\n#1 Damage: 381.8% ATK\nINVOKATION END\nCasts a [85% Crit DMG Up] buff on Palago, lasting 16s."
+    },
+    {
+     "level": 9,
+     "crown": false,
+     "cooldown": "0s",
+     "cost": "3,000 titan mana",
+     "text": "INVOKATION\nAttacks the 10 enemies with the lowest HP% in a 20m radius, dealing 377 damage, ignores 23% of the target's DEF.\n#1 Damage: 409.4% ATK\nINVOKATION END\nCasts a [90% Crit DMG Up] buff on Palago, lasting 16s."
+    },
+    {
+     "level": 10,
+     "crown": false,
+     "cooldown": "0s",
+     "cost": "3,000 titan mana",
+     "text": "INVOKATION\nAttacks the 10 enemies with the lowest HP% in a 20m radius, dealing 398 damage, ignores 25% of the target's DEF.\n#1 Damage: 432.4% ATK\nINVOKATION END\nCasts a [95% Crit DMG Up] buff on Palago, lasting 16s."
+    },
+    {
+     "level": 11,
+     "crown": true,
+     "cooldown": "0s",
+     "cost": "3,000 titan mana",
+     "text": "INVOKATION\nAttacks the 10 enemies with the lowest HP% in a 20m radius, dealing 423 damage, ignores 30% of the target's DEF.\n#1 Damage: 460% ATK\nINVOKATION END\nCasts a [100% Crit DMG Up] buff on Palago, lasting 18s."
+    }
+   ]
+  },
+  {
+   "name": "ATK Bonus",
+   "type": "Bound Effect",
+   "label": "Bound Effect",
+   "aoe": false,
+   "icon": "/invokers/units/titans/palago/skills/4.webp",
+   "effects": [],
+   "manaGen": null,
+   "levels": [
+    {
+     "level": 1,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "While this Titan is bound, always active: +20% Attack."
+    },
+    {
+     "level": 2,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "While this Titan is bound, always active: +22% Attack."
+    },
+    {
+     "level": 3,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "While this Titan is bound, always active: +24% Attack."
+    },
+    {
+     "level": 4,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "While this Titan is bound, always active: +28% Attack."
+    },
+    {
+     "level": 5,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "While this Titan is bound, always active: +32% Attack."
+    },
+    {
+     "level": 6,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "While this Titan is bound, always active: +36% Attack."
+    },
+    {
+     "level": 7,
+     "crown": true,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "While this Titan is bound, always active: +40% Attack."
+    }
+   ]
+  }
+ ],
+ "tolerances": [],
+ "corruptions": [],
+ "bio": "Only the Freeborn's saltiest sea dogs have the required gizzards and gumption to Invoke Palago. With a bite that can snap through a mast like a toothpick and a harpoon that could puncture solid metal, you might as well fly the white flag if you see Palago clatter shell-first onto your ship's deck.",
+ "ratings": {
+  "althar": "S",
+  "galvos": "S+",
+  "hyxxis": "S+",
+  "koltmos": "S",
+  "omnissi-astral": "S+",
+  "omnissi-dark": "S",
+  "omnissi-earth": "S+",
+  "omnissi-fire": "S+",
+  "omnissi-light": "S+",
+  "omnissi-water": "S+",
+  "omnissi-wind": "S+",
+  "pentiax": "S+",
+  "sakiel": "S+",
+  "sedula": "S+",
+  "sorgott": "S+",
+  "ulgorim": "S+",
+  "yskara": "S+"
+ },
+ "overall": {
+  "tier": "S+",
+  "score": 97.5,
+  "lists": 17
+ }
+}

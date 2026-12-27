@@ -1,0 +1,579 @@
+{
+ "slug": "marabushi",
+ "kind": "Invoker",
+ "name": "Marabushi",
+ "faction": "Cambion",
+ "rarity": "Legendary",
+ "class": "Melee Attacker",
+ "element": "Water",
+ "soulSign": "Sign of Temero",
+ "gender": "Female",
+ "role": "Melee Attacker",
+ "portrait": "/invokers/units/invokers/marabushi/portrait.webp",
+ "fullArt": "/invokers/units/invokers/marabushi/full.webp",
+ "stats": {
+  "base": {
+   "Health": "804",
+   "Attack": "96",
+   "Defense": "76",
+   "Critical rate": "5%",
+   "Critical damage": "50%",
+   "Accuracy": "3",
+   "Resistance": "10",
+   "Combo speed": "0",
+   "Skill speed": "6",
+   "Skill recovery": "0",
+   "Mana generation": "5",
+   "Instinct": "5",
+   "Run speed": "130"
+  },
+  "max": {
+   "Health": "8,616",
+   "Attack": "1,173",
+   "Defense": "791",
+   "Critical rate": "10%",
+   "Critical damage": "60%",
+   "Accuracy": "23",
+   "Resistance": "10",
+   "Combo speed": "0",
+   "Skill speed": "6",
+   "Skill recovery": "0",
+   "Mana generation": "37",
+   "Instinct": "41",
+   "Run speed": "160"
+  }
+ },
+ "skills": [
+  {
+   "name": "Combo Attack",
+   "type": "Combo",
+   "label": "Combo Attack",
+   "aoe": true,
+   "icon": "/invokers/units/invokers/marabushi/skills/0.webp",
+   "effects": [],
+   "manaGen": {
+    "ult": "+86",
+    "titan": "+47"
+   },
+   "levels": [
+    {
+     "level": 1,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy, dealing 24 damage.\nDamage: 25.5% ATK\n#2 Attacks 1 enemy, dealing 37 damage.\nDamage: 39% ATK\n#3 Attacks 1 enemy, dealing 49 damage.\nDamage: 51.5% ATK\n#4 Attacks 1 enemy, dealing 60 damage.\nDamage: 62.5% ATK\n#5 Attacks 10 enemies in a 3.5m radius around the closest enemy, dealing 36 damage. Extends the duration of 1 random debuff on each enemy hit by 1.5s.\nAccuracy required for: Debuff Duration Extension\nDamage: 37.5% ATK"
+    },
+    {
+     "level": 2,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy, dealing 26 damage.\nDamage: 27% ATK\n#2 Attacks 1 enemy, dealing 40 damage.\nDamage: 41.3% ATK\n#3 Attacks 1 enemy, dealing 52 damage.\nDamage: 54.6% ATK\n#4 Attacks 1 enemy, dealing 64 damage.\nDamage: 66.2% ATK\n#5 Attacks 10 enemies in a 3.5m radius around the closest enemy, dealing 38 damage. Extends the duration of 1 random debuff on each enemy hit by 1.6s.\nAccuracy required for: Debuff Duration Extension\nDamage: 39.7% ATK"
+    },
+    {
+     "level": 3,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy, dealing 27 damage.\nDamage: 28.6% ATK\n#2 Attacks 1 enemy, dealing 42 damage.\nDamage: 43.7% ATK\n#3 Attacks 1 enemy, dealing 55 damage.\nDamage: 57.7% ATK\n#4 Attacks 1 enemy, dealing 67 damage.\nDamage: 70% ATK\n#5 Attacks 10 enemies in a 3.5m radius around the closest enemy, dealing 40 damage. Extends the duration of 1 random debuff on each enemy hit by 1.7s.\nAccuracy required for: Debuff Duration Extension\nDamage: 42% ATK"
+    },
+    {
+     "level": 4,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy, dealing 30 damage.\nDamage: 31.1% ATK\n#2 Attacks 1 enemy, dealing 46 damage.\nDamage: 47.6% ATK\n#3 Attacks 1 enemy, dealing 60 damage.\nDamage: 62.8% ATK\n#4 Attacks 1 enemy, dealing 73 damage.\nDamage: 76.2% ATK\n#5 Attacks 10 enemies in a 3.5m radius around the closest enemy, dealing 44 damage. Extends the duration of 1 random debuff on each enemy hit by 1.8s.\nAccuracy required for: Debuff Duration Extension\nDamage: 45.8% ATK"
+    },
+    {
+     "level": 5,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy, dealing 33 damage.\nDamage: 34.2% ATK\n#2 Attacks 1 enemy, dealing 50 damage.\nDamage: 52.3% ATK\n#3 Attacks 1 enemy, dealing 66 damage.\nDamage: 69% ATK\n#4 Attacks 1 enemy, dealing 80 damage.\nDamage: 83.8% ATK\n#5 Attacks 10 enemies in a 3.5m radius around the closest enemy, dealing 48 damage. Extends the duration of 1 random debuff on each enemy hit by 1.9s.\nAccuracy required for: Debuff Duration Extension\nDamage: 50.2% ATK"
+    },
+    {
+     "level": 6,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy, dealing 35 damage.\nDamage: 36.7% ATK\n#2 Attacks 1 enemy, dealing 54 damage.\nDamage: 56.2% ATK\n#3 Attacks 1 enemy, dealing 71 damage.\nDamage: 74.2% ATK\n#4 Attacks 1 enemy, dealing 86 damage.\nDamage: 90% ATK\n#5 Attacks 10 enemies in a 3.5m radius around the closest enemy, dealing 52 damage. Extends the duration of 1 random debuff on each enemy hit by 2s.\nAccuracy required for: Debuff Duration Extension\nDamage: 54% ATK"
+    },
+    {
+     "level": 7,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy, dealing 38 damage.\nDamage: 39.8% ATK\n#2 Attacks 1 enemy, dealing 58 damage.\nDamage: 60.8% ATK\n#3 Attacks 1 enemy, dealing 77 damage.\nDamage: 80.3% ATK\n#4 Attacks 1 enemy, dealing 94 damage.\nDamage: 97.5% ATK\n#5 Attacks 10 enemies in a 3.5m radius around the closest enemy, dealing 56 damage. Extends the duration of 1 random debuff on each enemy hit by 2.1s.\nAccuracy required for: Debuff Duration Extension\nDamage: 58.5% ATK"
+    },
+    {
+     "level": 8,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy, dealing 41 damage.\nDamage: 42.3% ATK\n#2 Attacks 1 enemy, dealing 62 damage.\nDamage: 64.7% ATK\n#3 Attacks 1 enemy, dealing 82 damage.\nDamage: 85.5% ATK\n#4 Attacks 1 enemy, dealing 100 damage.\nDamage: 103.8% ATK\n#5 Attacks 10 enemies in a 3.5m radius around the closest enemy, dealing 60 damage. Extends the duration of 1 random debuff on each enemy hit by 2.2s.\nAccuracy required for: Debuff Duration Extension\nDamage: 62.2% ATK"
+    },
+    {
+     "level": 9,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy, dealing 44 damage.\nDamage: 45.4% ATK\n#2 Attacks 1 enemy, dealing 67 damage.\nDamage: 69.4% ATK\n#3 Attacks 1 enemy, dealing 88 damage.\nDamage: 91.7% ATK\n#4 Attacks 1 enemy, dealing 107 damage.\nDamage: 111.2% ATK\n#5 Attacks 10 enemies in a 3.5m radius around the closest enemy, dealing 64 damage. Extends the duration of 1 random debuff on each enemy hit by 2.3s.\nAccuracy required for: Debuff Duration Extension\nDamage: 66.8% ATK"
+    },
+    {
+     "level": 10,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy, dealing 46 damage.\nDamage: 47.9% ATK\n#2 Attacks 1 enemy, dealing 70 damage.\nDamage: 73.3% ATK\n#3 Attacks 1 enemy, dealing 93 damage.\nDamage: 96.8% ATK\n#4 Attacks 1 enemy, dealing 113 damage.\nDamage: 117.5% ATK\n#5 Attacks 10 enemies in a 3.5m radius around the closest enemy, dealing 68 damage. Extends the duration of 1 random debuff on each enemy hit by 2.4s.\nAccuracy required for: Debuff Duration Extension\nDamage: 70.5% ATK"
+    },
+    {
+     "level": 11,
+     "crown": true,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy, dealing 49 damage.\nDamage: 51% ATK\n#2 Attacks 1 enemy, dealing 75 damage.\nDamage: 78% ATK\n#3 Attacks 1 enemy, dealing 99 damage.\nDamage: 103% ATK\n#4 Attacks 1 enemy, dealing 120 damage.\nDamage: 125% ATK\n#5 Attacks 10 enemies in a 3.5m radius around the closest enemy, dealing 72 damage. Extends the duration of up to 2 random debuffs on each enemy hit by 2.5s.\nAccuracy required for: Debuff Duration Extension\nDamage: 75% ATK"
+    }
+   ]
+  },
+  {
+   "name": "Pentaslice",
+   "type": "Active Skill1",
+   "label": "Skill 1",
+   "aoe": false,
+   "icon": "/invokers/units/invokers/marabushi/skills/1.webp",
+   "effects": [
+    {
+     "label": "Heal Reduction",
+     "group": "Debuffs",
+     "description": "Decreases the value of all heals cast on the recipient by the indicated percentage."
+    }
+   ],
+   "manaGen": {
+    "ult": "+38",
+    "titan": "+20"
+   },
+   "levels": [
+    {
+     "level": 1,
+     "crown": false,
+     "cooldown": "10s",
+     "cost": "0",
+     "text": "Attacks 1 enemy 2 times, dealing 74 damage per hit. The first hit casts a [50% Heal Reduction] debuff on the target, lasting 5s, decreasing the size of all heals received by 50%.\nAccuracy required for: Heal Reduction\n#1 Damage: 77.5% ATK\n#2 Damage: 77.5% ATK"
+    },
+    {
+     "level": 2,
+     "crown": false,
+     "cooldown": "10s",
+     "cost": "0",
+     "text": "Attacks 1 enemy 2 times, dealing 79 damage per hit. The first hit casts a [55% Heal Reduction] debuff on the target, lasting 5s, decreasing the size of all heals received by 55%.\nAccuracy required for: Heal Reduction\n#1 Damage: 82.1% ATK\n#2 Damage: 82.1% ATK"
+    },
+    {
+     "level": 3,
+     "crown": false,
+     "cooldown": "10s",
+     "cost": "0",
+     "text": "Attacks 1 enemy 2 times, dealing 83 damage per hit. The first hit casts a [55% Heal Reduction] debuff on the target, lasting 5.5s, decreasing the size of all heals received by 55%.\nAccuracy required for: Heal Reduction\n#1 Damage: 86.8% ATK\n#2 Damage: 86.8% ATK"
+    },
+    {
+     "level": 4,
+     "crown": false,
+     "cooldown": "10s",
+     "cost": "0",
+     "text": "Attacks 1 enemy 2 times, dealing 91 damage per hit. The first hit casts a [60% Heal Reduction] debuff on the target, lasting 5.5s, decreasing the size of all heals received by 60%.\nAccuracy required for: Heal Reduction\n#1 Damage: 94.6% ATK\n#2 Damage: 94.6% ATK"
+    },
+    {
+     "level": 5,
+     "crown": false,
+     "cooldown": "10s",
+     "cost": "0",
+     "text": "Attacks 1 enemy 2 times, dealing 100 damage per hit. The first hit casts a [60% Heal Reduction] debuff on the target, lasting 6s, decreasing the size of all heals received by 60%.\nAccuracy required for: Heal Reduction\n#1 Damage: 103.8% ATK\n#2 Damage: 103.8% ATK"
+    },
+    {
+     "level": 6,
+     "crown": false,
+     "cooldown": "10s",
+     "cost": "0",
+     "text": "Attacks 1 enemy 2 times, dealing 107 damage per hit. The first hit casts a [70% Heal Reduction] debuff on the target, lasting 6s, decreasing the size of all heals received by 70%.\nAccuracy required for: Heal Reduction\n#1 Damage: 111.6% ATK\n#2 Damage: 111.6% ATK"
+    },
+    {
+     "level": 7,
+     "crown": false,
+     "cooldown": "10s",
+     "cost": "0",
+     "text": "Attacks 1 enemy 2 times, dealing 116 damage per hit. The first hit casts a [70% Heal Reduction] debuff on the target, lasting 6.5s, decreasing the size of all heals received by 70%.\nAccuracy required for: Heal Reduction\n#1 Damage: 120.9% ATK\n#2 Damage: 120.9% ATK"
+    },
+    {
+     "level": 8,
+     "crown": false,
+     "cooldown": "10s",
+     "cost": "0",
+     "text": "Attacks 1 enemy 2 times, dealing 124 damage per hit. The first hit casts a [80% Heal Reduction] debuff on the target, lasting 6.5s, decreasing the size of all heals received by 80%.\nAccuracy required for: Heal Reduction\n#1 Damage: 128.6% ATK\n#2 Damage: 128.6% ATK"
+    },
+    {
+     "level": 9,
+     "crown": false,
+     "cooldown": "10s",
+     "cost": "0",
+     "text": "Attacks 1 enemy 2 times, dealing 132 damage per hit. The first hit casts a [80% Heal Reduction] debuff on the target, lasting 7s, decreasing the size of all heals received by 80%.\nAccuracy required for: Heal Reduction\n#1 Damage: 137.9% ATK\n#2 Damage: 137.9% ATK"
+    },
+    {
+     "level": 10,
+     "crown": false,
+     "cooldown": "10s",
+     "cost": "0",
+     "text": "Attacks 1 enemy 2 times, dealing 140 damage per hit. The first hit casts a [90% Heal Reduction] debuff on the target, lasting 7s, decreasing the size of all heals received by 90%.\nAccuracy required for: Heal Reduction\n#1 Damage: 145.7% ATK\n#2 Damage: 145.7% ATK"
+    },
+    {
+     "level": 11,
+     "crown": true,
+     "cooldown": "10s",
+     "cost": "0",
+     "text": "Attacks 1 enemy 2 times, dealing 149 damage per hit. The first hit casts a [100% Heal Reduction] debuff on the target, lasting 8s, decreasing the size of all heals received by 100%.\nAccuracy required for: Heal Reduction\n#1 Damage: 155% ATK\n#2 Damage: 155% ATK"
+    }
+   ]
+  },
+  {
+   "name": "Turbulent Waters",
+   "type": "Active Skill2",
+   "label": "Skill 2",
+   "aoe": true,
+   "icon": "/invokers/units/invokers/marabushi/skills/2.webp",
+   "effects": [
+    {
+     "label": "Weaken",
+     "group": "Debuffs",
+     "description": "Increase the damage the recipient takes from all attacks by the indicated percentage."
+    }
+   ],
+   "manaGen": {
+    "ult": "+30",
+    "titan": "+16"
+   },
+   "levels": [
+    {
+     "level": 1,
+     "crown": false,
+     "cooldown": "28s",
+     "cost": "0",
+     "text": "Attacks the 10 enemies with the lowest HP% in a 8m radius around Marabushi, dealing 154 damage. Casts a [15% Weaken] debuff on the targets, lasting 12s, increasing all damage taken by 15%.\nAccuracy required for: Weaken\n#1 Damage: 160% ATK"
+    },
+    {
+     "level": 2,
+     "crown": false,
+     "cooldown": "28s",
+     "cost": "0",
+     "text": "Attacks the 10 enemies with the lowest HP% in a 8m radius around Marabushi, dealing 163 damage. Casts a [16% Weaken] debuff on the targets, lasting 12s, increasing all damage taken by 16%.\nAccuracy required for: Weaken\n#1 Damage: 169.6% ATK"
+    },
+    {
+     "level": 3,
+     "crown": false,
+     "cooldown": "27s",
+     "cost": "0",
+     "text": "Attacks the 10 enemies with the lowest HP% in a 8m radius around Marabushi, dealing 172 damage. Casts a [17% Weaken] debuff on the targets, lasting 12s, increasing all damage taken by 17%.\nAccuracy required for: Weaken\n#1 Damage: 179.2% ATK"
+    },
+    {
+     "level": 4,
+     "crown": false,
+     "cooldown": "27s",
+     "cost": "0",
+     "text": "Attacks the 10 enemies with the lowest HP% in a 8m radius around Marabushi, dealing 187 damage. Casts a [18% Weaken] debuff on the targets, lasting 12s, increasing all damage taken by 18%.\nAccuracy required for: Weaken\n#1 Damage: 195.2% ATK"
+    },
+    {
+     "level": 5,
+     "crown": false,
+     "cooldown": "26s",
+     "cost": "0",
+     "text": "Attacks the 10 enemies with the lowest HP% in a 8m radius around Marabushi, dealing 206 damage. Casts a [19% Weaken] debuff on the targets, lasting 13s, increasing all damage taken by 19%.\nAccuracy required for: Weaken\n#1 Damage: 214.4% ATK"
+    },
+    {
+     "level": 6,
+     "crown": false,
+     "cooldown": "26s",
+     "cost": "0",
+     "text": "Attacks the 10 enemies with the lowest HP% in a 8m radius around Marabushi, dealing 221 damage. Casts a [20% Weaken] debuff on the targets, lasting 13s, increasing all damage taken by 20%.\nAccuracy required for: Weaken\n#1 Damage: 230.4% ATK"
+    },
+    {
+     "level": 7,
+     "crown": false,
+     "cooldown": "25s",
+     "cost": "0",
+     "text": "Attacks the 10 enemies with the lowest HP% in a 8m radius around Marabushi, dealing 240 damage. Casts a [21% Weaken] debuff on the targets, lasting 13s, increasing all damage taken by 21%.\nAccuracy required for: Weaken\n#1 Damage: 249.6% ATK"
+    },
+    {
+     "level": 8,
+     "crown": false,
+     "cooldown": "25s",
+     "cost": "0",
+     "text": "Attacks the 10 enemies with the lowest HP% in a 8m radius around Marabushi, dealing 255 damage. Casts a [22% Weaken] debuff on the targets, lasting 13s, increasing all damage taken by 22%.\nAccuracy required for: Weaken\n#1 Damage: 265.6% ATK"
+    },
+    {
+     "level": 9,
+     "crown": false,
+     "cooldown": "24s",
+     "cost": "0",
+     "text": "Attacks the 10 enemies with the lowest HP% in a 8m radius around Marabushi, dealing 273 damage. Casts a [23% Weaken] debuff on the targets, lasting 14s, increasing all damage taken by 23%.\nAccuracy required for: Weaken\n#1 Damage: 284.8% ATK"
+    },
+    {
+     "level": 10,
+     "crown": false,
+     "cooldown": "24s",
+     "cost": "0",
+     "text": "Attacks the 10 enemies with the lowest HP% in a 8m radius around Marabushi, dealing 289 damage. Casts a [24% Weaken] debuff on the targets, lasting 14s, increasing all damage taken by 24%.\nAccuracy required for: Weaken\n#1 Damage: 300.8% ATK"
+    },
+    {
+     "level": 11,
+     "crown": true,
+     "cooldown": "23s",
+     "cost": "0",
+     "text": "Attacks the 10 enemies with the lowest HP% in a 8m radius around Marabushi, dealing 307 damage. Casts a [25% Weaken] debuff on the targets, lasting 15s, increasing all damage taken by 25%.\nAccuracy required for: Weaken\n#1 Damage: 320% ATK"
+    }
+   ]
+  },
+  {
+   "name": "Coiled Crest",
+   "type": "Active Skill3",
+   "label": "Skill 3",
+   "aoe": false,
+   "icon": "/invokers/units/invokers/marabushi/skills/3.webp",
+   "effects": [
+    {
+     "label": "Bleed",
+     "group": "Debuffs",
+     "description": "Damages the recipient by a percentage of their MAX HP, once per tick, for the duration of the debuff. The number of ticks per second increases with Skill Speed. This debuff can be stacked."
+    }
+   ],
+   "manaGen": {
+    "ult": "+39",
+    "titan": "+21"
+   },
+   "levels": [
+    {
+     "level": 1,
+     "crown": false,
+     "cooldown": "30s",
+     "cost": "0",
+     "text": "Attacks 1 enemy 2 times, dealing 77 damage per hit. Each hit casts a [0.75% Bleed] debuff on the target, lasting 6s. The [Bleed] ticks every 2s, damaging targets by 0.75% of their MAX HP per tick (up to 200% ATK).\nAccuracy required for: Bleed\n#1 Damage: 80% ATK\n#2 Bleed Damage Limit: 200% ATK per tick\n#3 Damage: 80% ATK\n#4 Bleed Damage Limit: 200% ATK per tick"
+    },
+    {
+     "level": 2,
+     "crown": false,
+     "cooldown": "30s",
+     "cost": "0",
+     "text": "Attacks 1 enemy 2 times, dealing 81 damage per hit. Each hit casts a [0.8% Bleed] debuff on the target, lasting 6s. The [Bleed] ticks every 2s, damaging targets by 0.8% of their MAX HP per tick (up to 200% ATK).\nAccuracy required for: Bleed\n#1 Damage: 84.8% ATK\n#2 Bleed Damage Limit: 200% ATK per tick\n#3 Damage: 84.8% ATK\n#4 Bleed Damage Limit: 200% ATK per tick"
+    },
+    {
+     "level": 3,
+     "crown": false,
+     "cooldown": "29s",
+     "cost": "0",
+     "text": "Attacks 1 enemy 2 times, dealing 86 damage per hit. Each hit casts a [0.85% Bleed] debuff on the target, lasting 6s. The [Bleed] ticks every 2s, damaging targets by 0.85% of their MAX HP per tick (up to 250% ATK).\nAccuracy required for: Bleed\n#1 Damage: 89.6% ATK\n#2 Bleed Damage Limit: 250% ATK per tick\n#3 Damage: 89.6% ATK\n#4 Bleed Damage Limit: 250% ATK per tick"
+    },
+    {
+     "level": 4,
+     "crown": false,
+     "cooldown": "29s",
+     "cost": "0",
+     "text": "Attacks 1 enemy 2 times, dealing 94 damage per hit. Each hit casts a [0.9% Bleed] debuff on the target, lasting 6s. The [Bleed] ticks every 2s, damaging targets by 0.9% of their MAX HP per tick (up to 250% ATK).\nAccuracy required for: Bleed\n#1 Damage: 97.6% ATK\n#2 Bleed Damage Limit: 250% ATK per tick\n#3 Damage: 97.6% ATK\n#4 Bleed Damage Limit: 250% ATK per tick"
+    },
+    {
+     "level": 5,
+     "crown": false,
+     "cooldown": "28s",
+     "cost": "0",
+     "text": "Attacks 1 enemy 2 times, dealing 103 damage per hit. Each hit casts a [0.95% Bleed] debuff on the target, lasting 6s. The [Bleed] ticks every 2s, damaging targets by 0.95% of their MAX HP per tick (up to 300% ATK).\nAccuracy required for: Bleed\n#1 Damage: 107.2% ATK\n#2 Bleed Damage Limit: 300% ATK per tick\n#3 Damage: 107.2% ATK\n#4 Bleed Damage Limit: 300% ATK per tick"
+    },
+    {
+     "level": 6,
+     "crown": false,
+     "cooldown": "28s",
+     "cost": "0",
+     "text": "Attacks 1 enemy 2 times, dealing 111 damage per hit. Each hit casts a [1% Bleed] debuff on the target, lasting 6s. The [Bleed] ticks every 2s, damaging targets by 1% of their MAX HP per tick (up to 300% ATK).\nAccuracy required for: Bleed\n#1 Damage: 115.2% ATK\n#2 Bleed Damage Limit: 300% ATK per tick\n#3 Damage: 115.2% ATK\n#4 Bleed Damage Limit: 300% ATK per tick"
+    },
+    {
+     "level": 7,
+     "crown": false,
+     "cooldown": "27s",
+     "cost": "0",
+     "text": "Attacks 1 enemy 2 times, dealing 120 damage per hit. Each hit casts a [1.1% Bleed] debuff on the target, lasting 6s. The [Bleed] ticks every 2s, damaging targets by 1.1% of their MAX HP per tick (up to 350% ATK).\nAccuracy required for: Bleed\n#1 Damage: 124.8% ATK\n#2 Bleed Damage Limit: 350% ATK per tick\n#3 Damage: 124.8% ATK\n#4 Bleed Damage Limit: 350% ATK per tick"
+    },
+    {
+     "level": 8,
+     "crown": false,
+     "cooldown": "27s",
+     "cost": "0",
+     "text": "Attacks 1 enemy 2 times, dealing 127 damage per hit. Each hit casts a [1.2% Bleed] debuff on the target, lasting 6s. The [Bleed] ticks every 2s, damaging targets by 1.2% of their MAX HP per tick (up to 350% ATK).\nAccuracy required for: Bleed\n#1 Damage: 132.8% ATK\n#2 Bleed Damage Limit: 350% ATK per tick\n#3 Damage: 132.8% ATK\n#4 Bleed Damage Limit: 350% ATK per tick"
+    },
+    {
+     "level": 9,
+     "crown": false,
+     "cooldown": "26s",
+     "cost": "0",
+     "text": "Attacks 1 enemy 2 times, dealing 137 damage per hit. Each hit casts a [1.3% Bleed] debuff on the target, lasting 6s. The [Bleed] ticks every 2s, damaging targets by 1.3% of their MAX HP per tick (up to 400% ATK).\nAccuracy required for: Bleed\n#1 Damage: 142.4% ATK\n#2 Bleed Damage Limit: 400% ATK per tick\n#3 Damage: 142.4% ATK\n#4 Bleed Damage Limit: 400% ATK per tick"
+    },
+    {
+     "level": 10,
+     "crown": false,
+     "cooldown": "26s",
+     "cost": "0",
+     "text": "Attacks 1 enemy 2 times, dealing 144 damage per hit. Each hit casts a [1.4% Bleed] debuff on the target, lasting 6s. The [Bleed] ticks every 2s, damaging targets by 1.4% of their MAX HP per tick (up to 400% ATK).\nAccuracy required for: Bleed\n#1 Damage: 150.4% ATK\n#2 Bleed Damage Limit: 400% ATK per tick\n#3 Damage: 150.4% ATK\n#4 Bleed Damage Limit: 400% ATK per tick"
+    },
+    {
+     "level": 11,
+     "crown": true,
+     "cooldown": "25s",
+     "cost": "0",
+     "text": "Attacks 1 enemy 2 times, dealing 154 damage per hit. Each hit casts a [1.5% Bleed] debuff on the target, lasting 8s. The [Bleed] ticks every 2s, damaging targets by 1.5% of their MAX HP per tick (up to 500% ATK).\nAccuracy required for: Bleed\n#1 Damage: 160% ATK\n#2 Bleed Damage Limit: 500% ATK per tick\n#3 Damage: 160% ATK\n#4 Bleed Damage Limit: 500% ATK per tick"
+    }
+   ]
+  },
+  {
+   "name": "Serpent Lunge",
+   "type": "Ultimate",
+   "label": "Ultimate",
+   "aoe": false,
+   "icon": "/invokers/units/invokers/marabushi/skills/4.webp",
+   "effects": [],
+   "manaGen": null,
+   "levels": [
+    {
+     "level": 1,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "900 ult mana",
+     "text": "Attacks 1 enemy, dealing 451 damage. If the target has 5 or more debuffs, ignores 30% of the target's DEF. \nReduces the cooldown of a random Active Skill on Marabushi by 1s per debuff on the target.\n#1 Damage: 470% ATK"
+    },
+    {
+     "level": 2,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "900 ult mana",
+     "text": "Attacks 1 enemy, dealing 478 damage. If the target has 5 or more debuffs, ignores 32% of the target's DEF. \nReduces the cooldown of a random Active Skill on Marabushi by 1s per debuff on the target.\n#1 Damage: 498.2% ATK"
+    },
+    {
+     "level": 3,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "900 ult mana",
+     "text": "Attacks 1 enemy, dealing 505 damage. If the target has 5 or more debuffs, ignores 32% of the target's DEF. \nReduces the cooldown of a random Active Skill on Marabushi by 1.3s per debuff on the target.\n#1 Damage: 526.4% ATK"
+    },
+    {
+     "level": 4,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "900 ult mana",
+     "text": "Attacks 1 enemy, dealing 550 damage. If the target has 5 or more debuffs, ignores 35% of the target's DEF. \nReduces the cooldown of a random Active Skill on Marabushi by 1.3s per debuff on the target.\n#1 Damage: 573.4% ATK"
+    },
+    {
+     "level": 5,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "875 ult mana",
+     "text": "Attacks 1 enemy, dealing 605 damage. If the target has 5 or more debuffs, ignores 35% of the target's DEF. \nReduces the cooldown of a random Active Skill on Marabushi by 1.6s per debuff on the target.\n#1 Damage: 629.8% ATK"
+    },
+    {
+     "level": 6,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "875 ult mana",
+     "text": "Attacks 1 enemy, dealing 650 damage. If the target has 4 or more debuffs, ignores 38% of the target's DEF. \nReduces the cooldown of a random Active Skill on Marabushi by 1.6s per debuff on the target.\n#1 Damage: 676.8% ATK"
+    },
+    {
+     "level": 7,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "875 ult mana",
+     "text": "Attacks 1 enemy, dealing 704 damage. If the target has 4 or more debuffs, ignores 38% of the target's DEF. \nReduces the cooldown of a random Active Skill on Marabushi by 1.9s per debuff on the target.\n#1 Damage: 733.2% ATK"
+    },
+    {
+     "level": 8,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "850 ult mana",
+     "text": "Attacks 1 enemy, dealing 749 damage. If the target has 4 or more debuffs, ignores 42% of the target's DEF. \nReduces the cooldown of a random Active Skill on Marabushi by 1.9s per debuff on the target.\n#1 Damage: 780.2% ATK"
+    },
+    {
+     "level": 9,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "850 ult mana",
+     "text": "Attacks 1 enemy, dealing 803 damage. If the target has 4 or more debuffs, ignores 42% of the target's DEF. \nReduces the cooldown of a random Active Skill on Marabushi by 2.2s per debuff on the target.\n#1 Damage: 836.6% ATK"
+    },
+    {
+     "level": 10,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "850 ult mana",
+     "text": "Attacks 1 enemy, dealing 848 damage. If the target has 4 or more debuffs, ignores 46% of the target's DEF. \nReduces the cooldown of a random Active Skill on Marabushi by 2.2s per debuff on the target.\n#1 Damage: 883.6% ATK"
+    },
+    {
+     "level": 11,
+     "crown": true,
+     "cooldown": "15s",
+     "cost": "800 ult mana",
+     "text": "Attacks 1 enemy, dealing 902 damage. If the target has 3 or more debuffs, ignores 50% of the target's DEF. \nReduces the cooldown of a random Active Skill on Marabushi by 2.5s per debuff on the target.\n#1 Damage: 940% ATK"
+    }
+   ]
+  }
+ ],
+ "tolerances": [
+  {
+   "label": "Blight",
+   "byLevel": [
+    "100%",
+    "110%",
+    "120%",
+    "130%",
+    "140%",
+    "150%",
+    "160%",
+    "170%",
+    "180%",
+    "190%",
+    "200%"
+   ]
+  },
+  {
+   "label": "Daze",
+   "byLevel": [
+    "100%",
+    "110%",
+    "120%",
+    "130%",
+    "140%",
+    "150%",
+    "160%",
+    "170%",
+    "180%",
+    "190%",
+    "200%"
+   ]
+  }
+ ],
+ "corruptions": [],
+ "bio": "Marabushi is the matriarch of her Dynasty, whose sacred duty is to defend the Dragon Font - the miraculous wellspring that supplies the Broken Reach with its pristine drinking water. On the surface, both the Dragon Font and Marabushi are tranquility personified. But underneath that calm surface, bubbles a truly terrifying power.",
+ "ratings": {
+  "althar": "A+",
+  "battle stats": "A",
+  "galvos": "S",
+  "hyxxis": "A+",
+  "koltmos": "S",
+  "omnissi-astral": "S",
+  "omnissi-dark": "S",
+  "omnissi-earth": "A+",
+  "omnissi-fire": "S",
+  "omnissi-light": "E",
+  "omnissi-water": "A+",
+  "omnissi-wind": "A+",
+  "pentiax": "S",
+  "sakiel": "E",
+  "sedula": "S",
+  "sorgott": "A+",
+  "ulgorim": "E",
+  "yskara": "A+"
+ },
+ "overall": {
+  "tier": "A+",
+  "score": 64.3,
+  "lists": 18
+ }
+}

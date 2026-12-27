@@ -1,0 +1,490 @@
+{
+ "slug": "zylott",
+ "kind": "Titan",
+ "name": "Zylott",
+ "faction": "Magi",
+ "rarity": "Legendary",
+ "class": null,
+ "element": null,
+ "soulSign": null,
+ "gender": null,
+ "role": "Damage",
+ "portrait": "/invokers/units/titans/zylott/portrait.webp",
+ "fullArt": "/invokers/units/titans/zylott/full.webp",
+ "stats": {
+  "base": {
+   "Bound Invoker's ATK": "+50%",
+   "Bound Invoker's Crit Rate": "+15%",
+   "Bound Invoker's Crit DMG": "+30%",
+   "Bonus HP": "+650",
+   "Bonus ATK": "+78",
+   "Bonus DEF": "+67",
+   "Movement speed": "293"
+  },
+  "max": {
+   "Bound Invoker's ATK": "+450%",
+   "Bound Invoker's Crit Rate": "+21%",
+   "Bound Invoker's Crit DMG": "+70%",
+   "Bonus HP": "+3,906",
+   "Bonus ATK": "+469",
+   "Bonus DEF": "+403",
+   "Movement speed": "293"
+  }
+ },
+ "skills": [
+  {
+   "name": "Combo Attack",
+   "type": "Combo",
+   "label": "Combo Attack",
+   "aoe": false,
+   "icon": "/invokers/units/titans/zylott/skills/0.webp",
+   "effects": [],
+   "manaGen": {
+    "ult": "+55",
+    "titan": "+30"
+   },
+   "levels": [
+    {
+     "level": 1,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy from a distance of 12m, dealing 99 damage.\nDamage: 127.5% ATK\n#2 Attacks 1 enemy from a distance of 12m, dealing 111 damage. Reduces the cooldown of Active Skill 2 on Zylott by 0.5s if the hit lands as a critical hit.\nDamage: 142.5% ATK"
+    },
+    {
+     "level": 2,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy from a distance of 12m, dealing 105 damage.\nDamage: 135.1% ATK\n#2 Attacks 1 enemy from a distance of 12m, dealing 118 damage. Reduces the cooldown of Active Skill 2 on Zylott by 0.55s if the hit lands as a critical hit.\nDamage: 151% ATK"
+    },
+    {
+     "level": 3,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy from a distance of 12m, dealing 111 damage.\nDamage: 142.8% ATK\n#2 Attacks 1 enemy from a distance of 12m, dealing 124 damage. Reduces the cooldown of Active Skill 2 on Zylott by 0.6s if the hit lands as a critical hit.\nDamage: 159.6% ATK"
+    },
+    {
+     "level": 4,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy from a distance of 12m, dealing 121 damage.\nDamage: 155.6% ATK\n#2 Attacks 1 enemy from a distance of 12m, dealing 136 damage. Reduces the cooldown of Active Skill 2 on Zylott by 0.65s if the hit lands as a critical hit.\nDamage: 173.8% ATK"
+    },
+    {
+     "level": 5,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy from a distance of 12m, dealing 133 damage.\nDamage: 170.9% ATK\n#2 Attacks 1 enemy from a distance of 12m, dealing 149 damage. Reduces the cooldown of Active Skill 2 on Zylott by 0.7s if the hit lands as a critical hit.\nDamage: 190.9% ATK"
+    },
+    {
+     "level": 6,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy from a distance of 12m, dealing 143 damage.\nDamage: 183.6% ATK\n#2 Attacks 1 enemy from a distance of 12m, dealing 160 damage. Reduces the cooldown of Active Skill 2 on Zylott by 0.75s if the hit lands as a critical hit.\nDamage: 205.2% ATK"
+    },
+    {
+     "level": 7,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy from a distance of 12m, dealing 155 damage.\nDamage: 198.9% ATK\n#2 Attacks 1 enemy from a distance of 12m, dealing 173 damage. Reduces the cooldown of Active Skill 2 on Zylott by 0.8s if the hit lands as a critical hit.\nDamage: 222.3% ATK"
+    },
+    {
+     "level": 8,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy from a distance of 12m, dealing 165 damage.\nDamage: 211.6% ATK\n#2 Attacks 1 enemy from a distance of 12m, dealing 185 damage. Reduces the cooldown of Active Skill 2 on Zylott by 0.85s if the hit lands as a critical hit.\nDamage: 236.5% ATK"
+    },
+    {
+     "level": 9,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy from a distance of 12m, dealing 177 damage.\nDamage: 226.9% ATK\n#2 Attacks 1 enemy from a distance of 12m, dealing 198 damage. Reduces the cooldown of Active Skill 2 on Zylott by 0.9s if the hit lands as a critical hit.\nDamage: 253.6% ATK"
+    },
+    {
+     "level": 10,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy from a distance of 12m, dealing 187 damage.\nDamage: 239.7% ATK\n#2 Attacks 1 enemy from a distance of 12m, dealing 209 damage. Reduces the cooldown of Active Skill 2 on Zylott by 0.95s if the hit lands as a critical hit.\nDamage: 267.9% ATK"
+    },
+    {
+     "level": 11,
+     "crown": true,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy from a distance of 12m, dealing 199 damage.\nDamage: 255% ATK\n#2 Attacks 1 enemy from a distance of 12m, dealing 222 damage. Reduces the cooldown of Active Skill 2 on Zylott by 1s if the hit lands as a critical hit.\nDamage: 285% ATK"
+    }
+   ]
+  },
+  {
+   "name": "Pulsar Network",
+   "type": "Active Skill1",
+   "label": "Skill 1",
+   "aoe": true,
+   "icon": "/invokers/units/titans/zylott/skills/1.webp",
+   "effects": [
+    {
+     "label": "Weaken",
+     "group": "Debuffs",
+     "description": "Increase the damage the recipient takes from all attacks by the indicated percentage."
+    }
+   ],
+   "manaGen": {
+    "ult": "+44",
+    "titan": "+24"
+   },
+   "levels": [
+    {
+     "level": 1,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "0",
+     "text": "Selects 1 enemy up to 14m away. Attacks the 10 enemies with the lowest HP% in a 8m radius around the target, from a distance of 12m, dealing 105 damage. Casts a [18% Weaken] debuff on the targets, lasting 12s, increasing all damage taken by 18%.\nAccuracy required for: Weaken\n#1 Damage: 135% ATK"
+    },
+    {
+     "level": 2,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "0",
+     "text": "Selects 1 enemy up to 14m away. Attacks the 10 enemies with the lowest HP% in a 8m radius around the target, from a distance of 12m, dealing 112 damage. Casts a [20% Weaken] debuff on the targets, lasting 12s, increasing all damage taken by 20%.\nAccuracy required for: Weaken\n#1 Damage: 143.1% ATK"
+    },
+    {
+     "level": 3,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "0",
+     "text": "Selects 1 enemy up to 14m away. Attacks the 10 enemies with the lowest HP% in a 8m radius around the target, from a distance of 12m, dealing 118 damage. Casts a [22% Weaken] debuff on the targets, lasting 12s, increasing all damage taken by 22%.\nAccuracy required for: Weaken\n#1 Damage: 151.2% ATK"
+    },
+    {
+     "level": 4,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "0",
+     "text": "Selects 1 enemy up to 14m away. Attacks the 10 enemies with the lowest HP% in a 8m radius around the target, from a distance of 12m, dealing 128 damage. Casts a [24% Weaken] debuff on the targets, lasting 13s, increasing all damage taken by 24%.\nAccuracy required for: Weaken\n#1 Damage: 164.7% ATK"
+    },
+    {
+     "level": 5,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "0",
+     "text": "Selects 1 enemy up to 14m away. Attacks the 10 enemies with the lowest HP% in a 8m radius around the target, from a distance of 12m, dealing 141 damage. Casts a [26% Weaken] debuff on the targets, lasting 13s, increasing all damage taken by 26%.\nAccuracy required for: Weaken\n#1 Damage: 180.9% ATK"
+    },
+    {
+     "level": 6,
+     "crown": false,
+     "cooldown": "14s",
+     "cost": "0",
+     "text": "Selects 1 enemy up to 14m away. Attacks the 10 enemies with the lowest HP% in a 8m radius around the target, from a distance of 12m, dealing 152 damage. Casts a [28% Weaken] debuff on the targets, lasting 13s, increasing all damage taken by 28%.\nAccuracy required for: Weaken\n#1 Damage: 194.4% ATK"
+    },
+    {
+     "level": 7,
+     "crown": false,
+     "cooldown": "14s",
+     "cost": "0",
+     "text": "Selects 1 enemy up to 14m away. Attacks the 10 enemies with the lowest HP% in a 8m radius around the target, from a distance of 12m, dealing 164 damage. Casts a [30% Weaken] debuff on the targets, lasting 14s, increasing all damage taken by 30%.\nAccuracy required for: Weaken\n#1 Damage: 210.6% ATK"
+    },
+    {
+     "level": 8,
+     "crown": false,
+     "cooldown": "14s",
+     "cost": "0",
+     "text": "Selects 1 enemy up to 14m away. Attacks the 10 enemies with the lowest HP% in a 8m radius around the target, from a distance of 12m, dealing 175 damage. Casts a [32% Weaken] debuff on the targets, lasting 14s, increasing all damage taken by 32%.\nAccuracy required for: Weaken\n#1 Damage: 224.1% ATK"
+    },
+    {
+     "level": 9,
+     "crown": false,
+     "cooldown": "14s",
+     "cost": "0",
+     "text": "Selects 1 enemy up to 14m away. Attacks the 10 enemies with the lowest HP% in a 8m radius around the target, from a distance of 12m, dealing 187 damage. Casts a [34% Weaken] debuff on the targets, lasting 15s, increasing all damage taken by 34%.\nAccuracy required for: Weaken\n#1 Damage: 240.3% ATK"
+    },
+    {
+     "level": 10,
+     "crown": false,
+     "cooldown": "14s",
+     "cost": "0",
+     "text": "Selects 1 enemy up to 14m away. Attacks the 10 enemies with the lowest HP% in a 8m radius around the target, from a distance of 12m, dealing 198 damage. Casts a [35% Weaken] debuff on the targets, lasting 15s, increasing all damage taken by 35%.\nAccuracy required for: Weaken\n#1 Damage: 253.8% ATK"
+    },
+    {
+     "level": 11,
+     "crown": true,
+     "cooldown": "12s",
+     "cost": "0",
+     "text": "Selects 1 enemy up to 14m away. Attacks the 10 enemies with the lowest HP% in a 8m radius around the target, from a distance of 12m, dealing 211 damage. Casts a [36% Weaken] debuff on the targets, lasting 16s, increasing all damage taken by 36%.\nAccuracy required for: Weaken\n#1 Damage: 270% ATK"
+    }
+   ]
+  },
+  {
+   "name": "Exploit Vitals",
+   "type": "Active Skill2",
+   "label": "Skill 2",
+   "aoe": false,
+   "icon": "/invokers/units/titans/zylott/skills/2.webp",
+   "effects": [],
+   "manaGen": {
+    "ult": "+31",
+    "titan": "+17"
+   },
+   "levels": [
+    {
+     "level": 1,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 12m, dealing 220 damage. Extends the duration of up to 2 random debuffs on the target by 8s.\nAccuracy required for: Debuff Duration Extension\n#1 Damage: 282.5% ATK"
+    },
+    {
+     "level": 2,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 12m, dealing 234 damage. Extends the duration of up to 2 random debuffs on the target by 8.8s.\nAccuracy required for: Debuff Duration Extension\n#1 Damage: 299.4% ATK"
+    },
+    {
+     "level": 3,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 12m, dealing 247 damage. Extends the duration of up to 2 random debuffs on the target by 9.6s.\nAccuracy required for: Debuff Duration Extension\n#1 Damage: 316.4% ATK"
+    },
+    {
+     "level": 4,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 12m, dealing 269 damage. Extends the duration of up to 3 random debuffs on the target by 10.4s.\nAccuracy required for: Debuff Duration Extension\n#1 Damage: 344.7% ATK"
+    },
+    {
+     "level": 5,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 12m, dealing 295 damage. Extends the duration of up to 3 random debuffs on the target by 11.2s.\nAccuracy required for: Debuff Duration Extension\n#1 Damage: 378.6% ATK"
+    },
+    {
+     "level": 6,
+     "crown": false,
+     "cooldown": "14s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 12m, dealing 317 damage. Extends the duration of up to 3 random debuffs on the target by 12s.\nAccuracy required for: Debuff Duration Extension\n#1 Damage: 406.8% ATK"
+    },
+    {
+     "level": 7,
+     "crown": false,
+     "cooldown": "14s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 12m, dealing 344 damage. Extends the duration of up to 4 random debuffs on the target by 12.8s.\nAccuracy required for: Debuff Duration Extension\n#1 Damage: 440.7% ATK"
+    },
+    {
+     "level": 8,
+     "crown": false,
+     "cooldown": "14s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 12m, dealing 366 damage. Extends the duration of up to 4 random debuffs on the target by 13.6s.\nAccuracy required for: Debuff Duration Extension\n#1 Damage: 469% ATK"
+    },
+    {
+     "level": 9,
+     "crown": false,
+     "cooldown": "14s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 12m, dealing 392 damage. Extends the duration of up to 4 random debuffs on the target by 14.4s.\nAccuracy required for: Debuff Duration Extension\n#1 Damage: 502.9% ATK"
+    },
+    {
+     "level": 10,
+     "crown": false,
+     "cooldown": "14s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 12m, dealing 414 damage. Extends the duration of up to 5 random debuffs on the target by 15.2s.\nAccuracy required for: Debuff Duration Extension\n#1 Damage: 531.1% ATK"
+    },
+    {
+     "level": 11,
+     "crown": true,
+     "cooldown": "12s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 12m, dealing 441 damage. Extends the duration of up to 5 random debuffs on the target by 16s.\nAccuracy required for: Debuff Duration Extension\n#1 Damage: 565% ATK"
+    }
+   ]
+  },
+  {
+   "name": "Invokation Effect",
+   "type": "Anima In",
+   "label": "Invokation",
+   "aoe": true,
+   "icon": "/invokers/units/titans/zylott/skills/3.webp",
+   "effects": [],
+   "manaGen": null,
+   "levels": [
+    {
+     "level": 1,
+     "crown": false,
+     "cooldown": "0s",
+     "cost": "3,000 titan mana",
+     "text": "INVOKATION\nAttacks the 10 enemies with the lowest HP% in a 20m radius, dealing 185 damage. Damage increases by 10% per debuff on the target, limited up to +100% damage.\n#1 Damage: 237.5% ATK\nINVOKATION END\nCasts a [25% ATK Up] buff on Zylott, lasting 12s."
+    },
+    {
+     "level": 2,
+     "crown": false,
+     "cooldown": "0s",
+     "cost": "3,000 titan mana",
+     "text": "INVOKATION\nAttacks the 10 enemies with the lowest HP% in a 20m radius, dealing 196 damage. Damage increases by 11% per debuff on the target, limited up to +100% damage.\n#1 Damage: 251.7% ATK\nINVOKATION END\nCasts a [28% ATK Up] buff on Zylott, lasting 12s."
+    },
+    {
+     "level": 3,
+     "crown": false,
+     "cooldown": "0s",
+     "cost": "3,000 titan mana",
+     "text": "INVOKATION\nAttacks the 10 enemies with the lowest HP% in a 20m radius, dealing 207 damage. Damage increases by 11% per debuff on the target, limited up to +110% damage.\n#1 Damage: 266% ATK\nINVOKATION END\nCasts a [31% ATK Up] buff on Zylott, lasting 12s."
+    },
+    {
+     "level": 4,
+     "crown": false,
+     "cooldown": "0s",
+     "cost": "3,000 titan mana",
+     "text": "INVOKATION\nAttacks the 10 enemies with the lowest HP% in a 20m radius, dealing 226 damage. Damage increases by 12% per debuff on the target, limited up to +110% damage.\n#1 Damage: 289.8% ATK\nINVOKATION END\nCasts a [34% ATK Up] buff on Zylott, lasting 13s."
+    },
+    {
+     "level": 5,
+     "crown": false,
+     "cooldown": "0s",
+     "cost": "3,000 titan mana",
+     "text": "INVOKATION\nAttacks the 10 enemies with the lowest HP% in a 20m radius, dealing 248 damage. Damage increases by 12% per debuff on the target, limited up to +120% damage.\n#1 Damage: 318.2% ATK\nINVOKATION END\nCasts a [37% ATK Up] buff on Zylott, lasting 13s."
+    },
+    {
+     "level": 6,
+     "crown": false,
+     "cooldown": "0s",
+     "cost": "3,000 titan mana",
+     "text": "INVOKATION\nAttacks the 10 enemies with the lowest HP% in a 20m radius, dealing 267 damage. Damage increases by 13% per debuff on the target, limited up to +120% damage.\n#1 Damage: 342% ATK\nINVOKATION END\nCasts a [40% ATK Up] buff on Zylott, lasting 13s."
+    },
+    {
+     "level": 7,
+     "crown": false,
+     "cooldown": "0s",
+     "cost": "3,000 titan mana",
+     "text": "INVOKATION\nAttacks the 10 enemies with the lowest HP% in a 20m radius, dealing 289 damage. Damage increases by 13% per debuff on the target, limited up to +130% damage.\n#1 Damage: 370.5% ATK\nINVOKATION END\nCasts a [43% ATK Up] buff on Zylott, lasting 14s."
+    },
+    {
+     "level": 8,
+     "crown": false,
+     "cooldown": "0s",
+     "cost": "3,000 titan mana",
+     "text": "INVOKATION\nAttacks the 10 enemies with the lowest HP% in a 20m radius, dealing 308 damage. Damage increases by 14% per debuff on the target, limited up to +130% damage.\n#1 Damage: 394.2% ATK\nINVOKATION END\nCasts a [46% ATK Up] buff on Zylott, lasting 14s."
+    },
+    {
+     "level": 9,
+     "crown": false,
+     "cooldown": "0s",
+     "cost": "3,000 titan mana",
+     "text": "INVOKATION\nAttacks the 10 enemies with the lowest HP% in a 20m radius, dealing 330 damage. Damage increases by 14% per debuff on the target, limited up to +140% damage.\n#1 Damage: 422.8% ATK\nINVOKATION END\nCasts a [49% ATK Up] buff on Zylott, lasting 15s."
+    },
+    {
+     "level": 10,
+     "crown": false,
+     "cooldown": "0s",
+     "cost": "3,000 titan mana",
+     "text": "INVOKATION\nAttacks the 10 enemies with the lowest HP% in a 20m radius, dealing 348 damage. Damage increases by 15% per debuff on the target, limited up to +140% damage.\n#1 Damage: 446.5% ATK\nINVOKATION END\nCasts a [52% ATK Up] buff on Zylott, lasting 15s."
+    },
+    {
+     "level": 11,
+     "crown": true,
+     "cooldown": "0s",
+     "cost": "3,000 titan mana",
+     "text": "INVOKATION\nAttacks the 10 enemies with the lowest HP% in a 20m radius, dealing 371 damage. Damage increases by 15% per debuff on the target, limited up to +150% damage.\n#1 Damage: 475% ATK\nINVOKATION END\nCasts a [55% ATK Up] buff on Zylott, lasting 16s."
+    }
+   ]
+  },
+  {
+   "name": "ACC Bonus",
+   "type": "Bound Effect",
+   "label": "Bound Effect",
+   "aoe": false,
+   "icon": "/invokers/units/titans/zylott/skills/4.webp",
+   "effects": [],
+   "manaGen": null,
+   "levels": [
+    {
+     "level": 1,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "While this Titan is bound, always active: +70 Accuracy."
+    },
+    {
+     "level": 2,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "While this Titan is bound, always active: +77 Accuracy."
+    },
+    {
+     "level": 3,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "While this Titan is bound, always active: +84 Accuracy."
+    },
+    {
+     "level": 4,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "While this Titan is bound, always active: +98 Accuracy."
+    },
+    {
+     "level": 5,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "While this Titan is bound, always active: +112 Accuracy."
+    },
+    {
+     "level": 6,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "While this Titan is bound, always active: +126 Accuracy."
+    },
+    {
+     "level": 7,
+     "crown": true,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "While this Titan is bound, always active: +140 Accuracy."
+    }
+   ]
+  }
+ ],
+ "tolerances": [],
+ "corruptions": [],
+ "bio": "That magical moment when a scribbled theory becomes reality. It's those revelations that Magi live for, and it's one particular rush of intellectual excitement that first brought Zylott into being. Despite this, Zylott is most often Invoked to solve one particular problem: disintegrating whatever obstacle is in the way.",
+ "ratings": {
+  "althar": "S+",
+  "galvos": "S",
+  "hyxxis": "S",
+  "koltmos": "S",
+  "omnissi-astral": "S",
+  "omnissi-dark": "S",
+  "omnissi-earth": "S",
+  "omnissi-fire": "S",
+  "omnissi-light": "S",
+  "omnissi-water": "S",
+  "omnissi-wind": "S",
+  "pentiax": "S",
+  "sakiel": "S",
+  "sedula": "S",
+  "sorgott": "S",
+  "ulgorim": "S",
+  "yskara": "S+"
+ },
+ "overall": {
+  "tier": "S",
+  "score": 87.4,
+  "lists": 17
+ }
+}

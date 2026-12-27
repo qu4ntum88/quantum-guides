@@ -1,0 +1,508 @@
+{
+ "slug": "luxon",
+ "kind": "Titan",
+ "name": "Luxon",
+ "faction": "Lightseekers",
+ "rarity": "Mythical",
+ "class": null,
+ "element": null,
+ "soulSign": null,
+ "gender": null,
+ "role": "Tank",
+ "portrait": "/invokers/units/titans/luxon/portrait.webp",
+ "fullArt": "/invokers/units/titans/luxon/full.webp",
+ "stats": {
+  "base": {
+   "Bound Invoker's HP": "+50%",
+   "Bound Invoker's ATK": "+50%",
+   "Bound Invoker's DEF": "+50%",
+   "Bonus HP": "+680",
+   "Bonus ATK": "+66",
+   "Bonus DEF": "+76",
+   "Movement speed": "224"
+  },
+  "max": {
+   "Bound Invoker's HP": "+450%",
+   "Bound Invoker's ATK": "+450%",
+   "Bound Invoker's DEF": "+450%",
+   "Bonus HP": "+4,087",
+   "Bonus ATK": "+397",
+   "Bonus DEF": "+457",
+   "Movement speed": "224"
+  }
+ },
+ "skills": [
+  {
+   "name": "Combo Attack",
+   "type": "Combo",
+   "label": "Combo Attack",
+   "aoe": false,
+   "icon": "/invokers/units/titans/luxon/skills/0.webp",
+   "effects": [
+    {
+     "label": "Combo SPD Down",
+     "group": "Debuffs",
+     "description": "Decreases the recipient's Combo Speed stat by the indicated percentage."
+    }
+   ],
+   "manaGen": {
+    "ult": "+55",
+    "titan": "+30"
+   },
+   "levels": [
+    {
+     "level": 1,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy from a distance of 2m, dealing 99 damage.\nDamage: 130% DEF\n#2 Attacks 1 enemy from a distance of 2m, dealing 106 damage. Casts a [15% Combo SPD Down] debuff on the target, lasting 4s.\nAccuracy required for: Combo SPD Down\nDamage: 140% DEF"
+    },
+    {
+     "level": 2,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy from a distance of 2m, dealing 105 damage.\nDamage: 137.8% DEF\n#2 Attacks 1 enemy from a distance of 2m, dealing 113 damage. Casts a [17% Combo SPD Down] debuff on the target, lasting 4s.\nAccuracy required for: Combo SPD Down\nDamage: 148.4% DEF"
+    },
+    {
+     "level": 3,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy from a distance of 2m, dealing 111 damage.\nDamage: 145.6% DEF\n#2 Attacks 1 enemy from a distance of 2m, dealing 119 damage. Casts a [19% Combo SPD Down] debuff on the target, lasting 4s.\nAccuracy required for: Combo SPD Down\nDamage: 156.8% DEF"
+    },
+    {
+     "level": 4,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy from a distance of 2m, dealing 121 damage.\nDamage: 158.6% DEF\n#2 Attacks 1 enemy from a distance of 2m, dealing 130 damage. Casts a [19% Combo SPD Down] debuff on the target, lasting 4.5s.\nAccuracy required for: Combo SPD Down\nDamage: 170.8% DEF"
+    },
+    {
+     "level": 5,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy from a distance of 2m, dealing 132 damage.\nDamage: 174.2% DEF\n#2 Attacks 1 enemy from a distance of 2m, dealing 143 damage. Casts a [21% Combo SPD Down] debuff on the target, lasting 4.5s.\nAccuracy required for: Combo SPD Down\nDamage: 187.6% DEF"
+    },
+    {
+     "level": 6,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy from a distance of 2m, dealing 142 damage.\nDamage: 187.2% DEF\n#2 Attacks 1 enemy from a distance of 2m, dealing 153 damage. Casts a [23% Combo SPD Down] debuff on the target, lasting 4.5s.\nAccuracy required for: Combo SPD Down\nDamage: 201.6% DEF"
+    },
+    {
+     "level": 7,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy from a distance of 2m, dealing 154 damage.\nDamage: 202.8% DEF\n#2 Attacks 1 enemy from a distance of 2m, dealing 166 damage. Casts a [25% Combo SPD Down] debuff on the target, lasting 4.5s.\nAccuracy required for: Combo SPD Down\nDamage: 218.4% DEF"
+    },
+    {
+     "level": 8,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy from a distance of 2m, dealing 164 damage.\nDamage: 215.8% DEF\n#2 Attacks 1 enemy from a distance of 2m, dealing 177 damage. Casts a [25% Combo SPD Down] debuff on the target, lasting 5s.\nAccuracy required for: Combo SPD Down\nDamage: 232.4% DEF"
+    },
+    {
+     "level": 9,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy from a distance of 2m, dealing 176 damage.\nDamage: 231.4% DEF\n#2 Attacks 1 enemy from a distance of 2m, dealing 189 damage. Casts a [30% Combo SPD Down] debuff on the target, lasting 5s.\nAccuracy required for: Combo SPD Down\nDamage: 249.2% DEF"
+    },
+    {
+     "level": 10,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy from a distance of 2m, dealing 186 damage.\nDamage: 244.4% DEF\n#2 Attacks 1 enemy from a distance of 2m, dealing 200 damage. Casts a [30% Combo SPD Down] debuff on the target, lasting 6s.\nAccuracy required for: Combo SPD Down\nDamage: 263.2% DEF"
+    },
+    {
+     "level": 11,
+     "crown": true,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy from a distance of 2m, dealing 198 damage.\nDamage: 260% DEF\n#2 Attacks 1 enemy from a distance of 2m, dealing 213 damage. Casts a [30% Combo SPD Down] debuff on the target, lasting 7s.\nAccuracy required for: Combo SPD Down\nDamage: 280% DEF"
+    }
+   ]
+  },
+  {
+   "name": "Alabaster Cascade",
+   "type": "Active Skill1",
+   "label": "Skill 1",
+   "aoe": true,
+   "icon": "/invokers/units/titans/luxon/skills/1.webp",
+   "effects": [
+    {
+     "label": "Crit Rate Down",
+     "group": "Debuffs",
+     "description": "Decreases the recipient's Crit Rate stat by the indicated percentage."
+    }
+   ],
+   "manaGen": {
+    "ult": "+37",
+    "titan": "+20"
+   },
+   "levels": [
+    {
+     "level": 1,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "0",
+     "text": "Attacks the 10 enemies with the lowest HP% in a 10m radius around Luxon, from a distance of 2m, dealing 105 damage. Pulls the targets to Luxon. Casts a [20% Crit Rate Down] debuff on the targets, lasting 12s.\nAccuracy required for: Pull, Crit Rate Down\n#1 Damage: 137.5% DEF"
+    },
+    {
+     "level": 2,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "0",
+     "text": "Attacks the 10 enemies with the lowest HP% in a 10m radius around Luxon, from a distance of 2m, dealing 111 damage. Pulls the targets to Luxon. Casts a [25% Crit Rate Down] debuff on the targets, lasting 12s.\nAccuracy required for: Pull, Crit Rate Down\n#1 Damage: 145.7% DEF"
+    },
+    {
+     "level": 3,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "0",
+     "text": "Attacks the 10 enemies with the lowest HP% in a 10m radius around Luxon, from a distance of 2m, dealing 117 damage. Pulls the targets to Luxon. Casts a [30% Crit Rate Down] debuff on the targets, lasting 12s.\nAccuracy required for: Pull, Crit Rate Down\n#1 Damage: 154% DEF"
+    },
+    {
+     "level": 4,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "0",
+     "text": "Attacks the 10 enemies with the lowest HP% in a 10m radius around Luxon, from a distance of 2m, dealing 127 damage. Pulls the targets to Luxon. Casts a [30% Crit Rate Down] debuff on the targets, lasting 13s.\nAccuracy required for: Pull, Crit Rate Down\n#1 Damage: 167.8% DEF"
+    },
+    {
+     "level": 5,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "0",
+     "text": "Attacks the 10 enemies with the lowest HP% in a 10m radius around Luxon, from a distance of 2m, dealing 140 damage. Pulls the targets to Luxon. Casts a [35% Crit Rate Down] debuff on the targets, lasting 13s.\nAccuracy required for: Pull, Crit Rate Down\n#1 Damage: 184.2% DEF"
+    },
+    {
+     "level": 6,
+     "crown": false,
+     "cooldown": "14s",
+     "cost": "0",
+     "text": "Attacks the 10 enemies with the lowest HP% in a 10m radius around Luxon, from a distance of 2m, dealing 150 damage. Pulls the targets to Luxon. Casts a [35% Crit Rate Down] debuff on the targets, lasting 13s.\nAccuracy required for: Pull, Crit Rate Down\n#1 Damage: 198% DEF"
+    },
+    {
+     "level": 7,
+     "crown": false,
+     "cooldown": "14s",
+     "cost": "0",
+     "text": "Attacks the 10 enemies with the lowest HP% in a 10m radius around Luxon, from a distance of 2m, dealing 163 damage. Pulls the targets to Luxon. Casts a [35% Crit Rate Down] debuff on the targets, lasting 14s.\nAccuracy required for: Pull, Crit Rate Down\n#1 Damage: 214.5% DEF"
+    },
+    {
+     "level": 8,
+     "crown": false,
+     "cooldown": "14s",
+     "cost": "0",
+     "text": "Attacks the 10 enemies with the lowest HP% in a 10m radius around Luxon, from a distance of 2m, dealing 173 damage. Pulls the targets to Luxon. Casts a [40% Crit Rate Down] debuff on the targets, lasting 14s.\nAccuracy required for: Pull, Crit Rate Down\n#1 Damage: 228.2% DEF"
+    },
+    {
+     "level": 9,
+     "crown": false,
+     "cooldown": "14s",
+     "cost": "0",
+     "text": "Attacks the 10 enemies with the lowest HP% in a 10m radius around Luxon, from a distance of 2m, dealing 186 damage. Pulls the targets to Luxon. Casts a [40% Crit Rate Down] debuff on the targets, lasting 16s.\nAccuracy required for: Pull, Crit Rate Down\n#1 Damage: 244.8% DEF"
+    },
+    {
+     "level": 10,
+     "crown": false,
+     "cooldown": "14s",
+     "cost": "0",
+     "text": "Attacks the 10 enemies with the lowest HP% in a 10m radius around Luxon, from a distance of 2m, dealing 196 damage. Pulls the targets to Luxon. Casts a [50% Crit Rate Down] debuff on the targets, lasting 16s.\nAccuracy required for: Pull, Crit Rate Down\n#1 Damage: 258.5% DEF"
+    },
+    {
+     "level": 11,
+     "crown": true,
+     "cooldown": "12s",
+     "cost": "0",
+     "text": "Attacks the 10 enemies with the lowest HP% in a 10m radius around Luxon, from a distance of 2m, dealing 209 damage. Pulls the targets to Luxon. Casts a [50% Crit Rate Down] debuff on the targets, lasting 18s.\nAccuracy required for: Pull, Crit Rate Down\n#1 Damage: 275% DEF"
+    }
+   ]
+  },
+  {
+   "name": "Brilliance Squall",
+   "type": "Active Skill2",
+   "label": "Skill 2",
+   "aoe": true,
+   "icon": "/invokers/units/titans/luxon/skills/2.webp",
+   "effects": [
+    {
+     "label": "Skill Recovery Down",
+     "group": "Debuffs",
+     "description": "Decreases the recipient's Skill Recovery stat by the indicated percentage."
+    }
+   ],
+   "manaGen": {
+    "ult": "+42",
+    "titan": "+23"
+   },
+   "levels": [
+    {
+     "level": 1,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "0",
+     "text": "Attacks the 10 enemies with the lowest HP% in a 10m radius around Luxon, from a distance of 2m, dealing 110 damage. Increases the cooldown of all Active Skills on the targets by 5s. Then, casts a [15% Skill Recovery Down] debuff on the targets, lasting 12s.\nAccuracy required for: Cooldown Increase, Skill Recovery Down\n#1 Damage: 145% DEF"
+    },
+    {
+     "level": 2,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "0",
+     "text": "Attacks the 10 enemies with the lowest HP% in a 10m radius around Luxon, from a distance of 2m, dealing 117 damage. Increases the cooldown of all Active Skills on the targets by 7s. Then, casts a [15% Skill Recovery Down] debuff on the targets, lasting 12s.\nAccuracy required for: Cooldown Increase, Skill Recovery Down\n#1 Damage: 153.7% DEF"
+    },
+    {
+     "level": 3,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "0",
+     "text": "Attacks the 10 enemies with the lowest HP% in a 10m radius around Luxon, from a distance of 2m, dealing 123 damage. Increases the cooldown of all Active Skills on the targets by 7s. Then, casts a [20% Skill Recovery Down] debuff on the targets, lasting 12s.\nAccuracy required for: Cooldown Increase, Skill Recovery Down\n#1 Damage: 162.4% DEF"
+    },
+    {
+     "level": 4,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "0",
+     "text": "Attacks the 10 enemies with the lowest HP% in a 10m radius around Luxon, from a distance of 2m, dealing 134 damage. Increases the cooldown of all Active Skills on the targets by 9s. Then, casts a [20% Skill Recovery Down] debuff on the targets, lasting 13s.\nAccuracy required for: Cooldown Increase, Skill Recovery Down\n#1 Damage: 176.9% DEF"
+    },
+    {
+     "level": 5,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "0",
+     "text": "Attacks the 10 enemies with the lowest HP% in a 10m radius around Luxon, from a distance of 2m, dealing 148 damage. Increases the cooldown of all Active Skills on the targets by 9s. Then, casts a [25% Skill Recovery Down] debuff on the targets, lasting 13s.\nAccuracy required for: Cooldown Increase, Skill Recovery Down\n#1 Damage: 194.3% DEF"
+    },
+    {
+     "level": 6,
+     "crown": false,
+     "cooldown": "14s",
+     "cost": "0",
+     "text": "Attacks the 10 enemies with the lowest HP% in a 10m radius around Luxon, from a distance of 2m, dealing 159 damage. Increases the cooldown of all Active Skills on the targets by 11s. Then, casts a [25% Skill Recovery Down] debuff on the targets, lasting 13s.\nAccuracy required for: Cooldown Increase, Skill Recovery Down\n#1 Damage: 208.8% DEF"
+    },
+    {
+     "level": 7,
+     "crown": false,
+     "cooldown": "14s",
+     "cost": "0",
+     "text": "Attacks the 10 enemies with the lowest HP% in a 10m radius around Luxon, from a distance of 2m, dealing 172 damage. Increases the cooldown of all Active Skills on the targets by 11s. Then, casts a [30% Skill Recovery Down] debuff on the targets, lasting 14s.\nAccuracy required for: Cooldown Increase, Skill Recovery Down\n#1 Damage: 226.2% DEF"
+    },
+    {
+     "level": 8,
+     "crown": false,
+     "cooldown": "14s",
+     "cost": "0",
+     "text": "Attacks the 10 enemies with the lowest HP% in a 10m radius around Luxon, from a distance of 2m, dealing 183 damage. Increases the cooldown of all Active Skills on the targets by 13s. Then, casts a [30% Skill Recovery Down] debuff on the targets, lasting 14s.\nAccuracy required for: Cooldown Increase, Skill Recovery Down\n#1 Damage: 240.7% DEF"
+    },
+    {
+     "level": 9,
+     "crown": false,
+     "cooldown": "14s",
+     "cost": "0",
+     "text": "Attacks the 10 enemies with the lowest HP% in a 10m radius around Luxon, from a distance of 2m, dealing 196 damage. Increases the cooldown of all Active Skills on the targets by 13s. Then, casts a [35% Skill Recovery Down] debuff on the targets, lasting 16s.\nAccuracy required for: Cooldown Increase, Skill Recovery Down\n#1 Damage: 258.1% DEF"
+    },
+    {
+     "level": 10,
+     "crown": false,
+     "cooldown": "14s",
+     "cost": "0",
+     "text": "Attacks the 10 enemies with the lowest HP% in a 10m radius around Luxon, from a distance of 2m, dealing 207 damage. Increases the cooldown of all Active Skills on the targets by 15s. Then, casts a [35% Skill Recovery Down] debuff on the targets, lasting 16s.\nAccuracy required for: Cooldown Increase, Skill Recovery Down\n#1 Damage: 272.6% DEF"
+    },
+    {
+     "level": 11,
+     "crown": true,
+     "cooldown": "12s",
+     "cost": "0",
+     "text": "Attacks the 10 enemies with the lowest HP% in a 10m radius around Luxon, from a distance of 2m, dealing 220 damage. Increases the cooldown of all Active Skills on the targets by 15s. Then, casts a [35% Skill Recovery Down] debuff on the targets, lasting 18s.\nAccuracy required for: Cooldown Increase, Skill Recovery Down\n#1 Damage: 290% DEF"
+    }
+   ]
+  },
+  {
+   "name": "Invokation Effect",
+   "type": "Anima In",
+   "label": "Invokation",
+   "aoe": true,
+   "icon": "/invokers/units/titans/luxon/skills/3.webp",
+   "effects": [
+    {
+     "label": "ATK Down",
+     "group": "Debuffs",
+     "description": "Decreases the recipient's Attack stat by the indicated percentage."
+    }
+   ],
+   "manaGen": null,
+   "levels": [
+    {
+     "level": 1,
+     "crown": false,
+     "cooldown": "0s",
+     "cost": "3,000 titan mana",
+     "text": "INVOKATION\nAttacks the 10 enemies with the lowest HP% in a 15m radius, dealing 179 damage. Casts a [35% ATK Down] debuff on the targets, lasting 12s.\nAccuracy required for: ATK Down\n#1 Damage: 235% DEF\nINVOKATION END\nCasts a [40% DEF Up] buff on Luxon, lasting 12s."
+    },
+    {
+     "level": 2,
+     "crown": false,
+     "cooldown": "0s",
+     "cost": "3,000 titan mana",
+     "text": "INVOKATION\nAttacks the 10 enemies with the lowest HP% in a 15m radius, dealing 189 damage. Casts a [40% ATK Down] debuff on the targets, lasting 12s.\nAccuracy required for: ATK Down\n#1 Damage: 249.1% DEF\nINVOKATION END\nCasts a [45% DEF Up] buff on Luxon, lasting 12s."
+    },
+    {
+     "level": 3,
+     "crown": false,
+     "cooldown": "0s",
+     "cost": "3,000 titan mana",
+     "text": "INVOKATION\nAttacks the 10 enemies with the lowest HP% in a 15m radius, dealing 200 damage. Casts a [45% ATK Down] debuff on the targets, lasting 12s.\nAccuracy required for: ATK Down\n#1 Damage: 263.2% DEF\nINVOKATION END\nCasts a [50% DEF Up] buff on Luxon, lasting 12s."
+    },
+    {
+     "level": 4,
+     "crown": false,
+     "cooldown": "0s",
+     "cost": "3,000 titan mana",
+     "text": "INVOKATION\nAttacks the 10 enemies with the lowest HP% in a 15m radius, dealing 218 damage. Casts a [45% ATK Down] debuff on the targets, lasting 13s.\nAccuracy required for: ATK Down\n#1 Damage: 286.7% DEF\nINVOKATION END\nCasts a [50% DEF Up] buff on Luxon, lasting 13s."
+    },
+    {
+     "level": 5,
+     "crown": false,
+     "cooldown": "0s",
+     "cost": "3,000 titan mana",
+     "text": "INVOKATION\nAttacks the 10 enemies with the lowest HP% in a 15m radius, dealing 239 damage. Casts a [50% ATK Down] debuff on the targets, lasting 13s.\nAccuracy required for: ATK Down\n#1 Damage: 314.9% DEF\nINVOKATION END\nCasts a [55% DEF Up] buff on Luxon, lasting 13s."
+    },
+    {
+     "level": 6,
+     "crown": false,
+     "cooldown": "0s",
+     "cost": "3,000 titan mana",
+     "text": "INVOKATION\nAttacks the 10 enemies with the lowest HP% in a 15m radius, dealing 257 damage. Casts a [55% ATK Down] debuff on the targets, lasting 13s.\nAccuracy required for: ATK Down\n#1 Damage: 338.4% DEF\nINVOKATION END\nCasts a [60% DEF Up] buff on Luxon, lasting 13s."
+    },
+    {
+     "level": 7,
+     "crown": false,
+     "cooldown": "0s",
+     "cost": "3,000 titan mana",
+     "text": "INVOKATION\nAttacks the 10 enemies with the lowest HP% in a 15m radius, dealing 279 damage. Casts a [55% ATK Down] debuff on the targets, lasting 14s.\nAccuracy required for: ATK Down\n#1 Damage: 366.6% DEF\nINVOKATION END\nCasts a [60% DEF Up] buff on Luxon, lasting 14s."
+    },
+    {
+     "level": 8,
+     "crown": false,
+     "cooldown": "0s",
+     "cost": "3,000 titan mana",
+     "text": "INVOKATION\nAttacks the 10 enemies with the lowest HP% in a 15m radius, dealing 296 damage. Casts a [60% ATK Down] debuff on the targets, lasting 14s.\nAccuracy required for: ATK Down\n#1 Damage: 390.1% DEF\nINVOKATION END\nCasts a [65% DEF Up] buff on Luxon, lasting 14s."
+    },
+    {
+     "level": 9,
+     "crown": false,
+     "cooldown": "0s",
+     "cost": "3,000 titan mana",
+     "text": "INVOKATION\nAttacks the 10 enemies with the lowest HP% in a 15m radius, dealing 318 damage. Casts a [60% ATK Down] debuff on the targets, lasting 15s.\nAccuracy required for: ATK Down\n#1 Damage: 418.3% DEF\nINVOKATION END\nCasts a [70% DEF Up] buff on Luxon, lasting 14s."
+    },
+    {
+     "level": 10,
+     "crown": false,
+     "cooldown": "0s",
+     "cost": "3,000 titan mana",
+     "text": "INVOKATION\nAttacks the 10 enemies with the lowest HP% in a 15m radius, dealing 336 damage. Casts a [60% ATK Down] debuff on the targets, lasting 16s.\nAccuracy required for: ATK Down\n#1 Damage: 441.8% DEF\nINVOKATION END\nCasts a [70% DEF Up] buff on Luxon, lasting 16s."
+    },
+    {
+     "level": 11,
+     "crown": true,
+     "cooldown": "0s",
+     "cost": "3,000 titan mana",
+     "text": "INVOKATION\nAttacks the 10 enemies with the lowest HP% in a 15m radius, dealing 357 damage. Casts a [70% ATK Down] debuff on the targets, lasting 16s.\nAccuracy required for: ATK Down\n#1 Damage: 470% DEF\nINVOKATION END\nCasts a [80% DEF Up] buff on Luxon, lasting 16s."
+    }
+   ]
+  },
+  {
+   "name": "DEF Bonus",
+   "type": "Bound Effect",
+   "label": "Bound Effect",
+   "aoe": false,
+   "icon": "/invokers/units/titans/luxon/skills/4.webp",
+   "effects": [],
+   "manaGen": null,
+   "levels": [
+    {
+     "level": 1,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "While this Titan is bound, always active: +25% Defense."
+    },
+    {
+     "level": 2,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "While this Titan is bound, always active: +27.5% Defense."
+    },
+    {
+     "level": 3,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "While this Titan is bound, always active: +30% Defense."
+    },
+    {
+     "level": 4,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "While this Titan is bound, always active: +35% Defense."
+    },
+    {
+     "level": 5,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "While this Titan is bound, always active: +40% Defense."
+    },
+    {
+     "level": 6,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "While this Titan is bound, always active: +45% Defense."
+    },
+    {
+     "level": 7,
+     "crown": true,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "While this Titan is bound, always active: +50% Defense."
+    }
+   ]
+  }
+ ],
+ "tolerances": [],
+ "corruptions": [],
+ "bio": "While Litria may be the first Titan, Luxon was the first created in Litria's image. Birthed of sheer devotion (and a hint of fear), Luxon's awe-inspiring brilliance has never dulled, even after several eons of loyal service to the Light. Just don't stare directly at Luxon. You will go blind.",
+ "ratings": {
+  "althar": "S+",
+  "galvos": "S+",
+  "hyxxis": "S+",
+  "koltmos": "S+",
+  "omnissi-astral": "S+",
+  "omnissi-dark": "S+",
+  "omnissi-earth": "S+",
+  "omnissi-fire": "S+",
+  "omnissi-light": "S+",
+  "omnissi-water": "S+",
+  "omnissi-wind": "S+",
+  "pentiax": "S+",
+  "sakiel": "S+",
+  "sedula": "S+",
+  "sorgott": "S+",
+  "ulgorim": "S+",
+  "yskara": "S+"
+ },
+ "overall": {
+  "tier": "S+",
+  "score": 100,
+  "lists": 17
+ }
+}

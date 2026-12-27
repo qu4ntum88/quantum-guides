@@ -1,0 +1,583 @@
+{
+ "slug": "graav-the-zapper",
+ "kind": "Invoker",
+ "name": "Graav the Zapper",
+ "faction": "Stonehearts",
+ "rarity": "Legendary",
+ "class": "Ranged Attacker",
+ "element": "Wind",
+ "soulSign": "Sign of Temero",
+ "gender": "Male",
+ "role": "Ranged Attacker",
+ "portrait": "/invokers/units/invokers/graav-the-zapper/portrait.webp",
+ "fullArt": "/invokers/units/invokers/graav-the-zapper/full.webp",
+ "stats": {
+  "base": {
+   "Health": "708",
+   "Attack": "100",
+   "Defense": "82",
+   "Critical rate": "5%",
+   "Critical damage": "50%",
+   "Accuracy": "3",
+   "Resistance": "10",
+   "Combo speed": "0",
+   "Skill speed": "6",
+   "Skill recovery": "0",
+   "Mana generation": "5",
+   "Instinct": "5",
+   "Run speed": "95"
+  },
+  "max": {
+   "Health": "7,587",
+   "Attack": "1,217",
+   "Defense": "854",
+   "Critical rate": "10%",
+   "Critical damage": "60%",
+   "Accuracy": "23",
+   "Resistance": "10",
+   "Combo speed": "0",
+   "Skill speed": "6",
+   "Skill recovery": "0",
+   "Mana generation": "37",
+   "Instinct": "41",
+   "Run speed": "125"
+  }
+ },
+ "skills": [
+  {
+   "name": "Combo Attack",
+   "type": "Combo",
+   "label": "Combo Attack",
+   "aoe": true,
+   "icon": "/invokers/units/invokers/graav-the-zapper/skills/0.webp",
+   "effects": [],
+   "manaGen": {
+    "ult": "+133",
+    "titan": "+73"
+   },
+   "levels": [
+    {
+     "level": 1,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy from a distance of 9m, dealing 25 damage.\nDamage: 25% ATK\n#2 Attacks 1 enemy from a distance of 9m, dealing 38 damage.\nDamage: 37.5% ATK\n#3 Attacks 1 enemy from a distance of 9m, dealing 50 damage.\nDamage: 50% ATK\n#4 Attacks 1 enemy from a distance of 9m, dealing 63 damage.\nDamage: 62.5% ATK\n#5 Attacks 1 enemy from a distance of 9m, dealing 38 damage. Damage increases by 2% per debuff on the target, limited up to +10% damage.\n#1 Damage: 37.5% ATK"
+    },
+    {
+     "level": 2,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy from a distance of 9m, dealing 26 damage.\nDamage: 26.5% ATK\n#2 Attacks 1 enemy from a distance of 9m, dealing 40 damage.\nDamage: 39.7% ATK\n#3 Attacks 1 enemy from a distance of 9m, dealing 53 damage.\nDamage: 53% ATK\n#4 Attacks 1 enemy from a distance of 9m, dealing 66 damage.\nDamage: 66.2% ATK\n#5 Attacks 1 enemy from a distance of 9m, dealing 40 damage. Damage increases by 2.2% per debuff on the target, limited up to +11% damage.\n#1 Damage: 39.7% ATK"
+    },
+    {
+     "level": 3,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy from a distance of 9m, dealing 28 damage.\nDamage: 28% ATK\n#2 Attacks 1 enemy from a distance of 9m, dealing 42 damage.\nDamage: 42% ATK\n#3 Attacks 1 enemy from a distance of 9m, dealing 56 damage.\nDamage: 56% ATK\n#4 Attacks 1 enemy from a distance of 9m, dealing 70 damage.\nDamage: 70% ATK\n#5 Attacks 1 enemy from a distance of 9m, dealing 42 damage. Damage increases by 2.4% per debuff on the target, limited up to +12% damage.\n#1 Damage: 42% ATK"
+    },
+    {
+     "level": 4,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy from a distance of 9m, dealing 31 damage.\nDamage: 30.5% ATK\n#2 Attacks 1 enemy from a distance of 9m, dealing 46 damage.\nDamage: 45.8% ATK\n#3 Attacks 1 enemy from a distance of 9m, dealing 61 damage.\nDamage: 61% ATK\n#4 Attacks 1 enemy from a distance of 9m, dealing 76 damage.\nDamage: 76.2% ATK\n#5 Attacks 1 enemy from a distance of 9m, dealing 46 damage. Damage increases by 2.6% per debuff on the target, limited up to +13% damage.\n#1 Damage: 45.8% ATK"
+    },
+    {
+     "level": 5,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy from a distance of 9m, dealing 34 damage.\nDamage: 33.5% ATK\n#2 Attacks 1 enemy from a distance of 9m, dealing 50 damage.\nDamage: 50.2% ATK\n#3 Attacks 1 enemy from a distance of 9m, dealing 67 damage.\nDamage: 67% ATK\n#4 Attacks 1 enemy from a distance of 9m, dealing 84 damage.\nDamage: 83.8% ATK\n#5 Attacks 1 enemy from a distance of 9m, dealing 50 damage. Damage increases by 2.8% per debuff on the target, limited up to +14% damage.\n#1 Damage: 50.2% ATK"
+    },
+    {
+     "level": 6,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy from a distance of 9m, dealing 36 damage.\nDamage: 36% ATK\n#2 Attacks 1 enemy from a distance of 9m, dealing 54 damage.\nDamage: 54% ATK\n#3 Attacks 1 enemy from a distance of 9m, dealing 72 damage.\nDamage: 72% ATK\n#4 Attacks 1 enemy from a distance of 9m, dealing 90 damage.\nDamage: 90% ATK\n#5 Attacks 1 enemy from a distance of 9m, dealing 54 damage. Damage increases by 3% per debuff on the target, limited up to +15% damage.\n#1 Damage: 54% ATK"
+    },
+    {
+     "level": 7,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy from a distance of 9m, dealing 39 damage.\nDamage: 39% ATK\n#2 Attacks 1 enemy from a distance of 9m, dealing 58 damage.\nDamage: 58.5% ATK\n#3 Attacks 1 enemy from a distance of 9m, dealing 78 damage.\nDamage: 78% ATK\n#4 Attacks 1 enemy from a distance of 9m, dealing 97 damage.\nDamage: 97.5% ATK\n#5 Attacks 1 enemy from a distance of 9m, dealing 58 damage. Damage increases by 3.2% per debuff on the target, limited up to +16% damage.\n#1 Damage: 58.5% ATK"
+    },
+    {
+     "level": 8,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy from a distance of 9m, dealing 41 damage.\nDamage: 41.5% ATK\n#2 Attacks 1 enemy from a distance of 9m, dealing 62 damage.\nDamage: 62.2% ATK\n#3 Attacks 1 enemy from a distance of 9m, dealing 83 damage.\nDamage: 83% ATK\n#4 Attacks 1 enemy from a distance of 9m, dealing 104 damage.\nDamage: 103.8% ATK\n#5 Attacks 1 enemy from a distance of 9m, dealing 62 damage. Damage increases by 3.4% per debuff on the target, limited up to +17% damage.\n#1 Damage: 62.2% ATK"
+    },
+    {
+     "level": 9,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy from a distance of 9m, dealing 44 damage.\nDamage: 44.5% ATK\n#2 Attacks 1 enemy from a distance of 9m, dealing 67 damage.\nDamage: 66.8% ATK\n#3 Attacks 1 enemy from a distance of 9m, dealing 89 damage.\nDamage: 89% ATK\n#4 Attacks 1 enemy from a distance of 9m, dealing 111 damage.\nDamage: 111.2% ATK\n#5 Attacks 1 enemy from a distance of 9m, dealing 67 damage. Damage increases by 3.6% per debuff on the target, limited up to +18% damage.\n#1 Damage: 66.8% ATK"
+    },
+    {
+     "level": 10,
+     "crown": false,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy from a distance of 9m, dealing 47 damage.\nDamage: 47% ATK\n#2 Attacks 1 enemy from a distance of 9m, dealing 70 damage.\nDamage: 70.5% ATK\n#3 Attacks 1 enemy from a distance of 9m, dealing 94 damage.\nDamage: 94% ATK\n#4 Attacks 1 enemy from a distance of 9m, dealing 117 damage.\nDamage: 117.5% ATK\n#5 Attacks 1 enemy from a distance of 9m, dealing 70 damage. Damage increases by 3.8% per debuff on the target, limited up to +19% damage.\n#1 Damage: 70.5% ATK"
+    },
+    {
+     "level": 11,
+     "crown": true,
+     "cooldown": "-",
+     "cost": "-",
+     "text": "#1 Attacks 1 enemy from a distance of 9m, dealing 50 damage.\nDamage: 50% ATK\n#2 Attacks 1 enemy from a distance of 9m, dealing 75 damage.\nDamage: 75% ATK\n#3 Attacks 1 enemy from a distance of 9m, dealing 100 damage.\nDamage: 100% ATK\n#4 Attacks 1 enemy from a distance of 9m, dealing 125 damage.\nDamage: 125% ATK\n#5 Attacks 1 enemy from a distance of 9m, dealing 75 damage. Damage increases by 4% per debuff on the target, limited up to +20% damage.\n#1 Damage: 75% ATK"
+    }
+   ]
+  },
+  {
+   "name": "Overclock Bolt",
+   "type": "Active Skill1",
+   "label": "Skill 1",
+   "aoe": false,
+   "icon": "/invokers/units/invokers/graav-the-zapper/skills/1.webp",
+   "effects": [],
+   "manaGen": {
+    "ult": "+26",
+    "titan": "+14"
+   },
+   "levels": [
+    {
+     "level": 1,
+     "crown": false,
+     "cooldown": "10s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 9m, dealing 150 damage. Reduces the cooldown of Active Skill 2 on Graav by 0.25s per debuff on the target.\n#1 Damage: 150% ATK"
+    },
+    {
+     "level": 2,
+     "crown": false,
+     "cooldown": "10s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 9m, dealing 159 damage. Reduces the cooldown of Active Skill 2 on Graav by 0.28s per debuff on the target.\n#1 Damage: 159% ATK"
+    },
+    {
+     "level": 3,
+     "crown": false,
+     "cooldown": "10s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 9m, dealing 168 damage. Reduces the cooldown of Active Skill 2 on Graav by 0.3s per debuff on the target.\n#1 Damage: 168% ATK"
+    },
+    {
+     "level": 4,
+     "crown": false,
+     "cooldown": "10s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 9m, dealing 183 damage. Reduces the cooldown of Active Skill 2 on Graav by 0.32s per debuff on the target.\n#1 Damage: 183% ATK"
+    },
+    {
+     "level": 5,
+     "crown": false,
+     "cooldown": "10s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 9m, dealing 201 damage. Reduces the cooldown of Active Skill 2 on Graav by 0.35s per debuff on the target.\n#1 Damage: 201% ATK"
+    },
+    {
+     "level": 6,
+     "crown": false,
+     "cooldown": "10s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 9m, dealing 216 damage. Reduces the cooldown of Active Skill 2 on Graav by 0.38s per debuff on the target.\n#1 Damage: 216% ATK"
+    },
+    {
+     "level": 7,
+     "crown": false,
+     "cooldown": "10s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 9m, dealing 234 damage. Reduces the cooldown of Active Skill 2 on Graav by 0.4s per debuff on the target.\n#1 Damage: 234% ATK"
+    },
+    {
+     "level": 8,
+     "crown": false,
+     "cooldown": "10s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 9m, dealing 249 damage. Reduces the cooldown of Active Skill 2 on Graav by 0.43s per debuff on the target.\n#1 Damage: 249% ATK"
+    },
+    {
+     "level": 9,
+     "crown": false,
+     "cooldown": "10s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 9m, dealing 267 damage. Reduces the cooldown of Active Skill 2 on Graav by 0.45s per debuff on the target.\n#1 Damage: 267% ATK"
+    },
+    {
+     "level": 10,
+     "crown": false,
+     "cooldown": "10s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 9m, dealing 282 damage. Reduces the cooldown of Active Skill 2 on Graav by 0.47s per debuff on the target.\n#1 Damage: 282% ATK"
+    },
+    {
+     "level": 11,
+     "crown": true,
+     "cooldown": "10s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 9m, dealing 300 damage. Reduces the cooldown of Active Skill 2 on Graav by 0.5s per debuff on the target.\n#1 Damage: 300% ATK"
+    }
+   ]
+  },
+  {
+   "name": "Energy Vent",
+   "type": "Active Skill2",
+   "label": "Skill 2",
+   "aoe": false,
+   "icon": "/invokers/units/invokers/graav-the-zapper/skills/2.webp",
+   "effects": [
+    {
+     "label": "Jinx",
+     "group": "Debuffs",
+     "description": "Blocks Buffs from being applied to the recipient.Jinx Buffs will not block Control Buffs, and each Jinx buff will only negate a single Buff before expiring. This debuff can be stacked."
+    },
+    {
+     "label": "Skill Recovery Down",
+     "group": "Debuffs",
+     "description": "Decreases the recipient's Skill Recovery stat by the indicated percentage."
+    }
+   ],
+   "manaGen": {
+    "ult": "+43",
+    "titan": "+23"
+   },
+   "levels": [
+    {
+     "level": 1,
+     "crown": false,
+     "cooldown": "27s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 9m, 2 times, dealing 155 damage per hit. The first hit casts a [10% Skill Recovery Down] debuff on the target, lasting 10s. Then, casts a [Jinx] debuff on the target, lasting 10s, on the second hit, blocking them from receiving 1 buff.\nAccuracy required for: Skill Recovery Down, Jinx\n#1 Damage: 155% ATK\n#2 Damage: 155% ATK"
+    },
+    {
+     "level": 2,
+     "crown": false,
+     "cooldown": "27s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 9m, 2 times, dealing 164 damage per hit. The first hit casts a [12% Skill Recovery Down] debuff on the target, lasting 10s. Then, casts a [Jinx] debuff on the target, lasting 10s, on the second hit, blocking them from receiving 1 buff.\nAccuracy required for: Skill Recovery Down, Jinx\n#1 Damage: 164.3% ATK\n#2 Damage: 164.3% ATK"
+    },
+    {
+     "level": 3,
+     "crown": false,
+     "cooldown": "26s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 9m, 2 times, dealing 174 damage per hit. The first hit casts a [12% Skill Recovery Down] debuff on the target, lasting 11s. Then, casts a [Jinx] debuff on the target, lasting 11s, on the second hit, blocking them from receiving 1 buff.\nAccuracy required for: Skill Recovery Down, Jinx\n#1 Damage: 173.6% ATK\n#2 Damage: 173.6% ATK"
+    },
+    {
+     "level": 4,
+     "crown": false,
+     "cooldown": "26s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 9m, 2 times, dealing 189 damage per hit. The first hit casts a [14% Skill Recovery Down] debuff on the target, lasting 11s. Then, casts a [Jinx] debuff on the target, lasting 11s, on the second hit, blocking them from receiving 1 buff.\nAccuracy required for: Skill Recovery Down, Jinx\n#1 Damage: 189.1% ATK\n#2 Damage: 189.1% ATK"
+    },
+    {
+     "level": 5,
+     "crown": false,
+     "cooldown": "25s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 9m, 2 times, dealing 208 damage per hit. The first hit casts a [14% Skill Recovery Down] debuff on the target, lasting 12s. Then, casts a [Jinx] debuff on the target, lasting 12s, on the second hit, blocking them from receiving 1 buff.\nAccuracy required for: Skill Recovery Down, Jinx\n#1 Damage: 207.7% ATK\n#2 Damage: 207.7% ATK"
+    },
+    {
+     "level": 6,
+     "crown": false,
+     "cooldown": "25s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 9m, 2 times, dealing 223 damage per hit. The first hit casts a [17% Skill Recovery Down] debuff on the target, lasting 12s. Then, casts a [Jinx] debuff on the target, lasting 12s, on the second hit, blocking them from receiving 2 buffs.\nAccuracy required for: Skill Recovery Down, Jinx\n#1 Damage: 223.2% ATK\n#2 Damage: 223.2% ATK"
+    },
+    {
+     "level": 7,
+     "crown": false,
+     "cooldown": "24s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 9m, 2 times, dealing 242 damage per hit. The first hit casts a [17% Skill Recovery Down] debuff on the target, lasting 13s. Then, casts a [Jinx] debuff on the target, lasting 13s, on the second hit, blocking them from receiving 2 buffs.\nAccuracy required for: Skill Recovery Down, Jinx\n#1 Damage: 241.8% ATK\n#2 Damage: 241.8% ATK"
+    },
+    {
+     "level": 8,
+     "crown": false,
+     "cooldown": "24s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 9m, 2 times, dealing 257 damage per hit. The first hit casts a [19% Skill Recovery Down] debuff on the target, lasting 13s. Then, casts a [Jinx] debuff on the target, lasting 13s, on the second hit, blocking them from receiving 2 buffs.\nAccuracy required for: Skill Recovery Down, Jinx\n#1 Damage: 257.3% ATK\n#2 Damage: 257.3% ATK"
+    },
+    {
+     "level": 9,
+     "crown": false,
+     "cooldown": "23s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 9m, 2 times, dealing 276 damage per hit. The first hit casts a [19% Skill Recovery Down] debuff on the target, lasting 14s. Then, casts a [Jinx] debuff on the target, lasting 14s, on the second hit, blocking them from receiving 2 buffs.\nAccuracy required for: Skill Recovery Down, Jinx\n#1 Damage: 275.9% ATK\n#2 Damage: 275.9% ATK"
+    },
+    {
+     "level": 10,
+     "crown": false,
+     "cooldown": "23s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 9m, 2 times, dealing 291 damage per hit. The first hit casts a [22% Skill Recovery Down] debuff on the target, lasting 14s. Then, casts a [Jinx] debuff on the target, lasting 14s, on the second hit, blocking them from receiving 2 buffs.\nAccuracy required for: Skill Recovery Down, Jinx\n#1 Damage: 291.4% ATK\n#2 Damage: 291.4% ATK"
+    },
+    {
+     "level": 11,
+     "crown": true,
+     "cooldown": "22s",
+     "cost": "0",
+     "text": "Attacks 1 enemy from a distance of 9m, 2 times, dealing 310 damage per hit. The first hit casts a [25% Skill Recovery Down] debuff on the target, lasting 14s. Then, casts a [Jinx] debuff on the target, lasting 14s, on the second hit, blocking them from receiving 3 buffs.\nAccuracy required for: Skill Recovery Down, Jinx\n#1 Damage: 310% ATK\n#2 Damage: 310% ATK"
+    }
+   ]
+  },
+  {
+   "name": "Static Overload",
+   "type": "Active Skill3",
+   "label": "Skill 3",
+   "aoe": true,
+   "icon": "/invokers/units/invokers/graav-the-zapper/skills/3.webp",
+   "effects": [
+    {
+     "label": "DEF Down",
+     "group": "Debuffs",
+     "description": "Decreases the recipient's Defense stat by the indicated percentage."
+    },
+    {
+     "label": "Shock",
+     "group": "Debuffs",
+     "description": "The recipient cannot move or attack, and Passive Skills are disabled.Active Skill cooldowns continue to count down as normal.The recipient will continue to take 125% damage from incoming attacks."
+    }
+   ],
+   "manaGen": {
+    "ult": "+61",
+    "titan": "+33"
+   },
+   "levels": [
+    {
+     "level": 1,
+     "crown": false,
+     "cooldown": "29s",
+     "cost": "0",
+     "text": "Selects 1 enemy up to 14m away. Attacks the 10 enemies with the lowest HP% in a 8m radius around the target, from a distance of 9m, dealing 160 damage. Casts a [Shock] debuff on the targets, lasting 3s. Shocked targets cannot move or use Skills, and take increased damage from attacks (125%), but their Skill Cooldowns will behave as normal. \nCasts a [25% DEF Down] debuff on the targets, lasting 10s if the target is immune to [Shock].\nAccuracy required for: Shock, DEF Down\n#1 Damage: 160% ATK"
+    },
+    {
+     "level": 2,
+     "crown": false,
+     "cooldown": "29s",
+     "cost": "0",
+     "text": "Selects 1 enemy up to 14m away. Attacks the 10 enemies with the lowest HP% in a 8m radius around the target, from a distance of 9m, dealing 170 damage. Casts a [Shock] debuff on the targets, lasting 3s. Shocked targets cannot move or use Skills, and take increased damage from attacks (125%), but their Skill Cooldowns will behave as normal. \nCasts a [28% DEF Down] debuff on the targets, lasting 10s if the target is immune to [Shock].\nAccuracy required for: Shock, DEF Down\n#1 Damage: 169.6% ATK"
+    },
+    {
+     "level": 3,
+     "crown": false,
+     "cooldown": "28s",
+     "cost": "0",
+     "text": "Selects 1 enemy up to 14m away. Attacks the 10 enemies with the lowest HP% in a 8m radius around the target, from a distance of 9m, dealing 179 damage. Casts a [Shock] debuff on the targets, lasting 4s. Shocked targets cannot move or use Skills, and take increased damage from attacks (125%), but their Skill Cooldowns will behave as normal. \nCasts a [28% DEF Down] debuff on the targets, lasting 11s if the target is immune to [Shock].\nAccuracy required for: Shock, DEF Down\n#1 Damage: 179.2% ATK"
+    },
+    {
+     "level": 4,
+     "crown": false,
+     "cooldown": "28s",
+     "cost": "0",
+     "text": "Selects 1 enemy up to 14m away. Attacks the 10 enemies with the lowest HP% in a 8m radius around the target, from a distance of 9m, dealing 195 damage. Casts a [Shock] debuff on the targets, lasting 4s. Shocked targets cannot move or use Skills, and take increased damage from attacks (125%), but their Skill Cooldowns will behave as normal. \nCasts a [32% DEF Down] debuff on the targets, lasting 11s if the target is immune to [Shock].\nAccuracy required for: Shock, DEF Down\n#1 Damage: 195.2% ATK"
+    },
+    {
+     "level": 5,
+     "crown": false,
+     "cooldown": "27s",
+     "cost": "0",
+     "text": "Selects 1 enemy up to 14m away. Attacks the 10 enemies with the lowest HP% in a 8m radius around the target, from a distance of 9m, dealing 214 damage. Casts a [Shock] debuff on the targets, lasting 5s. Shocked targets cannot move or use Skills, and take increased damage from attacks (125%), but their Skill Cooldowns will behave as normal. \nCasts a [32% DEF Down] debuff on the targets, lasting 12s if the target is immune to [Shock].\nAccuracy required for: Shock, DEF Down\n#1 Damage: 214.4% ATK"
+    },
+    {
+     "level": 6,
+     "crown": false,
+     "cooldown": "27s",
+     "cost": "0",
+     "text": "Selects 1 enemy up to 14m away. Attacks the 10 enemies with the lowest HP% in a 8m radius around the target, from a distance of 9m, dealing 230 damage. Casts a [Shock] debuff on the targets, lasting 5s. Shocked targets cannot move or use Skills, and take increased damage from attacks (125%), but their Skill Cooldowns will behave as normal. \nCasts a [36% DEF Down] debuff on the targets, lasting 12s if the target is immune to [Shock].\nAccuracy required for: Shock, DEF Down\n#1 Damage: 230.4% ATK"
+    },
+    {
+     "level": 7,
+     "crown": false,
+     "cooldown": "26s",
+     "cost": "0",
+     "text": "Selects 1 enemy up to 14m away. Attacks the 10 enemies with the lowest HP% in a 8m radius around the target, from a distance of 9m, dealing 250 damage. Casts a [Shock] debuff on the targets, lasting 6s. Shocked targets cannot move or use Skills, and take increased damage from attacks (125%), but their Skill Cooldowns will behave as normal. \nCasts a [36% DEF Down] debuff on the targets, lasting 13s if the target is immune to [Shock].\nAccuracy required for: Shock, DEF Down\n#1 Damage: 249.6% ATK"
+    },
+    {
+     "level": 8,
+     "crown": false,
+     "cooldown": "26s",
+     "cost": "0",
+     "text": "Selects 1 enemy up to 14m away. Attacks the 10 enemies with the lowest HP% in a 8m radius around the target, from a distance of 9m, dealing 266 damage. Casts a [Shock] debuff on the targets, lasting 6s. Shocked targets cannot move or use Skills, and take increased damage from attacks (125%), but their Skill Cooldowns will behave as normal. \nCasts a [40% DEF Down] debuff on the targets, lasting 13s if the target is immune to [Shock].\nAccuracy required for: Shock, DEF Down\n#1 Damage: 265.6% ATK"
+    },
+    {
+     "level": 9,
+     "crown": false,
+     "cooldown": "25s",
+     "cost": "0",
+     "text": "Selects 1 enemy up to 14m away. Attacks the 10 enemies with the lowest HP% in a 8m radius around the target, from a distance of 9m, dealing 285 damage. Casts a [Shock] debuff on the targets, lasting 6s. Shocked targets cannot move or use Skills, and take increased damage from attacks (125%), but their Skill Cooldowns will behave as normal. \nCasts a [40% DEF Down] debuff on the targets, lasting 14s if the target is immune to [Shock].\nAccuracy required for: Shock, DEF Down\n#1 Damage: 284.8% ATK"
+    },
+    {
+     "level": 10,
+     "crown": false,
+     "cooldown": "25s",
+     "cost": "0",
+     "text": "Selects 1 enemy up to 14m away. Attacks the 10 enemies with the lowest HP% in a 8m radius around the target, from a distance of 9m, dealing 301 damage. Casts a [Shock] debuff on the targets, lasting 6s. Shocked targets cannot move or use Skills, and take increased damage from attacks (125%), but their Skill Cooldowns will behave as normal. \nCasts a [45% DEF Down] debuff on the targets, lasting 14s if the target is immune to [Shock].\nAccuracy required for: Shock, DEF Down\n#1 Damage: 300.8% ATK"
+    },
+    {
+     "level": 11,
+     "crown": true,
+     "cooldown": "24s",
+     "cost": "0",
+     "text": "Selects 1 enemy up to 14m away. Attacks the 10 enemies with the lowest HP% in a 8m radius around the target, from a distance of 9m, dealing 320 damage. Casts a [Shock] debuff on the targets, lasting 6s. Shocked targets cannot move or use Skills, and take increased damage from attacks (125%), but their Skill Cooldowns will behave as normal. \nCasts a [50% DEF Down] debuff on the targets, lasting 14s if the target is immune to [Shock].\nAccuracy required for: Shock, DEF Down\n#1 Damage: 320% ATK"
+    }
+   ]
+  },
+  {
+   "name": "ElectroBlaster 9000",
+   "type": "Ultimate",
+   "label": "Ultimate",
+   "aoe": false,
+   "icon": "/invokers/units/invokers/graav-the-zapper/skills/4.webp",
+   "effects": [],
+   "manaGen": null,
+   "levels": [
+    {
+     "level": 1,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "1,100 ult mana",
+     "text": "Attacks 1 enemy from a distance of 9m, dealing 490 damage, ignores 3% of the target's DEF per debuff on the target, up to 10%. Damage increases by 5% per debuff on the target.\n#1 Damage: 490% ATK"
+    },
+    {
+     "level": 2,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "1,100 ult mana",
+     "text": "Attacks 1 enemy from a distance of 9m, dealing 519 damage, ignores 3.2% of the target's DEF per debuff on the target, up to 10%. Damage increases by 5% per debuff on the target.\n#1 Damage: 519.4% ATK"
+    },
+    {
+     "level": 3,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "1,100 ult mana",
+     "text": "Attacks 1 enemy from a distance of 9m, dealing 549 damage, ignores 3.4% of the target's DEF per debuff on the target, up to 10%. Damage increases by 5% per debuff on the target.\n#1 Damage: 548.8% ATK"
+    },
+    {
+     "level": 4,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "1,100 ult mana",
+     "text": "Attacks 1 enemy from a distance of 9m, dealing 598 damage, ignores 3.6% of the target's DEF per debuff on the target, up to 10%. Damage increases by 5% per debuff on the target.\n#1 Damage: 597.8% ATK"
+    },
+    {
+     "level": 5,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "1,075 ult mana",
+     "text": "Attacks 1 enemy from a distance of 9m, dealing 657 damage, ignores 3.8% of the target's DEF per debuff on the target, up to 10%. Damage increases by 5% per debuff on the target.\n#1 Damage: 656.6% ATK"
+    },
+    {
+     "level": 6,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "1,075 ult mana",
+     "text": "Attacks 1 enemy from a distance of 9m, dealing 706 damage, ignores 4% of the target's DEF per debuff on the target, up to 15%. Damage increases by 5% per debuff on the target.\n#1 Damage: 705.6% ATK"
+    },
+    {
+     "level": 7,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "1,075 ult mana",
+     "text": "Attacks 1 enemy from a distance of 9m, dealing 764 damage, ignores 4.2% of the target's DEF per debuff on the target, up to 15%. Damage increases by 5% per debuff on the target.\n#1 Damage: 764.4% ATK"
+    },
+    {
+     "level": 8,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "1,050 ult mana",
+     "text": "Attacks 1 enemy from a distance of 9m, dealing 813 damage, ignores 4.4% of the target's DEF per debuff on the target, up to 15%. Damage increases by 5% per debuff on the target.\n#1 Damage: 813.4% ATK"
+    },
+    {
+     "level": 9,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "1,050 ult mana",
+     "text": "Attacks 1 enemy from a distance of 9m, dealing 872 damage, ignores 4.6% of the target's DEF per debuff on the target, up to 15%. Damage increases by 5% per debuff on the target.\n#1 Damage: 872.2% ATK"
+    },
+    {
+     "level": 10,
+     "crown": false,
+     "cooldown": "15s",
+     "cost": "1,050 ult mana",
+     "text": "Attacks 1 enemy from a distance of 9m, dealing 921 damage, ignores 4.8% of the target's DEF per debuff on the target, up to 15%. Damage increases by 5% per debuff on the target.\n#1 Damage: 921.2% ATK"
+    },
+    {
+     "level": 11,
+     "crown": true,
+     "cooldown": "15s",
+     "cost": "1,000 ult mana",
+     "text": "Attacks 1 enemy from a distance of 9m, dealing 980 damage, ignores 5% of the target's DEF per debuff on the target, up to 20%. Damage increases by 5% per debuff on the target.\n#1 Damage: 980% ATK"
+    }
+   ]
+  }
+ ],
+ "tolerances": [
+  {
+   "label": "Frost",
+   "byLevel": [
+    "100%",
+    "110%",
+    "120%",
+    "130%",
+    "140%",
+    "150%",
+    "160%",
+    "170%",
+    "180%",
+    "190%",
+    "200%"
+   ]
+  },
+  {
+   "label": "Mindfog",
+   "byLevel": [
+    "100%",
+    "110%",
+    "120%",
+    "130%",
+    "140%",
+    "150%",
+    "160%",
+    "170%",
+    "180%",
+    "190%",
+    "200%"
+   ]
+  }
+ ],
+ "corruptions": [],
+ "bio": "If Granvil is the Royal Smith, Graav is the Royal Tinkerer. With the finest engineers (and unlimited budget), Graav delights in building the wildest inventions to keep Stoneloom on the bleeding edge of innovation. His current project, the ElectroBlaster 9000, has yet to have any real practical application. It's just really cool.",
+ "ratings": {
+  "althar": "A+",
+  "battle stats": "S",
+  "galvos": "S",
+  "hyxxis": "S",
+  "koltmos": "S",
+  "omnissi-astral": "A+",
+  "omnissi-dark": "A+",
+  "omnissi-earth": "A+",
+  "omnissi-fire": "A+",
+  "omnissi-light": "A+",
+  "omnissi-water": "E",
+  "omnissi-wind": "A+",
+  "pentiax": "E",
+  "sakiel": "S",
+  "sedula": "S",
+  "sorgott": "E",
+  "ulgorim": "A+",
+  "yskara": "A+"
+ },
+ "overall": {
+  "tier": "A+",
+  "score": 64.3,
+  "lists": 18
+ }
+}
