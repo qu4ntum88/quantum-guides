@@ -18,10 +18,13 @@ import { isUnitIndexable } from '@/src/qgg/notes'
 // revalidateSite(), so a daily refresh is only the fallback (Vercel request budget).
 export const revalidate = 86400
 
+const HAS_OTHER_GAMES = PUBLIC_SECTIONS.godforge || PUBLIC_SECTIONS.invokers || PUBLIC_SECTIONS.voidHunters
+
 export const metadata = pageMeta({
   title: 'Quantum Game Guides: DC: Dark Legion Tier Lists, Guides & Tools',
-  description:
-    'DC: Dark Legion champion and legacy tier lists with a written take on every pick, event guides with real costs and odds, best teams, Combat Cycle bosses and a Battle for Gotham planner. Plus Void Hunters, Invokers: Titan Legacy and Godforge.',
+  description: HAS_OTHER_GAMES
+    ? 'DC: Dark Legion champion and legacy tier lists with a written take on every pick, event guides with real costs and odds, best teams, Combat Cycle bosses and a Battle for Gotham planner. Plus Void Hunters, Invokers: Titan Legacy and Godforge.'
+    : 'DC: Dark Legion champion and legacy tier lists with a written take on every pick, event guides with real costs and odds, best teams, Combat Cycle bosses and a Battle for Gotham planner.',
   path: '/',
 })
 
@@ -279,10 +282,12 @@ export default async function Home() {
               Quantum Game Guides
             </p>
             <h1 className="hp-title">
-              DC: Dark Legion and Invokers tier lists, <span className="hp-title-accent">guides and tools</span>
+              {HAS_OTHER_GAMES ? 'DC: Dark Legion and Invokers tier lists, ' : 'DC: Dark Legion tier lists, '}
+              <span className="hp-title-accent">guides and tools</span>
             </h1>
             <p className="hp-lede">
-              I&apos;m Quantum. I play the games I cover, make videos about them, and write up what I learn here: tier lists with the reason behind every pick, event guides with the real costs and odds, and tools that do the math for you. I also cover Void Hunters and Godforge. Everything on the site is already live in the game.
+              I&apos;m Quantum. I play the games I cover, make videos about them, and write up what I learn here: tier lists with the reason behind every pick, event guides with the real costs and odds, and tools that do the math for you.
+              {HAS_OTHER_GAMES && ' I also cover Void Hunters and Godforge.'} Everything on the site is already live in the game.
             </p>
             <div className="hp-cta-row">
               <a href={`${D}/champion-tier-list`} className="hp-btn hp-btn--gold">Champion Tier List</a>
@@ -337,31 +342,33 @@ export default async function Home() {
       </section>
 
       {/* ── GAMES ──────────────────────────────────────────── */}
-      <section className="hp-section">
-        <div className="container">
-          <div className="hp-section-head">
-            <h2>Pick your game</h2>
-          </div>
-          <div className="hp-games">
-            {GAMES.filter((g) => PUBLIC_SECTIONS[GAME_SECTION[g.id]]).map((g) => (
-              <div key={g.id} className="hp-game" style={{ '--accent': g.accent } as React.CSSProperties}>
-                <a href={guideGame(g.id).hub} className="hp-game-art" aria-label={g.name}>
-                  <img src={GAME_ART[g.id]} alt="" loading="lazy" decoding="async" />
-                </a>
-                <div className="hp-game-body">
-                  <h3><a href={guideGame(g.id).hub}>{g.name}</a></h3>
-                  <p>{g.blurb}</p>
-                  <div className="hp-game-links">
-                    {g.links.map((l) => (
-                      <a key={l.href} href={l.href}>{l.label}</a>
-                    ))}
+      {HAS_OTHER_GAMES && (
+        <section className="hp-section">
+          <div className="container">
+            <div className="hp-section-head">
+              <h2>Pick your game</h2>
+            </div>
+            <div className="hp-games">
+              {GAMES.filter((g) => PUBLIC_SECTIONS[GAME_SECTION[g.id]]).map((g) => (
+                <div key={g.id} className="hp-game" style={{ '--accent': g.accent } as React.CSSProperties}>
+                  <a href={guideGame(g.id).hub} className="hp-game-art" aria-label={g.name}>
+                    <img src={GAME_ART[g.id]} alt="" loading="lazy" decoding="async" />
+                  </a>
+                  <div className="hp-game-body">
+                    <h3><a href={guideGame(g.id).hub}>{g.name}</a></h3>
+                    <p>{g.blurb}</p>
+                    <div className="hp-game-links">
+                      {g.links.map((l) => (
+                        <a key={l.href} href={l.href}>{l.label}</a>
+                      ))}
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* ── NEW CHAMPIONS ──────────────────────────────────── */}
       {newChampions.length > 0 && (

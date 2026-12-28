@@ -7,6 +7,7 @@ export const metadata = pageMeta({
   title: 'DC: Dark Legion Legacy Community Tier Votes',
   description: 'Community voted tier rankings for all DC: Dark Legion legacy pieces, powered by the Justice League of Discord. Sign in and cast your own vote.',
   path: '/games/dc-dark-legion/legacy/community-tier',
+  noindex: true,
 })
 
 export default function LegacyCommunityTierPage() {

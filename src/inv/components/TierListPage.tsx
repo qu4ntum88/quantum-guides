@@ -150,7 +150,9 @@ export default async function TierListPage({ kind, listId }: { kind: Kind; listI
         <p>
           Invokers: Titan Legacy has a separate ranking for each boss, because a pick that shreds one boss can be dead
           weight against another.{' '}
-          {`These are Quantum Game Guides' ratings, built from each ${kind}'s skills, ${kind === 'Titan' ? 'bound effects' : 'control tolerances'}, rarity and team fit and checked against other community tier lists. ${boss ? `This page is the ${boss} list; use the links above the board to compare it with the others.` : 'The Overall list weighs the boss fights, Campaign and PvP.'} They are a starting point and will move as we play more.`}{' '}
+          {boss
+            ? `This page is the ${boss} list; use the links above the board to compare it with the others.`
+            : 'The Overall list weighs boss fights, Campaign and PvP.'}{' '}
           Filters dim anything that doesn&apos;t match on the board, and remove it in the Grid view. The kit filters
           (Damage, Healing, Debuffs, Control, Buffs and Utility) search every skill, with a Target switch for single-target,
           AoE, self or team-wide uses; picking several shows only units with all of them.

@@ -48,7 +48,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     [`${D}/guides`, latest(guides[0]?.pubDate, patchNotes[0]?.publishedAt, getDataUpdatedISO('game-info.json'))],
     [`${D}/champion-tier-list`, latest(tiers, getDataUpdatedISO('heros.json'))],
     [`${D}/legacy-tier-list`, latest(tiers, getDataUpdatedISO('legacy.json'))],
-    [`${D}/legacy/community-tier`, getDataUpdatedISO('legacy.json')],
     [`${D}/best-teams`, getDataUpdatedISO('best-teams.json', 'heros.json')],
     [`${D}/combat-cycle`, getDataUpdatedISO('combat-cycle.json', 'heros.json')],
     [`${D}/supreme-commander`, getDataUpdatedISO('supreme-commander.json')],

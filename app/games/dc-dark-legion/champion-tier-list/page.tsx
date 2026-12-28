@@ -1,5 +1,6 @@
 import { getDataLastUpdated, getSynergies } from '@/src/dcdl/lib/data'
 import { getOfficialHeros, getOfficialTiersUpdatedAt, TIERS } from '@/src/dcdl/lib/tier-db'
+import { getGuidesList } from '@/src/dcdl/lib/content-db'
 import HeroGrid from '@/src/dcdl/components/HeroGrid'
 import HowIRank from '@/src/dcdl/components/tier/HowIRank'
 import JsonLd from '@/app/components/JsonLd'
@@ -16,7 +17,12 @@ const PATH = '/games/dc-dark-legion/champion-tier-list'
 // The month in the title tracks the last tier change, so searchers can see the
 // list is current. `?view=` variants all canonicalise to the bare URL.
 export async function generateMetadata() {
-  const [heros, savedAt] = await Promise.all([getOfficialHeros(), getOfficialTiersUpdatedAt()])
+  const [heros, savedAt, publishedGuides] = await Promise.all([
+    getOfficialHeros(),
+    getOfficialTiersUpdatedAt(),
+    getGuidesList('dcdl').catch(() => []),
+  ])
+  const reviewedIds = new Set(publishedGuides.map((g) => g.id))
   const month = monthYear(savedAt ?? getDataLastUpdated('heros.json'))
   const top = heros.filter((h) => h.tier === 'S+').map((h) => h.name.replace(/\s*\(.*\)$/, ''))
   return pageMeta({
@@ -32,7 +38,12 @@ export async function generateMetadata() {
 export default async function DCDarkLegionPage() {
   // Same source as the old tier list page: Supabase official tiers once saved
   // from the Studio, heros.json until then.
-  const [heros, savedAt] = await Promise.all([getOfficialHeros(), getOfficialTiersUpdatedAt()])
+  const [heros, savedAt, publishedGuides] = await Promise.all([
+    getOfficialHeros(),
+    getOfficialTiersUpdatedAt(),
+    getGuidesList('dcdl').catch(() => []),
+  ])
+  const reviewedIds = new Set(publishedGuides.map((g) => g.id))
   const lastUpdated = savedAt
     ? new Date(savedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
     : getDataLastUpdated('heros.json')
@@ -43,6 +54,7 @@ export default async function DCDarkLegionPage() {
   )
 
   const ranked = [...heros].sort((a, b) => rankOf(a.tier) - rankOf(b.tier))
+  const indexableRanked = ranked.filter((h) => h.reviewGuide && reviewedIds.has(h.reviewGuide))
   // Kit filters (damage, heals, debuffs, control…) read from each champion's skill text.
   const kits = dcdlKitTags(heros)
   const kitFilters = kitFilterDefs(Object.values(kits)).map((d) => ({ ...d, kit: true }))
@@ -52,7 +64,9 @@ export default async function DCDarkLegionPage() {
       <JsonLd
         data={[
           breadcrumbLd([DCDL_CRUMB, ['Champion Tier List', PATH]]),
-          itemListLd('DC: Dark Legion Champion Tier List', ranked.map((h) => ({ name: h.name, path: `/games/dc-dark-legion/heros/${h.id}` }))),
+          ...(indexableRanked.length
+            ? [itemListLd('DC: Dark Legion Champion Tier List', indexableRanked.map((h) => ({ name: h.name, path: `/games/dc-dark-legion/heros/${h.id}` })))]
+            : []),
         ]}
       />
       <section className="gh-hero">

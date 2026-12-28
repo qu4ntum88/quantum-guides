@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import JsonLd from '@/app/components/JsonLd'
-import { breadcrumbLd, faqLd, INV_CRUMB } from '@/src/lib/seo'
+import { breadcrumbLd, INV_CRUMB } from '@/src/lib/seo'
 import SkillKit from './SkillKit'
 import QTile from '@/src/qgg/components/QTile'
 import QuantumTake from '@/src/qgg/components/QuantumTake'
@@ -99,7 +99,6 @@ export default function UnitPage({ unit: u }: { unit: Unit }) {
   const place = placements(u)
   const path = unitPath(u.kind, u.slug)
   const kindList = u.kind === 'Titan' ? 'Titan Tier List' : 'Invoker Tier List'
-  const faq = faqs(u)
   const statKeys = [...new Set([...Object.keys(u.stats.base), ...Object.keys(u.stats.max)])]
   const corner = u.kind === 'Titan' ? u.role : u.class
 
@@ -125,7 +124,6 @@ export default function UnitPage({ unit: u }: { unit: Unit }) {
       <JsonLd
         data={[
           breadcrumbLd([INV_CRUMB, [kindList, tierListPath(u.kind)], [u.name, path]]),
-          faqLd(faq),
         ]}
       />
       <section className="inv-unit-hero" style={{ '--rarity': RARITY_COLORS[u.rarity] ?? '#888' } as React.CSSProperties}>
@@ -152,7 +150,6 @@ export default function UnitPage({ unit: u }: { unit: Unit }) {
                 </span>
               </div>
             )}
-            <p className="inv-summary">{unitSummary(u)}</p>
           </div>
           <div className="inv-unit-art">
             <img src={u.fullArt} alt={`${u.name} full art`} />
@@ -168,7 +165,6 @@ export default function UnitPage({ unit: u }: { unit: Unit }) {
           <a href="#stats">Stats</a>
           {u.tolerances.length > 0 && <a href="#tolerances">Tolerances</a>}
           {u.bio && <a href="#lore">Lore</a>}
-          <a href="#faq">FAQ</a>
         </nav>
 
         {hasTake && <div id="take"><QuantumTake game="invokers" id={u.slug} /></div>}
@@ -231,16 +227,6 @@ export default function UnitPage({ unit: u }: { unit: Unit }) {
             <p className="inv-bio">{u.bio}</p>
           </section>
         )}
-
-        <section id="faq" className="inv-card">
-          <h2>Frequently asked questions</h2>
-          {faq.map((f) => (
-            <details key={f.q} className="inv-faq">
-              <summary>{f.q}</summary>
-              <p>{f.a}</p>
-            </details>
-          ))}
-        </section>
 
         <section className="inv-card">
           <h2>More {u.kind === 'Titan' ? 'Titans' : 'Invokers'}</h2>

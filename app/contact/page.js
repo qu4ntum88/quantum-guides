@@ -2,6 +2,7 @@ import Link from 'next/link'
 import '../legal.css'
 import { pageMeta } from '@/src/lib/seo'
 import { CONTACT_EMAIL, BUSINESS_EMAIL, DISCORD_URL, DISCORD_HANDLE } from '@/src/lib/contact'
+import { PUBLIC_SECTIONS } from '@/src/lib/siteConfig'
 
 export const metadata = pageMeta({
   title: 'Contact',
@@ -23,8 +24,10 @@ export default function Contact() {
         <div className="container">
           <div className="legal-content">
             <p>
-              Quantum Game Guides is an independent guide site for DC: Dark Legion, Godforge, Invokers: Titan Legacy and
-              Void Hunters, run by the content creator Quantum. These are the ways to reach the site.
+              Quantum Game Guides is an independent guide site for{' '}
+              {(PUBLIC_SECTIONS.godforge || PUBLIC_SECTIONS.invokers || PUBLIC_SECTIONS.voidHunters)
+                ? 'DC: Dark Legion, Godforge, Invokers: Titan Legacy and Void Hunters'
+                : 'DC: Dark Legion'}, run by the content creator Quantum. These are the ways to reach the site.
             </p>
 
             <h2>Corrections, questions and privacy requests</h2>

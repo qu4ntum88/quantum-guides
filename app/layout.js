@@ -4,6 +4,7 @@ import { ClerkProvider } from '@clerk/nextjs'
 import Script from 'next/script'
 import CookieConsent from './components/consent/CookieConsent'
 import ManageCookiesButton from './components/consent/ManageCookiesButton'
+import AdSenseScript from './components/AdSenseScript'
 import { CONSENT_STORAGE_KEY } from '@/src/lib/consent'
 
 // Site-wide fallbacks only. Each public page sets its own title, description,
@@ -11,7 +12,7 @@ import { CONSENT_STORAGE_KEY } from '@/src/lib/consent'
 // would otherwise show search engines this generic copy.
 export const metadata = {
   title: 'Quantum Game Guides',
-  description: 'DC: Dark Legion tier lists, champion and legacy database, best teams, guides and planning tools, plus Void Hunters guides.',
+  description: 'DC: Dark Legion tier lists, champion and legacy database, best teams, guides and planning tools.',
   metadataBase: new URL('https://www.quantumgameguides.com'),
   other: {
     'google-adsense-account': 'ca-pub-9177391319752263',
@@ -19,7 +20,7 @@ export const metadata = {
   twitter: { card: 'summary_large_image', site: '@Quantumx86', creator: '@Quantumx86' },
   openGraph: {
     title: 'Quantum Game Guides',
-    description: 'DC: Dark Legion tier lists, champion and legacy database, best teams, guides and planning tools, plus Void Hunters guides.',
+    description: 'DC: Dark Legion tier lists, champion and legacy database, best teams, guides and planning tools.',
     siteName: 'Quantum Game Guides',
     images: [
       {
@@ -55,7 +56,6 @@ export default function RootLayout({ children }) {
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" />
         <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Montserrat:wght@400;500;600;700&family=Unbounded:wght@400;600;700;900&family=VT323&display=swap" rel="stylesheet" />
-        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9177391319752263" crossOrigin="anonymous" />
       </head>
       {gtmId ? (
         // Single GTM container — GA4, Clarity, and Sentry are configured as tags
@@ -107,6 +107,7 @@ export default function RootLayout({ children }) {
           </p>
         </footer>
         <CookieConsent />
+        <AdSenseScript />
       </body>
     </html>
     </ClerkProvider>

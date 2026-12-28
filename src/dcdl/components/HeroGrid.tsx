@@ -268,6 +268,7 @@ export default function HeroGrid({ heros, synergyDescImages = {}, dateLine, kits
   }, [])
 
   const resetFilters = () => {
+    setQuery("")
     setSortBy("name")
     setSortOrder("asc")
     setSelectedClasses([])
@@ -416,7 +417,7 @@ export default function HeroGrid({ heros, synergyDescImages = {}, dateLine, kits
       <div style={{ display: "flex", gap: "0.6rem", alignItems: "center", flexWrap: "wrap" }}>
         <ViewToggle view={view} onChange={setView} />
         <div style={{ flex: "1 1 12rem", minWidth: 0 }}>
-          <SearchBar placeholder="Search heroes" onChange={(e) => setQuery(e.target.value)} style={CONTROL_INPUT} />
+          <SearchBar placeholder="Search heroes" value={query} onChange={(e) => setQuery(e.target.value)} style={CONTROL_INPUT} />
         </div>
         <Button onClick={resetFilters} style={CONTROL_BUTTON}>Reset</Button>
       </div>

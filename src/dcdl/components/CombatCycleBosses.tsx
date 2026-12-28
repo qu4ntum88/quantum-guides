@@ -336,19 +336,21 @@ export default function CombatCycleBosses({ bosses }: { bosses: CCBoss[] }) {
                             title={hero.name}
                             style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.3rem', textDecoration: 'none' }}
                           >
-                            <img
-                              src={hero.imageHeadshot ?? ''}
-                              alt={hero.name}
-                              style={{
-                                width: '4.5rem',
-                                height: '4.5rem',
-                                objectFit: 'cover',
-                                borderRadius: '0.5rem',
-                                border: '2px solid var(--gold)',
-                                background: RARITY_BG[hero.rarity] ?? '#111',
-                                display: 'block',
-                              }}
-                            />
+                            {hero.imageHeadshot && (
+                              <img
+                                src={hero.imageHeadshot}
+                                alt={hero.name}
+                                style={{
+                                  width: '4.5rem',
+                                  height: '4.5rem',
+                                  objectFit: 'cover',
+                                  borderRadius: '0.5rem',
+                                  border: '2px solid var(--gold)',
+                                  background: RARITY_BG[hero.rarity] ?? '#111',
+                                  display: 'block',
+                                }}
+                              />
+                            )}
                             <span style={{ fontSize: '0.55rem', color: '#aaa', textAlign: 'center', maxWidth: '4.5rem', lineHeight: 1.2 }}>
                               {hero.name.split('(')[0].trim()}
                             </span>

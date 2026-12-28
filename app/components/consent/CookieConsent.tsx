@@ -130,7 +130,7 @@ function ConsentBanner({
           We use essential cookies to keep the site working and to remember this choice. With your OK
           we&rsquo;ll also enable <strong style={{ color: '#fff' }}>analytics</strong>,{' '}
           <strong style={{ color: '#fff' }}>advertising</strong>, and{' '}
-          <strong style={{ color: '#fff' }}>error-tracking</strong> cookies. Nothing optional loads until you accept.{' '}
+          <strong style={{ color: '#fff' }}>error-tracking</strong> cookies. Optional analytics and advertising cookies stay off until you accept.{' '}
           <Link prefetch={false} href="/cookies" style={{ color: gold, textDecoration: 'underline' }}>Cookie Policy</Link>
         </p>
         <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>

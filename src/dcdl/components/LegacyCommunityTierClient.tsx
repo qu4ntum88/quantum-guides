@@ -12,13 +12,13 @@ const ratingColor: Record<string, string> = {
 }
 
 const ratingDesc: Record<string, string> = {
-  'S+': 'The absolute best champions — meta-defining and dominant in every game mode.',
-  S: 'Top tier characters that make an impact in every game mode.',
-  'A+': 'Top tier in one or some game modes, but not all.',
-  A: 'Great champions that, while not top tier, are still very good in many situations.',
-  B: "Solid middle of the road champions — don't particularly excel anywhere but still overall good picks.",
-  C: "Champions that excel in the early game but perform considerably worse later on. Also champions that have a well defined niche but don't particularly stand out outside of it, so they aren't worth building unless you have a developed roster.",
-  D: 'Champions that fail to have meaningful impact in any content.',
+  'S+': 'The absolute best legacy pieces — meta-defining and dominant across the board.',
+  S: 'Top tier legacy pieces that make a strong impact in almost every mode.',
+  'A+': 'Top tier in one or more game modes, or indispensable on key champions.',
+  A: 'Strong legacy pieces that perform well in many teams and lineups.',
+  B: "Solid middle-of-the-road pieces — reliable filler when you don't have higher-ranked options.",
+  C: 'Early-game or niche legacy pieces that only shine on specific champions or developed rosters.',
+  D: 'Legacy pieces that fail to have meaningful impact and are usually safe to skip.',
 }
 
 const POINTS: Record<string, number> = { 'S+': 7, S: 6, 'A+': 5, A: 4, B: 3, C: 2, D: 1 }
