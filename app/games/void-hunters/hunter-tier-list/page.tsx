@@ -6,6 +6,7 @@ import WorldHero from '@/src/qgg/components/WorldHero'
 import { QUANTUM_TIERS, rowsFromTiers } from '@/src/qgg/tiers'
 import { getVhKitTags, getVhTieredRoster, VH_CLASSES, vhEntities, vhFilters, vhHunterPath } from '@/src/vh/lib/hunters'
 import { isUnitIndexable } from '@/src/qgg/notes'
+import { getVhBoards } from '@/src/vh/lib/rankings'
 
 // Tiers can be saved from the Studio editor (Supabase), so re-read them every minute.
 export const revalidate = 86400 // admin saves revalidate on demand (src/lib/revalidate-site.ts)
@@ -20,13 +21,29 @@ export const metadata = pageMeta({
 })
 
 export default async function VoidHuntersTierListPage() {
-  const hunters = await getVhTieredRoster()
+  const [hunters, boards] = await Promise.all([getVhTieredRoster(), getVhBoards()])
   const { kits, icons } = await getVhKitTags(hunters)
   const rows = rowsFromTiers(
     hunters.map((h) => ({ id: h.id, group: h.class?.[0] ?? null, tier: h.tier })),
     QUANTUM_TIERS,
     VH_CLASSES,
   )
+  // One board per use beside the overall list; only saved ones reach the live site.
+  const lists = [
+    { id: 'overall', label: 'Overall', group: 'Lists', title: "Quantum's Void Hunters Tier List", rows },
+    ...boards.map((b) => {
+      const tiers = new Map(b.entries.map((e) => [e.id, e.tier]))
+      return {
+        id: b.cat.id,
+        label: b.cat.label,
+        group: 'Lists',
+        title: `Quantum's Void Hunters Tier List: ${b.cat.label}`,
+        blurb: b.cat.blurb,
+        draft: b.status === 'draft',
+        rows: rowsFromTiers(hunters.map((h) => ({ id: h.id, group: h.class?.[0] ?? null, tier: tiers.get(h.id) || null })), QUANTUM_TIERS, VH_CLASSES),
+      }
+    }),
+  ]
   const ranked = QUANTUM_TIERS.flatMap((t) => hunters.filter((h) => h.tier === t && isUnitIndexable('voidhunters', h.id)))
 
   return (
@@ -51,6 +68,7 @@ export default async function VoidHuntersTierListPage() {
           columns={VH_CLASSES.map((c) => ({ key: c, label: c }))}
           filters={vhFilters(hunters, kits)}
           icons={icons}
+          lists={lists.length > 1 ? lists : undefined}
           storageKey="qgg:vh-hunters-view"
           boardTitle="Quantum's Void Hunters Tier List"
           searchPlaceholder="Search hunters or traits…"
@@ -69,6 +87,11 @@ export default async function VoidHuntersTierListPage() {
           Target switch for single-target, AoE, self or team-wide uses, and picking several shows only hunters with all of
           them. The filters are read from the skill text, so check the hunter page before you build around one.
         </p>
+        {boards.length > 0 && (
+          <p>
+            Hunters are also ranked for each use: {boards.map((b) => b.cat.label).join(', ')}. Pick a list above the board.
+          </p>
+        )}
         <p>
           New to the game? Start at the <Link prefetch={false} href="/games/void-hunters/guides">Void Hunters hub</Link>, or look up any
           effect in the <Link prefetch={false} href="/games/void-hunters/status-effects">status effect reference</Link>.

@@ -26,6 +26,8 @@ export type EntityType = 'champion' | 'legacy'
 export type OfficialType = EntityType | 'gf_hero' | 'vh_hunter' | 'inv_invoker' | 'inv_titan' | 'inv_invoker_er' | 'inv_titan_er'
   /** Godforge per-use boards (src/gf/lib/ranking-categories.ts): gf_hero_pvp, gf_hero_annwn… */
   | `gf_hero_${string}`
+  /** Void Hunters per-use boards (src/vh/lib/ranking-categories.ts): vh_hunter_campaign… */
+  | `vh_hunter_${string}`
 
 export const TIERS = ['S+', 'S', 'A+', 'A', 'B', 'C', 'D'] as const
 

@@ -5,6 +5,7 @@ import TierListEditor, { TIERS, type EditorItem, type TierAssignment } from '@/s
 import ExportTierListButton from '@/src/dcdl/components/tier/ExportTierListButton'
 import { btn, btnDanger, btnQuiet, gold, hint } from '@/src/dcdl/components/admin/editor-ui'
 import { GF_RANK_CATEGORIES, gfRankByType } from '@/src/gf/lib/ranking-categories'
+import { VH_RANK_CATEGORIES, vhRankByType } from '@/src/vh/lib/ranking-categories'
 
 /**
  * The official Quantum tier lists, edited from the live site.
@@ -15,7 +16,7 @@ import { GF_RANK_CATEGORIES, gfRankByType } from '@/src/gf/lib/ranking-categorie
  * before committing to fold live tiers back into them.
  */
 
-export type OfficialEntityType = 'champion' | 'legacy' | 'gf_hero' | `gf_hero_${string}` | 'vh_hunter' | 'inv_invoker' | 'inv_titan' | 'inv_invoker_er' | 'inv_titan_er'
+export type OfficialEntityType = 'champion' | 'legacy' | 'gf_hero' | `gf_hero_${string}` | 'vh_hunter' | `vh_hunter_${string}` | 'inv_invoker' | 'inv_titan' | 'inv_invoker_er' | 'inv_titan_er'
 type EntityType = OfficialEntityType
 
 const TYPES: { id: EntityType; label: string; title: string; unranked: string }[] = [
@@ -34,16 +35,24 @@ const TYPES: { id: EntityType; label: string; title: string; unranked: string }[
     title: `Quantum's Godforge Tier List: ${c.label}`,
     unranked: 'Unranked heroes',
   })),
+  // Void Hunters per-use boards, shown only in the Site Admin's Void Hunters tab.
+  ...VH_RANK_CATEGORIES.map((c) => ({
+    id: c.type as EntityType,
+    label: c.label,
+    title: `Quantum's Void Hunters Tier List: ${c.label}`,
+    unranked: 'Unranked hunters',
+  })),
 ]
 
 /** Godforge board ids, for the Site Admin's Godforge tab (overall first). */
 export const GF_BOARD_TYPES = GF_RANK_CATEGORIES.map((c) => c.type as OfficialEntityType)
+export const VH_BOARD_TYPES: OfficialEntityType[] = ['vh_hunter', ...VH_RANK_CATEGORIES.map((c) => c.type)]
 type CatalogItem = EditorItem & { tier: string }
 
 /** `types` limits the board to one game's lists (the Site Admin's per-game tab); the Studio shows them all. */
 export default function OfficialTiersTab({ setStatus, types }: { setStatus: (s: string) => void; types?: EntityType[] }) {
   // The Studio (no `types`) keeps to the main lists; the Godforge boards live in the Site Admin.
-  const shown = types ? TYPES.filter((t) => types.includes(t.id)) : TYPES.filter((t) => !t.id.startsWith('gf_hero_'))
+  const shown = types ? TYPES.filter((t) => types.includes(t.id)) : TYPES.filter((t) => !t.id.startsWith('gf_hero_') && !t.id.startsWith('vh_hunter_'))
   const [type, setType] = useState<EntityType>(shown[0].id)
   const [items, setItems] = useState<CatalogItem[]>([])
   const [tiers, setTiers] = useState<readonly string[]>(TIERS)
@@ -80,6 +89,7 @@ export default function OfficialTiersTab({ setStatus, types }: { setStatus: (s: 
   const rankedCount = items.filter((i) => assign[i.id]).length
   const meta = TYPES.find((t) => t.id === type)!
   const gf = gfRankByType(type)
+  const vh = vhRankByType(type)
   // A draft board saved unchanged still needs one click to publish it.
   const canSave = dirty || status === 'draft'
 
@@ -153,6 +163,13 @@ export default function OfficialTiersTab({ setStatus, types }: { setStatus: (s: 
             </p>
           )}
         </div>
+      )}
+
+      {vh && (
+        <p style={{ ...hint, marginBottom: '1.25rem' }}>
+          <strong style={{ color: gold }}>{vh.label}</strong>: {vh.blurb}
+          {status === 'draft' && <span style={{ color: '#f59e0b' }}> Draft, not on the site until you press Save and publish.</span>}
+        </p>
       )}
 
       {type.endsWith('_er') && status === 'draft' && (

@@ -113,29 +113,31 @@ for (const target of TARGETS) {
   console.log(`${target.label}: pulled ${data.length} rankings (${changed} changed) → ${target.file}`)
 }
 
-// Godforge per-use boards (PvP, each dungeon: entity_type gf_hero_<id>), all into one file keyed
-// by type, in rank order (src/gf/lib/rankings.ts reads it when Supabase can't be reached).
-{
-  const file = 'src/gf/data/rankings.json'
+// Per-use boards (Godforge: gf_hero_<id>, Void Hunters: vh_hunter_<id>), one file per game keyed
+// by type, in rank order (the games' rankings.ts read it when Supabase can't be reached).
+for (const [file, like, label] of [
+  ['src/gf/data/rankings.json', 'gf_hero_%', 'Godforge boards'],
+  ['src/vh/data/rankings.json', 'vh_hunter_%', 'Void Hunters boards'],
+]) {
   // Supabase returns at most 1000 rows per request, and the boards together hold more.
   const data = []
   for (let from = 0; ; from += 1000) {
     const { data: page, error } = await supabase
       .from('official_tiers')
       .select('entity_type, entity_id, tier, position')
-      .like('entity_type', 'gf_hero_%')
+      .like('entity_type', like)
       .order('position', { ascending: true })
       .order('entity_type')
       .order('entity_id')
       .range(from, from + 999)
     if (error) {
-      console.error(`Godforge boards: ${error.message}`)
+      console.error(`${label}: ${error.message}`)
       process.exit(1)
     }
     data.push(...page)
     if (page.length < 1000) break
   }
-  if (data.length === 0) console.log('Godforge boards: nothing saved on the site yet — file left untouched.')
+  if (data.length === 0) console.log(`${label}: nothing saved on the site yet — file left untouched.`)
   else {
     const filePath = path.join(root, file)
     const before = fs.existsSync(filePath) ? fs.readFileSync(filePath, 'utf8') : ''
@@ -145,7 +147,7 @@ for (const target of TARGETS) {
     const next = `${JSON.stringify(sorted, null, 2)}
 `
     fs.writeFileSync(filePath, next)
-    console.log(`Godforge boards: pulled ${Object.keys(doc).length} boards${before === next ? ' (unchanged)' : ''} → ${file}`)
+    console.log(`${label}: pulled ${Object.keys(doc).length} boards${before === next ? ' (unchanged)' : ''} → ${file}`)
   }
 }
 

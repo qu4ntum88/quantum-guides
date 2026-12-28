@@ -316,8 +316,13 @@ fs.writeFileSync(REPORT, lines.join('\n'))
 console.log(`Report: ${REPORT}`)
 
 if (WRITE) {
-  // board → tier → hero ids in rank order, one line per tier.
-  const body = Object.entries(ordered)
+  // board → tier → hero ids in rank order, one line per tier. Boards the scorer has no rules
+  // for (campaign and the newer dungeons, rated by hand) are carried over from the current file.
+  const draftPath = path.join(ROOT, 'src/gf/data/rankings-draft.json')
+  const kept: Record<string, Record<string, string[]>> = JSON.parse(fs.readFileSync(draftPath, 'utf8')).boards
+  const all: Record<string, { id: string; tier: string }[]> = { ...ordered }
+  for (const [cat, tiers] of Object.entries(kept)) all[cat] ??= Object.entries(tiers).flatMap(([tier, ids]) => ids.map((id) => ({ id, tier })))
+  const body = Object.entries(all)
     .map(([cat, es]) => {
       const tiers = QUANTUM_TIERS.map((t) => `      ${JSON.stringify(t)}: ${JSON.stringify(es.filter((e) => e.tier === t).map((e) => e.id))}`)
       return `    ${JSON.stringify(cat)}: {\n${tiers.join(',\n')}\n    }`

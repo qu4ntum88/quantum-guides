@@ -154,7 +154,7 @@ export default async function GfHeroPage({ params }: { params: Promise<{ slug: s
           <section className="w-card" id="rankings">
             <h2>Where {hero.name} ranks</h2>
             <p className="w-muted">
-              {hero.name}&apos;s tier on each of Quantum&apos;s lists: PvP and every dungeon boss. Each one opens that full list.
+              {hero.name}&apos;s tier on each of Quantum&apos;s lists: campaign, PvP and the dungeon bosses. Each one opens that full list.
             </p>
             <div className="gfh-ranks">
               {ranks.map(({ b, tier }) => (

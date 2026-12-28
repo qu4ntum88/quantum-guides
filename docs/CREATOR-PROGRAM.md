@@ -114,6 +114,10 @@ alter table public.official_tiers add constraint official_tiers_entity_type_chec
   check (entity_type in ('champion', 'legacy', 'gf_hero', 'vh_hunter'));
 ```
 
+Void Hunters per-use lists (`vh_hunter_<board>`) need
+`supabase/migrations/20261228000000_official_tiers_void_hunters_boards.sql`, which holds the full
+current constraint.
+
 Units not saved yet show their rarity seed (or the `tier` field in the JSON). A new game's
 list needs its type added to this constraint the same way.
 

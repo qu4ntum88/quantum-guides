@@ -5,7 +5,7 @@
 // (src/gf/lib/rankings.ts); until then the admin board opens on the draft in
 // src/gf/data/rankings-draft.json (scripts/seed-gf-rankings.mjs).
 
-export type GfRankGroup = 'General' | 'Ascension Dungeons' | 'Equipment Dungeons' | 'Bosses'
+export type GfRankGroup = 'General' | 'Ascension Dungeons' | 'Equipment Dungeons' | 'Gold Dungeons' | 'Bosses'
 
 export interface GfRankCategory {
   id: string
@@ -48,6 +48,13 @@ export const GF_RANK_CATEGORIES: GfRankCategory[] = [
     type: 'gf_hero_pvp',
     blurb: 'Against another player’s team of five: turn meter control, speed, disables, AoE damage and debuffs.',
   },
+  {
+    id: 'campaign',
+    label: 'Campaign',
+    group: 'General',
+    type: 'gf_hero_campaign',
+    blurb: 'Clearing story stages: AoE damage, turn meter, disables and staying alive through several waves.',
+  },
   dungeon('shrine-of-hercules', 'Shrine of Hercules', 'Ascension Dungeons', 'The Dark Tempest',
     'AoE hits with ACC Down and turn meter cuts, a boss immune to disables that cleanses and heals itself.'),
   dungeon('guan-yins-lotus-temple', 'Guan Yin’s Lotus Temple', 'Ascension Dungeons', 'The Plague of Luxor',
@@ -56,6 +63,8 @@ export const GF_RANK_CATEGORIES: GfRankCategory[] = [
     'AoE ATK Down and DEF Down, Divinity drain, and less damage taken from Basic and Core skills than from Ultimates.'),
   dungeon('annwn', 'Annwn', 'Ascension Dungeons', 'The Desecrated Daimyo',
     'FTH Down and SPD Down on your team, and a boss that shields, cleanses and counterattacks while buffed.'),
+  dungeon('gardens-of-tamoanchan', 'Gardens of Tamoanchan', 'Ascension Dungeons', 'The Ravenous Hunger',
+    'Drain that destroys Max HP and steals Divinity, a boss immune to disables, and an Ultimate that devours a hero.'),
   dungeon('hags-hollow', 'Hag’s Hollow', 'Equipment Dungeons', 'Gwrach Y Rhibyn',
     'Cursed Totems cut her damage taken by 90% and come back each turn; disables bounce to the totems.'),
   dungeon('fafnirs-lair', 'Fafnir’s Lair', 'Equipment Dungeons', 'Fafnir',
@@ -65,7 +74,9 @@ export const GF_RANK_CATEGORIES: GfRankCategory[] = [
   dungeon('workshop-of-ptah', 'Workshop of Ptah', 'Equipment Dungeons', 'High Priest of Ptah',
     'Acid and Aetherburn on shielded heroes, an execute in Isfet form, and Divinity fed by turn meter cuts.'),
   dungeon('forge-of-brokkr', 'Forge of Brokkr', 'Equipment Dungeons', 'Colossus of Asgard',
-    'Rankings once the boss’s kit is known.', { soon: true }),
+    'DEF Down, SPD Down and Aetherburn on your team, bellows that buff the boss, and healing from debuff and Max HP damage.'),
+  dungeon('treasury-of-midas', 'Treasury of Midas', 'Gold Dungeons', 'Golden Guardian',
+    'A 50-turn score attack: Crushing Hits, many hits and cleansing matter more than staying power.'),
   {
     id: 'chronos',
     label: 'Chronos',

@@ -104,8 +104,8 @@ export default async function GodforgeHeroTierListPage() {
         </p>
         {useLists.length > 0 && (
           <p>
-            Heroes are also ranked for each use: PvP against another player&apos;s team, and every ascension and equipment
-            dungeon boss, where the right answer to a mechanic (a cleanse against a debuff-heavy boss, buff theft against a
+            Heroes are also ranked for each use: the campaign, PvP against another player&apos;s team, and the dungeon
+            bosses, where the right answer to a mechanic (a cleanse against a debuff-heavy boss, buff theft against a
             boss that feeds on buffs) can lift a hero far above their rarity. Pick a list above the board, or use Strong in
             to find heroes ranked S or A+ for several fights at once.
           </p>
