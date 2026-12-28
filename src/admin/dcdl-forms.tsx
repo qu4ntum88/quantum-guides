@@ -352,7 +352,7 @@ export function ChampionForm({ legacyOptions, onRefreshHeroes }: { legacyOptions
     if (fullArtFile) fd.append('imageFull', fullArtFile)
     if (ultimateName) { fd.append('ultimateName', ultimateName); fd.append('ultimateDescription', ultimateDesc) }
     if (ultimateImage) fd.append('ultimateImage', ultimateImage)
-    if (globalSkillName) { fd.append('globalSkillName', globalSkillName); fd.append('globalSkillDescription', globalSkillDesc) }
+    if (globalSkillName || globalSkillDesc) { fd.append('globalSkillName', globalSkillName); fd.append('globalSkillDescription', globalSkillDesc) }
     if (globalSkillImage) fd.append('globalSkillImage', globalSkillImage)
     fd.append('skillCount', String(skills.length))
     skills.forEach((s, i) => { fd.append(`skill_${i}_name`, s.name); fd.append(`skill_${i}_description`, s.description); if (s.image) fd.append(`skill_${i}_image`, s.image) })

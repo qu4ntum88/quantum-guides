@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { getDataLastUpdated } from '@/src/dcdl/lib/data'
 import { getOfficialLegacyResolved, getOfficialTiersUpdatedAt, TIERS } from '@/src/dcdl/lib/tier-db'
 import LegacyGrid from '@/src/dcdl/components/LegacyGrid'
+import HowIRank from '@/src/dcdl/components/tier/HowIRank'
 import { LegacyPopupProvider, type PopupPiece } from '@/src/dcdl/components/legacy/LegacyPopup'
 import LegacyTable, { type LegacyTableRow } from '@/src/dcdl/components/legacy/LegacyTable'
 import { LEGACY_QUALITY, type LegacyDetails } from '@/src/dcdl/components/legacy/LegacyDetail'
@@ -147,7 +148,12 @@ export default async function LegacyPage() {
           <p style={{ marginTop: '0.5rem', fontSize: '0.75rem', color: '#888', fontStyle: 'italic' }}>
             <strong style={{ color: '#aaa', fontStyle: 'normal' }}>Note:</strong> This Legacy Piece tier list is a collaboration with Tyvokka.
           </p>
-          <div className="legacy-intro" style={{ marginTop: '2.5rem' }}>
+        </div>
+      </section>
+      <HowIRank list="legacy" />
+      <section style={{ padding: '0 0 2rem' }}>
+        <div className="container">
+          <div className="legacy-intro">
             <h2>Every legacy piece at a glance</h2>
             <p>Sort by tier, rarity or owner. Click a piece for its full details.</p>
           </div>

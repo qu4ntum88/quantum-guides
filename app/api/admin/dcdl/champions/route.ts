@@ -95,8 +95,8 @@ async function handleSave(req: NextRequest, isEdit: boolean) {
   const isP2W = formData.get('isP2W') === 'true'
   const isWatching = formData.get('isWatching') === 'true'
   const clearPreviousTier = formData.get('clearPreviousTier') === 'true'
-  const quantumsTake = formData.get('quantumsTake') as string
-  const guideNotes = formData.get('guideNotes') as string
+  const quantumsTake = (formData.get('quantumsTake') as string)?.replace(/\r\n/g, '\n')
+  const guideNotes = (formData.get('guideNotes') as string)?.replace(/\r\n/g, '\n')
   const tagSynergies = formData.getAll('tagSynergies') as string[]
   const gameModes = formData.getAll('gameModes') as string[]
   const sources = formData.get('sourcesWhereAvailable') as string
@@ -152,8 +152,8 @@ async function handleSave(req: NextRequest, isEdit: boolean) {
   const globalSkillDesc = formData.get('globalSkillDescription') as string
   let globalSkillImagePath = ((existing.globalSkill as Record<string, string> | undefined)?.image)
   if (globalSkillImageFile?.size) globalSkillImagePath = await saveFile(globalSkillImageFile, 'globalskill')
-  const globalSkill = globalSkillName
-    ? { name: globalSkillName, description: globalSkillDesc ?? '', ...(globalSkillImagePath ? { image: globalSkillImagePath } : {}) }
+  const globalSkill = globalSkillName || globalSkillDesc // some global skills have no name in game
+    ? { name: globalSkillName ?? '', description: globalSkillDesc ?? '', ...(globalSkillImagePath ? { image: globalSkillImagePath } : {}) }
     : undefined
 
   // Skills array

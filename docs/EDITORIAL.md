@@ -37,15 +37,17 @@ Rules that come up every time:
 
 ## 4. Voice
 
-Write the way Quantum writes. The style references are the 2026-10-17 DCDL drafts (`top-5-*`, `base-skins-ranked`, `teen-titans-best-faction`, `shields-riddler-meta-brawl`) and the approved Invokers guide `grimnall-best-epic-partners`. Read one before drafting.
+Write the way Quantum writes. **`docs/VOICE.md` is the reference** (built 2026-12-06 from his video transcripts): how he talks, how speech turns into writing, and the "not a template" rules. Read it before drafting anything, and especially before drafting from a video.
 
 - First person, plain and direct. Open with the point: what changed and who should care.
 - Short paragraphs. Concrete numbers ("up to 1,600% of his ATK", "15% Crit Rate per ally"), bolded when they are the headline.
 - No hype words ("insane", "game-changing"), no filler intros, no em dashes (use a colon, comma or full stop).
 - Name things exactly as the game does, in the game's capitalisation.
 - Link to the site's own pages: champion pages (`/games/dc-dark-legion/heros/<id>`), tier lists, Best Teams, Invokers unit pages (`/games/invokers/heroes/<slug>`), and so on.
-- End with a short **Final Thoughts** section that points readers to the relevant tier list or page.
-- Opinions are Quantum's. Claude never invents a take, a ranking or a "this is the best" call. It lays out the facts, and Quantum adds any opinion when he edits.
+- **No fixed set of sections.** Headings come from what the piece covers, worded for that piece. "Final Thoughts" is no longer required (it was in 84 of 93 guides by Dec 2026, which is part of what made them read as templated); end where the point ends, with a link to the relevant tier list or page if it helps.
+- Titles and descriptions are written for each guide: a video-based guide starts from his YouTube title, and its description is one of his own sentences.
+- Opinions are Quantum's. Claude never invents a take, a ranking or a "this is the best" call. The takes come from his own words: his existing site text or **his videos** (the transcripts in `E:\GameAssets\Exports\_transcripts\`, matched to YouTube ids in `_youtube\video-map.csv`). Without a source in his words, lay out the facts and flag it.
+- Before saving drafts, run `node scripts/check-guide-variety.mjs --file <drafts.json>`: it flags title phrases, description wording, headings and section lists that repeat across guides. Reword what it flags.
 
 ## 5. No take slots, no placeholders
 
@@ -56,6 +58,7 @@ History entries leave `take` empty unless Quantum's own existing text says it (e
 **Dates (Quantum, 2026-11-30): the site must never look like everything was published on one day.** Approving keeps a draft's `pub_date`, so set it right when drafting (`"pub_date"` in drafts.json; the `draft` command refuses future dates and warns when it's missing):
 
 - **News, patch and event posts** carry the date of the official post or event start they cover (a back-catalogue event guide = the event's start date; a patch write-up = the patch date; a feedback report = its post date).
+- **Guides written from one of his videos** carry the video's upload date (Quantum, 2026-12-06), and the video's id in `video_id`. Where the game changed after the video, add a dated note saying what changed instead of rewriting his take.
 - **Evergreen pieces** (top 5s, faction and mechanic deep-dives, how-tos) go out one per **Monday**. Back-catalogue ones take consecutive past Mondays, never two on the same Monday, and never a Monday before the release of any champion, legacy piece or system the piece names (check `event-history.json` / `patch_notes`).
 
 ## 6. Guide format
@@ -64,7 +67,9 @@ History entries leave `take` empty unless Quantum's own existing text says it (e
 - Rich text allows only `strong`, `em`, `u`, `a`, `span`, `br`, with classes from the `qgg-*` vocabulary in `src/dcdl/lib/guide-blocks.ts` (`qgg-sm`, `qgg-lg`, `qgg-c-gold|red|green|blue|purple|muted`, `qgg-f-serif|display|mono`). No inline styles.
 - The meta line under a unit image is a centered muted paragraph: `<span class="qgg-c-muted qgg-sm">Warrior · Physical DMG · A tier</span>`.
 - Images: `game_posts.images` URLs (already in Supabase storage), site art paths, or uploads via `node scripts/patch-day.mjs upload <file> guides/<game>/<guide-id>/<name>.webp` (converts to webp, max 1600px; DCDL full art is 3–7 MB, so always upload it rather than linking the PNG). Set `cover_image` on every guide.
-- `id` is a lowercase-hyphen slug that reads like the title. `description` is one sentence for the card and the meta description. `tags` are lowercase.
+- `id` is a lowercase-hyphen slug that reads like the title. `description` is one sentence for the card and the meta description, never left empty.
+- `tags` are lowercase. The `draft` command adds every tag `src/lib/guide-tags.ts` finds in the text (champions, legacy pieces, units, factions, bosses, modes, systems, spend levels, the game; up to 20) after the ones given; `node scripts/guide-tags.mjs` does the same for saved guides. Tags show as chips at the end of the guide (a unit tag links to its page, others to the hub filtered by `?tag=`) and go into the page's `article:tag`, keywords and Article structured data.
+- `video_id`: the YouTube id of the video it was written from. The page shows it as a click-to-play video under the title, and the structured data names it.
 - `guides.game` picks the section: `dcdl`, `godforge`, `invokers`, `voidhunters`.
 
 ## 7. Where Quantum reviews

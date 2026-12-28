@@ -38,7 +38,6 @@ const ON_SITE = [
 ]
 
 const ELSEWHERE = [
-  { href: 'https://www.ravenpyros.com/', label: 'RavenPyros', text: 'A community-driven Godforge hub with tier lists, dungeon data, weapons and plenty of helpful content.' },
   { href: 'https://godforge.gg/heroes/aaru', label: 'Official DB', text: 'The official Godforge hero database, with stats and information from the developers.' },
   { href: 'https://www.hellhades.com', label: 'HellHades', text: 'Creator and game developer resources for Godforge.' },
 ]

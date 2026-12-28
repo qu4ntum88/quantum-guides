@@ -50,6 +50,8 @@ export type GuideMeta = {
   editedOn: string | null
   coverImage: string | null
   tags: string[]
+  /** YouTube id of the video the guide was written from (shown as an embed), else null. */
+  videoId: string | null
 }
 
 export type GuideFull = GuideMeta & {
@@ -94,6 +96,7 @@ type GuideRow = {
   edited_on?: string | null
   cover_image: string | null
   tags: string[] | null
+  video_id?: string | null
   event_type: string | null
   event_dates: string | null
   recommended_for: string | null
@@ -133,6 +136,7 @@ const rowToGuideFull = (r: GuideRow): GuideFull => ({
   editedOn: normDate(r.edited_on),
   coverImage: r.cover_image ?? null,
   tags: r.tags ?? [],
+  videoId: r.video_id ?? null,
   body: r.body ?? '',
   eventType: r.event_type ?? null,
   eventDates: r.event_dates ?? null,
@@ -164,6 +168,7 @@ function readGuideFiles(): GuideFull[] {
       editedOn: null,
       coverImage: data.coverImage ? String(data.coverImage) : null,
       tags: Array.isArray(data.tags) ? (data.tags as string[]) : [],
+      videoId: null,
       body: content,
       eventType: data.event_type ? String(data.event_type) : null,
       eventDates: data.event_dates ? String(data.event_dates) : null,

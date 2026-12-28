@@ -1,5 +1,7 @@
 import '../../godforge/game.css'
 import PatchNotesTeaser from '@/src/dcdl/components/PatchNotesTeaser'
+import GuideTagFilter from '@/src/dcdl/components/guide/GuideTagFilter'
+import { tagAttr } from '@/src/dcdl/components/guide/tag-attr'
 import { getGuidesList, getGameInfo, getInfographics, getPatchNotes } from '@/src/dcdl/lib/content-db'
 import { getBaseSkins } from '@/src/dcdl/lib/base-skins'
 import JsonLd from '@/app/components/JsonLd'
@@ -68,9 +70,12 @@ export default async function GuidesPage() {
       <section style={{ padding: '2rem 0 4rem' }}>
         <div className="container">
 
+          <GuideTagFilter />
+
           {/* Featured Guide */}
           {featured && (
             <a
+              data-guide-tags={tagAttr(featured.tags)}
               href={`/games/dc-dark-legion/guides/${featured.id}`}
               style={{ display: 'block', textDecoration: 'none', marginBottom: '2rem' }}
             >
@@ -172,6 +177,7 @@ export default async function GuidesPage() {
                       {remaining.map((guide, idx) => (
                         <a
                           key={guide.id}
+                          data-guide-tags={tagAttr(guide.tags)}
                           href={`/games/dc-dark-legion/guides/${guide.id}`}
                           className="gh-guide-card"
                         >

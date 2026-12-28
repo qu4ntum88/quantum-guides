@@ -26,6 +26,9 @@ export function pageMeta({
   image,
   type = 'website',
   noindex = false,
+  tags,
+  published,
+  modified,
 }: {
   title: string
   description: string
@@ -34,6 +37,10 @@ export function pageMeta({
   image?: string | null | false
   type?: 'website' | 'article'
   noindex?: boolean
+  /** Article tags: written as `article:tag` and `keywords`. */
+  tags?: string[]
+  published?: string | null
+  modified?: string | null
 }): Metadata {
   const full = title.length + SUFFIX.length <= MAX_TITLE ? title + SUFFIX : title
   return {
@@ -47,7 +54,15 @@ export function pageMeta({
       siteName: SITE_NAME,
       type,
       ...(image === false ? {} : { images: [image ? { url: image, alt: title } : DEFAULT_OG] }),
+      ...(type === 'article'
+        ? {
+            ...(tags?.length ? { tags } : {}),
+            ...(published ? { publishedTime: published } : {}),
+            ...(modified || published ? { modifiedTime: modified || published! } : {}),
+          }
+        : {}),
     },
+    ...(tags?.length ? { keywords: tags } : {}),
     ...(noindex ? { robots: { index: false, follow: true } } : {}),
   }
 }
@@ -111,6 +126,8 @@ export function articleLd({
   author,
   published,
   modified,
+  tags,
+  video,
 }: {
   title: string
   description?: string
@@ -119,6 +136,9 @@ export function articleLd({
   author?: string | null
   published?: string | null
   modified?: string | null
+  tags?: string[]
+  /** The video the guide was written from. */
+  video?: { id: string; title: string; uploaded?: string | null } | null
 }) {
   return {
     '@context': 'https://schema.org',
@@ -132,6 +152,20 @@ export function articleLd({
     publisher: { '@id': `${SITE_URL}/#organization` },
     ...(published ? { datePublished: published } : {}),
     ...(modified || published ? { dateModified: modified || published } : {}),
+    ...(tags?.length ? { keywords: tags.join(', ') } : {}),
+    ...(video
+      ? {
+          video: {
+            '@type': 'VideoObject',
+            name: video.title,
+            embedUrl: `https://www.youtube-nocookie.com/embed/${video.id}`,
+            contentUrl: `https://www.youtube.com/watch?v=${video.id}`,
+            thumbnailUrl: `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`,
+            ...(video.uploaded ? { uploadDate: video.uploaded } : {}),
+            description: description || title,
+          },
+        }
+      : {}),
   }
 }
 

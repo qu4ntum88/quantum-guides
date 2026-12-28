@@ -25,7 +25,7 @@ import {
 // ── Guides ───────────────────────────────────────────────────────────────────
 type GuideRow = {
   id: string; title: string; description: string; body: string; author: string | null
-  pub_date: string | null; cover_image: string | null; tags: string[] | null
+  pub_date: string | null; cover_image: string | null; tags: string[] | null; video_id?: string | null
   event_type: string | null; event_dates: string | null; recommended_for: string | null
   key_rewards: string[] | null
   game?: string // which game's guide section lists it (GUIDE_GAMES)
@@ -132,6 +132,7 @@ export function GuidesTab({ setStatus, game }: { setStatus: (s: string) => void;
         pubDate: editing.pub_date,
         coverImage: editing.cover_image,
         tags: editing.tags,
+        videoId: editing.video_id ?? '',
         eventType: editing.event_type,
         eventDates: editing.event_dates,
         recommendedFor: editing.recommended_for,
@@ -193,6 +194,10 @@ export function GuidesTab({ setStatus, game }: { setStatus: (s: string) => void;
 
         <label style={label}>Tags (comma-separated)</label>
         <input style={input} value={csv(editing.tags)} onChange={(e) => set({ tags: toArr(e.target.value) })} />
+
+        <label style={label}>Source video (YouTube link or id)</label>
+        <input style={input} value={editing.video_id ?? ''} placeholder="https://www.youtube.com/watch?v=…" onChange={(e) => set({ video_id: e.target.value })} />
+        <div style={{ ...hint, marginTop: '0.3rem' }}>The video this guide was written from. It shows under the title as a click-to-play video.</div>
 
         <label style={label}>Cover image</label>
         <ImageField value={editing.cover_image ?? ''} onChange={(url) => set({ cover_image: url })} setStatus={setStatus} />

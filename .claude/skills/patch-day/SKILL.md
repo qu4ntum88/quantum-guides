@@ -92,7 +92,11 @@ Each guide in `drafts.json` (set `pub_date` per EDITORIAL §5: the post/event da
    ```bash
    node scripts/patch-day.mjs draft <scratchpad>/drafts.json
    ```
-   Fix every `!` line. Read the `~` warnings.
+   Fix every `!` line. Read the `~` warnings. It adds tags from `src/lib/guide-tags.ts` on its own; give `video_id` for anything written from one of Quantum's videos.
+   Then check the wording against every other guide and reword what it flags:
+   ```bash
+   node scripts/check-guide-variety.mjs --file <scratchpad>/drafts.json
+   ```
 2. Save as pending (not in a dry run): `node scripts/patch-day.mjs draft <scratchpad>/drafts.json --write`. It prints a `mark` command per source post; run them.
 3. Log the posts you decided not to draft, so they don't come back next time:
    ```bash

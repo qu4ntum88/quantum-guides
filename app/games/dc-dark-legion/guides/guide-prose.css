@@ -281,3 +281,113 @@
     display: none;
   }
 }
+
+/* ─── Source video (GuideVideo.tsx) ───────────────────────────────────────── */
+
+.guide-video {
+  margin: 0 0 2rem;
+}
+
+.guide-video__frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #000;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.guide-video__frame iframe,
+.guide-video__frame button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.guide-video__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.85;
+  transition: opacity 0.15s;
+}
+
+.guide-video__frame button:hover img,
+.guide-video__frame button:focus-visible img {
+  opacity: 1;
+}
+
+.guide-video__play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 68px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.72);
+  color: #fff;
+  font-size: 1.3rem;
+  display: grid;
+  place-items: center;
+}
+
+.guide-video figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.guide-video figcaption a {
+  color: var(--gold);
+}
+
+/* ─── Tags (GuideBody.tsx) ────────────────────────────────────────────────── */
+
+.guide-tags {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.guide-tags h2 {
+  font-family: Unbounded, sans-serif;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.85;
+  margin: 0 0 0.6rem;
+}
+
+.guide-tags ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.guide-tags a {
+  display: inline-block;
+  font-size: 0.78rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  text-transform: capitalize;
+}
+
+.guide-tags a:hover,
+.guide-tags a:focus-visible {
+  border-color: var(--gold);
+  color: #fff;
+}

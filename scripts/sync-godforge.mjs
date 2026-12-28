@@ -74,10 +74,10 @@ function richText(text) {
 
 // ── Inputs ───────────────────────────────────────────────────────────────────
 const roster = read(path.join(ROOT, 'src/gf/data/heroes.json')).filter((h) => h.rarity)
-// Archetype bonus text. The client has no English text (it comes from the game's server), so it's
-// kept by hand here: check it against the hero screen in game when an archetype is changed.
 // Old numeric id per slug, kept in each hero file's `id` (frozen map, see the header).
 const oldIdBySlug = Object.fromEntries(Object.entries(read(path.join(ROOT, 'src/gf/data/legacy-ids.json'))).map(([id, slug]) => [slug, Number(id)]))
+// Archetype bonus text: the game's own hero-screen line (the client has no English text; it comes from the
+// game's server). Kept by hand. To confirm against the hero screen on the beta client (~2026-12-08).
 const ARCHETYPE_DESC = {
   Brawler: 'Increase all stats by 0.5% for each piece of chain armor attuned',
   Defender: 'Reduce incoming damage by 1% for each piece of plate armor attuned',

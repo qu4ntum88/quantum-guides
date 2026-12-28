@@ -72,8 +72,7 @@
         "description": "Captain Cold's ATK increases by [1/15/20/25/30%].",
         "image": "./upgrade_images/CaptainCold_sub03_enhanced.png"
       }
-    ],
-    "previousTier": "B"
+    ]
   },
   {
     "id": "green_arrow",
@@ -383,89 +382,6 @@
     ]
   },
   {
-    "id": "batgirl",
-    "name": "Batgirl (Mythic)",
-    "class": "Supporter",
-    "rarity": "Mythic",
-    "tier": "B",
-    "damageType": "Physical",
-    "tagSynergies": [
-      "birds_of_prey",
-      "bat_family",
-      "weapon_master"
-    ],
-    "gameModes": [
-      "PvP"
-    ],
-    "sourcesWhereAvailable": [
-      "The Bleed",
-      "Motherboxes (Purple +)",
-      "Random Mythic Shards",
-      "Custom Mythic Shards",
-      "Daily Deals",
-      "Weekly Login",
-      "Path of Justice"
-    ],
-    "transmutePriorities": [
-      "Energy Gain Bonus",
-      "P DEF",
-      "S DEF"
-    ],
-    "recommendedLegacyPieces": [
-      "super_six_string",
-      "starheart_staff",
-      "flash_bulb_kite"
-    ],
-    "quantumsTake": "Batgirl is a supporter who was out of favor in the meta for quite a while, but has become quite useful in [Bat Family] lineups utilizing Nightwing. She does require some investment to get the full potential from her kit. Fair warning: She's a niche champion at the moment, so make sure you're all-in on [Bat Family] and [Teen Titans] before you commit.",
-    "imageHeadshot": "./headshot_images/batgirl.webp",
-    "imageFull": "./full_images/Batgirl_full.webp",
-    "ultimate": {
-      "name": "Bat Scanner",
-      "description": "Batgirl scans the battlefield and deploys a drone behind each ally, increasing all allies' Crit Rate by [16/22/28/34/40%] for 15s. She then heals the ally with the lowest HP for [150/200/250/300/350%] of Batgirl's Attack.",
-      "image": "./skill_images/icon_hero_skill_Batgirl_main.png"
-    },
-    "globalSkill": {
-      "name": "Detective Mode",
-      "description": "Increases [Bat Family] Champions' ATK by [2/4/6/8/10%].",
-      "image": "./globalskill_images/Batgirl_global.png"
-    },
-    "skills": [
-      {
-        "name": "Tactical Drone",
-        "description": "Batgirl deploys a medical drone to heal the ally with the lowest HP for [160/210/260/310/360%] of Batgirl's Attack.",
-        "image": "./skill_images/icon_hero_skill_Batgirl_sub01.png"
-      },
-      {
-        "name": "Grapple with This",
-        "description": "Upon landing a critical hit, Batgirl heals the ally with the lowest HP for [25/40/55/70/85%] of Batgirl's Attack.",
-        "image": "./skill_images/icon_hero_skill_Batgirl_sub02.png"
-      },
-      {
-        "name": "Babs's Boost",
-        "description": "Increases Batgirl's healing done by [5/10/15/20/25%]. At the start of battle, each [Bat Family] ally present increases Batgirl's Energy gain by [2/4/6/8/10%].",
-        "image": "./skill_images/icon_hero_skill_Batgirl_sub03.png"
-      }
-    ],
-    "upgrades": [
-      {
-        "name": "Tactical Drone - Enhanced",
-        "description": "Reduces cooldown of [Tactical Drone] by [0.4/0.8/1.2/1.6/2]s.",
-        "image": "./upgrade_images/Batgirl_sub01_enhanced.png"
-      },
-      {
-        "name": "Grapple with This - Enhanced",
-        "description": "Increases Batgirl's Crit Rate by [2/4/6/8/10%].",
-        "image": "./upgrade_images/Batgirl_sub02_enhanced.png"
-      },
-      {
-        "name": "Babs's Boost - Enhanced",
-        "description": "Increases Batgirl's initial Energy by [4/8/12/16/20].",
-        "image": "./upgrade_images/Batgirl_sub03_enhanced.png"
-      }
-    ],
-    "ascendsTo": "batgirl_mythic_plus"
-  },
-  {
     "id": "stargirl",
     "name": "Stargirl",
     "tagSynergies": [
@@ -622,6 +538,70 @@
     "ascendsTo": "black_canary_mythic_plus"
   },
   {
+    "id": "john_stewart",
+    "name": "Green Lantern (John Stewart)",
+    "class": "Magical",
+    "rarity": "Mythic +",
+    "tier": "S",
+    "isNew": true,
+    "isWatching": true,
+    "damageType": "Spiritual",
+    "tagSynergies": [
+      "justice_league",
+      "green_lantern_corps"
+    ],
+    "recommendedLegacyPieces": [
+      "green_lantern_power_ring"
+    ],
+    "imageHeadshot": "./headshot_images/JohnStewart.webp",
+    "imageFull": "./full_images/JohnStewart_full.webp",
+    "ultimate": {
+      "name": "Green Hammer",
+      "description": "John Stewart raises his power ring to dispel 3 stack(s) of debuffs or weakening effects from all allies. He then creates a mechanical fist with Green Lantern energy, smashing enemies in a circular area for spiritual damage equal to [400/500/600/700/800%] of his Attack. If the total number of stacks dispelled reaches 5/10/15, the fist deals 25%/50%/100% more damage, respectively.",
+      "image": "./skill_images/icon_hero_skill_John_Stewart_main.png"
+    },
+    "skills": [
+      {
+        "name": "Emerald Airstrike",
+        "description": "John Stewart uses his power ring to construct a bomber and launch an airstrike, dealing spiritual damage equal to [200/300/400/500/600%] of his Attack to enemies in a rectangular area in front of him.",
+        "image": "./skill_images/icon_hero_skill_John_Stewart_sub01.png"
+      },
+      {
+        "name": "Esprit de Corps",
+        "description": "Increases John Stewart's Attack by [16/24/36/48/60%]. At the start of battle, each other [Justice League] or [Green Lantern Corps] ally increases his spiritual damage by [5/7.5/10/12.5/15%].",
+        "image": "./skill_images/icon_hero_skill_John_Stewart_sub02.png"
+      },
+      {
+        "name": "Hit 'em Again",
+        "description": "After casting his Ultimate or a skill, John Stewart has a fixed [30/40/50/60/70%] chance to strike again with a mechanical fist, dealing spiritual damage equal to [200/250/300/350/400%] of his Attack to enemies in a circular area. This attack counts as Ultimate damage.",
+        "image": "./skill_images/icon_hero_skill_John_Stewart_sub03.png"
+      }
+    ],
+    "upgrades": [
+      {
+        "name": "Emerald Airstrike - Enhanced",
+        "description": "Increases John Stewart's Attack by [2.5/5/7.5/10/12.5%].",
+        "image": "./upgrade_images/JohnStewart_sub01_enhanced.webp"
+      },
+      {
+        "name": "Esprit de Corps - Enhanced",
+        "description": "Increases John Stewart's Spiritual Amplification by [2.5/5/7.5/10/12.5%].",
+        "image": "./upgrade_images/JohnStewart_sub02_enhanced.webp"
+      },
+      {
+        "name": "Hit 'em Again - Enhanced",
+        "description": "Increases John Stewart's Spiritual Penetration by [2.5/5/7.5/10/12.5%].",
+        "image": "./upgrade_images/JohnStewart_sub03_enhanced.webp"
+      }
+    ],
+    "uniqueLegacyRequired": true,
+    "globalSkill": {
+      "name": "",
+      "description": "Increases all Champions' HP by [1/2/3/4/5%], and Magical Champions' HP by [1/2/3/4/5%].",
+      "image": "./globalskill_images/JohnStewart_global.png"
+    }
+  },
+  {
     "id": "blue_beetle",
     "name": "Blue Beetle (Jaime Reyes)",
     "class": "Firepower",
@@ -703,7 +683,6 @@
     ],
     "whaleOrSkipValue": "Top Tier",
     "uniqueLegacyRequired": true,
-    "previousTier": "S+",
     "quantumsTake": "Blue Beetle is a Firepower champion built around Scarab Sigil: every ally carries it, and his Ultimate absorbs them all for a huge Attack boost before a single-target hit that **ignores shields**. That makes him only the second champion after Wally West who can punch through shields, and a direct answer to The Riddler. Attack is the stat that matters for him above everything else.\n\n**Whale.** I think he's immediately S or even S+ tier, up there with Sinestro and Nightwing, and he power-creeps a lot of the top end. His Scarab Buster legacy piece is the best I've seen on a non-Iconic champion: if you invest in him, buy it.",
     "reviewGuide": "blue-beetle-whale-or-skip"
   },
@@ -781,7 +760,6 @@
         "image": "./upgrade_images/Sinestro_sub03_enhanced.png"
       }
     ],
-    "previousTier": "S+",
     "reviewGuide": "sinestro-whale-or-skip"
   },
   {
@@ -823,7 +801,7 @@
     "skills": [
       {
         "name": "Rhino Rush",
-        "description": "Beast Boy transforms into a rhino and charges at an enemy, dealing physical damage equal to [400/500/600/700/800%] of his Attack, with a fixed [50/60/70/85/100%] chance to inflict [Stunned] on the target for 2s. \r\n\r\n[Stunned]: Incapacitates the target.",
+        "description": "Beast Boy transforms into a rhino and charges at an enemy, dealing physical damage equal to [400/500/600/700/800%] of his Attack, with a fixed [50/60/70/85/100%] chance to inflict [Stunned] on the target for 2s. \n\n[Stunned]: Incapacitates the target.",
         "image": "./skill_images/icon_hero_skill_BeastBoy_sub01.png"
       },
       {
@@ -1105,7 +1083,6 @@
         "image": "./upgrade_images/Krypto_sub03_enhanced.png"
       }
     ],
-    "previousTier": "A+",
     "reviewGuide": "krypto-whale-or-skip"
   },
   {
@@ -1586,6 +1563,7 @@
     "class": "Firepower",
     "rarity": "Mythic +",
     "tier": "A+",
+    "isWatching": true,
     "damageType": "Physical",
     "tagSynergies": [
       "teen_titans",
@@ -1610,6 +1588,7 @@
       "gas_derringer"
     ],
     "quantumsTake": "The Flash (Wally West) is a Teen Titans Firepower champion whose damage is all about Speed Force stacks: his Ultimate scales up to 5,000% of his Attack, and his Attack rises with every stack. The catch is that he needs help and time to ramp, he loses a stack every 5 seconds, and any stun sets him back badly, so at the highest levels he hasn't changed the meta the way people hoped.\n\n**Worth a few copies for light spenders.** His Global Skill gives every champion Spiritual Defense, which alone justifies pulling him. Don't stop at White stars: aim for 3 Blue at a minimum, ideally 5 Blue for the extra starting stacks, and get Speed Metal Suit only if you're truly investing.",
+    "reviewGuide": "the-flash-wally-west-whale-or-skip",
     "imageHeadshot": "./headshot_images/icon_fight_hero_head_WallyWest.webp",
     "imageFull": "./full_images/img_hero_pic_WallyWest.webp",
     "ultimate": {
@@ -1655,8 +1634,7 @@
         "description": "Increases Wally's Physical Penetration by [2.5/5/7.5/10/12.5%].",
         "image": "./upgrade_images/WallyWest_sub03_enhanced.png"
       }
-    ],
-    "reviewGuide": "the-flash-wally-west-whale-or-skip"
+    ]
   },
   {
     "id": "constantine",
@@ -2080,17 +2058,17 @@
     "skills": [
       {
         "name": "Cold Breath",
-        "description": "Superman Death Metal blasts an enemy with freezing breath, dealing physical damage equal to [400/550/700/850/1000%] of his Attack and inflicting [Freeze] for [1/1.5/2/2.5/3]s and [Vulnerability] for 8s.\r\n\r\n[Freeze]: Cannot act.\r\n[Vulnerability]: Takes [20/25/30/35/40%] more physical damage.",
+        "description": "Superman Death Metal blasts an enemy with freezing breath, dealing physical damage equal to [400/550/700/850/1000%] of his Attack and inflicting [Freeze] for [1/1.5/2/2.5/3]s and [Vulnerability] for 8s.\n\n[Freeze]: Cannot act.\n[Vulnerability]: Takes [20/25/30/35/40%] more physical damage.",
         "image": "./skill_images/icon_hero_skill_DM_Superman_sub01.png"
       },
       {
         "name": "Inspiration",
-        "description": "Increases Superman Death Metal's Max HP by [30/50/70/85/100%].\r\nAt the start of battle, he grants all allies [Steadfast] for 20s. Every other [Superman Family] ally also gains [15/25/35/42/50%] Max HP.\r\n\r\n[Steadfast]: Immune to forced movement.",
+        "description": "Increases Superman Death Metal's Max HP by [30/50/70/85/100%].\nAt the start of battle, he grants all allies [Steadfast] for 20s. Every other [Superman Family] ally also gains [15/25/35/42/50%] Max HP.\n\n[Steadfast]: Immune to forced movement.",
         "image": "./skill_images/icon_hero_skill_DM_Superman_sub02.png"
       },
       {
         "name": "Second Wind",
-        "description": "The first time Superman Death Metal would take lethal damage, he enters [Hibernation] for 5s.\r\n\r\n[Hibernation]: Cannot act, but is immune to debuffs and converts [60/70/80/90/100%] of incoming damage into healing. When the effect expires or his HP reaches 100%, he awakens, dealing physical damage equal to [200/350/500/650/800%] of his Attack to all enemies and gaining [20/30/40/50/60] Energy. This attack counts as Ultimate damage.",
+        "description": "The first time Superman Death Metal would take lethal damage, he enters [Hibernation] for 5s.\n\n[Hibernation]: Cannot act, but is immune to debuffs and converts [60/70/80/90/100%] of incoming damage into healing. When the effect expires or his HP reaches 100%, he awakens, dealing physical damage equal to [200/350/500/650/800%] of his Attack to all enemies and gaining [20/30/40/50/60] Energy. This attack counts as Ultimate damage.",
         "image": "./skill_images/icon_hero_skill_DM_Superman_sub03.png"
       }
     ],
@@ -2150,7 +2128,7 @@
     "imageFull": "./full_images/img_hero_pic_supergirl_sp.webp",
     "ultimate": {
       "name": "Walk the Dog",
-      "description": "Before awakening: Supergirl Woman of Tomorrow heals allies in a circular area for [300/400/500/600/700%] of her Attack and reduces the targets' spiritual damage taken by [25/30/35/40/45%] for 15s.\r\n\r\nAfter awakening: Supergirl Woman of Tomorrow races through enemy lines at super speed, kicking up a sandstorm that deals physical damage equal to [1500/1800/2200/2600/3000%] of her Attack to enemies in a circular area.\r\n\r\nPassive: When 1 friendly Champion has been defeated, or after Supergirl Woman of Tomorrow casts her Ultimate for the 2nd time, she immediately enters [Awakened] state until the end of battle. [Awakened]: Immediately gains 50 Energy and has [Super Armor] while in this state.",
+      "description": "Before awakening: Supergirl Woman of Tomorrow heals allies in a circular area for [300/400/500/600/700%] of her Attack and reduces the targets' spiritual damage taken by [25/30/35/40/45%] for 15s.\n\nAfter awakening: Supergirl Woman of Tomorrow races through enemy lines at super speed, kicking up a sandstorm that deals physical damage equal to [1500/1800/2200/2600/3000%] of her Attack to enemies in a circular area.\n\nPassive: When 1 friendly Champion has been defeated, or after Supergirl Woman of Tomorrow casts her Ultimate for the 2nd time, she immediately enters [Awakened] state until the end of battle. [Awakened]: Immediately gains 50 Energy and has [Super Armor] while in this state.",
       "image": "./skill_images/SupergirlWoT Ultimate.png"
     },
     "globalSkill": {
@@ -2161,7 +2139,7 @@
     "skills": [
       {
         "name": "Argo City Special",
-        "description": "Before awakening: Supergirl Woman of Tomorrow commands Krypto to heal the ally with the lowest HP percentage for [140/180/220/260/300%] of her Attack, then continue healing the target for an additional [140/180/220/260/300%] of her Attack over 5s.\r\n\r\nAfter awakening: Supergirl Woman of Tomorrow fires Heat Vision, dealing physical damage equal to [450/600/800/1000/1200%] of her Attack to enemies in a fan-shaped area.",
+        "description": "Before awakening: Supergirl Woman of Tomorrow commands Krypto to heal the ally with the lowest HP percentage for [140/180/220/260/300%] of her Attack, then continue healing the target for an additional [140/180/220/260/300%] of her Attack over 5s.\n\nAfter awakening: Supergirl Woman of Tomorrow fires Heat Vision, dealing physical damage equal to [450/600/800/1000/1200%] of her Attack to enemies in a fan-shaped area.",
         "image": "./skill_images/Supergirl WoT Skill 1.png"
       },
       {
@@ -3532,6 +3510,7 @@
     "rarity": "Mythic +",
     "tier": "S",
     "isP2W": true,
+    "isWatching": true,
     "damageType": "Spiritual",
     "tagSynergies": [
       "justice_league_dark",
@@ -3540,6 +3519,8 @@
     "recommendedLegacyPieces": [
       "cloak_of_destiny"
     ],
+    "quantumsTake": "Limited Mythic Doctor Fate is a shield machine: his Ultimate shields the whole team for up to 45% of his Max HP, Mystic Shield covers your lowest-HP ally, and Dark Magic makes all his shields stronger, all supercharged by a five-Justice League Dark team. Max HP is the stat that powers everything, and he works out of the box even at zero stars.\n\n**Whale.** He's 100% worth upgrading if you're an older player, and his Cloak of Destiny is a must-have: every shield he grants also heals the target for 35% of his Max HP, to the point you may not need a separate healer.",
+    "reviewGuide": "limited-mythic-doctor-fate-whale-or-skip",
     "imageHeadshot": "./headshot_images/Doctor_Fate.webp",
     "imageFull": "./full_images/DoctorFate_full.webp",
     "ultimate": {
@@ -3587,9 +3568,7 @@
       }
     ],
     "ascendedFrom": "doctor_fate",
-    "whaleOrSkipValue": "Top Tier",
-    "quantumsTake": "Limited Mythic Doctor Fate is a shield machine: his Ultimate shields the whole team for up to 45% of his Max HP, Mystic Shield covers your lowest-HP ally, and Dark Magic makes all his shields stronger, all supercharged by a five-Justice League Dark team. Max HP is the stat that powers everything, and he works out of the box even at zero stars.\n\n**Whale.** He's 100% worth upgrading if you're an older player, and his Cloak of Destiny is a must-have: every shield he grants also heals the target for 35% of his Max HP, to the point you may not need a separate healer.",
-    "reviewGuide": "limited-mythic-doctor-fate-whale-or-skip"
+    "whaleOrSkipValue": "Top Tier"
   },
   {
     "id": "mr_freeze",
@@ -3753,87 +3732,6 @@
         "name": "Shield of Unity - Enhanced",
         "description": "Increases Donna Troy's Physical Defense by [5/10/15/20/25%].",
         "image": "./upgrade_images/DonnaTroy_sub03_enhanced.png"
-      }
-    ]
-  },
-  {
-    "id": "red_robin",
-    "name": "Red Robin",
-    "class": "Guardian",
-    "rarity": "Mythic",
-    "tier": "C",
-    "damageType": "Physical",
-    "tagSynergies": [
-      "teen_titans",
-      "bat_family",
-      "weapon_master"
-    ],
-    "gameModes": [
-      "PvP"
-    ],
-    "sourcesWhereAvailable": [
-      "The Bleed",
-      "Motherboxes (Purple +)",
-      "Random Mythic Shards",
-      "Custom Mythic Shards",
-      "Daily Deals",
-      "Path of Justice"
-    ],
-    "transmutePriorities": [
-      "HP",
-      "Energy Gain Bonus"
-    ],
-    "recommendedLegacyPieces": [
-      "amazonian_alloy_shield",
-      "gabriel_horn",
-      "improved_fear_gas_vial",
-      "duplication_mirror"
-    ],
-    "quantumsTake": "Red Robin's kit has been reworked again as of early 2026, and they really made him objectively worse. Unfortunately for Nightwing mains, if you're trying to go for best tag synergy, he's the only guardian champion for Bat Family. So he goes from decent to marginally useful. Definitely better champions worth building out there, but he may be a sacrificial build early on while you try to ramp into a team with more Bleed champions.",
-    "imageHeadshot": "./headshot_images/red_robin.webp",
-    "imageFull": "./full_images/RedRobin_full.webp",
-    "ultimate": {
-      "name": "Bat-Tech Decoy",
-      "description": "Red Robin slams his staff, dealing physical damage equal to [220/300/380/460/550%] of his Attack to enemies within range and reducing their Attack by [10/15/20/25/30%] for 10s.",
-      "image": "./skill_images/icon_hero_skill_RedRobin_main.png"
-    },
-    "globalSkill": {
-      "name": "Seeing Red",
-      "description": "Increases [Teen Titans] Champions' P. DEF by [4/8/12/16/20%].",
-      "image": "./globalskill_images/RedRobin_global.png"
-    },
-    "skills": [
-      {
-        "name": "Spin Cycle",
-        "description": "Red Robin rapidly spins his staff for 5s, dealing physical damage equal to [180/210/240/270/300%] of his Attack to enemies ahead. For the duration, he gains Super Armor and [40/50/60/70/80%] Dodge Up.",
-        "image": "./skill_images/icon_hero_skill_RedRobin_sub01.png"
-      },
-      {
-        "name": "Precision Bat",
-        "description": "Upon a successful dodge, Red Robin restores [2/3/4/5/6%] of his lost HP. Can trigger once every 1s.",
-        "image": "./skill_images/icon_hero_skill_RedRobin_sub02.png"
-      },
-      {
-        "name": "Robin's Egg",
-        "description": "Increases Red Robin's Max HP by [12/20/28/36/45%]. At the start of battle, each [Bat Family] ally present increases Red Robin's Dodge by [2/4/6/8/10%].",
-        "image": "./skill_images/icon_hero_skill_RedRobin_sub03.png"
-      }
-    ],
-    "upgrades": [
-      {
-        "name": "Spin Cycle - Enhanced",
-        "description": "Reduces cooldown of [Spin Cycle] by [0.6/1.2/1.8/2.4/3]s.",
-        "image": "./upgrade_images/RedRobin_sub01_enhanced.png"
-      },
-      {
-        "name": "Precision Bat - Enhanced",
-        "description": "Increases Red Robin's Physical Defense by [5/10/15/20/25%].",
-        "image": "./upgrade_images/RedRobin_sub02_enhanced.png"
-      },
-      {
-        "name": "Robin's Egg - Enhanced",
-        "description": "Increases Red Robin's Max HP by [2.5/5/7.5/10/12.5%].",
-        "image": "./upgrade_images/RedRobin_sub03_enhanced.png"
       }
     ]
   },
@@ -4155,85 +4053,6 @@
     ],
     "whaleOrSkipValue": "Top Tier",
     "reviewGuide": "zatanna-whale-or-skip"
-  },
-  {
-    "id": "the_flash_mythic_plus",
-    "name": "The Flash (Mythic +)",
-    "class": "Supporter",
-    "rarity": "Mythic +",
-    "tier": "S",
-    "damageType": "Physical",
-    "tagSynergies": [
-      "justice_league",
-      "the_flash_family",
-      "metahuman"
-    ],
-    "sourcesWhereAvailable": [
-      "The Bleed",
-      "Motherboxes (Purple +)",
-      "Random Mythic Shards",
-      "Custom Mythic Shards",
-      "Daily Deals"
-    ],
-    "transmutePriorities": [
-      "Energy Gain Bonus",
-      "HP",
-      "P DEF"
-    ],
-    "recommendedLegacyPieces": [
-      "super_six_string",
-      "starheart_staff",
-      "flash_bulb_kite"
-    ],
-    "quantumsTake": "Limited Mythic Flash is still one of the best Supporters for PvE. His Ultimate pours his Energy into an ally until they're fully charged and boosts their Attack by up to 50% of his base Attack, so your main damage dealer cycles Ultimates much faster. The big change: his own Attack now matters, so build it with transmutes, Force talents and an Attack legacy piece.\n\n**Whale for PvE.** In Combat Cycle testing he helped Superman Death Metal reach about 1.9 billion once he had an Attack % legacy piece. Get Speedster Suit as soon as you can, even at zero stars, and watch who he targets in auto mode.",
-    "imageHeadshot": "./headshot_images/img_warp_hero_theflash.webp",
-    "imageFull": "./full_images/TheFlash_full.webp",
-    "ultimate": {
-      "name": "Speed Force Sharing",
-      "description": "The Flash transfers Energy to an ally until they're fully charged or his own Energy is depleted, and increases the target's Attack by [20/27/35/42/50%] of The Flash's base Attack for 15s. Casting the Ultimate costs The Flash at least [50/50/40/40/30] Energy. In auto mode, he targets the ally with the highest Attack.",
-      "image": "./skill_images/icon_hero_skill_Flash_main.png"
-    },
-    "globalSkill": {
-      "name": "Speed Healing",
-      "description": "Increases all Champions' HP by [1/2/3/4/5%], and Supporter Champions' S. DEF by [2/4/6/8/10%].",
-      "image": "./globalskill_images/TheFlash_global.png"
-    },
-    "skills": [
-      {
-        "name": "What a Rush",
-        "description": "Increases The Flash's HP by [10/15/20/25/30%]. At the start of battle, The Flash gains [10/15/20/25/30] Energy.",
-        "image": "./skill_images/icon_hero_skill_Flash_sub01.png"
-      },
-      {
-        "name": "Speed Strike",
-        "description": "The Flash speeds forward, dealing physical damage equal to [300/400/500/600/700%] of his Attack to enemies in a circular area.",
-        "image": "./skill_images/icon_hero_skill_Flash_sub02.png"
-      },
-      {
-        "name": "Fast Friends",
-        "description": "At the start of battle, all allies gain bonus base Attack equal to [6/9/12/16/20%] of The Flash's base Attack until the end of battle. The effect is doubled for [Justice League] allies.",
-        "image": "./skill_images/icon_hero_skill_Flash_sub03.png"
-      }
-    ],
-    "upgrades": [
-      {
-        "name": "What a Rush - Enhanced",
-        "description": "Increases The Flash's Max HP by [2.5/5/7.5/10/12.5%].",
-        "image": "./upgrade_images/TheFlash_sub01_enhanced.png"
-      },
-      {
-        "name": "Speed Strike - Enhanced",
-        "description": "Reduces cooldown of [Speed Strike] by [0.4/0.8/1.2/1.6/2]s.",
-        "image": "./upgrade_images/TheFlash_sub02_enhanced.png"
-      },
-      {
-        "name": "Fast Friends - Enhanced",
-        "description": "Increases The Flash's Attack by [2/4/6/8/10%].",
-        "image": "./upgrade_images/TheFlash_sub03_enhanced.png"
-      }
-    ],
-    "ascendedFrom": "the_flash",
-    "reviewGuide": "limited-mythic-the-flash-review"
   },
   {
     "id": "batman_mythic_plus",
@@ -4864,6 +4683,7 @@
     "class": "Guardian",
     "rarity": "Mythic +",
     "tier": "A+",
+    "isWatching": true,
     "damageType": "Physical",
     "tagSynergies": [
       "teen_titans",
@@ -4873,6 +4693,8 @@
     "recommendedLegacyPieces": [
       "rocket_wings"
     ],
+    "quantumsTake": "Bleed-limited Red Robin is a Guardian built around decoys. His Ultimate's Disruptor Decoy cuts the Attack of nearby enemies by up to 40%, and at the start of battle Precision Bat creates a second decoy with 120% of his Max HP that takes **half the damage dealt to your team** for up to 15 seconds. That's like having a sixth champion tanking the opening burst where most PvP fights are decided.\n\n**Whale.** After the early-2026 change he was nearly useless; this version makes him genuinely good, and very important for new players. Stack Max HP and Dodge, aim for four stars, and get Rocket Wings for the Taunt and extra decoy Dodge.",
+    "reviewGuide": "limited-mythic-red-robin-review",
     "imageHeadshot": "./headshot_images/img_hero_ult_RedRobin.webp",
     "imageFull": "./full_images/img_hero_pic_RedRobin.webp",
     "ultimate": {
@@ -4920,9 +4742,7 @@
       }
     ],
     "ascendedFrom": "red_robin",
-    "whaleOrSkipValue": "Situational / Roster Dependent",
-    "quantumsTake": "Bleed-limited Red Robin is a Guardian built around decoys. His Ultimate's Disruptor Decoy cuts the Attack of nearby enemies by up to 40%, and at the start of battle Precision Bat creates a second decoy with 120% of his Max HP that takes **half the damage dealt to your team** for up to 15 seconds. That's like having a sixth champion tanking the opening burst where most PvP fights are decided.\n\n**Whale.** After the early-2026 change he was nearly useless; this version makes him genuinely good, and very important for new players. Stack Max HP and Dodge, aim for four stars, and get Rocket Wings for the Taunt and extra decoy Dodge.",
-    "reviewGuide": "limited-mythic-red-robin-review"
+    "whaleOrSkipValue": "Situational / Roster Dependent"
   },
   {
     "id": "green_lantern",
@@ -5351,7 +5171,7 @@
     "imageFull": "./full_images/img_hero_pic_robing1.webp",
     "ultimate": {
       "name": "The flying Grayson",
-      "description": "Robin enters [Afterimage] for 12s, then launches into a powerful flying kick, dealing physical damage equal to [1200/1500/1800/2100/2400%] of his Attack to an enemy. \r\n\r\n[Afterimage]: Whenever Robin uses a basic attack, skill, or his Ultimate, an afterimage strikes the same target at high speed, dealing damage equal to [50/60/70/85/100%] of that action's damage multiplier.",
+      "description": "Robin enters [Afterimage] for 12s, then launches into a powerful flying kick, dealing physical damage equal to [1200/1500/1800/2100/2400%] of his Attack to an enemy. \n\n[Afterimage]: Whenever Robin uses a basic attack, skill, or his Ultimate, an afterimage strikes the same target at high speed, dealing damage equal to [50/60/70/85/100%] of that action's damage multiplier.",
       "image": "./skill_images/icon_hero_skill_robing1_main.png"
     },
     "globalSkill": {
@@ -5954,7 +5774,6 @@
       }
     ],
     "ascendedFrom": "batgirl",
-    "previousTier": "S",
     "reviewGuide": "limited-mythic-batgirl-review"
   },
   {
@@ -5976,12 +5795,19 @@
     "recommendedLegacyPieces": [
       "silver_age_blazer"
     ],
+    "quantumsTake": "Black Canary has long been one of the worst champions in the game, and her limited Mythic ascension changes that. Her new kit is built around three debuffs: Ringing Ears (more damage over time taken, less Energy gained), Shockwave (lower Physical Defense) and Silence. Every one of them on a target makes Canary Cry hit harder, and her Silver Age Blazer adds Silence back in and drains enemy Energy.\n\n**Early verdict: watch her.** I expect her to jump from D tier to at least the middle of the pack, and she has a real chance to end up very high as a control champion. I'll update this once she's out on more servers and we have her numbers.",
+    "reviewGuide": "black-canary-mythic-first-look",
     "imageHeadshot": "./headshot_images/BlackCanary_mythic_plus.webp",
     "imageFull": "./full_images/BlackCanary_mythic_plus_full.webp",
     "ultimate": {
       "name": "Canary Cry",
       "description": "Black Canary unleashes a deafening scream, dealing physical damage equal to [400/500/600/700/800%] of her Attack to enemies in a fan-shaped area, with a 75% base chance to inflict [Ringing Ears] for 10s. Each of [Ringing Ears], [Shockwave], and [Silence] on a target increases this attack's damage by 20%, stacking up to 60%. [Ringing Ears]: Increases damage over time taken by [20/25/30/35/40%] and reduces Energy gain by [20/25/30/35/40%].",
       "image": "./skill_images/icon_hero_skill_BlackCanary_main.png"
+    },
+    "globalSkill": {
+      "name": "Birdsong",
+      "description": "Increases all Champions' P. DEF by [2/4/6/8/10%], and [Birds of Prey] Champions' Crit RES by [1.5/3/4.5/6/7.5%].",
+      "image": "./globalskill_images/BlackCanary_global.png"
     },
     "skills": [
       {
@@ -6000,73 +5826,248 @@
         "image": "./skill_images/icon_hero_skill_BlackCanary_sub03.png"
       }
     ],
-    "ascendedFrom": "black_canary",
-    "globalSkill": {
-      "name": "Birdsong",
-      "description": "Increases all Champions' P. DEF by [2/4/6/8/10%], and [Birds of Prey] Champions' Crit RES by [1.5/3/4.5/6/7.5%].",
-      "image": "./globalskill_images/BlackCanary_global.png"
-    },
-    "quantumsTake": "Black Canary has long been one of the worst champions in the game, and her limited Mythic ascension changes that. Her new kit is built around three debuffs: Ringing Ears (more damage over time taken, less Energy gained), Shockwave (lower Physical Defense) and Silence. Every one of them on a target makes Canary Cry hit harder, and her Silver Age Blazer adds Silence back in and drains enemy Energy.\n\n**Early verdict: watch her.** I expect her to jump from D tier to at least the middle of the pack, and she has a real chance to end up very high as a control champion. I'll update this once she's out on more servers and we have her numbers.",
-    "reviewGuide": "black-canary-mythic-first-look"
+    "ascendedFrom": "black_canary"
   },
   {
-    "id": "john_stewart",
-    "name": "Green Lantern (John Stewart)",
-    "class": "Magical",
-    "rarity": "Mythic +",
-    "damageType": "Spiritual",
+    "id": "red_robin",
+    "name": "Red Robin",
+    "class": "Guardian",
+    "rarity": "Mythic",
+    "damageType": "Physical",
     "tagSynergies": [
-      "justice_league",
-      "green_lantern_corps"
+      "teen_titans",
+      "bat_family",
+      "weapon_master"
+    ],
+    "gameModes": [
+      "PvP"
+    ],
+    "sourcesWhereAvailable": [
+      "The Bleed",
+      "Motherboxes (Purple +)",
+      "Random Mythic Shards",
+      "Custom Mythic Shards",
+      "Daily Deals",
+      "Path of Justice"
+    ],
+    "transmutePriorities": [
+      "HP",
+      "Energy Gain Bonus"
     ],
     "recommendedLegacyPieces": [
-      "green_lantern_power_ring"
+      "amazonian_alloy_shield",
+      "gabriel_horn",
+      "improved_fear_gas_vial",
+      "duplication_mirror"
     ],
-    "imageHeadshot": "./headshot_images/JohnStewart.webp",
-    "imageFull": "./full_images/JohnStewart_full.webp",
+    "quantumsTake": "Red Robin's kit has been reworked again as of early 2026, and they really made him objectively worse. Unfortunately for Nightwing mains, if you're trying to go for best tag synergy, he's the only guardian champion for Bat Family. So he goes from decent to marginally useful. Definitely better champions worth building out there, but he may be a sacrificial build early on while you try to ramp into a team with more Bleed champions.",
+    "imageHeadshot": "./headshot_images/red_robin.webp",
+    "imageFull": "./full_images/RedRobin_full.webp",
     "ultimate": {
-      "name": "Green Hammer",
-      "description": "John Stewart raises his power ring to dispel 3 stack(s) of debuffs or weakening effects from all allies. He then creates a mechanical fist with Green Lantern energy, smashing enemies in a circular area for spiritual damage equal to [400/500/600/700/800%] of his Attack. If the total number of stacks dispelled reaches 5/10/15, the fist deals 25%/50%/100% more damage, respectively.",
-      "image": "./skill_images/icon_hero_skill_John_Stewart_main.png"
+      "name": "Bat-Tech Decoy",
+      "description": "Red Robin slams his staff, dealing physical damage equal to [220/300/380/460/550%] of his Attack to enemies within range and reducing their Attack by [10/15/20/25/30%] for 10s.",
+      "image": "./skill_images/icon_hero_skill_RedRobin_main.png"
+    },
+    "globalSkill": {
+      "name": "Seeing Red",
+      "description": "Increases [Teen Titans] Champions' P. DEF by [4/8/12/16/20%].",
+      "image": "./globalskill_images/RedRobin_global.png"
     },
     "skills": [
       {
-        "name": "Emerald Airstrike",
-        "description": "John Stewart uses his power ring to construct a bomber and launch an airstrike, dealing spiritual damage equal to [200/300/400/500/600%] of his Attack to enemies in a rectangular area in front of him.",
-        "image": "./skill_images/icon_hero_skill_John_Stewart_sub01.png"
+        "name": "Spin Cycle",
+        "description": "Red Robin rapidly spins his staff for 5s, dealing physical damage equal to [180/210/240/270/300%] of his Attack to enemies ahead. For the duration, he gains Super Armor and [40/50/60/70/80%] Dodge Up.",
+        "image": "./skill_images/icon_hero_skill_RedRobin_sub01.png"
       },
       {
-        "name": "Esprit de Corps",
-        "description": "Increases John Stewart's Attack by [16/24/36/48/60%]. At the start of battle, each other [Justice League] or [Green Lantern Corps] ally increases his spiritual damage by [5/7.5/10/12.5/15%].",
-        "image": "./skill_images/icon_hero_skill_John_Stewart_sub02.png"
+        "name": "Precision Bat",
+        "description": "Upon a successful dodge, Red Robin restores [2/3/4/5/6%] of his lost HP. Can trigger once every 1s.",
+        "image": "./skill_images/icon_hero_skill_RedRobin_sub02.png"
       },
       {
-        "name": "Hit 'em Again",
-        "description": "After casting his Ultimate or a skill, John Stewart has a fixed [30/40/50/60/70%] chance to strike again with a mechanical fist, dealing spiritual damage equal to [200/250/300/350/400%] of his Attack to enemies in a circular area. This attack counts as Ultimate damage.",
-        "image": "./skill_images/icon_hero_skill_John_Stewart_sub03.png"
+        "name": "Robin's Egg",
+        "description": "Increases Red Robin's Max HP by [12/20/28/36/45%]. At the start of battle, each [Bat Family] ally present increases Red Robin's Dodge by [2/4/6/8/10%].",
+        "image": "./skill_images/icon_hero_skill_RedRobin_sub03.png"
       }
     ],
-    "globalSkill": {
-      "name": "",
-      "description": "Increases all Champions' HP by [1/2/3/4/5%], and Magical Champions' HP by [1/2/3/4/5%].",
-      "image": "./globalskill_images/JohnStewart_global.png"
-    },
     "upgrades": [
       {
-        "name": "Emerald Airstrike - Enhanced",
-        "description": "Increases John Stewart's Attack by [2.5/5/7.5/10/12.5%].",
-        "image": "./upgrade_images/JohnStewart_sub01_enhanced.webp"
+        "name": "Spin Cycle - Enhanced",
+        "description": "Reduces cooldown of [Spin Cycle] by [0.6/1.2/1.8/2.4/3]s.",
+        "image": "./upgrade_images/RedRobin_sub01_enhanced.png"
       },
       {
-        "name": "Esprit de Corps - Enhanced",
-        "description": "Increases John Stewart's Spiritual Amplification by [2.5/5/7.5/10/12.5%].",
-        "image": "./upgrade_images/JohnStewart_sub02_enhanced.webp"
+        "name": "Precision Bat - Enhanced",
+        "description": "Increases Red Robin's Physical Defense by [5/10/15/20/25%].",
+        "image": "./upgrade_images/RedRobin_sub02_enhanced.png"
       },
       {
-        "name": "Hit 'em Again - Enhanced",
-        "description": "Increases John Stewart's Spiritual Penetration by [2.5/5/7.5/10/12.5%].",
-        "image": "./upgrade_images/JohnStewart_sub03_enhanced.webp"
+        "name": "Robin's Egg - Enhanced",
+        "description": "Increases Red Robin's Max HP by [2.5/5/7.5/10/12.5%].",
+        "image": "./upgrade_images/RedRobin_sub03_enhanced.png"
       }
     ]
+  },
+  {
+    "id": "batgirl",
+    "name": "Batgirl (Mythic)",
+    "class": "Supporter",
+    "rarity": "Mythic",
+    "damageType": "Physical",
+    "tagSynergies": [
+      "birds_of_prey",
+      "bat_family",
+      "weapon_master"
+    ],
+    "gameModes": [
+      "PvP"
+    ],
+    "sourcesWhereAvailable": [
+      "The Bleed",
+      "Motherboxes (Purple +)",
+      "Random Mythic Shards",
+      "Custom Mythic Shards",
+      "Daily Deals",
+      "Weekly Login",
+      "Path of Justice"
+    ],
+    "transmutePriorities": [
+      "Energy Gain Bonus",
+      "P DEF",
+      "S DEF"
+    ],
+    "recommendedLegacyPieces": [
+      "super_six_string",
+      "starheart_staff",
+      "flash_bulb_kite"
+    ],
+    "quantumsTake": "Batgirl is a supporter who was out of favor in the meta for quite a while, but has become quite useful in [Bat Family] lineups utilizing Nightwing. She does require some investment to get the full potential from her kit. Fair warning: She's a niche champion at the moment, so make sure you're all-in on [Bat Family] and [Teen Titans] before you commit.",
+    "imageHeadshot": "./headshot_images/batgirl.webp",
+    "imageFull": "./full_images/Batgirl_full.webp",
+    "ultimate": {
+      "name": "Bat Scanner",
+      "description": "Batgirl scans the battlefield and deploys a drone behind each ally, increasing all allies' Crit Rate by [16/22/28/34/40%] for 15s. She then heals the ally with the lowest HP for [150/200/250/300/350%] of Batgirl's Attack.",
+      "image": "./skill_images/icon_hero_skill_Batgirl_main.png"
+    },
+    "globalSkill": {
+      "name": "Detective Mode",
+      "description": "Increases [Bat Family] Champions' ATK by [2/4/6/8/10%].",
+      "image": "./globalskill_images/Batgirl_global.png"
+    },
+    "skills": [
+      {
+        "name": "Tactical Drone",
+        "description": "Batgirl deploys a medical drone to heal the ally with the lowest HP for [160/210/260/310/360%] of Batgirl's Attack.",
+        "image": "./skill_images/icon_hero_skill_Batgirl_sub01.png"
+      },
+      {
+        "name": "Grapple with This",
+        "description": "Upon landing a critical hit, Batgirl heals the ally with the lowest HP for [25/40/55/70/85%] of Batgirl's Attack.",
+        "image": "./skill_images/icon_hero_skill_Batgirl_sub02.png"
+      },
+      {
+        "name": "Babs's Boost",
+        "description": "Increases Batgirl's healing done by [5/10/15/20/25%]. At the start of battle, each [Bat Family] ally present increases Batgirl's Energy gain by [2/4/6/8/10%].",
+        "image": "./skill_images/icon_hero_skill_Batgirl_sub03.png"
+      }
+    ],
+    "upgrades": [
+      {
+        "name": "Tactical Drone - Enhanced",
+        "description": "Reduces cooldown of [Tactical Drone] by [0.4/0.8/1.2/1.6/2]s.",
+        "image": "./upgrade_images/Batgirl_sub01_enhanced.png"
+      },
+      {
+        "name": "Grapple with This - Enhanced",
+        "description": "Increases Batgirl's Crit Rate by [2/4/6/8/10%].",
+        "image": "./upgrade_images/Batgirl_sub02_enhanced.png"
+      },
+      {
+        "name": "Babs's Boost - Enhanced",
+        "description": "Increases Batgirl's initial Energy by [4/8/12/16/20].",
+        "image": "./upgrade_images/Batgirl_sub03_enhanced.png"
+      }
+    ],
+    "ascendsTo": "batgirl_mythic_plus"
+  },
+  {
+    "id": "the_flash_mythic_plus",
+    "name": "The Flash (Mythic +)",
+    "class": "Supporter",
+    "rarity": "Mythic +",
+    "tier": "S+",
+    "damageType": "Physical",
+    "tagSynergies": [
+      "justice_league",
+      "the_flash_family",
+      "metahuman"
+    ],
+    "sourcesWhereAvailable": [
+      "The Bleed",
+      "Motherboxes (Purple +)",
+      "Random Mythic Shards",
+      "Custom Mythic Shards",
+      "Daily Deals"
+    ],
+    "transmutePriorities": [
+      "Energy Gain Bonus",
+      "HP",
+      "P DEF"
+    ],
+    "recommendedLegacyPieces": [
+      "super_six_string",
+      "starheart_staff",
+      "flash_bulb_kite"
+    ],
+    "quantumsTake": "Limited Mythic Flash is still one of the best Supporters for PvE. His Ultimate pours his Energy into an ally until they're fully charged and boosts their Attack by up to 50% of his base Attack, so your main damage dealer cycles Ultimates much faster. The big change: his own Attack now matters, so build it with transmutes, Force talents and an Attack legacy piece.\n\n**Whale for PvE.** In Combat Cycle testing he helped Superman Death Metal reach about 1.9 billion once he had an Attack % legacy piece. Get Speedster Suit as soon as you can, even at zero stars, and watch who he targets in auto mode.",
+    "imageHeadshot": "./headshot_images/img_warp_hero_theflash.webp",
+    "imageFull": "./full_images/TheFlash_full.webp",
+    "ultimate": {
+      "name": "Speed Force Sharing",
+      "description": "The Flash transfers Energy to an ally until they're fully charged or his own Energy is depleted, and increases the target's Attack by [20/27/35/42/50%] of The Flash's base Attack for 15s. Casting the Ultimate costs The Flash at least [50/50/40/40/30] Energy. In auto mode, he targets the ally with the highest Attack.",
+      "image": "./skill_images/icon_hero_skill_Flash_main.png"
+    },
+    "globalSkill": {
+      "name": "Speed Healing",
+      "description": "Increases all Champions' HP by [1/2/3/4/5%], and Supporter Champions' S. DEF by [2/4/6/8/10%].",
+      "image": "./globalskill_images/TheFlash_global.png"
+    },
+    "skills": [
+      {
+        "name": "What a Rush",
+        "description": "Increases The Flash's HP by [10/15/20/25/30%]. At the start of battle, The Flash gains [10/15/20/25/30] Energy.",
+        "image": "./skill_images/icon_hero_skill_Flash_sub01.png"
+      },
+      {
+        "name": "Speed Strike",
+        "description": "The Flash speeds forward, dealing physical damage equal to [300/400/500/600/700%] of his Attack to enemies in a circular area.",
+        "image": "./skill_images/icon_hero_skill_Flash_sub02.png"
+      },
+      {
+        "name": "Fast Friends",
+        "description": "At the start of battle, all allies gain bonus base Attack equal to [6/9/12/16/20%] of The Flash's base Attack until the end of battle. The effect is doubled for [Justice League] allies.",
+        "image": "./skill_images/icon_hero_skill_Flash_sub03.png"
+      }
+    ],
+    "upgrades": [
+      {
+        "name": "What a Rush - Enhanced",
+        "description": "Increases The Flash's Max HP by [2.5/5/7.5/10/12.5%].",
+        "image": "./upgrade_images/TheFlash_sub01_enhanced.png"
+      },
+      {
+        "name": "Speed Strike - Enhanced",
+        "description": "Reduces cooldown of [Speed Strike] by [0.4/0.8/1.2/1.6/2]s.",
+        "image": "./upgrade_images/TheFlash_sub02_enhanced.png"
+      },
+      {
+        "name": "Fast Friends - Enhanced",
+        "description": "Increases The Flash's Attack by [2/4/6/8/10%].",
+        "image": "./upgrade_images/TheFlash_sub03_enhanced.png"
+      }
+    ],
+    "ascendedFrom": "the_flash",
+    "reviewGuide": "limited-mythic-the-flash-review",
+    "previousTier": "S"
   }
 ]

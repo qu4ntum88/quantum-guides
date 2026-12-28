@@ -165,7 +165,7 @@ hub). Property: `quantumgameguides.com` at https://search.google.com/search-cons
 ## Godforge and RavenPyros
 
 **Done 2026-12-06: nothing in the repo reads RavenPyros data or loads an image from ravenpyros.com.**
-The hub's link to RavenPyros as a community resource stays (a link isn't a dependency).
+The hub's link to RavenPyros was removed too (Quantum's call); the HellHades link stays for now.
 
 - **Dungeon pages** are rebuilt from our own game files: `node scripts/sync-gf-dungeons.mjs --write`
   (Site Admin → Site → Game Data → "Update the dungeon pages"). Stages, waves, enemy levels and
@@ -178,7 +178,8 @@ The hub's link to RavenPyros as a community resource stays (a link isn't a depen
   yet". Old RavenPyros text was dropped rather than kept.
 - **Hero sync** no longer reads `heroes-api.json` (deleted, with `sync-gf-heroes.mjs` and
   `merge-gf-attrs.mjs`). The old numeric hero ids in `legacy-ids.json` are frozen for the
-  redirects; the archetype text is hand-kept in `sync-godforge.mjs`.
+  redirects; the archetype bonus text (five lines, one per archetype) is hand-kept in `sync-godforge.mjs`
+  and gets checked against the hero screen on the beta.
 - **Weapons** (export only, not on the site): godforge.gg's weapon pages replace the RavenPyros API.
 
 **Re-check on the beta client (~2026-12-08):** re-run `node E:\GameAssets\Exports\_pipeline\godforge\update.mjs`,

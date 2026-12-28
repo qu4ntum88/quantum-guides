@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getGuide, getGuidesFull } from '@/src/dcdl/lib/content-db'
-import { renderGuideBody } from '@/src/dcdl/lib/guide-render'
+import { guideExcerpt, renderGuideBody } from '@/src/dcdl/lib/guide-render'
 import GuideBody from '@/src/dcdl/components/guide/GuideBody'
 import JsonLd from '@/app/components/JsonLd'
 import { fmtDay, guideUpdated } from '@/src/lib/guide-dates'
@@ -25,12 +25,17 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const guide = await getGuide(id)
   if (!guide) return {}
   return pageMeta({
-    title: /dark legion/i.test(guide.title) ? guide.title : `${guide.title}: DC: Dark Legion Guide`,
-    description: guide.description || `${guide.title}, a DC: Dark Legion guide by ${guide.author || 'Quantum'}.`,
+    // The game name is added only where the title lacks it, in brackets, so titles don't all end in the
+    // same phrase.
+    title: /dark legion|dcdl/i.test(guide.title) ? guide.title : `${guide.title} (DC: Dark Legion)`,
+    description: guide.description || guideExcerpt(guide.body),
     path: `/games/dc-dark-legion/guides/${guide.id}`,
     // opengraph-image.tsx builds the share card; the cover is hero art for under the title.
     image: false,
     type: 'article',
+    tags: guide.tags,
+    published: guide.pubDate,
+    modified: guideUpdated(guide.pubDate, guide.editedOn),
   })
 }
 
@@ -56,6 +61,8 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ id
             author: guide.author,
             published: guide.pubDate,
             modified: guideUpdated(guide.pubDate, guide.editedOn),
+            tags: guide.tags,
+            video: guide.videoId ? { id: guide.videoId, title: guide.title, uploaded: guide.pubDate } : null,
           }),
         ]}
       />

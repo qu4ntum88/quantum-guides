@@ -77,7 +77,9 @@ export async function POST(req: NextRequest) {
       ? String(b.pubDate).slice(0, 10)
       : existing?.pub_date ?? (existing?.created_at ? String(existing.created_at).slice(0, 10) : new Date().toISOString().slice(0, 10)),
     cover_image: b.coverImage ? String(b.coverImage) : null,
-    tags: Array.isArray(b.tags) ? b.tags.map(String) : [],
+    tags: Array.isArray(b.tags) ? b.tags.map((t: unknown) => String(t).toLowerCase().trim()).filter(Boolean) : [],
+    // A YouTube link or bare id; anything else is dropped (the column's check constraint wants 11 chars).
+    video_id: youtubeId(b.videoId),
     event_type: b.eventType ? String(b.eventType) : null,
     event_dates: b.eventDates ? String(b.eventDates) : null,
     recommended_for: b.recommendedFor ? String(b.recommendedFor) : null,
@@ -114,4 +116,10 @@ export async function DELETE(req: NextRequest) {
   if (error) return NextResponse.json({ error: error.message }, { status: 500 })
   revalidateSite()
   return NextResponse.json({ success: true })
+}
+
+function youtubeId(v: unknown): string | null {
+  const s = String(v ?? '').trim()
+  if (/^[A-Za-z0-9_-]{11}$/.test(s)) return s
+  return s.match(/(?:youtu\.be\/|[?&]v=|\/(?:embed|shorts|live)\/)([A-Za-z0-9_-]{11})/)?.[1] ?? null
 }

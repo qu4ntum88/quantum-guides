@@ -1,6 +1,7 @@
 import { getDataLastUpdated, getSynergies } from '@/src/dcdl/lib/data'
 import { getOfficialHeros, getOfficialTiersUpdatedAt, TIERS } from '@/src/dcdl/lib/tier-db'
 import HeroGrid from '@/src/dcdl/components/HeroGrid'
+import HowIRank from '@/src/dcdl/components/tier/HowIRank'
 import JsonLd from '@/app/components/JsonLd'
 import { pageMeta, monthYear, breadcrumbLd, itemListLd, DCDL_CRUMB } from '@/src/lib/seo'
 import { dcdlKitTags } from '@/src/dcdl/lib/kit-tags'
@@ -84,6 +85,7 @@ export default async function DCDarkLegionPage() {
         </div>
       </section>
 
+      <HowIRank list="champions" />
     </main>
   )
 }

@@ -1,6 +1,8 @@
 import GuideToc from '@/app/games/dc-dark-legion/guides/GuideToc'
 import type { GuideFull } from '@/src/dcdl/lib/content-db'
 import type { Heading } from '@/src/dcdl/lib/guide-render'
+import { tagHref } from '@/src/lib/guide-tags'
+import GuideVideo from './GuideVideo'
 import '@/app/games/dc-dark-legion/guides/guide-prose.css'
 
 /**
@@ -86,7 +88,20 @@ export default function GuideBody({ guide, html, headings }: { guide: GuideFull;
       <div className={hasToc ? 'guide-layout guide-layout--toc' : 'guide-layout'}>
         <div>
           {hasSummary && <EventSummaryBox guide={guide} />}
+          {guide.videoId && <GuideVideo id={guide.videoId} title={guide.title} date={guide.pubDate} />}
           <article className="guide-prose" dangerouslySetInnerHTML={{ __html: html }} />
+          {guide.tags.length > 0 && (
+            <nav className="guide-tags" aria-label="Tags">
+              <h2>Tagged</h2>
+              <ul>
+                {guide.tags.map((t) => (
+                  <li key={t}>
+                    <a href={tagHref(guide.game, t)}>{t}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
         </div>
         {hasToc && (
           <div className="guide-toc-col">

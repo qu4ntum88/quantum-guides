@@ -265,7 +265,9 @@ if (OUT) {
 // ── draft: validate a drafts file, then (with --write) insert it as pending rows ──
 /*
  * File shape (JSON):
- * { "guides":  [{ "id", "title", "description", "game", "tags": [], "cover_image", "posts": [post ids], "blocks": [ … ] }],
+ * { "guides":  [{ "id", "title", "description", "game", "tags": [], "cover_image", "posts": [post ids], "blocks": [ … ],
+ *                 "transcript"?, "video_id"? (YouTube id of the video it was written from), "pub_date"? }],
+ *   Tags: the ones given are kept, then every tag src/lib/guide-tags.ts finds in the text is added (up to 20).
  *   "history": [{ "entity_type": "champion"|"legacy", "entity_id", "event_date", "kind", "title", "body",
  *                 "servers"?, "source_post_ids": [post ids], "take"?, "take_source"? }] }
  * Everything is written as status 'pending', author 'Quantum'; nothing here can publish.
@@ -275,6 +277,9 @@ async function draft(file, write) {
   const spec = JSON.parse(fs.readFileSync(file, 'utf8'))
   const errors = []
   const warn = []
+  const { createJiti } = await import('jiti')
+  const jiti = createJiti(import.meta.url, { alias: { '@/': `${root.replace(/\\/g, '/')}/` } })
+  const { suggestTags, gameTag, MAX_TAGS } = await jiti.import('../src/lib/guide-tags.ts')
 
   // NDA guard: names of everything the vault holds back (held = not announced, not live).
   const ndaIndex = 'E:\\GameAssets\\Exports\\dcdl\\_nda\\index [NDA].json'
@@ -347,8 +352,17 @@ async function draft(file, write) {
       else if (g.pub_date > today) errors.push(`${L}: pub_date ${g.pub_date} is in the future`)
       else pub = g.pub_date
     } else warn.push(`${L}: no pub_date, so it gets today's date. News should carry its post/event date; evergreen pieces a Monday`)
+    if (g.video_id != null && !/^[A-Za-z0-9_-]{11}$/.test(g.video_id)) errors.push(`${L}: video_id must be an 11-character YouTube id`)
+    if (g.transcript && !g.video_id) warn.push(`${L}: drafted from a video but has no video_id, so the page can't show the video`)
+    const text = blocks.map((b) => [b.text, b.caption, ...(b.items ?? [])].filter(Boolean).join(' ')).join('\n').replace(/<[^>]+>/g, ' ')
+    const tags = (g.tags ?? []).map((t) => String(t).toLowerCase().trim()).filter(Boolean)
+    for (const t of [gameTag(g.game), ...suggestTags(g.game, text, `${g.title} ${g.description ?? ''}`)]) {
+      if (tags.length >= Math.max(MAX_TAGS, (g.tags ?? []).length)) break
+      if (!tags.includes(t)) tags.push(t)
+    }
     return {
-      id: g.id, game: g.game, title: g.title, description: g.description, tags: g.tags ?? [], cover_image: g.cover_image ?? null,
+      id: g.id, game: g.game, title: g.title, description: g.description, tags, cover_image: g.cover_image ?? null,
+      ...(g.video_id ? { video_id: g.video_id } : {}),
       body: JSON.stringify({ format: 'qgg-blocks', version: 1, blocks }),
       author: 'Quantum', status: 'pending', pub_date: pub, sort: 0,
     }

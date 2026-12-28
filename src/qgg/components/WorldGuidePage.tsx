@@ -1,8 +1,10 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getGameInfo, getGuide, getGuidesFull, getGuidesList, getPatchNotes } from '@/src/dcdl/lib/content-db'
-import { renderGuideBody } from '@/src/dcdl/lib/guide-render'
+import { guideExcerpt, renderGuideBody } from '@/src/dcdl/lib/guide-render'
 import GuideBody from '@/src/dcdl/components/guide/GuideBody'
+import GuideTagFilter from '@/src/dcdl/components/guide/GuideTagFilter'
+import { tagAttr } from '@/src/dcdl/components/guide/tag-attr'
 import PatchNotesTeaser from '@/src/dcdl/components/PatchNotesTeaser'
 import WorldHero, { type World } from '@/src/qgg/components/WorldHero'
 import JsonLd from '@/app/components/JsonLd'
@@ -36,11 +38,14 @@ export async function worldGuideMetadata(game: WorldGame, id: string) {
   if (!guide) return {}
   const { short } = WORLD[game]
   return pageMeta({
-    title: guide.title.toLowerCase().includes(short.toLowerCase()) ? guide.title : `${guide.title}: ${short} Guide`,
-    description: guide.description || `${guide.title}, a ${guideGame(game).label} guide by ${guide.author || 'Quantum'}.`,
+    title: guide.title.toLowerCase().includes(short.toLowerCase()) ? guide.title : `${guide.title} (${short})`,
+    description: guide.description || guideExcerpt(guide.body),
     path: guidePath(game, guide.id),
     image: guide.coverImage,
     type: 'article',
+    tags: guide.tags,
+    published: guide.pubDate,
+    modified: guideUpdated(guide.pubDate, guide.editedOn),
   })
 }
 
@@ -72,6 +77,8 @@ export async function WorldGuideArticle({ game, id }: { game: WorldGame; id: str
             author: guide.author,
             published: guide.pubDate,
             modified: updated,
+            tags: guide.tags,
+            video: guide.videoId ? { id: guide.videoId, title: guide.title, uploaded: guide.pubDate } : null,
           }),
         ]}
       />
@@ -98,9 +105,10 @@ export async function WorldGuideCards({ game, title = 'Guides' }: { game: GuideG
   return (
     <section className="w-card">
       <h2>{title}</h2>
+      <GuideTagFilter />
       <div className="w-guides">
         {guides.map((g) => (
-          <Link prefetch={false} key={g.id} href={guidePath(g.game, g.id)} className="w-guide">
+          <Link prefetch={false} key={g.id} href={guidePath(g.game, g.id)} className="w-guide" data-guide-tags={tagAttr(g.tags)}>
             <strong>{g.title}</strong>
             {g.description && <p>{g.description}</p>}
             {(g.pubDate || g.author) && (

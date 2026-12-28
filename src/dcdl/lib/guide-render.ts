@@ -110,3 +110,22 @@ export async function renderGuideBody(body: string): Promise<{ html: string; hea
   const withIds = extractAndIdHeadings(await renderMarkdown(stripAstroSyntax(parsed.markdown)))
   return { html: relinkLegacy(processCallouts(withIds.html)), headings: withIds.headings }
 }
+
+/**
+ * The guide's opening words as a meta description, for a guide saved without one. Better than a
+ * templated sentence: the review that flagged near-identical metadata across guides saw exactly that.
+ */
+export function guideExcerpt(body: string, max = 155): string {
+  const parsed = parseGuideBody(body)
+  const text =
+    parsed.format === 'blocks'
+      ? parsed.blocks.filter((b) => b.type === 'paragraph').map((b) => (b as { text: string }).text).join(' ')
+      : String(parsed.markdown ?? '')
+          .split(/\n{2,}/)
+          .filter((p) => p.trim() && !/^\s*(#|>|\||!\[|[-*] )/.test(p))
+          .join(' ')
+  const plain = text.replace(/<[^>]+>/g, '').replace(/[*_`[\]]/g, '').replace(/\([^)]*\)/g, (m) => (m.startsWith('(http') || m.startsWith('(/') ? '' : m)).replace(/\s+/g, ' ').trim()
+  if (plain.length <= max) return plain
+  const cut = plain.slice(0, max - 1)
+  return cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:.]$/, '') + '…'
+}
