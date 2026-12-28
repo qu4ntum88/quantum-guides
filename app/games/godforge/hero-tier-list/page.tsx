@@ -6,6 +6,7 @@ import WorldHero from '@/src/qgg/components/WorldHero'
 import { QUANTUM_TIERS, rowsFromTiers } from '@/src/qgg/tiers'
 import { ARCHETYPES, gfEntities, gfFilters, gfHeroPath, gfIcon, gfIcons, getGfTieredRoster } from '@/src/gf/lib/heroes'
 import { gfComingSoon, getGfBoards } from '@/src/gf/lib/rankings'
+import { isUnitIndexable } from '@/src/qgg/notes'
 
 // Tiers can be saved from the Studio editor (Supabase), so re-read them every minute.
 export const revalidate = 86400 // admin saves revalidate on demand (src/lib/revalidate-site.ts)
@@ -62,14 +63,14 @@ export default async function GodforgeHeroTierListPage() {
   ]
   const soon = gfComingSoon(boards).map((c) => ({ label: c.label, group: c.group }))
   const columns = ARCHETYPES.map((a) => ({ key: a, label: a, icon: gfIcon.archetype(a) }))
-  const ranked = QUANTUM_TIERS.flatMap((t) => heroes.filter((h) => h.tier === t))
+  const ranked = QUANTUM_TIERS.flatMap((t) => heroes.filter((h) => h.tier === t && isUnitIndexable('godforge', h.id)))
 
   return (
     <main>
       <JsonLd
         data={[
           breadcrumbLd([GF_CRUMB, ['Hero Tier List', PATH]]),
-          itemListLd('Godforge Tier List', ranked.slice(0, 50).map((h) => ({ name: h.name, path: gfHeroPath(h.id) }))),
+          ...(ranked.length ? [itemListLd('Godforge Tier List', ranked.slice(0, 50).map((h) => ({ name: h.name, path: gfHeroPath(h.id) })))] : []),
         ]}
       />
       <WorldHero

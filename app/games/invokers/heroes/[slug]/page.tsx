@@ -1,4 +1,4 @@
-import { notFound } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
 import UnitPage, { unitSummary } from '@/src/inv/components/UnitPage'
 import { getRoster, getUnit } from '@/src/inv/lib/data'
 import { unitPath } from '@/src/inv/lib/constants'
@@ -29,6 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function InvokerPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
+  if (!isUnitIndexable('invokers', slug)) redirect(`/games/invokers/invoker-tier-list?preview=${encodeURIComponent(slug)}`)
   const unit = getUnit('Invoker', slug)
   if (!unit) notFound()
   return <UnitPage unit={unit} />

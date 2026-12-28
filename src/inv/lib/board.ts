@@ -1,10 +1,11 @@
-import { getMeta, getRoster, getTierLists, type Kind, type RosterEntry } from './data'
-import { CLASSES, TITAN_ROLES, TIERS, unitPath } from './constants'
+import { getMeta, getRoster, getTierLists, getUnit, type Kind, type RosterEntry } from './data'
+import { CLASSES, TITAN_ROLES, TIERS, tierListPath, unitPath } from './constants'
 import { RARITY_COLORS, RARITY_ORDER, type BoardRow } from '@/src/qgg/tiers'
 import type { BrowserEntity, BrowserFilter } from '@/src/qgg/components/TierBrowser'
 import type { TileEntity } from '@/src/qgg/components/QTile'
+import type { UnitPreview } from '@/src/qgg/components/UnitPreviewModal'
 import type { QuantumTier } from './quantum-tiers'
-import { noteFlags } from '@/src/qgg/notes'
+import { isUnitIndexable, noteFlags } from '@/src/qgg/notes'
 import { kitFilterDefs } from '@/src/qgg/kit-filters'
 import { getInvKitTags } from './kit-tags'
 
@@ -23,9 +24,36 @@ type TileSource = Pick<RosterEntry, 'slug' | 'kind' | 'name' | 'rarity' | 'eleme
 
 const columnOf = (u: Pick<RosterEntry, 'kind' | 'class' | 'role'>) => (u.kind === 'Titan' ? u.role : u.class)
 
+function invPreview(u: TileSource): UnitPreview | undefined {
+  if (isUnitIndexable('invokers', u.slug)) return undefined
+  const full = getUnit(u.kind, u.slug)
+  const col = columnOf(u)
+  const max = full?.stats?.max ?? {}
+  const stats = [
+    ['HP', max.Health],
+    ['ATK', max.Attack],
+    ['DEF', max.Defense],
+    ['SPD', max['Run speed']],
+  ].filter(([, v]) => v).map(([label, value]) => ({ label: label!, value: String(value) }))
+  return {
+    subtitle: [u.rarity, u.element, col, full?.faction].filter(Boolean).join(' · ') || null,
+    stats,
+    skills: (full?.skills ?? []).slice(0, 4).map((s) => {
+      const top = s.levels?.[s.levels.length - 1]
+      return {
+        name: s.name,
+        type: s.label || s.type,
+        icon: s.icon ?? null,
+        text: (top?.text ?? '').replace(/\s*\n\s*/g, ' ').trim().slice(0, 260),
+      }
+    }),
+  }
+}
+
 /** A unit as a portrait tile. */
 export function toTile(u: TileSource, icons: Record<string, string>): TileEntity {
   const col = columnOf(u)
+  const preview = invPreview(u)
   return {
     id: u.slug,
     name: u.name,
@@ -37,6 +65,7 @@ export function toTile(u: TileSource, icons: Record<string, string>): TileEntity
     cornerTR: col && icons[col] ? { icon: icons[col], label: col } : null,
     caption: `${u.name} · ${[u.rarity, u.element, col].filter(Boolean).join(' · ')}`,
     flags: noteFlags('invokers', u.slug),
+    ...(preview ? { preview, previewHref: `${tierListPath(u.kind)}?preview=${encodeURIComponent(u.slug)}` } : {}),
   }
 }
 

@@ -3,8 +3,9 @@ import path from 'path'
 import type { GfHero } from '../components/GfHeroBox'
 import { resolveGameTiers } from '@/src/qgg/game-tiers'
 import { RARITY_COLORS, RARITY_ORDER } from '@/src/qgg/tiers'
-import { noteFlags } from '@/src/qgg/notes'
+import { isUnitIndexable, noteFlags } from '@/src/qgg/notes'
 import type { BrowserEntity, BrowserFilter } from '@/src/qgg/components/TierBrowser'
+import type { UnitPreview } from '@/src/qgg/components/UnitPreviewModal'
 import { kitFilterDefs } from '@/src/qgg/kit-filters'
 import { getGfKitTags, gfEffectIcons } from './kit-tags'
 
@@ -69,10 +70,37 @@ export const gfHeroPath = (slug: string) => `/games/godforge/heroes/${slug}`
 /** The roster with Quantum's tiers applied (Supabase → heroes.json → rarity seed). */
 export const getGfTieredRoster = () => resolveGameTiers('gf_hero', getGfRoster())
 
+function gfPreview(h: GfRosterHero): UnitPreview | undefined {
+  if (isUnitIndexable('godforge', h.id)) return undefined
+  const full = getGfHero(h.id)
+  const realm = titleCase(h.faction)
+  const statsObj = full?.stats as ({ max?: Record<string, number> } | Record<string, number>) | undefined
+  const src = (statsObj && 'max' in statsObj && statsObj.max && typeof statsObj.max === 'object'
+    ? statsObj.max
+    : statsObj) as Record<string, number> | undefined
+  const statPairs: [string, string][] = [
+    ['HP', src?.hp != null ? src.hp.toLocaleString() : ''],
+    ['ATK', src?.atk != null ? src.atk.toLocaleString() : ''],
+    ['DEF', src?.def != null ? src.def.toLocaleString() : ''],
+    ['SPD', src?.spd != null ? src.spd.toLocaleString() : ''],
+  ]
+  return {
+    subtitle: [h.rarity, h.affinity, h.archetype, realm].filter(Boolean).join(' · ') || null,
+    stats: statPairs.filter(([, v]) => v).map(([label, value]) => ({ label, value })),
+    skills: (full?.skills ?? []).slice(0, 4).map((s) => ({
+      name: s.name ?? s.type,
+      type: s.type,
+      icon: s.icon_url ?? null,
+      text: (s.description ?? '').trim().slice(0, 260),
+    })),
+  }
+}
+
 export function gfEntities(heroes: GfRosterHero[]): BrowserEntity[] {
   const kits = getGfKitTags()
   return heroes.map((h) => {
     const realm = titleCase(h.faction)
+    const preview = gfPreview(h)
     return {
       id: h.id,
       name: h.name,
@@ -87,6 +115,7 @@ export function gfEntities(heroes: GfRosterHero[]): BrowserEntity[] {
       flags: noteFlags('godforge', h.id),
       group: h.archetype,
       facets: { rarity: h.rarity, affinity: h.affinity, allegiance: h.allegiance, realm, archetype: h.archetype, ...kits.get(h.id) },
+      ...(preview ? { preview, previewHref: `/games/godforge/hero-tier-list?preview=${encodeURIComponent(h.id)}` } : {}),
     }
   })
 }

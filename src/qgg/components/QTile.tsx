@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { TIER_COLORS } from '../tiers'
+import type { UnitPreview } from './UnitPreviewModal'
 
 export interface TileEntity {
   id: string
@@ -19,6 +20,10 @@ export interface TileEntity {
   shape?: 'square' | 'card'
   /** Quantum's Pay-to-Win / New / Watching markers (src/qgg/notes.ts). */
   flags?: { p2w: boolean; isNew: boolean; watching?: boolean }
+  /** Set when the unit has no written guide yet: opens a preview modal instead of a thin page. */
+  preview?: UnitPreview
+  /** Fallback link (tier list with ?preview=<id>) used when rendered outside TierBrowser. */
+  previewHref?: string
 }
 
 /** Portrait tile shared by every game: rarity frame, two corner icons, optional tier tag, name. */
@@ -27,19 +32,19 @@ export default function QTile({
   tier,
   dimmed,
   size = 'md',
+  onPreview,
 }: {
   e: TileEntity
   tier?: string | null
   dimmed?: boolean
   size?: 'sm' | 'md'
+  onPreview?: (e: TileEntity) => void
 }) {
-  return (
-    <Link prefetch={false}
-      href={e.href}
-      className={`qt qt--${size}${e.shape === 'card' ? ' qt--card' : ''}${dimmed ? ' is-dim' : ''}`}
-      style={{ '--rarity': e.rarityColor } as React.CSSProperties}
-      title={e.caption ?? e.name}
-    >
+  const className = `qt qt--${size}${e.shape === 'card' ? ' qt--card' : ''}${dimmed ? ' is-dim' : ''}`
+  const style = { '--rarity': e.rarityColor } as React.CSSProperties
+  const title = e.caption ?? e.name
+  const inner = (
+    <>
       <span className="qt-frame">
         <img
           className="qt-img"
@@ -78,6 +83,20 @@ export default function QTile({
         )}
       </span>
       <span className="qt-name">{e.name}</span>
+    </>
+  )
+
+  if (e.preview && onPreview) {
+    return (
+      <button type="button" className={className} style={style} title={title} onClick={() => onPreview(e)}>
+        {inner}
+      </button>
+    )
+  }
+
+  return (
+    <Link prefetch={false} href={e.preview && e.previewHref ? e.previewHref : e.href} className={className} style={style} title={title}>
+      {inner}
     </Link>
   )
 }
