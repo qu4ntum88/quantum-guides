@@ -52,6 +52,8 @@ const TARGETS = [
   // keyed by type, in rank order (src/inv/lib/quantum-tiers.ts reads it).
   { type: 'inv_invoker', file: 'src/inv/data/quantum-tiers.json', label: 'Invokers', standalone: true },
   { type: 'inv_titan', file: 'src/inv/data/quantum-tiers.json', label: 'Titans', standalone: true },
+  { type: 'inv_invoker_er', file: 'src/inv/data/quantum-tiers.json', label: 'Epic & Rare Invokers', standalone: true },
+  { type: 'inv_titan_er', file: 'src/inv/data/quantum-tiers.json', label: 'Epic & Rare Titans', standalone: true },
 ]
 
 for (const target of TARGETS) {

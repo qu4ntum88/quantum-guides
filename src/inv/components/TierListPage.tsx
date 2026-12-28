@@ -7,7 +7,7 @@ import WorldHero from '@/src/qgg/components/WorldHero'
 import { boardColumns, boardFor, browserEntities, browserFilters, getIcons, listLinks } from '../lib/board'
 import { getInvUpdatedISO, getRoster, getTierLists, type Kind } from '../lib/data'
 import { TIERS, tierListPath, unitPath } from '../lib/constants'
-import { getQuantumOverall } from '../lib/quantum-tiers'
+import { getQuantumEpicRare, getQuantumOverall, isEpicRare } from '../lib/quantum-tiers'
 
 // Banner art: a released Titan for each board.
 const BANNER: Record<Kind, string> = {
@@ -46,6 +46,8 @@ export default async function TierListPage({ kind, listId }: { kind: Kind; listI
   const rows = boardFor(kind, listId, quantum)
   if (!rows) notFound()
   const lists = listLinks(kind)
+  // Quantum's Epics & Rares ranking is its own view on the Overall page, once he has saved it.
+  const epicRare = listId === 'overall' ? await getQuantumEpicRare(kind) : null
   const units = browserEntities(kind)
   const columns = boardColumns(kind)
   const boss = listId === 'overall' ? null : lists.find((l) => l.id === listId)!.boss
@@ -96,6 +98,12 @@ export default async function TierListPage({ kind, listId }: { kind: Kind; listI
         <TierBrowser
           entities={units}
           rows={rows}
+          subset={epicRare ? {
+            label: 'Epics & Rares',
+            title: `Epic & Rare ${heading}`,
+            ids: getRoster().filter((u) => u.kind === kind && isEpicRare(u)).map((u) => u.slug),
+            rows: epicRare,
+          } : undefined}
           tierOrder={TIERS}
           columns={columns}
           filters={browserFilters(kind)}

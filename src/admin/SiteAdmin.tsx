@@ -84,7 +84,7 @@ const SECTIONS: Section[] = [
     label: 'Invokers',
     tabs: [
       { id: 'units', label: 'Invokers & Titans', kind: 'local', render: () => <UnitNotesPanel game="invokers" noun="Units" /> },
-      { id: 'tiers', label: 'Tier Lists', kind: 'live', render: (s) => <OfficialTiersTab setStatus={s} types={['inv_invoker', 'inv_titan']} /> },
+      { id: 'tiers', label: 'Tier Lists', kind: 'live', render: (s) => <OfficialTiersTab setStatus={s} types={['inv_invoker', 'inv_titan', 'inv_invoker_er', 'inv_titan_er']} /> },
       { id: 'info', label: 'Game Info', kind: 'live', render: (s) => <PatchTab setStatus={s} game="invokers" /> },
       { id: 'guides', label: 'Guides', kind: 'live', render: (s) => <GuidesTab setStatus={s} game="invokers" /> },
     ],

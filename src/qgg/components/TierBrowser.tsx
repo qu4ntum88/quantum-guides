@@ -57,6 +57,7 @@ export default function TierBrowser({
   soonLists = [],
   unrankedLabel = 'Not ranked yet',
   searchPlaceholder = 'Search…',
+  subset,
 }: {
   entities: BrowserEntity[]
   rows: BoardRow[]
@@ -73,8 +74,10 @@ export default function TierBrowser({
   soonLists?: { label: string; group: string }[]
   unrankedLabel?: string
   searchPlaceholder?: string
+  /** A second board over some of the entities, as its own view (Invokers' Epics & Rares). */
+  subset?: { label: string; title: string; ids: string[]; rows: BoardRow[] }
 }) {
-  const [view, setView] = useViewMode(storageKey)
+  const [view, setView] = useViewMode(storageKey, !!subset)
   const [query, setQuery] = useState('')
   const [sort, setSort] = useState<Sort>('tier')
   const { groups, pills, matches: facetMatch, active: facetActive } = useFacetFilters(filters, { icons })
@@ -95,8 +98,9 @@ export default function TierBrowser({
     window.history.replaceState(null, '', window.location.pathname + (qs ? `?${qs}` : '') + window.location.hash)
   }
   const list = lists?.find((l) => l.id === listId)
-  const boardRows = list?.rows ?? rows
-  const title = list?.title ?? boardTitle
+  const onSubset = view === 'epic-rare' && !!subset
+  const boardRows = onSubset ? subset.rows : list?.rows ?? rows
+  const title = onSubset ? subset.title : list?.title ?? boardTitle
   const listGroups = lists ? [...new Set([...lists.map((l) => l.group), ...soonLists.map((l) => l.group)])] : []
 
   const byId = useMemo(() => new Map(entities.map((e) => [e.id, e])), [entities])
@@ -115,8 +119,13 @@ export default function TierBrowser({
   const matches = (e: BrowserEntity) =>
     facetMatch(e.facets) && (!q || e.name.toLowerCase().includes(q) || (e.search ?? '').toLowerCase().includes(q))
 
-  const unranked = entities.filter((e) => !tierOf.has(e.id))
-  const matchCount = entities.filter(matches).length
+  const pool = useMemo(() => {
+    if (!onSubset) return entities
+    const ids = new Set(subset.ids)
+    return entities.filter((e) => ids.has(e.id))
+  }, [entities, onSubset, subset])
+  const unranked = pool.filter((e) => !tierOf.has(e.id))
+  const matchCount = pool.filter(matches).length
   const shown = entities
     .filter(matches)
     .sort((a, b) =>
@@ -175,7 +184,7 @@ export default function TierBrowser({
       )}
 
       <div className="qtb-controls">
-        <ViewToggle view={view} onChange={setView} />
+        <ViewToggle view={view} onChange={setView} extra={subset && { value: 'epic-rare', label: subset.label }} />
         <input
           type="search"
           className="qtb-search"
@@ -198,7 +207,7 @@ export default function TierBrowser({
         <FilterBar
           groups={groups}
           pills={pills}
-          after={active ? <span className="qtb-count">{matchCount} of {entities.length} match</span> : undefined}
+          after={active ? <span className="qtb-count">{matchCount} of {pool.length} match</span> : undefined}
         />
       )}
 
@@ -214,7 +223,7 @@ export default function TierBrowser({
         </header>
         <div className="qtb-ornament" aria-hidden="true" />
 
-        {view === 'tier' ? (
+        {view !== 'grid' ? (
           <div className="qtb-board" style={{ '--cols': columns.length } as React.CSSProperties}>
             <div className="qtb-colhead">
               <span />

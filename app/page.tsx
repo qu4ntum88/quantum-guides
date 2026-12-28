@@ -226,7 +226,7 @@ export default async function Home() {
   ])
 
   // Top of the Invoker tier list (Quantum's ranking once saved, else the boss-list average).
-  const invCatalog = PUBLIC_SECTIONS.invokers ? await invTierCatalog('Invoker').catch(() => []) : []
+  const invCatalog = PUBLIC_SECTIONS.invokers ? await invTierCatalog('inv_invoker').then((r) => r.items).catch(() => []) : []
   const tierRank = (t: string) => { const i = (INV_TIERS as readonly string[]).indexOf(t); return i === -1 ? 99 : i }
   const topInvokers = invCatalog
     .map((u, i) => ({ ...u, i }))

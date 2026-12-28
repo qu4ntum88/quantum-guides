@@ -15,7 +15,7 @@ import { GF_RANK_CATEGORIES, gfRankByType } from '@/src/gf/lib/ranking-categorie
  * before committing to fold live tiers back into them.
  */
 
-export type OfficialEntityType = 'champion' | 'legacy' | 'gf_hero' | `gf_hero_${string}` | 'vh_hunter' | 'inv_invoker' | 'inv_titan'
+export type OfficialEntityType = 'champion' | 'legacy' | 'gf_hero' | `gf_hero_${string}` | 'vh_hunter' | 'inv_invoker' | 'inv_titan' | 'inv_invoker_er' | 'inv_titan_er'
 type EntityType = OfficialEntityType
 
 const TYPES: { id: EntityType; label: string; title: string; unranked: string }[] = [
@@ -25,6 +25,8 @@ const TYPES: { id: EntityType; label: string; title: string; unranked: string }[
   { id: 'vh_hunter', label: 'Void Hunters', title: "Quantum's Void Hunters Tier List", unranked: 'Unranked hunters' },
   { id: 'inv_invoker', label: 'Invokers', title: "Quantum's Invoker Tier List", unranked: 'Unranked Invokers' },
   { id: 'inv_titan', label: 'Titans', title: "Quantum's Titan Tier List", unranked: 'Unranked Titans' },
+  { id: 'inv_invoker_er', label: 'Epic & Rare Invokers', title: "Quantum's Epic & Rare Invoker Tier List", unranked: 'Unranked Epics and Rares' },
+  { id: 'inv_titan_er', label: 'Epic & Rare Titans', title: "Quantum's Epic & Rare Titan Tier List", unranked: 'Unranked Epics and Rares' },
   // Godforge per-use boards (PvP, each dungeon), shown only in the Site Admin's Godforge tab.
   ...GF_RANK_CATEGORIES.filter((c) => c.type !== 'gf_hero').map((c) => ({
     id: c.type as EntityType,
@@ -151,6 +153,13 @@ export default function OfficialTiersTab({ setStatus, types }: { setStatus: (s: 
             </p>
           )}
         </div>
+      )}
+
+      {type.endsWith('_er') && status === 'draft' && (
+        <p style={{ ...hint, marginBottom: '1.25rem', color: '#f59e0b' }}>
+          Not on the site yet. The starting order comes from the boss-list averages, spread across the tiers. Arrange it,
+          then press Save and publish to add the Epics &amp; Rares view to the public tier list page.
+        </p>
       )}
 
       {loading ? <p style={{ color: '#888' }}>Loading…</p> : (
