@@ -1,15 +1,12 @@
 import type { MetadataRoute } from 'next'
-import { PUBLIC_SECTIONS } from '@/src/lib/siteConfig'
 
 const BASE = 'https://www.quantumgameguides.com'
 
 export default function robots(): MetadataRoute.Robots {
-  // Keep crawlers out of non-content routes, and out of any hidden game section
-  // so bots stop spending crawl budget (and edge requests) on 404s.
+  // Keep crawlers out of internal API/admin/member endpoints only.
+  // Deliberately do NOT disallow hidden game sections or /sign-in, /sign-up, /studio:
+  // Google needs to crawl them to observe 404 / noindex and drop them from Search.
   const disallow = ['/api/', '/admin/', '/members']
-  if (!PUBLIC_SECTIONS.godforge) disallow.push('/games/godforge')
-  if (!PUBLIC_SECTIONS.voidHunters) disallow.push('/games/void-hunters')
-  if (!PUBLIC_SECTIONS.invokers) disallow.push('/games/invokers')
 
   // Site art lives in these public/ folders (no pages do).
   const artFolders = ['/dcdl/', '/godforge/', '/invokers/', '/vh/', '/images/']

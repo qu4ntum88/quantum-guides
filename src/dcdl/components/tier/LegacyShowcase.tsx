@@ -87,7 +87,7 @@ export default function LegacyShowcase({ showcases }: { showcases: Showcase[] })
               >
                 <span className="lsc-face">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={card.img ?? ''} alt={card.name} />
+                  {card.img && <img src={card.img} alt={card.name} />}
                   <span className="lsc-name">{card.name}</span>
                 </span>
               </a>

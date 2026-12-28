@@ -35,6 +35,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     title,
     description: list.description || `${title} for DC: Dark Legion.`,
     path: `/games/dc-dark-legion/tier-list/${slug}`,
+    noindex: true,
   })
 }
 

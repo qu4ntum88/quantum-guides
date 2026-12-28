@@ -34,11 +34,13 @@ function ChampPortrait({ hero, variant }: { hero: HeroResolved; variant: 'req' |
   return (
     <a className={`bt-champ bt-champ--${variant}`} href={`/games/dc-dark-legion/heros/${hero.id}`} title={hero.name}>
       <span className="bt-frame">
-        <img
-          src={hero.imageHeadshot ?? ''}
-          alt={hero.name}
-          style={{ background: RARITY_BG[hero.rarity] ?? '#111' }}
-        />
+        {hero.imageHeadshot && (
+          <img
+            src={hero.imageHeadshot}
+            alt={hero.name}
+            style={{ background: RARITY_BG[hero.rarity] ?? '#111' }}
+          />
+        )}
       </span>
       <span className="bt-champ-name">{hero.name.split('(')[0].trim()}</span>
     </a>

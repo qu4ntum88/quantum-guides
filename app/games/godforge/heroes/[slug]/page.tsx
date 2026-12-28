@@ -5,7 +5,7 @@ import { GfHeroInteractive } from '@/src/gf/components/GfHeroInteractive'
 import JsonLd from '@/app/components/JsonLd'
 import QTile from '@/src/qgg/components/QTile'
 import QuantumTake from '@/src/qgg/components/QuantumTake'
-import { breadcrumbLd, faqLd, GF_CRUMB, pageMeta } from '@/src/lib/seo'
+import { breadcrumbLd, GF_CRUMB, pageMeta } from '@/src/lib/seo'
 import { RARITY_COLORS, TIER_COLORS } from '@/src/qgg/tiers'
 import { isUnitIndexable } from '@/src/qgg/notes'
 import { gfEntities, getGfHero, getGfHeroSlugs, getGfTieredRoster, titleCase } from '@/src/gf/lib/heroes'
@@ -97,7 +97,7 @@ export default async function GfHeroPage({ params }: { params: Promise<{ slug: s
 
   return (
     <main>
-      <JsonLd data={[breadcrumbLd([GF_CRUMB, ['Hero Tier List', '/games/godforge/hero-tier-list'], [hero.name, path]]), faqLd(faq)]} />
+      <JsonLd data={[breadcrumbLd([GF_CRUMB, ['Hero Tier List', '/games/godforge/hero-tier-list'], [hero.name, path]])]} />
 
       <section className="gfh-hero" style={{ '--rarity': rarityColor } as React.CSSProperties}>
         <div className="container gfh-hero-inner">
@@ -176,16 +176,6 @@ export default async function GfHeroPage({ params }: { params: Promise<{ slug: s
             <p className="gfh-lore">{hero.lore}</p>
           </section>
         )}
-
-        <section className="w-card">
-          <h2>Frequently asked questions</h2>
-          {faq.map((f) => (
-            <details key={f.q} className="gfh-faq">
-              <summary>{f.q}</summary>
-              <p>{f.a}</p>
-            </details>
-          ))}
-        </section>
 
         {similar.length > 0 && (
           <section className="w-card">

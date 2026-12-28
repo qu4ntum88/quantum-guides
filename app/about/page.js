@@ -2,6 +2,7 @@ import Link from 'next/link'
 import './about.css'
 import { pageMeta } from '@/src/lib/seo'
 import { CONTACT_EMAIL, BUSINESS_EMAIL, DISCORD_HANDLE } from '@/src/lib/contact'
+import { PUBLIC_SECTIONS } from '@/src/lib/siteConfig'
 
 export const metadata = pageMeta({
   title: 'About Quantum',
@@ -51,8 +52,8 @@ export default async function About() {
                 DC: Dark Legion is his main game, and he has played it since its first test: the landscape beta in 2024, the portrait
                 beta in September 2024, soft launch in November 2024 and the global launch in March 2025. He plays on Server 200, the
                 game&apos;s oldest server. He has made Whale or Skip reviews of more than 40 champions since February 2025, covers
-                each update and event as it lands, and tests teams on his own account. He also covers Godforge, Invokers:
-                Titan Legacy and Void Hunters, including their public tests. When he&apos;s not grinding out guides or making videos, you
+                each update and event as it lands, and tests teams on his own account.
+                {(PUBLIC_SECTIONS.godforge || PUBLIC_SECTIONS.invokers || PUBLIC_SECTIONS.voidHunters) && ' He also covers Godforge, Invokers: Titan Legacy and Void Hunters, including their public tests.'} When he&apos;s not grinding out guides or making videos, you
                 can find him enjoying an ice cold Mountain Dew Baja Blast Zero and playing World of Warcraft: Forever.
               </p>
               <p>
@@ -166,7 +167,9 @@ export default async function About() {
         <div className="container">
           <h2 className="site-section-heading">What You&apos;ll Find Here</h2>
           <p className="site-section-intro">
-            Quantum Game Guides covers DC: Dark Legion in depth, with lighter coverage of three newer games: character databases, tier lists, community voting, status effect references, interactive planning tools, and written guides. Only content that is already live in each game goes on the site.
+            {(PUBLIC_SECTIONS.godforge || PUBLIC_SECTIONS.invokers || PUBLIC_SECTIONS.voidHunters)
+              ? 'Quantum Game Guides covers DC: Dark Legion in depth, with lighter coverage of three newer games: character databases, tier lists, community voting, status effect references, interactive planning tools, and written guides. Only content that is already live in each game goes on the site.'
+              : 'Quantum Game Guides covers DC: Dark Legion in depth: champion and legacy tier lists, community voting, event guides, Combat Cycle breakdowns, interactive planning tools, and written reviews. Only content that is already live in the game goes on the site.'}
           </p>
           <div className="games-overview">
             <div className="game-overview-card">
@@ -176,27 +179,33 @@ export default async function About() {
               </p>
               <Link href="/games/dc-dark-legion/guides" className="overview-link" prefetch={false}>Explore DCDL →</Link>
             </div>
-            <div className="game-overview-card">
-              <h3>Void Hunters</h3>
-              <p>
-                A hunter tier list for the Hunting Grounds playtest, every hunter&apos;s kit with its real numbers, a record of how each kit changed between builds, and the status effects reference.
-              </p>
-              <Link href="/games/void-hunters/guides" className="overview-link" prefetch={false}>Explore Void Hunters →</Link>
-            </div>
-            <div className="game-overview-card">
-              <h3>Invokers: Titan Legacy</h3>
-              <p>
-                Every Invoker and Titan with full kits at all eleven levels, stats and tolerances, the rankings for each boss, and patch coverage.
-              </p>
-              <Link href="/games/invokers/guides" className="overview-link" prefetch={false}>Explore Invokers →</Link>
-            </div>
-            <div className="game-overview-card">
-              <h3>Godforge</h3>
-              <p>
-                A pre-launch hero database with kits, stats by rank, ascension and awakening bonuses, dungeon pages and a hero tier list.
-              </p>
-              <Link href="/games/godforge" className="overview-link" prefetch={false}>Explore Godforge →</Link>
-            </div>
+            {PUBLIC_SECTIONS.voidHunters && (
+              <div className="game-overview-card">
+                <h3>Void Hunters</h3>
+                <p>
+                  A hunter tier list for the Hunting Grounds playtest, every hunter&apos;s kit with its real numbers, a record of how each kit changed between builds, and the status effects reference.
+                </p>
+                <Link href="/games/void-hunters/guides" className="overview-link" prefetch={false}>Explore Void Hunters →</Link>
+              </div>
+            )}
+            {PUBLIC_SECTIONS.invokers && (
+              <div className="game-overview-card">
+                <h3>Invokers: Titan Legacy</h3>
+                <p>
+                  Every Invoker and Titan with full kits at all eleven levels, stats and tolerances, the rankings for each boss, and patch coverage.
+                </p>
+                <Link href="/games/invokers/guides" className="overview-link" prefetch={false}>Explore Invokers →</Link>
+              </div>
+            )}
+            {PUBLIC_SECTIONS.godforge && (
+              <div className="game-overview-card">
+                <h3>Godforge</h3>
+                <p>
+                  A pre-launch hero database with kits, stats by rank, ascension and awakening bonuses, dungeon pages and a hero tier list.
+                </p>
+                <Link href="/games/godforge" className="overview-link" prefetch={false}>Explore Godforge →</Link>
+              </div>
+            )}
           </div>
         </div>
       </section>

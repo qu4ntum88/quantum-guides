@@ -10,9 +10,9 @@
 // keep editing Godforge / Void Hunters offline while they're hidden.
 export const PUBLIC_SECTIONS = {
   dcdl: true,
-  godforge: true,
-  voidHunters: true,
-  invokers: true,
+  godforge: false,
+  voidHunters: false,
+  invokers: false,
 } as const
 
 // Toggle for /games/dc-dark-legion/infographics (hidden while being reworked).

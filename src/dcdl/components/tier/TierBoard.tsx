@@ -87,10 +87,9 @@ export default function TierBoard({
               }}>{tier}</div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', flex: 1, alignContent: 'center' }}>
                 {rowItems.map((item) => {
-                  const portrait = (
-                    // eslint-disable-next-line @next/next/no-img-element
+                  const portrait = item.img ? (
                     <img
-                      src={item.img ?? ''}
+                      src={item.img}
                       alt={item.name}
                       title={item.name}
                       style={{
@@ -99,7 +98,7 @@ export default function TierBoard({
                         display: 'block', background: fit === 'contain' ? '#1a0a3a' : '#111',
                       }}
                     />
-                  )
+                  ) : null
                   return item.href
                     ? <a key={item.id} href={item.href} style={{ display: 'block' }}>{portrait}</a>
                     : <span key={item.id} style={{ display: 'block' }}>{portrait}</span>

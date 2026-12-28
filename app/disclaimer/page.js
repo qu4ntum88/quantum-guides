@@ -2,6 +2,7 @@ import Link from 'next/link'
 import '../legal.css'
 import { pageMeta } from '@/src/lib/seo'
 import { CONTACT_EMAIL, BUSINESS_EMAIL, DISCORD_URL } from '@/src/lib/contact'
+import { PUBLIC_SECTIONS } from '@/src/lib/siteConfig'
 
 export const metadata = pageMeta({
   title: 'Disclaimer',
@@ -29,9 +30,9 @@ export default function Disclaimer() {
             </p>
             <ul>
               <li><strong>DC: Dark Legion</strong> — FunPlus International AG, DC Comics, Warner Bros. Discovery, and any associated developers or publishers</li>
-              <li><strong>Godforge</strong> — Fateless Ltd. and any associated developers or publishers</li>
-              <li><strong>Invokers: Titan Legacy</strong> — HitZone Games and any associated developers or publishers</li>
-              <li><strong>Void Hunters</strong> — Artifex Mundi and any associated developers or publishers</li>
+              {PUBLIC_SECTIONS.godforge && <li><strong>Godforge</strong> — Fateless Ltd. and any associated developers or publishers</li>}
+              {PUBLIC_SECTIONS.invokers && <li><strong>Invokers: Titan Legacy</strong> — HitZone Games and any associated developers or publishers</li>}
+              {PUBLIC_SECTIONS.voidHunters && <li><strong>Void Hunters</strong> — Artifex Mundi and any associated developers or publishers</li>}
             </ul>
             <p>
               All game names, logos, characters, artwork, and trademarks featured on this site are the property of their respective owners. Their use here is for fan, commentary, and informational purposes and does not imply any ownership or endorsement.
@@ -47,7 +48,7 @@ export default function Disclaimer() {
 
             <h2>Tier Lists</h2>
             <p>
-              The main tier lists on this site are Quantum&apos;s own rankings (the DC: Dark Legion legacy list is ranked jointly with Tyvokka). Community vote results are shown separately, as the combined votes of registered users, and creator tier lists are the opinion of the creator named on them. The Invokers per-boss rankings are the game&apos;s official lists, shown as published. All of them reflect a point in time and are opinion, not professional advice: they shift as the meta evolves and new content is released.
+              The main tier lists on this site are Quantum&apos;s own rankings (the DC: Dark Legion legacy list is ranked jointly with Tyvokka). Community vote results are shown separately, as the combined votes of registered users, and creator tier lists are the opinion of the creator named on them.{PUBLIC_SECTIONS.invokers ? ' The Invokers per-boss rankings are the game’s official lists, shown as published.' : ''} All of them reflect a point in time and are opinion, not professional advice: they shift as the meta evolves and new content is released.
             </p>
 
             <h2>Advertising Disclosure</h2>
