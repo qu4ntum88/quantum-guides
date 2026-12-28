@@ -2,6 +2,7 @@ import { notFound, redirect } from 'next/navigation'
 import UnitPage, { unitSummary } from '@/src/inv/components/UnitPage'
 import { getRoster, getUnit } from '@/src/inv/lib/data'
 import { unitPath } from '@/src/inv/lib/constants'
+import { getQuantumOverall } from '@/src/inv/lib/quantum-tiers'
 import { pageMeta } from '@/src/lib/seo'
 import { isUnitIndexable } from '@/src/qgg/notes'
 
@@ -32,5 +33,7 @@ export default async function TitanPage({ params }: { params: Promise<{ slug: st
   if (!isUnitIndexable('invokers', slug)) redirect(`/games/invokers/titan-tier-list?preview=${encodeURIComponent(slug)}`)
   const unit = getUnit('Titan', slug)
   if (!unit) notFound()
-  return <UnitPage unit={unit} />
+  // An overall list saved in the Site Admin wins over the starting ratings, as on the tier list.
+  const saved = (await getQuantumOverall('Titan'))?.find((q) => q.id === slug)?.tier
+  return <UnitPage unit={saved && unit.overall ? { ...unit, overall: { ...unit.overall, tier: saved, own: true } } : unit} />
 }
