@@ -214,7 +214,7 @@ export default function DungeonDetail({
       {/* Tabs */}
       <div style={{ borderBottom: '1px solid rgba(255,255,255,0.08)', background: '#0f0f0f' }}>
         <div className="container" style={{ display: 'flex', gap: 0, overflowX: 'auto' }}>
-          {(['overview', 'changes', 'stages', 'champions'] as const).filter(t => t !== 'changes' || dungeon.changes).map(t => (
+          {(['overview', 'changes', 'stages', 'champions'] as const).filter(t => (t !== 'changes' || dungeon.changes) && (t !== 'champions' || recommendations.length > 0)).map(t => (
             <button
               key={t}
               onClick={() => setTab(t)}
