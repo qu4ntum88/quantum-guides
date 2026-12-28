@@ -4,7 +4,7 @@ import { breadcrumbLd, INV_CRUMB, pageMeta } from '@/src/lib/seo'
 import QTile from '@/src/qgg/components/QTile'
 import WorldHero from '@/src/qgg/components/WorldHero'
 import { getIcons, toTile } from '@/src/inv/lib/board'
-import { getEffects, getInvokers, getTierLists, getTitans } from '@/src/inv/lib/data'
+import { getEffects, getInvokers, getTierLists, getTitans, isModeList } from '@/src/inv/lib/data'
 import { tierListPath } from '@/src/inv/lib/constants'
 import { WorldGameNews, WorldGuideCards } from '@/src/qgg/components/WorldGuidePage'
 import HubLogos from '@/src/qgg/components/HubLogos'
@@ -38,7 +38,7 @@ export default async function InvokersHubPage() {
   }))
 
   const resources = [
-    { href: tierListPath('Invoker'), label: 'Invoker Tier List', text: `All ${invokers.length} Invokers ranked by role, overall and for each of the ${bosses.length} bosses. Switch to Grid to filter the full database by element, class, faction, rarity and soul sign.` },
+    { href: tierListPath('Invoker'), label: 'Invoker Tier List', text: `All ${invokers.length} Invokers ranked by role, overall, for each of the ${bosses.filter((b) => !isModeList(b.id)).length} bosses, and for Campaign and PvP. Switch to Grid to filter the full database by element, class, faction, rarity and soul sign.` },
     { href: tierListPath('Titan'), label: 'Titan Tier List', text: `All ${titans.length} Titans ranked, with every Titan's bound bonuses, skills and Invokation on its own page.` },
     { href: '/games/invokers/status-effects', label: 'Status Effects', text: `All ${effects.length} buffs and debuffs from Invoker and Titan skills, and who applies each one.` },
   ]
@@ -71,8 +71,8 @@ export default async function InvokersHubPage() {
         <WorldGuideCards game="invokers" />
 
         <section className="w-card">
-          <h2>Tier lists by boss</h2>
-          <p className="w-muted">Each boss has its own ranking. Pick one to see who to bring.</p>
+          <h2>Tier lists by boss and mode</h2>
+          <p className="w-muted">Each boss has its own ranking, and so do Campaign and PvP. Pick one to see who to bring.</p>
           <div className="inv-bosses">
             {bosses.map((b) => (
               <div key={b.id} className="inv-boss">
