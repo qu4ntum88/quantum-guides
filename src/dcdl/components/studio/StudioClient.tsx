@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useMemo, useState, useSyncExternalStore } from 'react'
 import Link from 'next/link'
 import { CAN, ROLE_LABEL } from '@/src/lib/roles'
 import { useViewerRole } from '@/src/lib/useViewerRole'
@@ -23,11 +23,18 @@ import ReviewQueueTab from './ReviewQueueTab'
  * and write nothing.
  */
 
+function subscribeHash(onChange: () => void) {
+  window.addEventListener('hashchange', onChange)
+  return () => window.removeEventListener('hashchange', onChange)
+}
+
 type TabDef = { key: string; label: string; render: (setStatus: (s: string) => void) => React.ReactNode }
 
 export default function StudioClient() {
   const { isLoaded, isSignedIn, role, creatorName } = useViewerRole()
   const [active, setActive] = useState<string>('')
+  // /studio#guides opens straight on that tab (the Members page links there).
+  const hashTab = useSyncExternalStore(subscribeHash, () => window.location.hash.slice(1), () => '')
   const [status, setStatus] = useState('')
 
   const tabs = useMemo<TabDef[]>(() => {
@@ -68,7 +75,7 @@ export default function StudioClient() {
     )
   }
 
-  const current = tabs.find((t) => t.key === active) ?? tabs[0]
+  const current = tabs.find((t) => t.key === (active || hashTab)) ?? tabs[0]
 
   return (
     <div>

@@ -48,7 +48,7 @@ export default function Disclaimer() {
 
             <h2>Tier Lists</h2>
             <p>
-              The main tier lists on this site are Quantum&apos;s own rankings (the DC: Dark Legion legacy list is ranked jointly with Tyvokka). Community vote results are shown separately, as the combined votes of registered users, and creator tier lists are the opinion of the creator named on them.{PUBLIC_SECTIONS.invokers ? ' The Invokers per-boss rankings are the game’s official lists, shown as published.' : ''} All of them reflect a point in time and are opinion, not professional advice: they shift as the meta evolves and new content is released.
+              The main tier lists on this site are Quantum&apos;s own rankings (the DC: Dark Legion legacy list is ranked jointly with Tyvokka). Community vote results are shown separately, as the combined votes of registered users, and creator tier lists are the opinion of the creator named on them. All of them reflect a point in time and are opinion, not professional advice: they shift as the meta evolves and new content is released.
             </p>
 
             <h2>Advertising Disclosure</h2>

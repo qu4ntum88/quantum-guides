@@ -40,6 +40,19 @@ const blankGuide: GuideRow = {
   game: DEFAULT_GUIDE_GAME,
 }
 
+// Words a reader sees in a guide body: image lines, link addresses, HTML tags and
+// Markdown punctuation don't count. Guides should reach MIN_WORDS.
+const MIN_WORDS = 250
+function countWords(body: string): number {
+  const parsed = parseGuideBody(body)
+  const text = (parsed.format === 'blocks' ? blocksToMarkdown(parsed.blocks) : parsed.markdown)
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\]\([^)]*\)/g, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\[!(TIP|NOTE|WARNING|IMPORTANT|F2P)\]/g, ' ')
+  return text.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length
+}
+
 const gameLabel = (g?: string) => GUIDE_GAMES.find((x) => x.id === toGuideGame(g))!.label
 
 // Body editor: a visual block editor by default. Legacy Markdown guides open in
@@ -108,6 +121,8 @@ function GuideBodyEditor({
 export function GuidesTab({ setStatus, game }: { setStatus: (s: string) => void; game?: GuideGame }) {
   const [rows, setRows] = useState<GuideRow[]>([])
   const [editing, setEditing] = useState<GuideRow | null>(null)
+  const [search, setSearch] = useState('')
+  const [shortOnly, setShortOnly] = useState(false)
 
   const load = useCallback(async () => {
     const res = await fetch('/api/admin/content/guides')
@@ -204,6 +219,9 @@ export function GuidesTab({ setStatus, game }: { setStatus: (s: string) => void;
 
         <label style={label}>Body</label>
         <GuideBodyEditor value={editing.body} onChange={(body) => set({ body })} setStatus={setStatus} />
+        <p style={{ ...hint, color: countWords(editing.body) < MIN_WORDS ? gold : '#888' }}>
+          {countWords(editing.body)} words{countWords(editing.body) < MIN_WORDS ? ` (aim for at least ${MIN_WORDS})` : ''}
+        </p>
 
         <details style={{ marginTop: '1.25rem' }}>
           <summary style={{ ...label, marginTop: 0, cursor: 'pointer' }}>Event summary box (optional)</summary>
@@ -230,25 +248,38 @@ export function GuidesTab({ setStatus, game }: { setStatus: (s: string) => void;
     )
   }
 
+  const counted = rows.map((r) => ({ r, words: countWords(r.body) }))
+  const q = search.trim().toLowerCase()
+  const shown = counted.filter(({ r, words }) =>
+    (!shortOnly || words < MIN_WORDS) && (!q || `${r.title} ${r.id}`.toLowerCase().includes(q)))
+
   return (
     <div>
       <button style={btn} onClick={() => setEditing({ ...blankGuide, game: game ?? DEFAULT_GUIDE_GAME })}>
         + New {game ? guideGame(game).label : ''} guide
       </button>
-      <ul style={{ listStyle: 'none', padding: 0, marginTop: '1.25rem' }}>
-        {rows.map((r) => (
+      <div style={{ display: 'flex', gap: '1rem', alignItems: 'center', flexWrap: 'wrap', marginTop: '1.25rem' }}>
+        <input style={{ ...input, flex: '1 1 16rem', width: 'auto' }} type="search" placeholder="Search guides by title" aria-label="Search guides" value={search} onChange={(e) => setSearch(e.target.value)} />
+        <label style={{ ...hint, marginTop: 0, display: 'flex', gap: '0.4rem', alignItems: 'center', cursor: 'pointer', whiteSpace: 'nowrap' }}>
+          <input type="checkbox" style={{ width: 'auto', margin: 0 }} checked={shortOnly} onChange={(e) => setShortOnly(e.target.checked)} />
+          Under {MIN_WORDS} words only
+        </label>
+        <span style={{ ...hint, marginTop: 0 }}>{shown.length} of {rows.length}</span>
+      </div>
+      <ul style={{ listStyle: 'none', padding: 0, marginTop: '0.75rem' }}>
+        {shown.map(({ r, words }) => (
           <li key={r.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', padding: '0.75rem 0', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
             <div>
               <div style={{ fontWeight: 700, color: '#fff' }}>
                 {r.title}
                 {isDraft(r) && <span style={{ ...hint, display: 'inline', marginLeft: '0.6rem', color: gold }}>DRAFT · not public</span>}
               </div>
-              <div style={{ ...hint, marginTop: 0 }}>{gameLabel(r.game)} · {r.pub_date ?? 'no date'} · {r.id}</div>
+              <div style={{ ...hint, marginTop: 0 }}>{gameLabel(r.game)} · {r.pub_date ?? 'no date'} · <span style={{ color: words < MIN_WORDS ? gold : undefined }}>{words} words</span> · {r.id}</div>
             </div>
             <button style={btnQuiet} onClick={() => setEditing(r)}>Edit</button>
           </li>
         ))}
-        {rows.length === 0 && <p style={hint}>No guides yet.</p>}
+        {shown.length === 0 && <p style={hint}>{rows.length === 0 ? 'No guides yet.' : 'No guides match.'}</p>}
       </ul>
     </div>
   )
