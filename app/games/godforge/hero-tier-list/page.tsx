@@ -97,8 +97,8 @@ export default async function GodforgeHeroTierListPage() {
         <h2>How this tier list works</h2>
         <p>
           Heroes are ranked within their archetype (Brawler, Defender, Disruptor, Invoker and Slayer), because a hero
-          competes for a team slot with others who do the same job. This is an early list: every hero starts at the tier
-          their rarity suggests, and the rankings are being reworked hero by hero. Filters dim heroes that don&apos;t match
+          competes for a team slot with others who do the same job. Rankings reflect how each hero performs within its
+          archetype and are updated as beta balance changes and new kits ship. Filters dim heroes that don&apos;t match
           on the board, and remove them in the Grid view.
         </p>
         {useLists.length > 0 && (

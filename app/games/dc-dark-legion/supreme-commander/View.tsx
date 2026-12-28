@@ -95,7 +95,7 @@ function PointTableCard({ table, highlight, icons, notes }: { table: PointTable;
           <li key={r.item} className={usable.has(r.item) ? 'is-usable' : undefined}>
             <ItemLabel name={r.item} icon={icons?.[r.item]} note={notes?.[r.item]} />
             <span className={`sc-ptable-val${r.value == null ? ' sc-ptable-val--tbd' : ''}`}>
-              {r.value == null ? 'TBD' : fmt(r.value)}
+              {r.value == null ? '—' : fmt(r.value)}
             </span>
           </li>
         ))}

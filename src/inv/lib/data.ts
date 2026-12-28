@@ -89,9 +89,13 @@ export function getUnit(kind: Kind, slug: string): Unit | null {
   }
 }
 
+// Non-boss key exported from the game data alongside real boss lists; hide it from public boards.
+const HIDDEN_TIER_LISTS = new Set(['battle-stats'])
+
 let lists: TierList[] | null = null
 export const getTierLists = (kind?: Kind): TierList[] => {
-  const all = CACHE ? (lists ??= read<TierList[]>('tier-lists.json')) : read<TierList[]>('tier-lists.json')
+  const all = (CACHE ? (lists ??= read<TierList[]>('tier-lists.json')) : read<TierList[]>('tier-lists.json'))
+    .filter((l) => !HIDDEN_TIER_LISTS.has(l.id))
   return kind ? all.filter((l) => l.kind === kind) : all
 }
 
