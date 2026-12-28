@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect } from 'react'
 import Link from 'next/link'
 import { UserButton, useUser } from '@clerk/nextjs'
-import { PUBLIC_SECTIONS } from '@/src/lib/siteConfig'
+import { PUBLIC_SECTIONS, SHOW_INFOGRAPHICS } from '@/src/lib/siteConfig'
 
 // Sign In is a plain link to /sign-in, NOT <SignInButton mode="modal">.
 // SignInButton's click calls clerk.openSignIn(); if clerk-js hasn't loaded that call is
@@ -26,7 +26,7 @@ const ALL_NAV_ITEMS = [
       { label: 'Event and Bleed History', href: '/games/dc-dark-legion/event-history' },
       { label: 'Base Skins', href: '/games/dc-dark-legion/base-skins' },
       { label: 'Ship Combat Guides', href: '/games/dc-dark-legion/ship-combat-guides' },
-      { label: 'Infographics', href: '/games/dc-dark-legion/infographics' },
+      ...(SHOW_INFOGRAPHICS ? [{ label: 'Infographics', href: '/games/dc-dark-legion/infographics' }] : []),
     ],
   },
   {

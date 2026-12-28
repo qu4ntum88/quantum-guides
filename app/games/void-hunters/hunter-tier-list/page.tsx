@@ -59,9 +59,8 @@ export default async function VoidHuntersTierListPage() {
         <h2>How this tier list works</h2>
         <p>
           Hunters are ranked within their class (Attacker, Balanced, Support and Tank), because each class fills a
-          different job in a squad. This is an early list: every hunter starts at the tier their rarity suggests, and the
-          rankings are being reworked as the game takes shape. Filters dim hunters that don&apos;t match on the board, and
-          remove them in the Grid view.
+          different job in a squad. Rankings are updated as playtest balance changes ship and each hunter is evaluated
+          in squad play. Filters dim hunters that don&apos;t match on the board, and remove them in the Grid view.
         </p>
         <p>
           The kit filters (Damage, Healing, Debuffs, Control, Buffs and Utility) search every hunter&apos;s skills: AoE or

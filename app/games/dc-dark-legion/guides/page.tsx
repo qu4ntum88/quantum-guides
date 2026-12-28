@@ -6,6 +6,7 @@ import { getGuidesList, getGameInfo, getInfographics, getPatchNotes } from '@/sr
 import { getBaseSkins } from '@/src/dcdl/lib/base-skins'
 import JsonLd from '@/app/components/JsonLd'
 import { pageMeta, breadcrumbLd, DCDL_CRUMB } from '@/src/lib/seo'
+import { SHOW_INFOGRAPHICS } from '@/src/lib/siteConfig'
 import HubLogos from '@/src/qgg/components/HubLogos'
 
 // Read published content from Supabase (with a file fallback); refresh at most
@@ -44,7 +45,7 @@ export default async function GuidesPage() {
   const { latestServer, gameCodes } = await getGameInfo()
   const patchEntries = await getPatchNotes()
   const latestPatch = patchEntries[0] ?? null
-  const infographicsCount = (await getInfographics()).length
+  const infographicsCount = SHOW_INFOGRAPHICS ? (await getInfographics()).length : 0
   const baseSkins = getBaseSkins()
   const newestSkin = baseSkins[0] ?? null
 
@@ -163,12 +164,9 @@ export default async function GuidesPage() {
               )}
 
               {/* Written Guides Grid */}
-              {(remaining.length > 0 || guides.length > 0) && (
+              {remaining.length > 0 && (
                 <div>
                   <h2 style={{ marginBottom: '1rem', fontSize: '1.1rem' }}>Written Guides</h2>
-                  {remaining.length === 0 && guides.length === 1 ? (
-                    <p style={{ color: '#555', fontSize: '0.85rem', fontStyle: 'italic' }}>More guides coming soon.</p>
-                  ) : (
                     <div style={{
                       display: 'grid',
                       gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))',
@@ -223,7 +221,6 @@ export default async function GuidesPage() {
                         </a>
                       ))}
                     </div>
-                  )}
                 </div>
               )}
             </div>
@@ -275,23 +272,25 @@ export default async function GuidesPage() {
                 )}
 
                 {/* Infographics sidebar link */}
-                <a href="/games/dc-dark-legion/infographics" style={{ display: 'block', textDecoration: 'none' }}>
-                  <div className="card" style={{ borderTop: '2px solid rgba(79,142,247,0.4)', transition: 'border-color 0.2s, box-shadow 0.2s' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.5rem' }}>
-                      <span style={{ fontSize: '1.4rem', lineHeight: 1 }}>📊</span>
-                      <span style={{ fontFamily: 'Unbounded, sans-serif', fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--gold)' }}>
-                        Infographics
+                {SHOW_INFOGRAPHICS && (
+                  <a href="/games/dc-dark-legion/infographics" style={{ display: 'block', textDecoration: 'none' }}>
+                    <div className="card" style={{ borderTop: '2px solid rgba(79,142,247,0.4)', transition: 'border-color 0.2s, box-shadow 0.2s' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.5rem' }}>
+                        <span style={{ fontSize: '1.4rem', lineHeight: 1 }}>📊</span>
+                        <span style={{ fontFamily: 'Unbounded, sans-serif', fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--gold)' }}>
+                          Infographics
+                        </span>
+                      </div>
+                      <p style={{ margin: '0 0 0.6rem', fontSize: '0.75rem', color: '#666', lineHeight: 1.5 }}>
+                        Charts, tables, and visual guides curated by Quantum and fellow creators.
+                        {infographicsCount > 0 && ` ${infographicsCount} available.`}
+                      </p>
+                      <span style={{ fontFamily: 'Unbounded, sans-serif', fontSize: '0.6rem', fontWeight: 700, color: '#4f8ef7', letterSpacing: '0.04em' }}>
+                        Browse All →
                       </span>
                     </div>
-                    <p style={{ margin: '0 0 0.6rem', fontSize: '0.75rem', color: '#666', lineHeight: 1.5 }}>
-                      Charts, tables, and visual guides curated by Quantum and fellow creators.
-                      {infographicsCount > 0 && ` ${infographicsCount} available.`}
-                    </p>
-                    <span style={{ fontFamily: 'Unbounded, sans-serif', fontSize: '0.6rem', fontWeight: 700, color: '#4f8ef7', letterSpacing: '0.04em' }}>
-                      Browse All →
-                    </span>
-                  </div>
-                </a>
+                  </a>
+                )}
 
                 {/* Base Skins sidebar link */}
                 <a href="/games/dc-dark-legion/base-skins" style={{ display: 'block', textDecoration: 'none' }}>

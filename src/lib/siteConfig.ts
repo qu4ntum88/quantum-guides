@@ -15,4 +15,8 @@ export const PUBLIC_SECTIONS = {
   invokers: true,
 } as const
 
+// Toggle for /games/dc-dark-legion/infographics (hidden while being reworked).
+// Set back to `true` to restore nav/homepage/sidebar/sitemap links and page rendering.
+export const SHOW_INFOGRAPHICS = false
+
 export type GameSection = keyof typeof PUBLIC_SECTIONS

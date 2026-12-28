@@ -4,7 +4,7 @@ import path from 'path'
 import { getResolvedHeros, getDataUpdatedISO } from '@/src/dcdl/lib/data'
 import { getGuidesList, getPatchNotes } from '@/src/dcdl/lib/content-db'
 import { getOfficialTiersUpdatedAt } from '@/src/dcdl/lib/tier-db'
-import { PUBLIC_SECTIONS } from '@/src/lib/siteConfig'
+import { PUBLIC_SECTIONS, SHOW_INFOGRAPHICS } from '@/src/lib/siteConfig'
 import { getRoster } from '@/src/inv/lib/data'
 import { tierListPath, unitPath } from '@/src/inv/lib/constants'
 import { getGfHeroSlugs } from '@/src/gf/lib/heroes'
@@ -55,7 +55,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     [`${D}/event-history`, getDataUpdatedISO('event-history.json')],
     [`${D}/base-skins`, getDataUpdatedISO('base-skins.json', 'base-skins-notes.json')],
     [`${D}/ship-combat-guides`],
-    [`${D}/infographics`, getDataUpdatedISO('infographics.json', 'shards-per-star.json')],
+    ...(SHOW_INFOGRAPHICS ? [[`${D}/infographics`, getDataUpdatedISO('infographics.json', 'shards-per-star.json')] as Entry] : []),
     // Only champions whose review guide is published (the rest are noindex, see heros/[id]/page.tsx).
     ...getResolvedHeros()
       .filter((h) => h.reviewGuide && reviewed.has(h.reviewGuide))

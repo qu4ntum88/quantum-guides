@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import './page.css'
-import { PUBLIC_SECTIONS } from '@/src/lib/siteConfig'
+import { PUBLIC_SECTIONS, SHOW_INFOGRAPHICS } from '@/src/lib/siteConfig'
 import { pageMeta, organizationLd, websiteLd, faqLd } from '@/src/lib/seo'
 import JsonLd from './components/JsonLd'
 import { getGuidesList, getGameInfo, getPatchNotes, type GuideMeta } from '@/src/dcdl/lib/content-db'
@@ -146,7 +146,7 @@ const PILLARS: { title: string; text: string; icon: string; links: { label: stri
     icon: 'M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4Z',
     links: [
       { label: 'Gotham planner', href: `${D}/ship-combat-guides` },
-      { label: 'Infographics', href: `${D}/infographics` },
+      ...(SHOW_INFOGRAPHICS ? [{ label: 'Infographics', href: `${D}/infographics` }] : []),
     ],
   },
 ]

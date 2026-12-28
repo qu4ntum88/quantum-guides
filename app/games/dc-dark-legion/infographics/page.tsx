@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { redirect } from 'next/navigation'
 import fs from 'fs'
 import path from 'path'
 import InfographicsGrid from '@/src/dcdl/components/InfographicsGrid'
@@ -8,6 +9,7 @@ import { getPublishedTierLists } from '@/src/dcdl/lib/tier-db'
 import CommunityTierLists from '@/src/dcdl/components/tier/CommunityTierLists'
 import JsonLd from '@/app/components/JsonLd'
 import { pageMeta, breadcrumbLd, DCDL_CRUMB } from '@/src/lib/seo'
+import { SHOW_INFOGRAPHICS } from '@/src/lib/siteConfig'
 import '../../godforge/game.css'
 
 // Refresh at most once a minute so editor changes appear without a redeploy.
@@ -24,9 +26,11 @@ export const metadata = pageMeta({
   description:
     'Quick-reference DC: Dark Legion infographics from Quantum and fellow creators, including shards needed per star, plus tier lists built by the community.',
   path: PATH,
+  noindex: !SHOW_INFOGRAPHICS,
 })
 
 export default async function InfographicsPage() {
+  if (!SHOW_INFOGRAPHICS) redirect('/games/dc-dark-legion/guides')
   const [infographicRows, communityLists] = await Promise.all([getInfographicsData(), getPublishedTierLists()])
   const infographics: Infographic[] = infographicRows.map((i) => ({
     id: i.id, title: i.title, description: i.description,

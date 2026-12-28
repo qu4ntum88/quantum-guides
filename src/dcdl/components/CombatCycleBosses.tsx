@@ -358,13 +358,6 @@ export default function CombatCycleBosses({ bosses }: { bosses: CCBoss[] }) {
                     </div>
                   )}
 
-                  {/* Empty state */}
-                  {!boss.mechanics && boss.skills.length === 0 && boss.counters.length === 0 && (
-                    <p style={{ margin: 0, color: '#444', fontStyle: 'italic', fontSize: '0.85rem' }}>
-                      Guide content coming soon.
-                    </p>
-                  )}
-
                 </div>
               </div>
             </div>

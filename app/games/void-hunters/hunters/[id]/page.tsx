@@ -355,17 +355,20 @@ export default async function HunterPage({ params }: { params: Promise<{ id: str
         <QuantumTake game="voidhunters" id={hunter.id} />
 
         {/* Bio */}
-        {hunter.bio && hunter.bio.length > 0 && (
-          <SectionCard title="Lore" accentColor="var(--gold)">
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-              {hunter.bio.map((para, i) => (
-                <p key={i} style={{ margin: 0, fontSize: '0.92rem', color: '#b0b0b0', lineHeight: 1.75, fontStyle: para === 'Coming soon...' ? 'italic' : 'normal' }}>
-                  <RichText text={para} effects={effects} />
-                </p>
-              ))}
-            </div>
-          </SectionCard>
-        )}
+        {(() => {
+          const lore = (hunter.bio ?? []).filter((p) => p && !/^\s*coming soon\.{0,3}\s*$/i.test(p))
+          return lore.length > 0 && (
+            <SectionCard title="Lore" accentColor="var(--gold)">
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+                {lore.map((para, i) => (
+                  <p key={i} style={{ margin: 0, fontSize: '0.92rem', color: '#b0b0b0', lineHeight: 1.75 }}>
+                    <RichText text={para} effects={effects} />
+                  </p>
+                ))}
+              </div>
+            </SectionCard>
+          )
+        })()}
 
         {/* Skills */}
         {basicSkills.length > 0 && (

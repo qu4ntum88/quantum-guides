@@ -5,6 +5,8 @@ import { notFound } from 'next/navigation'
 import { getResolvedHeros, getLegacy } from '@/src/dcdl/lib/data'
 import { applyTierList, getPublishedTierLists, getTierList, TIERS } from '@/src/dcdl/lib/tier-db'
 import TierBoard from '@/src/dcdl/components/tier/TierBoard'
+import { pageMeta } from '@/src/lib/seo'
+import { SHOW_INFOGRAPHICS } from '@/src/lib/siteConfig'
 import '../../../godforge/game.css'
 
 /**
@@ -29,10 +31,11 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const list = await getTierList(slug)
   if (!list) return { title: 'Tier List · Quantum Game Guides' }
   const title = `${list.creatorName}'s ${list.title}`
-  return {
-    title: `${title} · Quantum Game Guides`,
+  return pageMeta({
+    title,
     description: list.description || `${title} for DC: Dark Legion.`,
-  }
+    path: `/games/dc-dark-legion/tier-list/${slug}`,
+  })
 }
 
 export default async function CommunityTierListPage({ params }: Params) {
@@ -76,8 +79,12 @@ export default async function CommunityTierListPage({ params }: Params) {
                 Updated: {updated}
               </span>
             )}
-            <Link prefetch={false} href="/games/dc-dark-legion/infographics" style={{ fontSize: '0.78rem', color: 'var(--gold)', opacity: 0.85, textDecoration: 'none' }}>
-              ← Community tier lists
+            <Link
+              prefetch={false}
+              href={SHOW_INFOGRAPHICS ? '/games/dc-dark-legion/infographics' : isLegacy ? '/games/dc-dark-legion/legacy-tier-list' : '/games/dc-dark-legion/champion-tier-list'}
+              style={{ fontSize: '0.78rem', color: 'var(--gold)', opacity: 0.85, textDecoration: 'none' }}
+            >
+              {SHOW_INFOGRAPHICS ? '← Community tier lists' : isLegacy ? '← Legacy tier list' : '← Champion tier list'}
             </Link>
           </div>
         </div>
@@ -95,8 +102,7 @@ export default async function CommunityTierListPage({ params }: Params) {
             filename={list.id}
           />
           <p style={{ marginTop: '1rem', fontSize: '0.75rem', color: '#888', fontStyle: 'italic', lineHeight: 1.6 }}>
-            This ranking is the opinion of {list.creatorName}, a Quantum Game Guides{' '}
-            {isLegacy ? 'contributor' : 'contributor'} — not the site&rsquo;s official list. See{' '}
+            This ranking is the opinion of {list.creatorName}, a Quantum Game Guides contributor — not the site&rsquo;s official list. See{' '}
             <Link prefetch={false} href={isLegacy ? '/games/dc-dark-legion/legacy-tier-list?view=tier' : '/games/dc-dark-legion/champion-tier-list?view=tier'} style={{ color: 'var(--gold)', fontStyle: 'normal' }}>
               Quantum&rsquo;s tier list
             </Link>{' '}for that.

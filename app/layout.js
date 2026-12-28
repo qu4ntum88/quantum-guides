@@ -13,6 +13,9 @@ export const metadata = {
   title: 'Quantum Game Guides',
   description: 'DC: Dark Legion tier lists, champion and legacy database, best teams, guides and planning tools, plus Void Hunters guides.',
   metadataBase: new URL('https://www.quantumgameguides.com'),
+  other: {
+    'google-adsense-account': 'ca-pub-9177391319752263',
+  },
   twitter: { card: 'summary_large_image', site: '@Quantumx86', creator: '@Quantumx86' },
   openGraph: {
     title: 'Quantum Game Guides',
