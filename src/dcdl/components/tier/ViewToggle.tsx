@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react'
 
-export type ViewMode = 'tier' | 'grid'
+export type ViewMode = 'tier' | 'grid' | 'epic-rare'
 
 /**
  * Tier List ↔ Grid choice for a database page.
@@ -12,17 +12,18 @@ export type ViewMode = 'tier' | 'grid'
  * then the Tier List. Read after mount, so the server render is always the
  * Tier List.
  */
-export function useViewMode(storageKey: string): [ViewMode, (v: ViewMode) => void] {
+/** `extra` allows the third view (Invokers' Epics & Rares) on pages that have it. */
+export function useViewMode(storageKey: string, extra = false): [ViewMode, (v: ViewMode) => void] {
   const [view, setViewState] = useState<ViewMode>('tier')
 
   useEffect(() => {
     const param = new URLSearchParams(window.location.search).get('view')
     let saved: string | null = null
     try { saved = localStorage.getItem(storageKey) } catch { /* storage blocked */ }
-    const initial = param === 'grid' || param === 'tier' ? param : saved
+    const initial = param === 'grid' || param === 'tier' || param === 'epic-rare' ? param : saved
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time read of browser-only state after mount
-    if (initial === 'grid' || initial === 'tier') setViewState(initial)
-  }, [storageKey])
+    if (initial === 'grid' || initial === 'tier' || (extra && initial === 'epic-rare')) setViewState(initial)
+  }, [storageKey, extra])
 
   const setView = useCallback((v: ViewMode) => {
     setViewState(v)
@@ -57,14 +58,18 @@ const OPTIONS: { value: ViewMode; label: string }[] = [
   { value: 'grid', label: 'Grid' },
 ]
 
-export default function ViewToggle({ view, onChange }: { view: ViewMode; onChange: (v: ViewMode) => void }) {
+export default function ViewToggle({ view, onChange, extra }: {
+  view: ViewMode
+  onChange: (v: ViewMode) => void
+  extra?: { value: ViewMode; label: string }
+}) {
   return (
     <div role="tablist" aria-label="View" style={{
       display: 'inline-flex', alignItems: 'stretch', padding: '0.2rem', gap: '0.2rem',
       height: CONTROL_HEIGHT, boxSizing: 'border-box', flexShrink: 0,
       border: '2px solid #444', borderRadius: '0.6rem', background: 'rgba(0,0,0,0.25)',
     }}>
-      {OPTIONS.map((o) => {
+      {(extra ? [OPTIONS[0], extra, OPTIONS[1]] : OPTIONS).map((o) => {
         const selected = view === o.value
         return (
           <button

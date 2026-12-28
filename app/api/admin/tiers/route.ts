@@ -8,7 +8,7 @@ import { getGfTieredRoster } from '@/src/gf/lib/heroes'
 import { isGfRankType, gfRankByType } from '@/src/gf/lib/ranking-categories'
 import { gfAverageBoard, gfDraftBoard, gfOverallSaved, gfSavedBoards } from '@/src/gf/lib/rankings'
 import { getVhTieredRoster } from '@/src/vh/lib/hunters'
-import { invTierCatalog } from '@/src/inv/lib/quantum-tiers'
+import { invTierCatalog, type InvTierType } from '@/src/inv/lib/quantum-tiers'
 import { TIERS as INV_TIERS } from '@/src/inv/lib/constants'
 
 /**
@@ -22,21 +22,24 @@ import { TIERS as INV_TIERS } from '@/src/inv/lib/constants'
  * Also serves Godforge heroes (`gf_hero`) and Void Hunters hunters (`vh_hunter`), which use
  * Quantum's S…F tiers instead of DC: Dark Legion's S+…D, and Invokers / Titans
  * (`inv_invoker` / `inv_titan`) on the game's own S+…E scale, seeded from the
- * boss-list average until first saved.
+ * boss-list average until first saved, plus a second board of only their Epics and Rares
+ * (`inv_invoker_er` / `inv_titan_er`).
  */
 
 async function guard() {
   return (await requireRole('admin')) ? null : NextResponse.json({ error: 'Forbidden' }, { status: 403 })
 }
 
-const TYPES: OfficialType[] = ['champion', 'legacy', 'gf_hero', 'vh_hunter', 'inv_invoker', 'inv_titan']
+const TYPES: OfficialType[] = ['champion', 'legacy', 'gf_hero', 'vh_hunter', 'inv_invoker', 'inv_titan', 'inv_invoker_er', 'inv_titan_er']
 
 function parseType(v: string | null): OfficialType {
   return TYPES.includes(v as OfficialType) || (v && isGfRankType(v)) ? (v as OfficialType) : 'champion'
 }
 
+const isInvType = (t: OfficialType): t is InvTierType => t.startsWith('inv_')
+
 const tiersFor = (type: OfficialType): readonly string[] =>
-  type.startsWith('gf_hero') || type === 'vh_hunter' ? QUANTUM_TIERS : type === 'inv_invoker' || type === 'inv_titan' ? INV_TIERS : TIERS
+  type.startsWith('gf_hero') || type === 'vh_hunter' ? QUANTUM_TIERS : isInvType(type) ? INV_TIERS : TIERS
 
 type CatalogRow = { id: string; name: string; img: string | null; group: string; tier: string }
 
@@ -74,7 +77,7 @@ async function gfCatalog(type: OfficialType, forEditor: boolean, average = false
 /** Every rankable item with its current tier, in rank order. */
 async function catalogFor(type: OfficialType, forEditor = false): Promise<CatalogRow[]> {
   if (isGfRankType(type)) return (await gfCatalog(type, forEditor)).items
-  if (type === 'inv_invoker' || type === 'inv_titan') return invTierCatalog(type === 'inv_titan' ? 'Titan' : 'Invoker')
+  if (isInvType(type)) return (await invTierCatalog(type)).items
   if (type === 'vh_hunter') {
     return (await getVhTieredRoster()).map((h) => ({ id: h.id, name: h.name, img: h.portrait, group: h.class?.[0] ?? '', tier: h.tier ?? '' }))
   }
@@ -88,7 +91,7 @@ function saveError(message: string) {
     : message
 }
 
-// GET ?type=champion|legacy|gf_hero|gf_hero_<board>|vh_hunter|inv_invoker|inv_titan — the catalog with current tiers, for the editor.
+// GET ?type=champion|legacy|gf_hero|gf_hero_<board>|vh_hunter|inv_invoker[_er]|inv_titan[_er] — the catalog with current tiers, for the editor.
 export async function GET(req: NextRequest) {
   const denied = await guard()
   if (denied) return denied
@@ -96,6 +99,11 @@ export async function GET(req: NextRequest) {
   if (isGfRankType(type)) {
     const { items, status } = await gfCatalog(type, true, req.nextUrl.searchParams.get('average') === '1')
     return NextResponse.json({ items, tiers: tiersFor(type), status })
+  }
+  if (isInvType(type)) {
+    const { items, status } = await invTierCatalog(type)
+    // Only the Epic & Rare boards stay off the site until first saved.
+    return NextResponse.json({ items, tiers: tiersFor(type), ...(type.endsWith('_er') ? { status } : {}) })
   }
   return NextResponse.json({ items: await catalogFor(type), tiers: tiersFor(type) })
 }
