@@ -3,10 +3,10 @@
 import { useState } from 'react'
 
 /**
- * The video a guide was written from. Shows YouTube's thumbnail with a play button and only loads the
+ * The video that goes with a guide. Shows YouTube's thumbnail with a play button and only loads the
  * player when it's clicked, so a guide page doesn't pull in YouTube's scripts for every visitor.
  */
-export default function GuideVideo({ id, title, date }: { id: string; title: string; date?: string | null }) {
+export default function GuideVideo({ id, title }: { id: string; title: string }) {
   const [play, setPlay] = useState(false)
   return (
     <figure className="guide-video">
@@ -28,19 +28,11 @@ export default function GuideVideo({ id, title, date }: { id: string; title: str
         )}
       </div>
       <figcaption>
-        Prefer to watch? This guide is written from my video
-        {date ? <> of <time dateTime={date}>{fmt(date)}</time></> : null}.{' '}
+        Prefer to watch?{' '}
         <a href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener noreferrer">
           Watch it on YouTube
         </a>
       </figcaption>
     </figure>
   )
-}
-
-function fmt(d: string) {
-  const date = new Date(d.length === 10 ? `${d}T00:00:00Z` : d)
-  return Number.isNaN(date.getTime())
-    ? d
-    : date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
 }

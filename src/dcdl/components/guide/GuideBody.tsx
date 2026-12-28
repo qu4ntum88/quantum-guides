@@ -88,7 +88,7 @@ export default function GuideBody({ guide, html, headings }: { guide: GuideFull;
       <div className={hasToc ? 'guide-layout guide-layout--toc' : 'guide-layout'}>
         <div>
           {hasSummary && <EventSummaryBox guide={guide} />}
-          {guide.videoId && <GuideVideo id={guide.videoId} title={guide.title} date={guide.pubDate} />}
+          {guide.videoId && <GuideVideo id={guide.videoId} title={guide.title} />}
           <article className="guide-prose" dangerouslySetInnerHTML={{ __html: html }} />
           {guide.tags.length > 0 && (
             <nav className="guide-tags" aria-label="Tags">
