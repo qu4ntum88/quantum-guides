@@ -5,6 +5,7 @@ import LegacyGrid from '@/src/dcdl/components/LegacyGrid'
 import HowIRank from '@/src/dcdl/components/tier/HowIRank'
 import { LegacyPopupProvider, type PopupPiece } from '@/src/dcdl/components/legacy/LegacyPopup'
 import LegacyTable, { type LegacyTableRow } from '@/src/dcdl/components/legacy/LegacyTable'
+import LegacyTakes from '@/src/dcdl/components/legacy/LegacyTakes'
 import { LEGACY_QUALITY, type LegacyDetails } from '@/src/dcdl/components/legacy/LegacyDetail'
 import { getAllLegacyDetails } from '@/src/dcdl/lib/legacy-details'
 import { getAllEntityHistory } from '@/src/dcdl/lib/history-db'
@@ -141,7 +142,8 @@ export default async function LegacyPage() {
           </p>
           <div className="flex flex-col items-center justify-start gap-12 py-4 text-white md:px-4">
               <LegacyGrid
-                legacyPieces={legacyPieces}
+                // the board shows no takes, so they stay out of its payload
+                legacyPieces={legacyPieces.map((l) => ({ ...l, quantumsTake: undefined }))}
                 dateLine={lastUpdated ? `Updated ${lastUpdated}` : undefined}
               />
           </div>
@@ -160,6 +162,10 @@ export default async function LegacyPage() {
           <LegacyTable rows={tableRows} />
         </div>
       </section>
+      <LegacyTakes
+        tiers={TIERS}
+        takes={ranked.filter((l) => l.quantumsTake).map((l) => ({ id: l.id, name: l.name, image: l.image ?? null, tier: l.tier ?? null, take: l.quantumsTake! }))}
+      />
       </LegacyPopupProvider>
     </main>
   )

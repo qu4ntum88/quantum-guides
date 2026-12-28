@@ -658,6 +658,7 @@ export function LegacyForm() {
   const [skills, setSkills] = useState<SkillRow[]>([]); const [existingSkillImgs, setExistingSkillImgs] = useState<Record<string, string>>({})
   const [legIsNew, setLegIsNew] = useState(false); const [legIsP2W, setLegIsP2W] = useState(false)
   const [legIsWatching, setLegIsWatching] = useState(false)
+  const [legTake, setLegTake] = useState('')
   const [legClearPrevTier, setLegClearPrevTier] = useState(false); const [legExistingPrevTier, setLegExistingPrevTier] = useState('')
 
   useEffect(() => {
@@ -669,6 +670,7 @@ export function LegacyForm() {
     setUnique(false); setGearEffects(''); setImgFile(null); setExistingImg('')
     setSkills([]); setExistingSkillImgs({}); setSelectedId('')
     setLegIsNew(false); setLegIsP2W(false); setLegClearPrevTier(false); setLegExistingPrevTier('')
+    setLegIsWatching(false); setLegTake('')
   }, [])
 
   async function loadItem(itemId: string) {
@@ -685,6 +687,7 @@ export function LegacyForm() {
     )
     setLegIsNew(l.isNew ?? false); setLegIsP2W(l.isP2W ?? false); setLegIsWatching(l.isWatching ?? false)
     setLegExistingPrevTier(l.previousTier ?? ''); setLegClearPrevTier(false)
+    setLegTake(l.quantumsTake ?? '')
   }
 
   async function handleSubmit(e: React.FormEvent) {
@@ -693,6 +696,7 @@ export function LegacyForm() {
     fd.append('id', id); fd.append('name', name); fd.append('rank', rank)
     fd.append('tier', tier); fd.append('role', role); fd.append('unique', String(unique))
     fd.append('isNew', String(legIsNew)); fd.append('isP2W', String(legIsP2W)); fd.append('isWatching', String(legIsWatching))
+    fd.append('quantumsTake', legTake)
     if (legClearPrevTier) fd.append('clearPreviousTier', 'true')
     if (gearEffects) fd.append('gearEffects', gearEffects)
     if (imgFile) fd.append('image', imgFile)
@@ -788,6 +792,13 @@ export function LegacyForm() {
               </label>
             )}
           </div>
+        </div>
+
+        <div style={sec}>
+          <div style={secTitle}>{"Quantum's Take"}</div>
+          <Field label="Take" hint="Shown on the legacy tier list and the owner's champion page, with the Tyvokka footnote">
+            <textarea style={{ ...inp, minHeight: '7rem', resize: 'vertical' }} value={legTake} onChange={(e) => setLegTake(e.target.value)} />
+          </Field>
         </div>
 
         <div style={sec}>

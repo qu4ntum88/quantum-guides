@@ -117,6 +117,8 @@ export type Legacy = {
   role?: string
   gearEffects?: string[]
   legacySkills?: { name: string; description: string; image?: string }[]
+  /** Quantum's short take, edited in the Site Admin; shown with LEGACY_TAKE_NOTE. */
+  quantumsTake?: string
   isNew?: boolean
   isP2W?: boolean
   /** Quantum is watching this ranking as the game updates (eye badge). */
@@ -187,6 +189,8 @@ export function getResolvedHeros(): HeroResolved[] {
     const recommendedLegacyPieces = (h.recommendedLegacyPieces ?? [])
       .map((lid) => legacyData.find((l) => l.id === lid))
       .filter((l): l is Legacy => l != null)
+      // nothing reads the take from a champion's list, and it would be repeated in every page payload
+      .map((l) => ({ ...l, quantumsTake: undefined }))
 
     return { ...h, tagSynergies, recommendedLegacyPieces }
   })

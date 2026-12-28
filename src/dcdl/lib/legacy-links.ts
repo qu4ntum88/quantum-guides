@@ -30,3 +30,6 @@ export function legacyHref(id: string): string {
   const owner = legacyOwner(id)
   return owner ? `/games/dc-dark-legion/heros/${owner}#${LEGACY_ANCHOR}` : legacyPopupHref(id)
 }
+
+/** Footnote that goes with every legacy take (the takes end in its asterisk). */
+export const LEGACY_TAKE_NOTE = 'All legacy piece opinions were formed in collaboration with Tyvokka.'
