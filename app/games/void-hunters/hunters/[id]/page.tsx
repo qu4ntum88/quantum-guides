@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { notFound } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
 import type { Hunter, SkillEntry, BonusBreakdown } from '@/src/vh/components/HunterBox'
 import type { StatusEffect } from '@/src/vh/components/StatusEffectBox'
 import RichText from '@/src/vh/components/RichText'
@@ -228,6 +228,7 @@ function AwakenTable({ rows, label }: { rows: { stars: number; bonuses: string[]
 
 export default async function HunterPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
+  if (!isUnitIndexable('voidhunters', id)) redirect(`/games/void-hunters/hunter-tier-list?preview=${encodeURIComponent(id)}`)
   const allHunters = readHunters().slice().sort((a, b) => a.name.localeCompare(b.name))
   const hunter = allHunters.find((h) => h.id === id)
   const effects = await getStatusEffects()

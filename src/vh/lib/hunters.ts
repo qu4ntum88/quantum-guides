@@ -1,8 +1,9 @@
 import type { Hunter } from '../components/HunterBox'
 import { resolveGameTiers } from '@/src/qgg/game-tiers'
 import { RARITY_COLORS, RARITY_ORDER } from '@/src/qgg/tiers'
-import { noteFlags } from '@/src/qgg/notes'
+import { isUnitIndexable, noteFlags } from '@/src/qgg/notes'
 import type { BrowserEntity, BrowserFilter } from '@/src/qgg/components/TierBrowser'
+import type { UnitPreview } from '@/src/qgg/components/UnitPreviewModal'
 import { kitFilterDefs, type KitTags } from '@/src/qgg/kit-filters'
 import { buildVhKitTags } from './kit-tags'
 import { getStatusEffects } from './status-effects'
@@ -34,9 +35,33 @@ export async function getVhKitTags(hunters: VhHunter[]): Promise<{ kits: Map<str
   return { kits, icons: Object.fromEntries(effects.filter((e) => e.image).map((e) => [e.name, e.image])) }
 }
 
+function vhPreview(h: VhHunter): UnitPreview | undefined {
+  if (isUnitIndexable('voidhunters', h.id)) return undefined
+  const st = h.stats
+  const stats = st
+    ? [
+        ['ATK', st.attack.toLocaleString()],
+        ['DEF', st.defense.toLocaleString()],
+        ['HP', st.health.toLocaleString()],
+        ['SPD', st.speed.toLocaleString()],
+      ].map(([label, value]) => ({ label, value }))
+    : []
+  return {
+    subtitle: [h.rarity, first(h.class), first(h.species), first(h.homeland)].filter(Boolean).join(' · ') || null,
+    stats,
+    skills: (h.skills ?? []).slice(0, 4).map((s) => ({
+      name: s.name,
+      type: s.type,
+      icon: s.image ?? null,
+      text: (s.description ?? '').replace(/\s*\n\s*/g, ' ').trim().slice(0, 260),
+    })),
+  }
+}
+
 export function vhEntities(hunters: VhHunter[], kits?: Map<string, KitTags>): BrowserEntity[] {
   return hunters.map((h) => {
     const cls = first(h.class)
+    const preview = vhPreview(h)
     return {
       id: h.id,
       name: h.name,
@@ -51,6 +76,7 @@ export function vhEntities(hunters: VhHunter[], kits?: Map<string, KitTags>): Br
       group: cls,
       facets: { rarity: h.rarity, class: cls, homeland: first(h.homeland), species: first(h.species), ...kits?.get(h.id) },
       search: [h.title, ...(h.other ?? [])].filter(Boolean).join(' '),
+      ...(preview ? { preview, previewHref: `/games/void-hunters/hunter-tier-list?preview=${encodeURIComponent(h.id)}` } : {}),
     }
   })
 }

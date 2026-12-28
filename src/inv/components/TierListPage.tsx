@@ -8,6 +8,7 @@ import { boardColumns, boardFor, browserEntities, browserFilters, getIcons, list
 import { getInvUpdatedISO, getRoster, getTierLists, type Kind } from '../lib/data'
 import { TIERS, tierListPath, unitPath } from '../lib/constants'
 import { getQuantumEpicRare, getQuantumOverall, isEpicRare } from '../lib/quantum-tiers'
+import { isUnitIndexable } from '@/src/qgg/notes'
 
 // Banner art: a released Titan for each board.
 const BANNER: Record<Kind, string> = {
@@ -61,6 +62,8 @@ export default async function TierListPage({ kind, listId }: { kind: Kind; listI
     .map(({ key: role }) => ({ role, top: ranked.filter((x) => x.role === role).slice(0, 3) }))
     .filter((x) => x.top.length)
 
+  const indexable = ranked.filter((x) => isUnitIndexable('invokers', x.s))
+
   const heading = boss
     ? `${boss} ${kind} Tier List`
     : kind === 'Titan' ? 'Titan Tier List' : 'Invoker Tier List'
@@ -74,7 +77,9 @@ export default async function TierListPage({ kind, listId }: { kind: Kind; listI
             [kind === 'Titan' ? 'Titan Tier List' : 'Invoker Tier List', tierListPath(kind, 'overall')],
             ...(boss ? [[boss, path] as [string, string]] : []),
           ]),
-          itemListLd(heading, ranked.slice(0, 50).map((x) => ({ name: name.get(x.s) ?? x.s, path: unitPath(kind, x.s) }))),
+          ...(indexable.length
+            ? [itemListLd(heading, indexable.slice(0, 50).map((x) => ({ name: name.get(x.s) ?? x.s, path: unitPath(kind, x.s) })))]
+            : []),
         ]}
       />
       <WorldHero
@@ -131,7 +136,12 @@ export default async function TierListPage({ kind, listId }: { kind: Kind; listI
               {top.map((x, i) => (
                 <span key={x.s}>
                   {i > 0 && ', '}
-                  <Link prefetch={false} href={unitPath(kind, x.s)}>{name.get(x.s)}</Link> ({x.tier})
+                  <Link
+                    prefetch={false}
+                    href={isUnitIndexable('invokers', x.s) ? unitPath(kind, x.s) : `${tierListPath(kind, 'overall')}?preview=${encodeURIComponent(x.s)}`}
+                  >
+                    {name.get(x.s)}
+                  </Link>{' '}({x.tier})
                 </span>
               ))}
             </li>

@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { notFound } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
 import type { GfHeroSkill } from '@/src/gf/components/GfHeroBox'
 import { GfHeroInteractive } from '@/src/gf/components/GfHeroInteractive'
 import JsonLd from '@/app/components/JsonLd'
@@ -57,6 +57,7 @@ function LeaderBonus({ skill }: { skill: GfHeroSkill }) {
 
 export default async function GfHeroPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
+  if (!isUnitIndexable('godforge', slug)) redirect(`/games/godforge/hero-tier-list?preview=${encodeURIComponent(slug)}`)
   const hero = getGfHero(slug)
   if (!hero) notFound()
 

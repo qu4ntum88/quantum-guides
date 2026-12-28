@@ -5,6 +5,7 @@ import TierBrowser from '@/src/qgg/components/TierBrowser'
 import WorldHero from '@/src/qgg/components/WorldHero'
 import { QUANTUM_TIERS, rowsFromTiers } from '@/src/qgg/tiers'
 import { getVhKitTags, getVhTieredRoster, VH_CLASSES, vhEntities, vhFilters, vhHunterPath } from '@/src/vh/lib/hunters'
+import { isUnitIndexable } from '@/src/qgg/notes'
 
 // Tiers can be saved from the Studio editor (Supabase), so re-read them every minute.
 export const revalidate = 86400 // admin saves revalidate on demand (src/lib/revalidate-site.ts)
@@ -26,14 +27,14 @@ export default async function VoidHuntersTierListPage() {
     QUANTUM_TIERS,
     VH_CLASSES,
   )
-  const ranked = QUANTUM_TIERS.flatMap((t) => hunters.filter((h) => h.tier === t))
+  const ranked = QUANTUM_TIERS.flatMap((t) => hunters.filter((h) => h.tier === t && isUnitIndexable('voidhunters', h.id)))
 
   return (
     <main>
       <JsonLd
         data={[
           breadcrumbLd([VH_CRUMB, ['Hunter Tier List', PATH]]),
-          itemListLd('Void Hunters Tier List', ranked.map((h) => ({ name: h.name, path: vhHunterPath(h.id) }))),
+          ...(ranked.length ? [itemListLd('Void Hunters Tier List', ranked.map((h) => ({ name: h.name, path: vhHunterPath(h.id) })))] : []),
         ]}
       />
       <WorldHero

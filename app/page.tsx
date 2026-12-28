@@ -12,6 +12,7 @@ import { guideGame, guidePath, type GuideGame } from '@/src/lib/guide-games'
 import { invTierCatalog } from '@/src/inv/lib/quantum-tiers'
 import { coverFocus } from '@/src/lib/cover-focus'
 import { TIERS as INV_TIERS, TIER_COLORS as INV_TIER_COLORS } from '@/src/inv/lib/constants'
+import { isUnitIndexable } from '@/src/qgg/notes'
 
 // Data here changes when a guide, tier list or code is saved; those saves call
 // revalidateSite(), so a daily refresh is only the fallback (Vercel request budget).
@@ -421,7 +422,11 @@ export default async function Home() {
             </p>
             <div className="hp-champs hp-champs--inv">
               {topInvokers.map((u) => (
-                <a key={u.id} href={`/games/invokers/heroes/${u.id}`} className="hp-champ">
+                <a
+                  key={u.id}
+                  href={isUnitIndexable('invokers', u.id) ? `/games/invokers/heroes/${u.id}` : `/games/invokers/invoker-tier-list?preview=${encodeURIComponent(u.id)}`}
+                  className="hp-champ"
+                >
                   <div className="hp-champ-img hp-champ-img--inv">
                     {u.img && <img src={u.img} alt="" loading="lazy" decoding="async" />}
                     <span className="hp-tier" style={{ background: INV_TIER_COLORS[u.tier] ?? '#666' }}>{u.tier}</span>

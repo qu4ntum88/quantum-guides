@@ -6,6 +6,7 @@ import FilterBar from '@/src/dcdl/components/FilterBar'
 import { useFacetFilters, type FacetFilter, type Facets } from '../useFacetFilters'
 import ViewToggle, { useViewMode, CONTROL_INPUT } from '@/src/dcdl/components/tier/ViewToggle'
 import QTile, { type TileEntity } from './QTile'
+import UnitPreviewModal from './UnitPreviewModal'
 import { RARITY_ORDER, TIER_COLORS, type BoardRow } from '../tiers'
 
 export interface BrowserEntity extends TileEntity {
@@ -104,6 +105,30 @@ export default function TierBrowser({
   const listGroups = lists ? [...new Set([...lists.map((l) => l.group), ...soonLists.map((l) => l.group)])] : []
 
   const byId = useMemo(() => new Map(entities.map((e) => [e.id, e])), [entities])
+
+  // Lightweight preview modal for units without a written guide yet (?preview=<id>).
+  const [previewEntity, setPreviewEntity] = useState<TileEntity | null>(null)
+  useEffect(() => {
+    const want = new URLSearchParams(window.location.search).get('preview')
+    if (!want) return
+    const found = byId.get(want)
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time read of the URL after mount
+    if (found?.preview) setPreviewEntity(found)
+  }, [byId])
+  const openPreview = (e: TileEntity) => {
+    setPreviewEntity(e)
+    const p = new URLSearchParams(window.location.search)
+    p.set('preview', e.id)
+    window.history.replaceState(null, '', `${window.location.pathname}?${p.toString()}${window.location.hash}`)
+  }
+  const closePreview = () => {
+    setPreviewEntity(null)
+    const p = new URLSearchParams(window.location.search)
+    if (!p.has('preview')) return
+    p.delete('preview')
+    const qs = p.toString()
+    window.history.replaceState(null, '', window.location.pathname + (qs ? `?${qs}` : '') + window.location.hash)
+  }
   const tierOf = useMemo(() => {
     const m = new Map<string, string>()
     for (const r of boardRows) for (const g of r.groups) for (const id of g.members) m.set(id, r.tier)
@@ -251,7 +276,7 @@ export default function TierBrowser({
                       )}
                       {members.map((id) => {
                         const e = byId.get(id)
-                        return e ? <QTile key={id} e={e} size="sm" dimmed={active && !matches(e)} /> : null
+                        return e ? <QTile key={id} e={e} size="sm" dimmed={active && !matches(e)} onPreview={openPreview} /> : null
                       })}
                     </div>
                   )
@@ -265,7 +290,7 @@ export default function TierBrowser({
                 </span>
                 <div className="qtb-cell qtb-cell--wide">
                   {unranked.map((e) => (
-                    <QTile key={e.id} e={e} size="sm" dimmed={active && !matches(e)} />
+                    <QTile key={e.id} e={e} size="sm" dimmed={active && !matches(e)} onPreview={openPreview} />
                   ))}
                 </div>
               </div>
@@ -274,12 +299,17 @@ export default function TierBrowser({
         ) : (
           <div className="qtb-grid">
             {shown.map((e) => (
-              <QTile key={e.id} e={e} tier={tierOf.get(e.id) ?? null} />
+              <QTile key={e.id} e={e} tier={tierOf.get(e.id) ?? null} onPreview={openPreview} />
             ))}
             {shown.length === 0 && <p className="qtb-empty">Nothing matches those filters. Clear one to see more.</p>}
           </div>
         )}
       </section>
+      <UnitPreviewModal
+        entity={previewEntity}
+        tier={previewEntity ? (tierOf.get(previewEntity.id) ?? null) : null}
+        onClose={closePreview}
+      />
     </div>
   )
 }
