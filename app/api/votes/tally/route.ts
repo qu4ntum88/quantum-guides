@@ -25,15 +25,24 @@ export async function GET(req: NextRequest) {
   const type = req.nextUrl.searchParams.get('type')
   if (!type) return NextResponse.json({ error: 'Missing type' }, { status: 400 })
 
-  const { data, error } = await supabaseAdmin
-    .from('votes')
-    .select('entity_id, rating')
-    .eq('entity_type', type)
+  // Supabase returns at most 1000 rows per request, so read the votes a page at a time.
+  const data: { entity_id: string; rating: string }[] = []
+  for (let from = 0; ; from += 1000) {
+    const { data: page, error } = await supabaseAdmin
+      .from('votes')
+      .select('entity_id, rating')
+      .eq('entity_type', type)
+      .order('entity_id')
+      .order('user_id')
+      .range(from, from + 999)
 
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+    if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+    data.push(...page)
+    if (page.length < 1000) break
+  }
 
   const tally: Record<string, TallyEntry> = {}
-  for (const row of data ?? []) {
+  for (const row of data) {
     if (!tally[row.entity_id]) {
       tally[row.entity_id] = { 'S+': 0, S: 0, 'A+': 0, A: 0, B: 0, C: 0, D: 0, winner: '', total: 0, weightedAvg: 0 }
     }

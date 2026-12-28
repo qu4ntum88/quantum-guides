@@ -117,16 +117,25 @@ for (const target of TARGETS) {
 // by type, in rank order (src/gf/lib/rankings.ts reads it when Supabase can't be reached).
 {
   const file = 'src/gf/data/rankings.json'
-  const { data, error } = await supabase
-    .from('official_tiers')
-    .select('entity_type, entity_id, tier, position')
-    .like('entity_type', 'gf_hero_%')
-    .order('position', { ascending: true })
-  if (error) {
-    console.error(`Godforge boards: ${error.message}`)
-    process.exit(1)
+  // Supabase returns at most 1000 rows per request, and the boards together hold more.
+  const data = []
+  for (let from = 0; ; from += 1000) {
+    const { data: page, error } = await supabase
+      .from('official_tiers')
+      .select('entity_type, entity_id, tier, position')
+      .like('entity_type', 'gf_hero_%')
+      .order('position', { ascending: true })
+      .order('entity_type')
+      .order('entity_id')
+      .range(from, from + 999)
+    if (error) {
+      console.error(`Godforge boards: ${error.message}`)
+      process.exit(1)
+    }
+    data.push(...page)
+    if (page.length < 1000) break
   }
-  if (!data || data.length === 0) console.log('Godforge boards: nothing saved on the site yet — file left untouched.')
+  if (data.length === 0) console.log('Godforge boards: nothing saved on the site yet — file left untouched.')
   else {
     const filePath = path.join(root, file)
     const before = fs.existsSync(filePath) ? fs.readFileSync(filePath, 'utf8') : ''
