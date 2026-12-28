@@ -79,22 +79,6 @@ export default async function GfHeroPage({ params }: { params: Promise<{ slug: s
     roster.filter((h) => h.id !== slug && h.archetype === hero.archetype && tierOf(h.id) === tier).slice(0, 10),
   )
 
-  const faq = [
-    { q: `What rarity is ${hero.name} in Godforge?`, a: `${hero.name} is ${article(hero.rarity ?? '')} ${hero.rarity} hero.` },
-    {
-      q: `What are ${hero.name}'s affinity, archetype and realm?`,
-      a: `${hero.name} is ${article(hero.affinity ?? '')} ${hero.affinity} ${hero.archetype} of ${realm}, aligned with ${hero.allegiance}.`,
-    },
-    ...(tier ? [{ q: `Is ${hero.name} good?`, a: `${hero.name} is ${tier} tier on Quantum's Godforge tier list, ranked among ${hero.archetype}s.` }] : []),
-    ...(ranks.some((r) => r.b.status === 'saved' && ['S', 'A+'].includes(r.tier))
-      ? [{
-          q: `Where is ${hero.name} best in Godforge?`,
-          a: `${hero.name} ranks ${ranks.filter((r) => r.b.status === 'saved' && ['S', 'A+'].includes(r.tier)).map((r) => `${r.tier} for ${r.b.cat.label}`).join(', ')} on Quantum's lists.`,
-        }]
-      : []),
-    ...(leader ? [{ q: `What is ${hero.name}'s leader bonus?`, a: `${leader.description}.` }] : []),
-  ]
-
   return (
     <main>
       <JsonLd data={[breadcrumbLd([GF_CRUMB, ['Hero Tier List', '/games/godforge/hero-tier-list'], [hero.name, path]])]} />

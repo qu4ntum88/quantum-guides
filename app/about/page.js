@@ -148,14 +148,6 @@ export default async function About() {
               AdSense and do not influence rankings. Any sponsored content, in videos or on the site, is labelled as sponsored.
               Business inquiries go to <a href={`mailto:${BUSINESS_EMAIL}`}>{BUSINESS_EMAIL}</a>.
             </p>
-            <h3>How AI is used</h3>
-            <p>
-              Guides are written and edited using Quantum&apos;s YouTube videos, gameplay, and personal game knowledge. AI tools assist
-              with steps that can be replicated (including, but not limited to, creation of templates, fact checking, and data
-              validation). All information posted on this website is human-reviewed and approved. In the event you notice something
-              that is incorrect, please contact <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or reach out on Discord{' '}
-              {DISCORD_HANDLE}.
-            </p>
             <p>
               More ways to get in touch are on the <Link href="/contact" prefetch={false}>Contact</Link> page.
             </p>

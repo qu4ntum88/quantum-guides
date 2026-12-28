@@ -48,43 +48,6 @@ export function unitSummary(u: Unit) {
   return lead + tier + kit
 }
 
-function faqs(u: Unit) {
-  const place = placements(u)
-  const out: { q: string; a: string }[] = [
-    { q: `What rarity is ${u.name} in Invokers: Titan Legacy?`, a: `${u.name} is ${article(u.rarity)} ${u.rarity} ${u.kind}.` },
-  ]
-  if (u.kind === 'Invoker') {
-    out.push({
-      q: `What element and class is ${u.name}?`,
-      a: `${u.name} is ${article(u.element ?? '')} ${u.element} ${u.class} from the ${u.faction} faction, with the ${u.soulSign}.`,
-    })
-  } else {
-    out.push({ q: `Which faction does ${u.name} belong to?`, a: `${u.name} is a ${u.faction} Titan with the ${u.role} role.` })
-  }
-  if (place.length) {
-    const top = place.slice(0, 3).map((x) => `${x.boss} (${x.tier})`)
-    const low = place[place.length - 1]
-    out.push({
-      q: `Where is ${u.name} best?`,
-      a: `${u.name} ranks highest on ${joinList(top)}${tierIndex(low.tier) > tierIndex(place[0].tier) ? ` and lowest on ${low.boss} (${low.tier})` : ''}.${u.overall ? ` Overall: ${u.overall.tier}.` : ''}`,
-    })
-  }
-  const m = u.stats.max
-  const hp = m.Health ?? m['Bonus HP']
-  const atk = m.Attack ?? m['Bonus ATK']
-  const def = m.Defense ?? m['Bonus DEF']
-  if (hp && atk && def) {
-    out.push({
-      q: u.kind === 'Titan' ? `What bonuses does ${u.name} give at max level?` : `What are ${u.name}'s max level stats?`,
-      a:
-        u.kind === 'Titan'
-          ? `At max level ${u.name} gives its bound Invoker ${hp} HP, ${atk} ATK and ${def} DEF${m["Bound Invoker's ATK"] ? `, plus ${m["Bound Invoker's ATK"]} ATK` : ''}.`
-          : `At max level ${u.name} has ${hp} HP, ${atk} ATK and ${def} DEF.`,
-    })
-  }
-  return out
-}
-
 function Chip({ label, icon, color }: { label: string; icon?: string | null; color?: string }) {
   return (
     <span className="inv-pill" style={color ? ({ '--pill': color } as React.CSSProperties) : undefined}>

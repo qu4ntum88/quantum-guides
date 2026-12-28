@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { ROLE_LABEL, type Role } from '@/src/lib/roles'
+import { CAN, ROLE_LABEL, type Role } from '@/src/lib/roles'
 
 /**
  * Creator Program panel on the members page.
@@ -114,7 +114,12 @@ export default function ApplyPanel() {
             Build tier lists{role !== 'creator' ? ', write guides, and upload infographics' : ''} from any device.
           </p>
         </div>
-        <Link prefetch={false} href="/studio" style={{ ...btn, textDecoration: 'none' }}>Open Studio</Link>
+        <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
+          {CAN.guides(role) && (
+            <Link prefetch={false} href="/studio#guides" style={{ ...btn, textDecoration: 'none' }}>Edit guides</Link>
+          )}
+          <Link prefetch={false} href="/studio" style={{ ...btn, textDecoration: 'none' }}>Open Studio</Link>
+        </div>
       </div>
     )
   }
