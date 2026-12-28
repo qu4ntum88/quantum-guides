@@ -9,6 +9,8 @@
 
 import { useMemo, useState } from 'react'
 import TierBadge from '../TierBadge'
+import TakeBody from '../TakeBody'
+import { LEGACY_TAKE_NOTE } from '../../lib/legacy-links'
 import type { Legacy } from '../../lib/data'
 import { STAR_TIERS, UNLOCK_COLOR, starLabelColor } from '../../lib/star-tiers'
 import './legacy-detail.css'
@@ -73,6 +75,14 @@ export function LegacyDetailView({ piece, data, footer, level = 1, titleId }: { 
           </div>
         </div>
       </header>
+
+      {piece.quantumsTake && (
+        <section className="ld-section ld-take">
+          <H level={level + 1} className="ld-h">Quantum&apos;s Take*</H>
+          <TakeBody text={piece.quantumsTake} />
+          <p className="ld-take__note">* {LEGACY_TAKE_NOTE}</p>
+        </section>
+      )}
 
       {!data && <p className="ld-note">Detailed game data isn&apos;t available for this piece yet.</p>}
 

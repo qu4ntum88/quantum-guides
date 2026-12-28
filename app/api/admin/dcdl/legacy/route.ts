@@ -65,6 +65,8 @@ async function handleSave(req: NextRequest, isEdit: boolean) {
   const isP2W = fd.get('isP2W') === 'true'
   const isWatching = fd.get('isWatching') === 'true'
   const clearPreviousTier = fd.get('clearPreviousTier') === 'true'
+  // a request without the field keeps the saved take; an empty field clears it
+  const takeField = fd.get('quantumsTake') as string | null
   const skillCount = parseInt(fd.get('skillCount') as string ?? '0')
 
   const items: Record<string, unknown>[] = JSON.parse(fs.readFileSync(legacyPath, 'utf8'))
@@ -101,6 +103,8 @@ async function handleSave(req: NextRequest, isEdit: boolean) {
     return existing.previousTier as string | undefined
   })()
 
+  const quantumsTake = takeField === null ? (existing.quantumsTake as string | undefined) : takeField.trim()
+
   const item: Record<string, unknown> = {
     id, name,
     ...(image && { image }),
@@ -114,6 +118,7 @@ async function handleSave(req: NextRequest, isEdit: boolean) {
     ...(previousTier ? { previousTier } : {}),
     ...(gearEffects && { gearEffects: gearEffects.split('\n').map((s) => s.trim()).filter(Boolean) }),
     ...(legacySkills.length > 0 && { legacySkills }),
+    ...(quantumsTake && { quantumsTake }),
   }
 
   if (isEdit) items[idx] = item; else items.push(item)
