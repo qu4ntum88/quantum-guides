@@ -7,6 +7,7 @@ import { getBaseSkins } from '@/src/dcdl/lib/base-skins'
 import JsonLd from '@/app/components/JsonLd'
 import { pageMeta, breadcrumbLd, DCDL_CRUMB } from '@/src/lib/seo'
 import { SHOW_INFOGRAPHICS } from '@/src/lib/siteConfig'
+import FeaturedGuide from '@/src/qgg/components/FeaturedGuide'
 import HubLogos from '@/src/qgg/components/HubLogos'
 
 // Read published content from Supabase (with a file fallback); refresh at most
@@ -73,78 +74,10 @@ export default async function GuidesPage() {
 
           <GuideTagFilter />
 
-          {/* Featured Guide */}
           {featured && (
-            <a
-              data-guide-tags={tagAttr(featured.tags)}
-              href={`/games/dc-dark-legion/guides/${featured.id}`}
-              style={{ display: 'block', textDecoration: 'none', marginBottom: '2rem' }}
-            >
-              <div style={{
-                position: 'relative',
-                height: '260px',
-                borderRadius: '1rem',
-                overflow: 'hidden',
-                background: '#0a0a14',
-                border: '1px solid rgba(79,142,247,0.3)',
-                boxShadow: '0 0 0 1px rgba(79,142,247,0.08)',
-              }}>
-                {featured.coverImage ? (
-                  <img
-                    src={featured.coverImage}
-                    alt=""
-                    aria-hidden="true"
-                    style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.45 }}
-                  />
-                ) : (
-                  <div style={{
-                    position: 'absolute', inset: 0,
-                    background: 'linear-gradient(135deg, #071422 0%, #130a28 40%, #071422 100%)',
-                  }} />
-                )}
-                <div style={{
-                  position: 'absolute', inset: 0,
-                  background: 'linear-gradient(to right, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.5) 60%, rgba(0,0,0,0.15) 100%)',
-                }} />
-                <div style={{ position: 'relative', zIndex: 1, padding: '2rem 2.5rem', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', maxWidth: '640px' }}>
-                  <div style={{
-                    fontFamily: 'Unbounded, sans-serif', fontSize: '0.5rem', fontWeight: 700,
-                    color: '#4f8ef7', letterSpacing: '0.18em', textTransform: 'uppercase',
-                    marginBottom: '0.6rem',
-                    display: 'flex', alignItems: 'center', gap: '0.5rem',
-                  }}>
-                    <span style={{ display: 'inline-block', width: '1.5rem', height: '2px', background: '#4f8ef7', flexShrink: 0 }} />
-                    Featured Guide
-                  </div>
-                  <h2 style={{
-                    margin: '0 0 0.6rem',
-                    fontFamily: 'Unbounded, sans-serif',
-                    fontSize: 'clamp(1.1rem, 2.5vw, 1.6rem)',
-                    fontWeight: 800,
-                    color: '#fff',
-                    lineHeight: 1.25,
-                  }}>
-                    {featured.title}
-                  </h2>
-                  <div style={{ display: 'flex', gap: '1rem', fontSize: '0.72rem', color: '#888', marginBottom: featured.description ? '0.6rem' : 0 }}>
-                    {featured.pubDate && <span>{featured.pubDate}</span>}
-                    {featured.author && <span>by {featured.author}</span>}
-                  </div>
-                  {featured.description && (
-                    <p style={{ margin: '0 0 1rem', fontSize: '0.88rem', color: 'rgba(255,255,255,0.65)', lineHeight: 1.6, maxWidth: '480px' }}>
-                      {featured.description}
-                    </p>
-                  )}
-                  <span style={{
-                    display: 'inline-flex', alignItems: 'center', gap: '0.4rem',
-                    fontFamily: 'Unbounded, sans-serif', fontSize: '0.65rem', fontWeight: 700,
-                    color: 'var(--gold)', letterSpacing: '0.05em',
-                  }}>
-                    Read Guide →
-                  </span>
-                </div>
-              </div>
-            </a>
+            <div style={{ marginBottom: '2rem' }}>
+              <FeaturedGuide guide={featured} />
+            </div>
           )}
 
           {/* Two-column layout: main + sidebar */}
@@ -191,7 +124,7 @@ export default async function GuidesPage() {
                                 src={guide.coverImage}
                                 alt=""
                                 aria-hidden="true"
-                                style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.7 }}
+                                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                               />
                             )}
                           </div>

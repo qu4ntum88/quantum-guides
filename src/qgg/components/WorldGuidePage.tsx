@@ -6,6 +6,7 @@ import GuideBody from '@/src/dcdl/components/guide/GuideBody'
 import GuideTagFilter from '@/src/dcdl/components/guide/GuideTagFilter'
 import { tagAttr } from '@/src/dcdl/components/guide/tag-attr'
 import PatchNotesTeaser from '@/src/dcdl/components/PatchNotesTeaser'
+import FeaturedGuide from '@/src/qgg/components/FeaturedGuide'
 import WorldHero, { type World } from '@/src/qgg/components/WorldHero'
 import JsonLd from '@/app/components/JsonLd'
 import { fmtDay, guideUpdated } from '@/src/lib/guide-dates'
@@ -106,17 +107,27 @@ export async function WorldGuideCards({ game, title = 'Guides' }: { game: GuideG
     <section className="w-card">
       <h2>{title}</h2>
       <GuideTagFilter />
-      <div className="w-guides">
-        {guides.map((g) => (
-          <Link prefetch={false} key={g.id} href={guidePath(g.game, g.id)} className="w-guide" data-guide-tags={tagAttr(g.tags)}>
-            <strong>{g.title}</strong>
-            {g.description && <p>{g.description}</p>}
-            {(g.pubDate || g.author) && (
-              <small>{[g.pubDate, g.author && `by ${g.author}`].filter(Boolean).join(' · ')}</small>
-            )}
-          </Link>
-        ))}
-      </div>
+      <FeaturedGuide guide={guides[0]} />
+      {guides.length > 1 && (
+        <div className="w-guides">
+          {guides.slice(1).map((g) => (
+            <Link prefetch={false} key={g.id} href={guidePath(g.game, g.id)} className="w-guide" data-guide-tags={tagAttr(g.tags)}>
+              <div className="w-guide-art">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                {g.coverImage && <img src={g.coverImage} alt="" loading="lazy" decoding="async" />}
+              </div>
+              <div className="w-guide-body">
+                <strong>{g.title}</strong>
+                {(g.pubDate || g.author) && (
+                  <small>{[g.pubDate, g.author && `by ${g.author}`].filter(Boolean).join(' · ')}</small>
+                )}
+                {g.description && <p>{g.description}</p>}
+                <span>Read →</span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      )}
     </section>
   )
 }
