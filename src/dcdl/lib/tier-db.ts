@@ -43,6 +43,20 @@ async function rest<T>(pathAndQuery: string): Promise<T[] | null> {
   }
 }
 
+/** Supabase returns at most this many rows per request. */
+const PAGE = 1000
+
+/** Every row of a query that can pass that limit. The query needs an order with no ties. */
+async function restAll<T>(pathAndQuery: string): Promise<T[] | null> {
+  const all: T[] = []
+  for (let offset = 0; ; offset += PAGE) {
+    const rows = await rest<T>(`${pathAndQuery}&limit=${PAGE}&offset=${offset}`)
+    if (!rows) return null
+    all.push(...rows)
+    if (rows.length < PAGE) return all
+  }
+}
+
 // ── Official tiers ───────────────────────────────────────────────────────────
 
 type OfficialRow = { entity_type: string; entity_id: string; tier: string | null; previous_tier: string | null; position: number | null }
@@ -63,10 +77,10 @@ export async function getOfficialTiers(type: OfficialType): Promise<Map<string, 
   )
 }
 
-/** Every saved list whose type starts with `prefix` (one request), keyed by type. */
+/** Every saved list whose type starts with `prefix`, keyed by type. */
 export async function getOfficialTiersByPrefix(prefix: string): Promise<Map<string, Map<string, TierOverride>> | null> {
-  const rows = await rest<OfficialRow>(
-    `official_tiers?select=entity_type,entity_id,tier,previous_tier,position&entity_type=like.${encodeURIComponent(prefix)}*&order=position.asc`
+  const rows = await restAll<OfficialRow>(
+    `official_tiers?select=entity_type,entity_id,tier,previous_tier,position&entity_type=like.${encodeURIComponent(prefix)}*&order=position.asc,entity_type.asc,entity_id.asc`
   )
   if (!rows) return null
   const out = new Map<string, Map<string, TierOverride>>()
