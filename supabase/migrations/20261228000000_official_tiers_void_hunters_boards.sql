@@ -9,3 +9,11 @@ alter table public.official_tiers add constraint official_tiers_entity_type_chec
   or entity_type ~ '^vh_hunter_[a-z0-9-]+$'
 );
 commit;
+
+-- To undo (this removes any saved Void Hunters per-use boards; the overall vh_hunter list stays):
+--   delete from public.official_tiers where entity_type like 'vh_hunter_%';
+--   alter table public.official_tiers drop constraint official_tiers_entity_type_check;
+--   alter table public.official_tiers add constraint official_tiers_entity_type_check check (
+--     entity_type in ('champion', 'legacy', 'gf_hero', 'vh_hunter', 'inv_invoker', 'inv_titan', 'inv_invoker_er', 'inv_titan_er')
+--     or entity_type ~ '^gf_hero_[a-z0-9-]+$'
+--   );
