@@ -88,7 +88,7 @@ function gfPreview(h: GfRosterHero): UnitPreview | undefined {
     subtitle: [h.rarity, h.affinity, h.archetype, realm].filter(Boolean).join(' · ') || null,
     stats: statPairs.filter(([, v]) => v).map(([label, value]) => ({ label, value })),
     skills: (full?.skills ?? []).slice(0, 4).map((s) => ({
-      name: s.name,
+      name: s.name ?? s.type,
       type: s.type,
       icon: s.icon_url ?? null,
       text: (s.description ?? '').trim().slice(0, 260),
