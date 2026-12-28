@@ -113,8 +113,8 @@ export function boardColumns(kind: Kind) {
 /**
  * Board rows for one tier list. "overall" is Quantum's own ranking when he has saved
  * one (`quantum`, rank order), otherwise every unit by its average across the boss
- * lists (see `assignOverallTiers` in scripts/sync-invokers.mjs); a boss id uses that
- * list as published.
+ * lists (for Invokers that is our own order from our-tiers.json; for Titans see
+ * `assignOverallTiers` in scripts/sync-invokers.mjs); a list id uses that list.
  */
 export function boardFor(kind: Kind, listId: string, quantum?: QuantumTier[] | null): BoardRow[] | null {
   const units = getRoster().filter((u) => u.kind === kind)

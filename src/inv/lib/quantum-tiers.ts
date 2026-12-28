@@ -12,8 +12,8 @@ import type { BoardRow } from '@/src/qgg/tiers'
  * (entity types `inv_invoker` / `inv_titan`), which wins; the commit hook
  * (pull-tiers.mjs) folds it back into `src/inv/data/quantum-tiers.json` as the
  * fallback. Until Quantum saves one, there is none and the overall board shows
- * the boss-list average from the export instead. The per-boss lists are always
- * the game's own.
+ * our starting ratings for Invokers (our-tiers.json) and the boss-list average
+ * for Titans. The per-boss lists are ours for Invokers and the game's for Titans.
  *
  * There is also a second ranking of only the Epics and Rares (`inv_invoker_er` /
  * `inv_titan_er`), shown as its own view on the tier list pages once saved.

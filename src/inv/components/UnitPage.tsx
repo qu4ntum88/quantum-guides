@@ -40,7 +40,7 @@ export function unitSummary(u: Unit) {
       ? `${u.name} is ${article(u.rarity)} ${u.rarity} ${u.role ?? ''} Titan of the ${u.faction} in Invokers: Titan Legacy.`
       : `${u.name} is ${article(u.rarity)} ${u.rarity} ${u.element} ${u.class} Invoker from the ${u.faction} faction, carrying the ${u.soulSign}.`
   const tier = u.overall
-    ? ` ${p.sub[0].toUpperCase()}${p.sub.slice(1)} ${p.sub === 'they' ? 'are' : 'is'} rated ${u.overall.tier} overall (scoring ${Math.round(u.overall.score)}/100 across ${u.overall.lists} boss tier lists)${best.length ? `, ranking highest (${place[0].tier}) against ${joinList(best)}` : ''}.`
+    ? ` ${p.sub[0].toUpperCase()}${p.sub.slice(1)} ${p.sub === 'they' ? 'are' : 'is'} rated ${u.overall.tier} overall${u.overall.own ? '' : ` (scoring ${Math.round(u.overall.score)}/100 across ${u.overall.lists} boss tier lists)`}${best.length ? `, ranking highest (${place[0].tier}) on the ${joinList(best)} list${best.length > 1 ? 's' : ''}` : ''}.`
     : ''
   const kit =
     ` ${p.pos[0].toUpperCase()}${p.pos.slice(1)} kit has ${aoe === 0 ? 'no' : aoe} area-of-effect skill${aoe === 1 ? '' : 's'}` +
@@ -66,7 +66,7 @@ function faqs(u: Unit) {
     const low = place[place.length - 1]
     out.push({
       q: `Where is ${u.name} best?`,
-      a: `${u.name} ranks highest against ${joinList(top)}${tierIndex(low.tier) > tierIndex(place[0].tier) ? ` and lowest against ${low.boss} (${low.tier})` : ''}.${u.overall ? ` Overall: ${u.overall.tier}.` : ''}`,
+      a: `${u.name} ranks highest on ${joinList(top)}${tierIndex(low.tier) > tierIndex(place[0].tier) ? ` and lowest on ${low.boss} (${low.tier})` : ''}.${u.overall ? ` Overall: ${u.overall.tier}.` : ''}`,
     })
   }
   const m = u.stats.max
@@ -146,8 +146,9 @@ export default function UnitPage({ unit: u }: { unit: Unit }) {
               <div className="inv-overall">
                 <span className="inv-overall-tier" style={{ background: TIER_COLORS[u.overall.tier] }}>{u.overall.tier}</span>
                 <span>
-                  <strong>Overall {u.overall.tier}</strong> · {Math.round(u.overall.score)}/100
-                  <small>Score averaged across {u.overall.lists} boss tier lists</small>
+                  <strong>Overall {u.overall.tier}</strong>
+                  {!u.overall.own && <> · {Math.round(u.overall.score)}/100</>}
+                  <small>{u.overall.own ? 'Across bosses, Campaign and PvP' : `Score averaged across ${u.overall.lists} boss tier lists`}</small>
                 </span>
               </div>
             )}
@@ -175,7 +176,7 @@ export default function UnitPage({ unit: u }: { unit: Unit }) {
         {place.length > 0 && (
           <section id="where" className="inv-card">
             <h2>Where to use {u.name}</h2>
-            <p className="inv-muted">{u.name}&apos;s tier on each boss list, best first. Each one opens that boss&apos;s full tier list.</p>
+            <p className="inv-muted">{u.name}&apos;s tier on each list, best first. Each one opens that full tier list.</p>
             <div className="inv-where">
               {place.map((x) => (
                 <Link prefetch={false} key={x.id} href={tierListPath(u.kind, x.id)} className="inv-where-item">
