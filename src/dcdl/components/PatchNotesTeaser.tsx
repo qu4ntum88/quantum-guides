@@ -7,6 +7,7 @@ import Link from 'next/link'
  */
 
 const BOILERPLATE = /^(DC: Dark Legion is updating|Reminder:|Check out|Hello @)/i
+const DANGLING_END = /\b(?:to|for|the|a|an|with|in|on|of|and|or|from|by|at|as|into|that|which)$/i
 
 /** Section headings of a plain-text patch note: a non-bullet line followed by a bullet line. */
 export function patchHeadings(body: string, max = 8): string[] {
@@ -17,12 +18,15 @@ export function patchHeadings(body: string, max = 8): string[] {
     if (/^[-•*]/.test(l) || BOILERPLATE.test(l) || l.length > 110) continue
     if (!/^[-•*]/.test(lines[i + 1])) continue
     const clean = l
+      .replace(/<[^>]*>/g, '')
       .replace(/^#+\s*/, '')
       .replace(/\s*\((?:Available|Requires|Starts|Ends)[^)]*\)/gi, '')
-      .replace(/[\p{Extended_Pictographic}️*]/gu, '')
+      .replace(/[\p{Extended_Pictographic}️*[\]]/gu, '')
       .replace(/:\s*$/, '')
+      .replace(/\s+/g, ' ')
       .trim()
-    if (clean && !out.includes(clean)) out.push(clean)
+    if (!clean || clean.length > 75 || DANGLING_END.test(clean)) continue
+    if (!out.includes(clean)) out.push(clean)
   }
   return out
 }
@@ -51,7 +55,7 @@ export default function PatchNotesTeaser({
     <div className="card pnt">
       <div className="pnt__top">
         <span className="pnt__label">{label}</span>
-        {allHref && <Link prefetch={false} href={allHref} className="pnt__all">All updates →</Link>}
+        {allHref && <a href={allHref} className="pnt__all">All updates →</a>}
       </div>
       <h3 className="pnt__title">{title && title !== 'Patch Notes' ? title : 'Patch notes'}</h3>
       {when && <p className="pnt__date">Released {when}</p>}

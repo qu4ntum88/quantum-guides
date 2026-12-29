@@ -1,6 +1,7 @@
 import { getDataLastUpdated, getSynergies } from '@/src/dcdl/lib/data'
 import { getOfficialHeros, getOfficialTiersUpdatedAt, TIERS } from '@/src/dcdl/lib/tier-db'
 import { getGuidesList } from '@/src/dcdl/lib/content-db'
+import { hasFilledTake } from '@/src/dcdl/lib/champion-index'
 import HeroGrid from '@/src/dcdl/components/HeroGrid'
 import HowIRank from '@/src/dcdl/components/tier/HowIRank'
 import JsonLd from '@/app/components/JsonLd'
@@ -54,7 +55,7 @@ export default async function DCDarkLegionPage() {
   )
 
   const ranked = [...heros].sort((a, b) => rankOf(a.tier) - rankOf(b.tier))
-  const indexableRanked = ranked.filter((h) => h.reviewGuide && reviewedIds.has(h.reviewGuide))
+  const indexableRanked = ranked.filter((h) => (h.reviewGuide && reviewedIds.has(h.reviewGuide)) || hasFilledTake(h.quantumsTake))
   // Kit filters (damage, heals, debuffs, control…) read from each champion's skill text.
   const kits = dcdlKitTags(heros)
   const kitFilters = kitFilterDefs(Object.values(kits)).map((d) => ({ ...d, kit: true }))

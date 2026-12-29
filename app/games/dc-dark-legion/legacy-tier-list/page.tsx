@@ -100,10 +100,10 @@ export default async function LegacyPage() {
             {lastUpdated && (
               <span style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.38)', fontFamily: 'monospace' }}>Updated: {lastUpdated}</span>
             )}
-            <Link prefetch={false} href="/games/dc-dark-legion/legacy/community-tier" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: 'var(--gold)', fontSize: '0.82rem', textDecoration: 'none', opacity: 0.9 }}>
+            <a href="/games/dc-dark-legion/legacy/community-tier" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: 'var(--gold)', fontSize: '0.82rem', textDecoration: 'none', opacity: 0.9 }}>
               <img src="/images/site/JLD.png" alt="" style={{ height: '1.5rem', objectFit: 'contain' }} />
               Community Voted Tier Rankings →
-            </Link>
+            </a>
           </div>
         </div>
       </section>
@@ -136,9 +136,9 @@ export default async function LegacyPage() {
           <p style={{ fontSize: '0.78rem', color: '#888', marginBottom: '0.5rem' }}>
             Click a legacy piece for its Gear Effects at every star, both skills and how they upgrade, and who can equip it.
             Community votes live on the{' '}
-            <Link prefetch={false} href="/games/dc-dark-legion/legacy/community-tier" style={{ color: 'var(--gold)' }}>
+            <a href="/games/dc-dark-legion/legacy/community-tier" style={{ color: 'var(--gold)' }}>
               Justice League of Discord community voted tier ranking page
-            </Link>.
+            </a>.
           </p>
           <div className="flex flex-col items-center justify-start gap-12 py-4 text-white md:px-4">
               <LegacyGrid

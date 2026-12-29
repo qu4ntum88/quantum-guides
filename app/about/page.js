@@ -15,11 +15,16 @@ export const revalidate = 3600
 
 async function getLatestQuantumVideo() {
   try {
+    const hasOther = PUBLIC_SECTIONS.godforge || PUBLIC_SECTIONS.invokers || PUBLIC_SECTIONS.voidHunters
     const res = await fetch(
-      `https://www.googleapis.com/youtube/v3/search?part=snippet&channelId=UCu4ftCdHwu6imYFbjIUAbhg&maxResults=1&order=date&type=video&key=${process.env.YOUTUBE_API_KEY}`
+      `https://www.googleapis.com/youtube/v3/search?part=snippet&channelId=UCu4ftCdHwu6imYFbjIUAbhg&maxResults=10&order=date&type=video&key=${process.env.YOUTUBE_API_KEY}`
     )
     const data = await res.json()
-    return data.items?.[0]?.id?.videoId ?? null
+    const items = data.items ?? []
+    const item = hasOther
+      ? items[0]
+      : items.find((it) => /dark legion|dcdl/i.test(it.snippet?.title ?? '')) ?? items[0]
+    return item?.id?.videoId ?? null
   } catch {
     return null
   }
