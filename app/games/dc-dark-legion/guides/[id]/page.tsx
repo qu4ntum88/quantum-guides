@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getGuide, getGuidesFull } from '@/src/dcdl/lib/content-db'
 import { guideExcerpt, renderGuideBody } from '@/src/dcdl/lib/guide-render'
+import { addGuideShots } from '@/src/dcdl/lib/screenshots'
 import GuideBody from '@/src/dcdl/components/guide/GuideBody'
 import JsonLd from '@/app/components/JsonLd'
 import { fmtDay, guideUpdated } from '@/src/lib/guide-dates'
@@ -113,7 +114,7 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ id
         </div>
       </section>
 
-      <GuideBody guide={guide} html={html} headings={headings} />
+      <GuideBody guide={guide} html={addGuideShots(guide.id, html)} headings={headings} />
     </main>
   )
 }

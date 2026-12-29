@@ -25,6 +25,8 @@ import { getGuide } from '@/src/dcdl/lib/content-db'
 import { getOfficialHeros, getTierChanges } from '@/src/dcdl/lib/tier-db'
 import { fmtDay } from '@/src/lib/guide-dates'
 import championUpdated from '@/src/dcdl/data/champion-updated.json'
+import Shots from '@/src/dcdl/components/Shots'
+import { championShot } from '@/src/dcdl/lib/screenshots'
 import FoldHashOpener from '@/src/dcdl/components/FoldHashOpener'
 import '@/src/dcdl/components/fold.css'
 import '@/src/dcdl/components/champion/take-facts.css'
@@ -155,10 +157,13 @@ export default async function HeroPage({ params }: { params: Promise<{ id: strin
   const linkedAscended = hero.ascendsTo ? (allHeros.find((h) => h.id === hero.ascendsTo) ?? null) : null
   const linkedBase = hero.ascendedFrom ? (allHeros.find((h) => h.id === hero.ascendedFrom) ?? null) : null
 
+  const shot = championShot(hero.id, hero.name)
+
   // "Jump to" bar: one link per section this champion actually has.
   const timeline = getChampionTimeline(hero.id)
   const jump: [string, string][] = [
     ['take', "Quantum's Take"],
+    ...(shot ? [['in-game', 'In Game'] as [string, string]] : []),
     ...((hero.ultimate || (hero.skills ?? []).length) ? [['abilities', 'Abilities'] as [string, string]] : []),
     ...(signature.length ? [['legacy', 'Signature Legacy'] as [string, string]] : []),
     ...(gameData?.guide ? [['strategy-guide', 'Strategy Guide'] as [string, string]] : []),
@@ -338,6 +343,13 @@ export default async function HeroPage({ params }: { params: Promise<{ id: strin
             </div>
           )}
         </div>
+
+        {shot && (
+        <div className="card" id="in-game" style={{ scrollMarginTop: '5rem' }}>
+          <h2>In Game</h2>
+          <Shots shots={[shot]} />
+        </div>
+        )}
 
         {/* Champion Abilities */}
         <AbilityKit
