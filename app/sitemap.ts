@@ -3,6 +3,7 @@ import fs from 'fs'
 import path from 'path'
 import { getResolvedHeros, getDataUpdatedISO } from '@/src/dcdl/lib/data'
 import { getGuidesList, getPatchNotes } from '@/src/dcdl/lib/content-db'
+import { hasFilledTake } from '@/src/dcdl/lib/champion-index'
 import { getOfficialTiersUpdatedAt } from '@/src/dcdl/lib/tier-db'
 import { PUBLIC_SECTIONS, SHOW_INFOGRAPHICS } from '@/src/lib/siteConfig'
 import { getRoster } from '@/src/inv/lib/data'
@@ -55,9 +56,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     [`${D}/base-skins`, getDataUpdatedISO('base-skins.json', 'base-skins-notes.json')],
     [`${D}/ship-combat-guides`],
     ...(SHOW_INFOGRAPHICS ? [[`${D}/infographics`, getDataUpdatedISO('infographics.json', 'shards-per-star.json')] as Entry] : []),
-    // Only champions whose review guide is published (the rest are noindex, see heros/[id]/page.tsx).
+    // Only champions with a published review or a filled-out take (the rest are noindex, see heros/[id]/page.tsx).
     ...getResolvedHeros()
-      .filter((h) => h.reviewGuide && reviewed.has(h.reviewGuide))
+      .filter((h) => (h.reviewGuide && reviewed.has(h.reviewGuide)) || hasFilledTake(h.quantumsTake))
       .map((h): Entry => [`${D}/heros/${h.id}`, getDataUpdatedISO('heros.json', `${h.id}.json`)]),
   ]
 

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getResolvedHeros, getResolvedLegacy } from '@/src/dcdl/lib/data'
+import { hasFilledTake } from '@/src/dcdl/lib/champion-index'
 import LegacyPieceBox from '@/src/dcdl/components/LegacyPieceBox'
 import VotingWidget from '@/src/dcdl/components/VotingWidget'
 import PageTierBadges from '@/src/dcdl/components/PageTierBadges'
@@ -85,15 +86,15 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   if (hero.tier) desc += ` Quantum's tier rating: ${hero.tier}.`
   desc += ' Skills, base stats, Force talents, recommended legacy pieces and community tier votes.'
 
-  // AdSense "low value content": a champion page is mostly game text until Quantum's full
-  // review is published, so it stays out of search until then (still public and linked).
-  // Approving the review guide revalidates the site, which flips this.
+  // AdSense "low value content": a champion page is mostly game text until Quantum has written
+  // about the champion (a published review or a filled-out take), so it stays out of search
+  // until then (still public and linked). See champion-index.ts.
   const review = hero.reviewGuide ? await getGuide(hero.reviewGuide).catch(() => null) : null
 
   // The share image comes from ./opengraph-image.tsx.
   return {
     title: `${hero.name} — DC: Dark Legion Tier & Guide | Quantum Game Guides`,
-    ...(review ? {} : { robots: { index: false, follow: true } }),
+    ...(review || hasFilledTake(hero.quantumsTake) ? {} : { robots: { index: false, follow: true } }),
     description: desc,
     alternates: { canonical },
     openGraph: {

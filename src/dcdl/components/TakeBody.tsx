@@ -1,4 +1,5 @@
 import { Fragment, type ReactNode } from 'react'
+import Link from 'next/link'
 
 /**
  * Renders a champion's `quantumsTake` text. Most takes are a single paragraph,
@@ -7,16 +8,26 @@ import { Fragment, type ReactNode } from 'react'
  *   - `## Heading`      → section heading
  *   - `- item` lines    → bulleted list
  *   - `**bold**`        → bold
+ *   - `[text](/path)`   → link to another page on this site
  * Everything is rendered as React text nodes (never raw HTML), so the take
  * can't inject markup.
  */
 
 function inline(text: string): ReactNode[] {
-  return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
-    part.startsWith('**') && part.endsWith('**') && part.length > 4
-      ? <strong key={i} style={{ color: 'var(--gold)' }}>{part.slice(2, -2)}</strong>
-      : <Fragment key={i}>{part}</Fragment>,
-  )
+  return text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\(\/[^)\s]*\))/g).map((part, i) => {
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      return <strong key={i} style={{ color: 'var(--gold)' }}>{part.slice(2, -2)}</strong>
+    }
+    const link = /^\[([^\]]+)\]\((\/[^)\s]*)\)$/.exec(part)
+    if (link) {
+      return (
+        <Link key={i} href={link[2]} prefetch={false} style={{ color: 'var(--gold)', textDecoration: 'underline' }}>
+          {link[1]}
+        </Link>
+      )
+    }
+    return <Fragment key={i}>{part}</Fragment>
+  })
 }
 
 export default function TakeBody({ text }: { text: string }) {
