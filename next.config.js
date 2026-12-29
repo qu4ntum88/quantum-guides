@@ -37,6 +37,8 @@ const nextConfig = {
       { source: '/games/dc-dark-legion', destination: '/games/dc-dark-legion/champion-tier-list', permanent: true },
       { source: '/games/dc-dark-legion/tier-list', destination: '/games/dc-dark-legion/champion-tier-list', permanent: true },
       { source: '/games/dc-dark-legion/legacy', destination: '/games/dc-dark-legion/legacy-tier-list', permanent: true },
+      { source: '/games/dc-dark-legion/guides/cc-devastator', destination: '/games/dc-dark-legion/guides/combat-cycle-guide', permanent: true },
+      { source: '/games/dc-dark-legion/guides/cc-merciless', destination: '/games/dc-dark-legion/guides/combat-cycle-guide', permanent: true },
       ...legacyRedirects,
       { source: '/games/invokers', destination: '/games/invokers/guides', permanent: true },
       // Godforge and Void Hunters databases merged into their tier lists (2026-10-16).
