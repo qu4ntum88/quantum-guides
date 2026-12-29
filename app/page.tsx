@@ -158,7 +158,7 @@ const PILLARS: { title: string; text: string; icon: string; links: { label: stri
 const FAQ = [
   {
     q: 'Who writes Quantum Game Guides?',
-    a: 'Quantum, a gacha and strategy game content creator who also covers these games on YouTube. The tier lists, champion takes and guides are written by him from his own play and from the official patch notes.',
+    a: 'Quantum, a gacha and strategy game content creator who also covers these games on YouTube, along with select vetted community contributors such as Tyvokka and SEKJU. The tier lists, champion takes and guides are based on firsthand play and official patch notes.',
   },
   {
     q: 'How often is the DC: Dark Legion tier list updated?',

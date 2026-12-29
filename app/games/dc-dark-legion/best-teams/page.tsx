@@ -120,6 +120,19 @@ export default function BestTeamsPage() {
 
       <section className="bt-section">
         <div className="container">
+          <div style={{ maxWidth: '78ch', marginBottom: '2rem', color: '#cfcae0', fontSize: '0.95rem', lineHeight: 1.7 }}>
+            <p style={{ margin: 0 }}>
+              Welcome to Quantum&apos;s Best Teams rankings. These are some of the best teams in the game, or at least some
+              solid variations that you can take inspiration from. I don&apos;t profess to know the perfect meta comps, but I
+              do try to curate this list in a way that showcases some of the top teams. Any good team needs to have a
+              &ldquo;Win Condition&rdquo; or &ldquo;Win-con&rdquo; champion that can do a ton of damage. That Win-con needs
+              to be protected by some supporter champions and usually at least one tank or front line champion who can soak
+              up damage. Many of the best teams in this game go for a very aggressive damage approach and try to use shields
+              to protect their team long enough to get a few ultimates off. You&apos;ll see those same supporters across many
+              team recommendations, and I think those supporters are the best champions you can build around, right behind at
+              least one damage dealer.
+            </p>
+          </div>
           {filledTeams.length > 0 && (
             <div className="bt-legend">
               <span><i className="bt-key bt-key--req" /> Required core</span>

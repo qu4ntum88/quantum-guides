@@ -85,6 +85,21 @@ export default function CombatCyclePage() {
 
       <section style={{ padding: '2rem 0 4rem' }}>
         <div className="container" style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem' }}>
+          <div style={{ maxWidth: '78ch', color: '#cfcae0', fontSize: '0.95rem', lineHeight: 1.7 }}>
+            <p style={{ margin: 0 }}>
+              Combat Cycle has been overshadowed by a lot of the more recent game modes that came out for the game, but for
+              many months it was the top way to compete against other players on a leaderboard. This game mode changes every
+              day of the week, when you&apos;ll face a different &ldquo;Batman&rdquo; boss and you&apos;ll have to bring a
+              different team to beat the mechanics. The newest iteration of the bosses has been watered down so that it can
+              be played more easily on auto mode, but a lot of the team building principles still remain. Keep in mind that
+              they have added a daily rotation of recommended champions to bring for extra points. Usually that will dictate
+              who to build your team around, so a lot of the old standard team comps have gone away and I am just offering
+              you a list of champions that should technically score you a lot of points if used correctly. For more guidance
+              on building teams, head over to the{' '}
+              <a href="/games/dc-dark-legion/best-teams" style={{ color: 'var(--gold)' }}>Best Teams guide</a> and use some
+              of those teams as baselines to choose from based on the daily points champions.
+            </p>
+          </div>
           <CombatCycleBosses bosses={bossesWithCounters} />
         </div>
       </section>
