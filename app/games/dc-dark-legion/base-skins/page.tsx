@@ -2,6 +2,8 @@ import Link from 'next/link'
 import { getDataLastUpdated } from '@/src/dcdl/lib/data'
 import { getBaseSkins, formatBonus, releaseMonth, type BaseSkin, type SkinBonus } from '@/src/dcdl/lib/base-skins'
 import TakeBody from '@/src/dcdl/components/TakeBody'
+import Shots from '@/src/dcdl/components/Shots'
+import { baseSkinShots } from '@/src/dcdl/lib/screenshots'
 import { OwnedTotals, OwnToggle } from './OwnedSkins'
 import JsonLd from '@/app/components/JsonLd'
 import { pageMeta, breadcrumbLd, faqLd, DCDL_CRUMB } from '@/src/lib/seo'
@@ -157,6 +159,12 @@ export default function BaseSkinsPage() {
               </tbody>
             </table>
           </div>
+        </section>
+
+        <section aria-labelledby="bsk-ingame-h">
+          <h2 id="bsk-ingame-h">How they look in game</h2>
+          <p className="bsk-lead">Each skin on the Customization screen.</p>
+          <Shots shots={baseSkinShots} />
         </section>
 
         <section className="bsk-faq" aria-labelledby="bsk-faq-h">

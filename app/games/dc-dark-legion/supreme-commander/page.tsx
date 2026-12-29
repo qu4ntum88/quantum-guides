@@ -3,6 +3,8 @@ import JsonLd from '@/app/components/JsonLd'
 import { pageMeta, breadcrumbLd, DCDL_CRUMB } from '@/src/lib/seo'
 import '../../godforge/game.css'
 import './supreme-commander.css'
+import Shots from '@/src/dcdl/components/Shots'
+import { supremeCommanderShots } from '@/src/dcdl/lib/screenshots'
 import SupremeCommanderView, { type SupremeCommanderData } from './View'
 
 const PATH = '/games/dc-dark-legion/supreme-commander'
@@ -42,6 +44,12 @@ export default function SupremeCommanderPage() {
       </section>
 
       <SupremeCommanderView data={data} />
+
+      <section style={{ background: '#0a0a10' }}>
+        <div className="container">
+          <Shots shots={supremeCommanderShots} />
+        </div>
+      </section>
 
       {/* Logos Footer */}
       <section style={{ padding: '2.5rem 0 3rem', background: '#0a0a10' }}>

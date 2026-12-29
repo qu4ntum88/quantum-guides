@@ -549,3 +549,10 @@ h3 {
   .fg-art { order: -1; }
   .fg-text { padding: 1.1rem 1.15rem 1.25rem; }
 }
+
+/* In-game screenshots: phone-shaped images side by side, wrapping and centred. */
+.shot-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 1rem; margin: 1.5rem 0; }
+.shot-row figure { width: min(240px, 46%); margin: 0; }
+.shot-row:has(figure:only-child) figure { width: min(300px, 100%); }
+.shot-row img { display: block; width: 100%; height: auto; margin: 0 0 0.4rem; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.1); }
+.shot-row figcaption { text-align: center; font-size: 0.8rem; font-style: italic; color: rgba(255, 255, 255, 0.55); }
