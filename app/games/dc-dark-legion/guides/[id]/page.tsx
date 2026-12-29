@@ -102,7 +102,7 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ id
               )}
               {author && (
                 <span style={{ fontSize: '0.82rem', color: 'rgba(255,255,255,0.5)' }}>
-                  by <Link href="/about" prefetch={false} style={{ color: 'inherit' }}>{author}</Link>
+                  by <a href="/about" style={{ color: 'inherit' }}>{author}</a>
                 </span>
               )}
             </div>

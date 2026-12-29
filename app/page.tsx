@@ -178,10 +178,13 @@ async function getLatestVideo(): Promise<{ id: string; title: string } | null> {
   if (!process.env.YOUTUBE_API_KEY) return null
   try {
     const res = await fetch(
-      `https://www.googleapis.com/youtube/v3/search?part=snippet&channelId=UCu4ftCdHwu6imYFbjIUAbhg&maxResults=1&order=date&type=video&key=${process.env.YOUTUBE_API_KEY}`,
+      `https://www.googleapis.com/youtube/v3/search?part=snippet&channelId=UCu4ftCdHwu6imYFbjIUAbhg&maxResults=10&order=date&type=video&key=${process.env.YOUTUBE_API_KEY}`,
       { next: { revalidate: 86400 } },
     )
-    const item = (await res.json()).items?.[0]
+    const items = ((await res.json()).items ?? []) as { id?: { videoId?: string }; snippet?: { title?: string } }[]
+    const item = HAS_OTHER_GAMES
+      ? items[0]
+      : items.find((it) => /dark legion|dcdl/i.test(it.snippet?.title ?? '')) ?? items[0]
     return item?.id?.videoId ? { id: item.id.videoId, title: item.snippet?.title ?? 'Latest video' } : null
   } catch {
     return null

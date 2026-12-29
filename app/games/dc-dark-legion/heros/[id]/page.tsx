@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getResolvedHeros, getResolvedLegacy } from '@/src/dcdl/lib/data'
-import { hasFilledTake } from '@/src/dcdl/lib/champion-index'
+import { hasFilledTake, isSunsetChampion } from '@/src/dcdl/lib/champion-index'
 import LegacyPieceBox from '@/src/dcdl/components/LegacyPieceBox'
 import VotingWidget from '@/src/dcdl/components/VotingWidget'
 import PageTierBadges from '@/src/dcdl/components/PageTierBadges'
@@ -118,9 +118,13 @@ export default async function HeroPage({ params }: { params: Promise<{ id: strin
   const hero = allHeros.find((h) => h.id === id)
   if (!hero) return notFound()
 
-  const idx = allHeros.indexOf(hero)
-  const prevHero = allHeros[(idx - 1 + allHeros.length) % allHeros.length]
-  const nextHero = allHeros[(idx + 1) % allHeros.length]
+  // Keep Prev / Next cycling among active champions so browsing doesn't step into archived pre-ascension pages.
+  const navHeros = isSunsetChampion(hero.quantumsTake)
+    ? allHeros
+    : allHeros.filter((h) => !isSunsetChampion(h.quantumsTake))
+  const idx = navHeros.indexOf(hero)
+  const prevHero = navHeros[(idx - 1 + navHeros.length) % navHeros.length]
+  const nextHero = navHeros[(idx + 1) % navHeros.length]
 
   const classSrc = '/dcdl/role_images/' + hero.class + '.png'
   const firstName = hero.name.split('(')[0].trim()
