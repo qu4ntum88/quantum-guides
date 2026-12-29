@@ -147,7 +147,7 @@ export default function Navbar() {
                 <UserButton afterSignOutUrl="/" />
               </>
             ) : (
-              <Link prefetch={false} href="/sign-in" className="btn" style={{ padding: '0.4rem 1rem', fontSize: '0.78rem', textDecoration: 'none' }}>Sign In</Link>
+              <a href="/sign-in" className="btn" style={{ padding: '0.4rem 1rem', fontSize: '0.78rem', textDecoration: 'none' }}>Sign In</a>
             )}
             <a href="/about">About</a>
           </li>
@@ -213,7 +213,7 @@ export default function Navbar() {
           {isSignedIn ? (
             <a href="/members" className="mobile-menu-link" onClick={() => setMenuOpen(false)}>Members</a>
           ) : (
-            <Link prefetch={false} href="/sign-in" className="mobile-menu-link" onClick={() => setMenuOpen(false)}>Sign In</Link>
+            <a href="/sign-in" className="mobile-menu-link" onClick={() => setMenuOpen(false)}>Sign In</a>
           )}
           <a href="/about" className="mobile-menu-link" onClick={() => setMenuOpen(false)}>About</a>
         </div>

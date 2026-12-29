@@ -116,9 +116,9 @@ export default function ApplyPanel() {
         </div>
         <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
           {CAN.guides(role) && (
-            <Link prefetch={false} href="/studio#guides" style={{ ...btn, textDecoration: 'none' }}>Edit guides</Link>
+            <a href="/studio#guides" style={{ ...btn, textDecoration: 'none' }}>Edit guides</a>
           )}
-          <Link prefetch={false} href="/studio" style={{ ...btn, textDecoration: 'none' }}>Open Studio</Link>
+          <a href="/studio" style={{ ...btn, textDecoration: 'none' }}>Open Studio</a>
         </div>
       </div>
     )

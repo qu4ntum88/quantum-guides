@@ -171,7 +171,7 @@ declare global {
 let googleCmpApplies = false
 
 /** Resolves true when Google's consent message is in charge for this visitor. */
-export function detectGoogleCmp(timeoutMs = 3000): Promise<boolean> {
+export function detectGoogleCmp(timeoutMs = 1000): Promise<boolean> {
   if (!isBrowser()) return Promise.resolve(false)
   return new Promise((resolve) => {
     let done = false

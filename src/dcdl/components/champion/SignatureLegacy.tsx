@@ -34,6 +34,7 @@ export default function SignatureLegacy({ firstName, pieces }: { firstName: stri
       kicker={`Unique to ${firstName}`}
       title={`Signature Legacy Piece${plural ? 's' : ''}`}
       art={pieces[0].piece.image ?? null}
+      defaultOpen
       teaser={`${names}${!plural && rank ? ` · ${rank}` : ''} · Gear Effects at every star${pieces.some((p) => p.history.length > 0) ? ', skills and history' : ' and its skills'}`}
     >
       <p className="sig-legacy__intro">
@@ -53,7 +54,7 @@ export default function SignatureLegacy({ firstName, pieces }: { firstName: stri
               <div className="sig-legacy__champs">
                 {alsoUsedBy.map((h) => (
                   <Link prefetch={false} key={h.id} href={`/games/dc-dark-legion/heros/${h.id}`} className="sig-legacy__champ">
-                    <img src={h.imageHeadshot ?? PLACEHOLDER} alt="" loading="lazy" />
+                    <img src={h.imageHeadshot || PLACEHOLDER} alt="" loading="lazy" />
                     <span>{h.name}</span>
                   </Link>
                 ))}

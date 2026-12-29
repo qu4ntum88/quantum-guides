@@ -148,6 +148,13 @@ export default async function About() {
               AdSense and do not influence rankings. Any sponsored content, in videos or on the site, is labelled as sponsored.
               Business inquiries go to <a href={`mailto:${BUSINESS_EMAIL}`}>{BUSINESS_EMAIL}</a>.
             </p>
+            <h3>Contributors</h3>
+            <p>
+              Alongside Quantum&apos;s own writing, select guides and rankings are produced with vetted community contributors:
+              <strong> Tyvokka</strong> co-ranks the DC: Dark Legion legacy piece tier list and collaborates on team setups, and
+              <strong> SEKJU</strong> contributes in-depth resource and F2P math guides (such as the monthly Anvil floor
+              breakdowns). Every contributor piece is reviewed by Quantum before publication.
+            </p>
             <p>
               More ways to get in touch are on the <Link href="/contact" prefetch={false}>Contact</Link> page.
             </p>

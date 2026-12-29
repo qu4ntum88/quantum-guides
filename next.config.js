@@ -34,6 +34,7 @@ const nextConfig = {
       { source: '/privacy', destination: '/privacy-policy', permanent: true },
       { source: '/about-us', destination: '/about', permanent: true },
       { source: '/terms-of-service', destination: '/terms', permanent: true },
+      { source: '/games', destination: '/games/dc-dark-legion/guides', permanent: true },
       { source: '/games/dc-dark-legion', destination: '/games/dc-dark-legion/champion-tier-list', permanent: true },
       { source: '/games/dc-dark-legion/tier-list', destination: '/games/dc-dark-legion/champion-tier-list', permanent: true },
       { source: '/games/dc-dark-legion/legacy', destination: '/games/dc-dark-legion/legacy-tier-list', permanent: true },
